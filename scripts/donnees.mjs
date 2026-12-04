@@ -120,6 +120,93 @@ for (const e of entrees) {
   if (e.type === 'machine' && e.suite?.length > 1) for (let i = 1; i < e.suite.length; i++) ajouter(e.suite[i - 1], e.suite[i], 'suite', e.id);
 }
 
+// Suite de positions de chaque washing machine, pour la jouer telle quelle (spec 010, enchaînements prêts).
+for (const e of entrees) if (e.type === 'machine' && e.suite?.length > 1) e.suiteCles = e.suite.map(noeud);
+
+// Carte des figures (spec 007) : disposition par forces, calculée ici une fois pour toutes (graine fixe).
+// Le plus grand réseau occupe le haut de la carte (0-1000 × 0-820) ; les petits groupes isolés sont rangés en bas.
+{
+  const liste = [...noeuds.values()];
+  const index = new Map(liste.map((n, i) => [n.k, i]));
+  const voisins = liste.map(() => new Set());
+  for (const p of passages) {
+    const a = index.get(p.de), b = index.get(p.vers);
+    if (a !== b) voisins[a].add(b), voisins[b].add(a);
+  }
+  // Composantes connexes, de la plus grande à la plus petite.
+  const comp = new Array(liste.length).fill(-1);
+  const groupes = [];
+  for (let i = 0; i < liste.length; i++) {
+    if (comp[i] >= 0) continue;
+    const g = [i];
+    comp[i] = groupes.length;
+    for (let j = 0; j < g.length; j++) for (const v of voisins[g[j]]) if (comp[v] < 0) (comp[v] = groupes.length), g.push(v);
+    groupes.push(g);
+  }
+  groupes.sort((x, y) => y.length - x.length || liste[x[0]].k.localeCompare(liste[y[0]].k));
+
+  let graine = 7;
+  const hasard = () => (graine = (graine * 1103515245 + 12345) % 2147483648) / 2147483648;
+  /** Fruchterman-Reingold sur un groupe ; renvoie des positions ramenées à 0-1 sur chaque axe. */
+  const disposer = (g) => {
+    const n = g.length;
+    if (n === 1) return [[0.5, 0.5]];
+    const ici = new Map(g.map((v, i) => [v, i]));
+    const aretes = [];
+    for (const v of g) for (const w of voisins[v]) if (v < w) aretes.push([ici.get(v), ici.get(w)]);
+    const pos = g.map(() => [hasard() * 1000, hasard() * 1000]);
+    const k = Math.sqrt((1000 * 1000) / n) * 0.75;
+    let temperature = 100;
+    for (let it = 0; it < 600; it++) {
+      const d = pos.map(() => [0, 0]);
+      for (let i = 0; i < n; i++)
+        for (let j = i + 1; j < n; j++) {
+          const dx = pos[i][0] - pos[j][0], dy = pos[i][1] - pos[j][1];
+          const dist = Math.max(1, Math.hypot(dx, dy));
+          const f = (k * k) / dist;
+          d[i][0] += (dx / dist) * f; d[i][1] += (dy / dist) * f;
+          d[j][0] -= (dx / dist) * f; d[j][1] -= (dy / dist) * f;
+        }
+      for (const [a, b] of aretes) {
+        const dx = pos[a][0] - pos[b][0], dy = pos[a][1] - pos[b][1];
+        const dist = Math.max(1, Math.hypot(dx, dy));
+        const f = (dist * dist) / k;
+        d[a][0] -= (dx / dist) * f; d[a][1] -= (dy / dist) * f;
+        d[b][0] += (dx / dist) * f; d[b][1] += (dy / dist) * f;
+      }
+      for (let i = 0; i < n; i++) {
+        // Légère gravité : les branches ne partent pas au loin.
+        d[i][0] += (500 - pos[i][0]) * 0.01 * k / 10;
+        d[i][1] += (500 - pos[i][1]) * 0.01 * k / 10;
+        const l = Math.max(1, Math.hypot(d[i][0], d[i][1]));
+        pos[i][0] += (d[i][0] / l) * Math.min(l, temperature);
+        pos[i][1] += (d[i][1] / l) * Math.min(l, temperature);
+      }
+      temperature = Math.max(1, temperature * 0.99);
+    }
+    const xs = pos.map((q) => q[0]), ys = pos.map((q) => q[1]);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    return pos.map(([x, y]) => [(x - x0) / (x1 - x0 || 1), (y - y0) / (y1 - y0 || 1)]);
+  };
+
+  const [grand, ...petits] = groupes;
+  disposer(grand).forEach(([x, y], i) => {
+    liste[grand[i]].x = Math.round(x * 1000);
+    liste[grand[i]].y = Math.round(y * 820);
+  });
+  // Petits groupes : une case de 90 × 70 chacun, en rangées sous le grand réseau.
+  const parRangee = 11;
+  petits.forEach((g, r) => {
+    const cx = (r % parRangee) * 92, cy = 870 + Math.floor(r / parRangee) * 80;
+    const w = Math.min(70, 20 + g.length * 12);
+    disposer(g).forEach(([x, y], i) => {
+      liste[g[i]].x = Math.round(cx + (g.length === 1 ? 35 : x * w));
+      liste[g[i]].y = Math.round(cy + (g.length === 1 ? 25 : y * Math.min(50, w)));
+    });
+  });
+  console.log(`carte : ${liste.length} positions, réseau principal de ${grand.length}, ${petits.length} petits groupes`);
+}
+
 // Pictogrammes et schémas tracés par le code (corps.mjs).
 const { corps } = await import(pathToFileURL(path.join(RACINE, 'docs/pictos/corps.mjs')).href);
 const { IDS } = await import(pathToFileURL(path.join(RACINE, 'docs/pictos/pictos.mjs')).href);

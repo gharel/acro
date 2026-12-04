@@ -1,10 +1,13 @@
 // Atelier (spec 010) : on part d’une position, on n’ajoute que des positions atteignables par une transition
 // connue (ou toute position, signalée), on contrôle, on comble les trous, on partage par lien et QR code.
 import { maintenant } from '@/lib/utils';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
+import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors, type DragEndEvent, type Modifier } from '@dnd-kit/core';
+import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import QRCode from 'qrcode';
-import { ArrowDown, ArrowUp, CircleCheck, Play, Share2, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CircleCheck, GripVertical, Play, Share2, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,6 +23,37 @@ import { creer, ficheEtape, libelleEtape } from '@/lib/enchainements';
 import { encoder } from '@/lib/partage';
 import { plat } from '@/lib/texte';
 import type { Cle } from '@/i18n/fr';
+import { cn } from '@/lib/utils';
+
+/** Déplacement vertical seulement : une liste d’étapes ne se range que de haut en bas. */
+const vertical: Modifier = ({ transform }) => ({ ...transform, x: 0 });
+
+/** Étape déplaçable (spec 010) : poignée à la souris, au doigt et au clavier ; les flèches restent pour qui préfère. */
+function EtapeTriable({ id, libelle, children }: { id: string; libelle: string; children: (poignee: ReactNode) => ReactNode }) {
+  const { t } = useI18n();
+  const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({ id });
+  const style: CSSProperties = {
+    transform: CSS.Translate.toString(transform),
+    transition,
+  };
+  const poignee = (
+    <button
+      type="button"
+      ref={setActivatorNodeRef}
+      {...attributes}
+      {...listeners}
+      aria-label={t('deplacerEtape', { nom: libelle })}
+      className="-ml-1 grid size-9 shrink-0 cursor-grab touch-none place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:cursor-grabbing"
+    >
+      <GripVertical className="size-4" aria-hidden="true" />
+    </button>
+  );
+  return (
+    <li ref={setNodeRef} style={style} className={cn('relative flex flex-col gap-2', isDragging && 'z-10 opacity-90 [&>div:last-child]:shadow-lg')}>
+      {children(poignee)}
+    </li>
+  );
+}
 
 export default function Atelier() {
   const { id: idParam } = useParams();
@@ -34,6 +68,12 @@ export default function Atelier() {
   const [charge, setCharge] = useState(!idParam);
   const [q, setQ] = useState('');
   const [partage, setPartage] = useState<{ url: string; qr: string } | null>(null);
+  const capteurs = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
 
   useEffect(() => {
     if (!idParam) {
@@ -55,7 +95,12 @@ export default function Atelier() {
   // Enregistrement au fil de l’eau : créé à la première étape, mis à jour ensuite.
   const enregistrer = async (nouvellesEtapes: Etape[], nouveauTitre = titre) => {
     setEtapes(nouvellesEtapes);
-    if (id) await db.enchainements.update(id, { nom: nouveauTitre, etapes: nouvellesEtapes, modifie: maintenant() });
+    if (id)
+      await db.enchainements.update(id, {
+        nom: nouveauTitre,
+        etapes: nouvellesEtapes,
+        modifie: maintenant(),
+      });
     else if (nouvellesEtapes.length) {
       const nid = await creer(nouveauTitre || t('nomParDefaut'), nouvellesEtapes);
       setId(nid);
@@ -81,7 +126,11 @@ export default function Atelier() {
     for (const n of graphe.noeuds.values()) {
       const lib = libelleEtape(n.k, nom, graphe);
       if (plat(lib).includes(qp) || plat(n.nom).includes(qp)) {
-        r.push({ cle: n.k, libelle: lib, type: n.fig ? 'type_figure' : 'passage_transition' });
+        r.push({
+          cle: n.k,
+          libelle: lib,
+          type: n.fig ? 'type_figure' : 'passage_transition',
+        });
         vus.add(n.k);
       }
     }
@@ -102,6 +151,36 @@ export default function Atelier() {
     [l[i], l[i + d]] = [l[i + d], l[i]];
     enregistrer(l);
   };
+  const deposer = ({ active, over }: DragEndEvent) => {
+    if (over && active.id !== over.id) enregistrer(arrayMove(etapes, Number(active.id), Number(over.id)));
+  };
+  // Annonces du glisser-déposer pour les lecteurs d’écran, dans la langue de l’appli.
+  const nomDe = (id: string | number) => libelleEtape(etapes[Number(id)]?.cle ?? '', nom, graphe);
+  const annonces = {
+    onDragStart: ({ active }: { active: { id: string | number } }) =>
+      t('annonceSaisie', {
+        nom: nomDe(active.id),
+        i: Number(active.id) + 1,
+        n: etapes.length,
+      }),
+    onDragOver: ({ active, over }: { active: { id: string | number }; over: { id: string | number } | null }) =>
+      over
+        ? t('annonceDeplacee', {
+            nom: nomDe(active.id),
+            i: Number(over.id) + 1,
+            n: etapes.length,
+          })
+        : undefined,
+    onDragEnd: ({ active, over }: { active: { id: string | number }; over: { id: string | number } | null }) =>
+      over
+        ? t('annoncePosee', {
+            nom: nomDe(active.id),
+            i: Number(over.id) + 1,
+            n: etapes.length,
+          })
+        : undefined,
+    onDragCancel: ({ active }: { active: { id: string | number } }) => t('annonceAnnulee', { nom: nomDe(active.id) }),
+  };
   const combler = (i: number) => {
     const ch = graphe?.chemin(etapes[i - 1].cle, etapes[i].cle);
     if (!ch) return toast(t('comblerImpossible'));
@@ -111,7 +190,11 @@ export default function Atelier() {
   };
   const partager = async () => {
     const url = `${location.origin}${import.meta.env.BASE_URL}#/partage/${encoder(titre, etapes)}`;
-    const qr = await QRCode.toDataURL(url, { margin: 1, width: 320, errorCorrectionLevel: 'L' });
+    const qr = await QRCode.toDataURL(url, {
+      margin: 1,
+      width: 320,
+      errorCorrectionLevel: 'L',
+    });
     setPartage({ url, qr });
     try {
       await navigator.clipboard.writeText(url);
@@ -156,64 +239,100 @@ export default function Atelier() {
           <p className="text-muted-foreground">{t('choisirDepart')}</p>
         ) : (
           <>
-            <ol className="flex flex-col gap-2">
-              {etapes.map((x, i) => {
-                const fiche = ficheEtape(x.cle, graphe);
-                const lib = libelleEtape(x.cle, nom, graphe);
-                return (
-                  <li key={`${x.cle}-${i}`} className="flex flex-col gap-2">
-                    {trous.includes(i) && (
-                      <div className="flex flex-wrap items-center gap-2 rounded-md bg-warning-soft px-3 py-2 text-sm">
-                        <TriangleAlert className="size-4" aria-hidden="true" />
-                        <span className="flex-1">{t('trouEntre', { a: libelleEtape(etapes[i - 1].cle, nom, graphe), b: lib })}</span>
-                        <Button size="sm" variant="outline" onClick={() => combler(i)}>
-                          <Wand2 aria-hidden="true" />
-                          {t('combler')}
-                        </Button>
-                      </div>
-                    )}
-                    <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3">
-                      <span className="chiffres w-6 text-right text-sm text-muted-foreground">{i + 1}</span>
-                      <div className="min-w-0 flex-1">
-                        {fiche ? (
-                          <Link to={`/fiche/${fiche}`} className="font-medium break-words underline-offset-2 hover:underline">
-                            {lib}
-                          </Link>
-                        ) : (
-                          <span className="font-medium break-words">{lib}</span>
+            <DndContext
+              sensors={capteurs}
+              collisionDetection={closestCenter}
+              modifiers={[vertical]}
+              onDragEnd={deposer}
+              accessibility={{
+                announcements: annonces,
+                screenReaderInstructions: {
+                  draggable: t('instructionsGlisser'),
+                },
+              }}
+            >
+              <SortableContext items={etapes.map((_, i) => String(i))} strategy={verticalListSortingStrategy}>
+                <ol className="flex flex-col gap-2">
+                  {etapes.map((x, i) => {
+                    const fiche = ficheEtape(x.cle, graphe);
+                    const lib = libelleEtape(x.cle, nom, graphe);
+                    return (
+                      <EtapeTriable key={`${x.cle}-${i}`} id={String(i)} libelle={lib}>
+                        {(poignee) => (
+                          <>
+                            {trous.includes(i) && (
+                              <div className="flex flex-wrap items-center gap-2 rounded-md bg-warning-soft px-3 py-2 text-sm">
+                                <TriangleAlert className="size-4" aria-hidden="true" />
+                                <span className="flex-1">
+                                  {t('trouEntre', {
+                                    a: libelleEtape(etapes[i - 1].cle, nom, graphe),
+                                    b: lib,
+                                  })}
+                                </span>
+                                <Button size="sm" variant="outline" onClick={() => combler(i)}>
+                                  <Wand2 aria-hidden="true" />
+                                  {t('combler')}
+                                </Button>
+                              </div>
+                            )}
+                            <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3">
+                              {poignee}
+                              <span className="chiffres w-6 text-right text-sm text-muted-foreground">{i + 1}</span>
+                              <div className="min-w-0 flex-1">
+                                {fiche ? (
+                                  <Link to={`/fiche/${fiche}`} className="font-medium break-words underline-offset-2 hover:underline">
+                                    {lib}
+                                  </Link>
+                                ) : (
+                                  <span className="font-medium break-words">{lib}</span>
+                                )}
+                              </div>
+                              <Label className="flex items-center gap-1.5 text-sm font-normal">
+                                <span className="sr-only">
+                                  {t('dureeSecondes')} · {lib}
+                                </span>
+                                <Input
+                                  type="number"
+                                  inputMode="numeric"
+                                  min={0}
+                                  max={600}
+                                  value={x.duree}
+                                  onChange={(e) =>
+                                    enregistrer(
+                                      etapes.map((y, j) =>
+                                        j === i
+                                          ? {
+                                              ...y,
+                                              duree: Math.max(0, Math.min(600, Number(e.target.value) || 0)),
+                                            }
+                                          : y,
+                                      ),
+                                    )
+                                  }
+                                  className="w-20"
+                                />
+                                <span aria-hidden="true">s</span>
+                              </Label>
+                              <div className="flex gap-1">
+                                <Button size="icon-sm" variant="ghost" disabled={i === 0} onClick={() => deplacer(i, -1)} aria-label={`${t('monter')} · ${lib}`}>
+                                  <ArrowUp aria-hidden="true" />
+                                </Button>
+                                <Button size="icon-sm" variant="ghost" disabled={i === etapes.length - 1} onClick={() => deplacer(i, 1)} aria-label={`${t('descendre')} · ${lib}`}>
+                                  <ArrowDown aria-hidden="true" />
+                                </Button>
+                                <Button size="icon-sm" variant="ghost" onClick={() => enregistrer(etapes.filter((_, j) => j !== i))} aria-label={`${t('retirer')} · ${lib}`}>
+                                  <Trash2 aria-hidden="true" />
+                                </Button>
+                              </div>
+                            </div>
+                          </>
                         )}
-                      </div>
-                      <Label className="flex items-center gap-1.5 text-sm font-normal">
-                        <span className="sr-only">
-                          {t('dureeSecondes')} · {lib}
-                        </span>
-                        <Input
-                          type="number"
-                          inputMode="numeric"
-                          min={0}
-                          max={600}
-                          value={x.duree}
-                          onChange={(e) => enregistrer(etapes.map((y, j) => (j === i ? { ...y, duree: Math.max(0, Math.min(600, Number(e.target.value) || 0)) } : y)))}
-                          className="w-20"
-                        />
-                        <span aria-hidden="true">s</span>
-                      </Label>
-                      <div className="flex gap-1">
-                        <Button size="icon-sm" variant="ghost" disabled={i === 0} onClick={() => deplacer(i, -1)} aria-label={`${t('monter')} · ${lib}`}>
-                          <ArrowUp aria-hidden="true" />
-                        </Button>
-                        <Button size="icon-sm" variant="ghost" disabled={i === etapes.length - 1} onClick={() => deplacer(i, 1)} aria-label={`${t('descendre')} · ${lib}`}>
-                          <ArrowDown aria-hidden="true" />
-                        </Button>
-                        <Button size="icon-sm" variant="ghost" onClick={() => enregistrer(etapes.filter((_, j) => j !== i))} aria-label={`${t('retirer')} · ${lib}`}>
-                          <Trash2 aria-hidden="true" />
-                        </Button>
-                      </div>
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
+                      </EtapeTriable>
+                    );
+                  })}
+                </ol>
+              </SortableContext>
+            </DndContext>
             <p role="status" className="mt-3 flex items-center gap-2 text-sm">
               {trous.length === 0 ? (
                 <>
@@ -295,4 +414,3 @@ export default function Atelier() {
     </>
   );
 }
-

@@ -1,7 +1,7 @@
 // Lecteur de séance (spec 011) : plein écran, voix, minuteur, commandes au clavier, au casque et à l’écran.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Pause, Play, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
+import { Pause, Play, Repeat, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -11,10 +11,10 @@ import { Chargement } from '@/components/Chargement';
 import { Picto } from '@/components/Picto';
 import { IconeType } from '@/components/CarteEntree';
 import { useI18n } from '@/i18n';
-import { entree, useGraphe, useGroupes } from '@/data';
+import { chargerEntree, entree, useGraphe, useGroupes } from '@/data';
 import { db, type Etape } from '@/db/db';
 import { reglerUn, useReglages } from '@/db/reglages';
-import { dureeTexte, ficheEtape, libelleEtape } from '@/lib/enchainements';
+import { DUREE_MACHINE, dureeTexte, ficheEtape, libelleEtape } from '@/lib/enchainements';
 import { graineDuJour } from '@/lib/hasard';
 import { seance, type TypeSeance } from '@/lib/seances';
 import { bip, dire, taire } from '@/lib/voix';
@@ -41,12 +41,20 @@ export default function Lecteur() {
   const [duree, setDuree] = useState(0);
   const dernierBip = useRef(-1);
   const lunaire = source === 'lunaire';
+  const machine = source.startsWith('m:');
+  // Boucle de tout l’enchaînement (spec 011) : active d’office pour une washing machine.
+  const [boucle, setBoucle] = useState(machine);
+  const [tours, setTours] = useState(1);
 
   useEffect(() => {
     if (!tout) return;
     if (SEANCES.includes(source)) {
       const nomSeance = source === 'echauffement' ? t('echauffementCourt') : t(`seance_${source}` as Cle);
       setDonnees({ nom: nomSeance, etapes: seance(source as TypeSeance, tout, graineDuJour()) });
+    } else if (machine) {
+      chargerEntree(source.slice(2)).then((e) =>
+        setDonnees(e?.suiteCles && e.suiteCles.length > 1 ? { nom: nom(e), etapes: e.suiteCles.map((cle) => ({ cle, duree: DUREE_MACHINE })) } : { nom: '', etapes: [] }),
+      );
     } else {
       db.enchainements.get(source).then((e) => setDonnees(e ? { nom: e.nom, etapes: e.etapes, id: e.id } : { nom: '', etapes: [] }));
     }
@@ -78,12 +86,16 @@ export default function Lecteur() {
   const aller_ = useCallback(
     (n: number) => {
       if (n < 0) return;
-      if (n >= etapes.length) return terminer();
+      if (n >= etapes.length) {
+        if (!boucle) return terminer();
+        n = 0;
+        setTours((x) => x + 1);
+      }
       setI(n);
       setPause(false);
       demarrerEtape(n);
     },
-    [etapes.length, demarrerEtape, terminer],
+    [etapes.length, demarrerEtape, terminer, boucle],
   );
 
   // Premier départ.
@@ -225,7 +237,7 @@ export default function Lecteur() {
   const fiche = ficheEtape(etape.cle, graphe);
   const e = fiche ? entree(fiche) : undefined;
   const autre = e ? autreNom(e) : null;
-  const suivante = etapes[i + 1];
+  const suivante = etapes[i + 1] ?? (boucle ? etapes[0] : undefined);
   const secondes = Math.ceil(restant / 1000);
 
   return (
@@ -235,6 +247,9 @@ export default function Lecteur() {
           <X aria-hidden="true" />
         </Button>
         <h1 className="min-w-0 flex-1 truncate text-base font-semibold">{donnees.nom}</h1>
+        <Button variant="ghost" size="icon" aria-pressed={boucle} onClick={() => setBoucle((b) => !b)} aria-label={t('boucle')} className={cn(boucle && 'text-primary')}>
+          <Repeat aria-hidden="true" />
+        </Button>
         <Button variant="ghost" size="icon" aria-pressed={r.voix} onClick={() => reglerUn('voix', !r.voix)} aria-label={t('voix')}>
           {r.voix ? <Volume2 aria-hidden="true" /> : <VolumeX aria-hidden="true" />}
         </Button>
@@ -245,6 +260,7 @@ export default function Lecteur() {
       <div onClick={basculerPause} className="flex flex-1 cursor-pointer flex-col items-center justify-center gap-4 p-4 text-center select-none">
         <span className="text-sm text-muted-foreground" aria-live="polite">
           {t('etapeSur', { i: i + 1, n: etapes.length })}
+          {boucle && tours > 1 && ` · ${t('tourN', { n: tours })}`}
         </span>
         {e?.picto ? (
           <Picto id={e.id} nom={t('schemaTexte', { nom: nom(e) })} style="deux" className="w-[min(70vw,42dvh)]" />
@@ -275,7 +291,7 @@ export default function Lecteur() {
         <Button className="size-20" onClick={basculerPause} aria-label={pause ? t('reprendreLecture') : t('pause')}>
           {pause ? <Play className="size-8" aria-hidden="true" /> : <Pause className="size-8" aria-hidden="true" />}
         </Button>
-        <Button variant="outline" className="size-16" onClick={() => aller_(i + 1)} aria-label={t('etapeSuivante')}>
+        <Button variant="outline" className="size-16" onClick={() => aller_(i + 1)} aria-label={boucle && i === etapes.length - 1 ? t('recommencerTour') : t('etapeSuivante')}>
           <SkipForward className="size-6" aria-hidden="true" />
         </Button>
       </nav>

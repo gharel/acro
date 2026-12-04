@@ -1,6 +1,7 @@
 // Plus (spec 001) : réglages, données, confidentialité, à propos, aide.
 import { Link } from 'react-router';
-import { ChevronRight, Database, Info, LifeBuoy, Settings, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Database, HandHelping, Info, LifeBuoy, Settings, ShieldCheck } from 'lucide-react';
+import { useReglages } from '@/db/reglages';
 import { EnTete } from '@/components/EnTete';
 import { BoutonInstaller } from '@/components/Pwa';
 import { useI18n } from '@/i18n';
@@ -16,11 +17,13 @@ const LIENS: { vers: string; cle: Cle; texte: Cle; icone: typeof Settings }[] = 
 
 export default function Plus() {
   const { t } = useI18n();
+  const r = useReglages();
+  const liens = r.contributeur ? [...LIENS.slice(0, 2), { vers: '/contribuer', cle: 'contribuerTitre' as Cle, texte: 'contribuerCourt' as Cle, icone: HandHelping }, ...LIENS.slice(2)] : LIENS;
   return (
     <>
       <EnTete titre={t('plusTitre')} actions={<BoutonInstaller />} />
       <ul className="flex flex-col divide-y overflow-hidden rounded-xl border bg-card shadow-sm">
-        {LIENS.map((l) => (
+        {liens.map((l) => (
           <li key={l.vers}>
             <Link to={l.vers} className="flex items-center gap-4 px-4 py-3.5 hover:bg-accent">
               <l.icone className="size-5 shrink-0 text-primary" aria-hidden="true" />

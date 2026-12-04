@@ -3,6 +3,9 @@ import { db, type Enchainement, type Etape } from '@/db/db';
 import { entree } from '@/data';
 import type { Graphe } from './graphe';
 
+/** Durée de chaque position d’une washing machine jouée telle quelle (secondes). */
+export const DUREE_MACHINE = 8;
+
 export const nouvelId = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);
 
 export async function creer(nom: string, etapes: Etape[], graine?: number): Promise<string> {

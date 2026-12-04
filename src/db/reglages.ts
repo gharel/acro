@@ -13,6 +13,13 @@ export interface Reglages {
   rappelSauvegarde: boolean;
   derniereSauvegarde: number | null;
   rappelFerme: number | null;
+  /** Filtres enregistrés de la bibliothèque (spec 004) : un nom et la chaîne de l’adresse. */
+  filtres: { nom: string; params: string }[];
+  contributeur: boolean;
+  modeEnseignant: boolean;
+  quoiDeNeufVu: string | null;
+  /** Vitrine vue au premier passage (spec 025) : l’accueil n’y renvoie plus. */
+  vitrineVue: boolean;
 }
 
 export const langueInitiale = (): 'fr' | 'en' => {
@@ -36,6 +43,11 @@ export const DEFAUTS: Reglages = {
   rappelSauvegarde: true,
   derniereSauvegarde: null,
   rappelFerme: null,
+  filtres: [],
+  contributeur: false,
+  modeEnseignant: false,
+  quoiDeNeufVu: null,
+  vitrineVue: false,
 };
 
 export async function reglerUn<K extends keyof Reglages>(cle: K, valeur: Reglages[K]) {

@@ -7,6 +7,9 @@ export interface Noeud {
   k: string; // identifiant de figure, ou « p:nom à plat » pour une position sans fiche
   nom: string;
   fig?: string;
+  /** Position sur la carte des figures (0 à 1000), calculée par scripts/donnees.mjs. */
+  x?: number;
+  y?: number;
 }
 export interface Passage {
   de: string;
@@ -23,8 +26,10 @@ export class Graphe {
   readonly noeuds = new Map<string, Noeud>();
   readonly sortants = new Map<string, Passage[]>();
   readonly entrants = new Map<string, Passage[]>();
+  readonly passages: Passage[];
 
   constructor(d: DonneesGraphe) {
+    this.passages = d.passages;
     for (const n of d.noeuds) this.noeuds.set(n.k, n);
     for (const p of d.passages) {
       if (!this.sortants.has(p.de)) this.sortants.set(p.de, []);

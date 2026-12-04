@@ -54,6 +54,8 @@ export interface Entree {
   sources: string[];
   video?: string;
   suite?: string[];
+  /** Clés du graphe de chaque position de la suite (washing machines). */
+  suiteCles?: string[];
   de?: string;
   vers?: string;
   genre?: string;

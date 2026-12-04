@@ -28,6 +28,7 @@ export default function Tirage() {
   const [longueur, setLongueur] = useState('6');
   const [sansInversion, setSansInversion] = useState(true);
   const [acquisesSeules, setAcquisesSeules] = useState(false);
+  const [sansFiche, setSansFiche] = useState(false);
 
   const etapes = useMemo(() => {
     if (!graphe || !figures) return [];
@@ -36,12 +37,12 @@ export default function Tirage() {
       const fig = graphe.noeuds.get(k)?.fig;
       const e = fig ? entree(fig) : undefined;
       if (acquisesSeules) return !!fig && ok.has(fig);
-      if (!e) return true;
+      if (!e || e.statut === 'nom') return sansFiche;
       if (sansInversion && e.inversion) return false;
       return (e.niveau?.n ?? 0) <= Number(niveauMax);
     };
     return graphe.tirer(graine, Number(longueur), permis);
-  }, [graphe, figures, graine, niveauMax, longueur, sansInversion, acquisesSeules, acquises]);
+  }, [graphe, figures, graine, niveauMax, longueur, sansInversion, acquisesSeules, sansFiche, acquises]);
 
   const enregistrer = async (puisLancer: boolean) => {
     const id = await creer(t('tirageNom', { n: graine }), etapes.map((cle) => ({ cle, duree: 20 })), graine);
@@ -90,6 +91,13 @@ export default function Tirage() {
         <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3">
           {t('figuresAcquisesSeulement')}
           <Switch checked={acquisesSeules} onCheckedChange={setAcquisesSeules} />
+        </Label>
+        <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3 sm:col-span-2">
+          <span className="flex flex-col py-2">
+            {t('inclureSansFiche')}
+            <span className="text-sm font-normal text-muted-foreground">{t('inclureSansFicheTexte')}</span>
+          </span>
+          <Switch checked={sansFiche} onCheckedChange={setSansFiche} disabled={acquisesSeules} />
         </Label>
       </div>
 

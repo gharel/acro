@@ -1,6 +1,6 @@
 # 025 : premier lancement, vitrine et aide
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : premier lancement et aide codés ; vitrine séparée à faire. Lot 1.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : vitrine (`#/decouvrir`) montrée au premier passage et depuis « À propos », note « Quoi de neuf » ajoutée. Lot 1.
 
 ## Pourquoi
 

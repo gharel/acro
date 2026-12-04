@@ -11,6 +11,12 @@ const ECRANS = [
   '/pratiquer',
   '/tirage',
   '/atelier',
+  '/atelier/e2e-1',
+  '/carte',
+  '/carte?n=fig-front-bird',
+  '/contribuer',
+  '/decouvrir',
+  '/lecteur/m:machine-3-step-3-1',
   '/progres',
   '/apprendre',
   '/apprendre/roles',
@@ -98,8 +104,11 @@ async function verifier(page: Page, chemin: string, theme: Combinaison['theme'])
   ).toEqual([]);
 }
 
-test('premier lancement : bienvenue accessible, puis accueil', async ({ page }) => {
+test('premier lancement : vitrine, puis bienvenue accessible, puis accueil', async ({ page }) => {
   await page.goto('./');
+  await expect(page).toHaveURL(/#\/decouvrir$/);
+  await expect(page.locator('h1')).toBeVisible();
+  await page.getByRole('button', { name: 'Ouvrir Acro' }).click();
   const dialogue = page.getByRole('dialog');
   await expect(dialogue).toBeVisible();
   const r = await new AxeBuilder({ page }).include('[role=dialog]').withTags(['wcag2a', 'wcag2aa', 'wcag22aa']).analyze();
@@ -115,6 +124,46 @@ test('recherche tolérante : une faute de frappe et l’anglais trouvent la figu
   await expect(page.getByRole('link', { name: /^Étoile Star/ }).first()).toBeVisible();
   await page.goto('./#/bibliotheque?q=thron&t=figure');
   await expect(page.getByRole('link', { name: /^Trône/ }).first()).toBeVisible();
+});
+
+test('atelier : une étape se range au clavier par sa poignée', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/atelier/e2e-1');
+  const etapes = page.locator('ol').first().locator(':scope > li');
+  await expect(etapes).toHaveCount(3);
+  await expect(etapes.first()).toContainText('Oiseau');
+  await page.getByRole('button', { name: /^Déplacer l’étape Oiseau/ }).focus();
+  // dnd-kit écoute le clavier au tic suivant la prise : on laisse un court temps entre les touches.
+  for (const touche of ['Space', 'ArrowDown', 'Space']) {
+    await page.keyboard.press(touche);
+    await page.waitForTimeout(250);
+  }
+  await expect(etapes.first()).toContainText('Trône');
+  await expect(etapes.nth(1)).toContainText('Oiseau');
+  const enBase = await page.evaluate(
+    () =>
+      new Promise<string[]>((ok) => {
+        const r = indexedDB.open('acro');
+        r.onsuccess = () => {
+          const g = r.result.transaction('enchainements').objectStore('enchainements').get('e2e-1');
+          g.onsuccess = () => ok(g.result.etapes.map((x: { cle: string }) => x.cle));
+        };
+      }),
+  );
+  expect(enBase).toEqual(['fig-throne', 'fig-front-bird', 'fig-star']);
+});
+
+test('tirage : aucune position sans fiche ni entrée « nom seul » par défaut', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  for (let i = 0; i < 5; i++) {
+    await page.goto('./#/tirage');
+    await page.getByRole('button', { name: 'Encore' }).click();
+    const liens = page.locator('ol').first().locator(':scope > li');
+    await expect(liens.first()).toBeVisible();
+    // Chaque étape tirée est un lien vers une fiche : une position sans fiche s’affiche en texte seul.
+    const sansLien = await liens.evaluateAll((l) => l.filter((li) => !li.querySelector('a')).length);
+    expect(sansLien).toBe(0);
+  }
 });
 
 const COMBINAISONS: Combinaison[] = [

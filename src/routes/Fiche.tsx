@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, ChevronLeft, ChevronRight, ExternalLink, FlipHorizontal2, Flag, Heart, Play, Share2 } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Play, Repeat, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -20,9 +20,10 @@ import { db, STATUTS, type Role, type Statut } from '@/db/db';
 import type { Graphe, Passage } from '@/lib/graphe';
 import type { Cle } from '@/i18n/fr';
 import { cn } from '@/lib/utils';
+import { DEPOT } from '@/lib/liens';
+import { creer, DUREE_MACHINE } from '@/lib/enchainements';
 
 const LISTES: CleListe[] = ['responsabilites', 'consignes', 'conseils', 'elements', 'seance'];
-const DEPOT = 'https://github.com/gharel/acro';
 
 export async function changerStatut(figure: string, role: Role, statut: Statut) {
   const id = `${figure}|${role}`;
@@ -136,7 +137,7 @@ export default function Fiche() {
   const statutDe = (r: Role) => progres?.find((p) => p.role === r)?.statut ?? 'decouvrir';
   const lienCorrection = `${DEPOT}/issues/new?${new URLSearchParams({
     title: `Correction : ${e.en} (${e.id})`,
-    body: `Entrée : ${e.id}\nNom : ${e.en}${e.fr ? ` / ${e.fr}` : ''}\nChamp concerné :\nCorrection proposée :\nSource :\n`,
+    body: `Entrée : ${e.id}\nNom : ${e.en}${e.fr ? ` / ${e.fr}` : ''}\nVersion de la bibliothèque : ${__VERSION__}\nChamp concerné :\nCorrection proposée :\nSource :\n`,
   })}`;
 
   const partager = async () => {
@@ -222,6 +223,28 @@ export default function Fiche() {
               <Link to={`/atelier?depart=${encodeURIComponent(e.id)}`}>
                 <Play aria-hidden="true" />
                 {t('commencerIci')}
+              </Link>
+            </Button>
+          )}
+          {e.suiteCles && e.suiteCles.length > 1 && (
+            <>
+              <Button size="sm" asChild>
+                <Link to={`/lecteur/m:${e.id}`}>
+                  <Repeat aria-hidden="true" />
+                  {t('jouerEnBoucle')}
+                </Link>
+              </Button>
+              <Button variant="outline" size="sm" onClick={async () => aller(`/atelier/${await creer(nom(e), e.suiteCles!.map((cle) => ({ cle, duree: DUREE_MACHINE })))}`)}>
+                <CopyPlus aria-hidden="true" />
+                {t('copierAtelier')}
+              </Button>
+            </>
+          )}
+          {estPosition && graphe?.noeuds.has(e.id) && (
+            <Button variant="outline" size="sm" asChild>
+              <Link to={`/carte?n=${encodeURIComponent(e.id)}`}>
+                <Network aria-hidden="true" />
+                {t('voirCarte')}
               </Link>
             </Button>
           )}

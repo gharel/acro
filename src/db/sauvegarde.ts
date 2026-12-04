@@ -1,8 +1,9 @@
 // Export, import et effacement (spec 002). Le fichier .acro.json est vérifié par Zod avant toute écriture.
 import { z } from 'zod';
-import { db, TABLES, type AcroDB, type NomTable } from './db';
+import { db, TABLES, TOUTES_TABLES, type AcroDB, type NomTable } from './db';
 
 const statut = z.enum(['decouvrir', 'en-cours', 'acquise', 'maitrisee']);
+const etape = z.object({ cle: z.string(), duree: z.number(), note: z.string().optional() });
 const SCHEMAS = {
   reglages: z.object({ cle: z.string(), valeur: z.unknown() }),
   progression: z.object({
@@ -17,7 +18,7 @@ const SCHEMAS = {
   enchainements: z.object({
     id: z.string(),
     nom: z.string(),
-    etapes: z.array(z.object({ cle: z.string(), duree: z.number(), note: z.string().optional() })),
+    etapes: z.array(etape),
     etiquettes: z.array(z.string()),
     cree: z.number(),
     modifie: z.number(),
@@ -34,6 +35,22 @@ const SCHEMAS = {
     duree: z.number(),
     ressenti: z.string().optional(),
   }),
+  contributions: z.object({ id: z.string(), champs: z.record(z.string(), z.string()), date: z.number() }),
+  cartes: z.object({ id: z.string(), boite: z.number().int().min(1).max(5), prochaine: z.number(), vues: z.number(), justes: z.number() }),
+  eleves: z.object({ id: z.string(), nom: z.string(), groupe: z.string().optional(), role: z.enum(['base', 'voltige', 'parade', 'plusieurs']).optional(), notes: z.string().optional(), cree: z.number() }),
+  groupes: z.object({ id: z.string(), nom: z.string() }),
+  cours: z.object({
+    id: z.string(),
+    titre: z.string(),
+    date: z.number(),
+    groupe: z.string().optional(),
+    objectif: z.string().optional(),
+    blocs: z.array(z.object({ titre: z.string(), duree: z.number(), etapes: z.array(etape), consigne: z.string().optional() })),
+    notes: z.string().optional(),
+    cycle: z.string().optional(),
+  }),
+  presences: z.object({ id: z.string(), cours: z.string(), eleve: z.string(), present: z.boolean() }),
+  evaluations: z.object({ id: z.string(), eleve: z.string(), figure: z.string(), role: z.enum(['base', 'voltige']), statut, date: z.number() }),
 } satisfies Record<NomTable, z.ZodType>;
 
 export const SchemaExport = z.object({
@@ -87,8 +104,8 @@ export async function importer(donnees: Export, mode: 'fusion' | 'remplacement',
 }
 
 export async function effacer(base: AcroDB = db) {
-  await base.transaction('rw', TABLES.map((t) => base.table(t)), async () => {
-    for (const t of TABLES) await base.table(t).clear();
+  await base.transaction('rw', TOUTES_TABLES.map((t) => base.table(t)), async () => {
+    for (const t of TOUTES_TABLES) await base.table(t).clear();
   });
 }
 

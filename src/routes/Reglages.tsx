@@ -115,6 +115,9 @@ export default function Reglages() {
         <Ligne id="rappel" titre={t('rappelSauvegarde')}>
           <Switch id="rappel" checked={r.rappelSauvegarde} onCheckedChange={(v) => reglerUn('rappelSauvegarde', v)} />
         </Ligne>
+        <Ligne id="contributeur" titre={t('modeContributeur')}>
+          <Switch id="contributeur" checked={r.contributeur} onCheckedChange={(v) => reglerUn('contributeur', v)} />
+        </Ligne>
         <div className="px-4 py-4">
           <Button variant="outline" onClick={() => reglerUn('accueilFait', false)}>
             {t('revoirAccueil')}

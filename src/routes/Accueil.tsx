@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Dices, Play, Plus, ShieldCheck } from 'lucide-react';
+import { BookOpen, Dices, Play, Plus, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CarteEntree } from '@/components/CarteEntree';
 import { EnTete, Section } from '@/components/EnTete';
@@ -10,12 +10,13 @@ import { BandeauIllustration } from '@/components/Bandeau';
 import { useI18n } from '@/i18n';
 import { entree as entreeDe, useGroupes } from '@/data';
 import { db } from '@/db/db';
-import { useReglages } from '@/db/reglages';
+import { reglerUn, useReglages } from '@/db/reglages';
+import { noteAMontrer } from '@/data/nouveautes';
 import { generateur, graineDuJour } from '@/lib/hasard';
 import { echauffement } from '@/lib/seances';
 
 export default function Accueil() {
-  const { t, nom } = useI18n();
+  const { t, nom, langue } = useI18n();
   const r = useReglages();
   const tout = useGroupes(['figures', 'exercices', 'bases']);
   const derniere = useLiveQuery(() => db.enchainements.orderBy('modifie').reverse().filter((x) => !!x.dernierJeu).first(), []);
@@ -31,11 +32,29 @@ export default function Accueil() {
   }, [tout, r.niveau]);
   const exos = useMemo(() => (tout ? echauffement(tout, graineDuJour()) : []), [tout]);
   const figuresEnCours = [...new Set((enCours ?? []).map((p) => p.figure))].slice(0, 6);
+  const note = r.pret && r.accueilFait ? noteAMontrer(__VERSION__, r.quoiDeNeufVu) : null;
 
   return (
     <>
       <EnTete titre={t('accueilTitre')} intro={t('accueilIntro')} />
       <BandeauIllustration cle="page-accueil" />
+
+      {note && (
+        <section className="relative mb-8 rounded-xl border bg-card p-4 pr-12 shadow-sm" aria-labelledby="quoi-de-neuf">
+          <h2 id="quoi-de-neuf" className="mb-2 flex items-center gap-2 text-lg">
+            <Sparkles className="size-5 text-primary" aria-hidden="true" />
+            {t('quoiDeNeuf', { v: note.version })}
+          </h2>
+          <ul className="flex list-disc flex-col gap-1 pl-5 text-sm">
+            {note.fonctions.map((f) => (
+              <li key={f.en}>{f[langue]}</li>
+            ))}
+          </ul>
+          <Button variant="ghost" size="icon-sm" className="absolute top-3 right-3" onClick={() => reglerUn('quoiDeNeufVu', note.version)} aria-label={t('fermerQuoiDeNeuf')}>
+            <X aria-hidden="true" />
+          </Button>
+        </section>
+      )}
 
       {(!r.niveau || r.niveau === 'decouvre') && (
         <div className="mb-8 flex flex-col gap-3 rounded-xl border bg-primary-soft p-4 sm:flex-row sm:items-center">

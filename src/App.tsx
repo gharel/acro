@@ -17,6 +17,8 @@ const Atelier = lazy(() => import('@/routes/Atelier'));
 const Partage = lazy(() => import('@/routes/Partage'));
 const Lecteur = lazy(() => import('@/routes/Lecteur'));
 const Progres = lazy(() => import('@/routes/Progres'));
+const Carte = lazy(() => import('@/routes/Carte'));
+const Contribuer = lazy(() => import('@/routes/Contribuer'));
 const Apprendre = lazy(() => import('@/routes/Apprendre'));
 const PageBases = lazy(() => import('@/routes/PageBases'));
 const PagePratique = lazy(() => import('@/routes/PagePratique'));
@@ -29,6 +31,7 @@ const Confidentialite = lazy(() => import('@/routes/Confidentialite'));
 const APropos = lazy(() => import('@/routes/APropos'));
 const Aide = lazy(() => import('@/routes/Aide'));
 const Introuvable = lazy(() => import('@/routes/Introuvable'));
+const Vitrine = lazy(() => import('@/routes/Vitrine'));
 
 const s = (n: ReactNode) => <Suspense fallback={<Chargement />}>{n}</Suspense>;
 
@@ -45,6 +48,8 @@ const routeur = createHashRouter([
       { path: '/atelier/:id', element: s(<Atelier />) },
       { path: '/partage/:code', element: s(<Partage />) },
       { path: '/progres', element: s(<Progres />) },
+      { path: '/carte', element: s(<Carte />) },
+      { path: '/contribuer', element: s(<Contribuer />) },
       { path: '/apprendre', element: s(<Apprendre />) },
       { path: '/apprendre/roles', element: s(<PageBases type="role" />) },
       { path: '/apprendre/formes', element: s(<PageBases type="forme" />) },
@@ -63,6 +68,7 @@ const routeur = createHashRouter([
     ],
   },
   { path: '/lecteur/:source', element: s(<Lecteur />) },
+  { path: '/decouvrir', element: s(<Vitrine />) },
 ]);
 
 export function App() {

@@ -38,6 +38,8 @@ export function PremierLancement() {
       await reglerUn('niveau', niveau);
     }
     await reglerUn('accueilFait', true);
+    // Une nouvelle personne n’a pas besoin de la note « Quoi de neuf » de la version qu’elle découvre.
+    await reglerUn('quoiDeNeufVu', __VERSION__);
     setOuvert(false);
   };
 

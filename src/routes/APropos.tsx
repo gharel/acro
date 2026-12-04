@@ -1,6 +1,8 @@
 // À propos (spec 001, spec 024) : principes, installation, couverture de la bibliothèque, crédits, dépôt.
 import { useMemo } from 'react';
+import { Link } from 'react-router';
 import { ExternalLink } from 'lucide-react';
+import { DEPOT } from '@/lib/liens';
 import { EnTete, Section } from '@/components/EnTete';
 import { Chargement } from '@/components/Chargement';
 import { Logo } from '@/components/Logo';
@@ -98,11 +100,16 @@ export default function APropos() {
 
       <Section titre={t('depot')}>
         <p className="mb-2 max-w-[70ch]">{t('depotTexte')}</p>
-        <a href="https://github.com/gharel/acro" target="_blank" rel="noopener noreferrer" className="lien inline-flex items-center gap-1">
-          github.com/gharel/acro
+        <a href={DEPOT} target="_blank" rel="noopener noreferrer" className="lien inline-flex items-center gap-1">
+          {DEPOT.replace('https://', '')}
           <ExternalLink className="size-3.5" aria-hidden="true" />
         </a>
         <p className="mt-4 text-sm text-muted-foreground">{t('version', { v: __VERSION__ })} · MIT</p>
+        <p className="mt-2">
+          <Link to="/decouvrir" className="lien">
+            {t('voirVitrine')}
+          </Link>
+        </p>
       </Section>
     </>
   );

@@ -2,9 +2,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { LayoutGrid, List, Search, X } from 'lucide-react';
+import { Bookmark, LayoutGrid, List, Search, X } from 'lucide-react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Toggle } from '@/components/ui/toggle';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -35,6 +38,15 @@ export const dansOnglet = (e: { type: TypeEntree }, o: Onglet) =>
 const RANG_TYPE: Record<TypeEntree, number> = { role: 0, forme: 1, notion: 2, pratique: 3, figure: 4, exercice: 5, massage: 6, machine: 7, transition: 8, pop: 9, whip: 10 };
 const PAS = 48;
 
+/** Parties du corps de la recherche par appuis (spec 004), d’après la prise « base-voltige » des fiches. */
+export const PARTIES_BASE = ['pieds', 'mains'] as const;
+export const PARTIES_VOLTIGE = ['hanches', 'épaules', 'mains', 'pieds', 'dos', 'cuisses', 'genoux', 'tibias'] as const;
+export function appuis(prise: string | undefined): [string, string] | null {
+  const i = prise?.indexOf('-') ?? -1;
+  return prise && i > 0 ? [prise.slice(0, i), prise.slice(i + 1)] : null;
+}
+const clePartie = (p: string) => `partie_${plat(p)}` as Cle;
+
 export interface Filtres {
   q: string;
   onglet: Onglet;
@@ -46,10 +58,14 @@ export interface Filtres {
   schema: boolean;
   decrites: boolean;
   tri: 'nom' | 'niveau' | 'famille';
+  appuiBase?: string;
+  appuiVoltige?: string;
+  /** « aucun » (pas encore suivie), « en-cours » ou « acquise » (acquise ou maîtrisée, dans un rôle au moins). */
+  statut?: string;
 }
 
 /** Filtre et trie les entrées (logique testée dans Bibliotheque.test.ts). */
-export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>, nom: (e: EntreeIndexee) => string): EntreeIndexee[] {
+export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>, nom: (e: EntreeIndexee) => string, perso: Map<string, string> = new Map()): EntreeIndexee[] {
   const q = plat(f.q);
   const rangs = new Map<string, number>();
   const l = tout.filter((e) => {
@@ -61,6 +77,11 @@ export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>,
     if (f.favoris && !favoris.has(e.id)) return false;
     if (f.schema && !e.picto) return false;
     if (f.decrites && e.statut !== 'decrite') return false;
+    if (f.appuiBase || f.appuiVoltige) {
+      const a = appuis(e.prise);
+      if (!a || (f.appuiBase && a[0] !== f.appuiBase) || (f.appuiVoltige && a[1] !== f.appuiVoltige)) return false;
+    }
+    if (f.statut && (perso.get(e.id) ?? 'aucun') !== f.statut) return false;
     if (q) {
       const r = rang(e._c, q);
       if (r === null) return false;
@@ -86,6 +107,17 @@ export default function Bibliotheque() {
   const tout = useGroupes(TOUS_GROUPES);
   const favorisListe = useLiveQuery(() => db.favoris.toArray(), []);
   const favoris = useMemo(() => new Set((favorisListe ?? []).map((f) => f.id)), [favorisListe]);
+  const progres = useLiveQuery(() => db.progression.toArray(), []);
+  // Statut personnel le plus avancé de chaque figure, tous rôles confondus.
+  const perso = useMemo(() => {
+    const m = new Map<string, string>();
+    for (const p of progres ?? []) {
+      const v = p.statut === 'acquise' || p.statut === 'maitrisee' ? 'acquise' : p.statut === 'en-cours' ? 'en-cours' : null;
+      if (v && m.get(p.figure) !== 'acquise') m.set(p.figure, v);
+    }
+    return m;
+  }, [progres]);
+  const [nomFiltres, setNomFiltres] = useState<string | null>(null);
   const [montres, setMontres] = useState(PAS);
   const finListe = useRef<HTMLDivElement>(null);
 
@@ -100,6 +132,9 @@ export default function Bibliotheque() {
     schema: params.get('sch') === '1',
     decrites: params.get('dec') === '1',
     tri: (['nom', 'niveau', 'famille'].includes(params.get('tri') ?? '') ? params.get('tri') : 'nom') as Filtres['tri'],
+    appuiBase: params.get('ab') ?? '',
+    appuiVoltige: params.get('av') ?? '',
+    statut: params.get('st') ?? '',
   };
   const regler = (cle: string, v: string | null) => {
     const p = new URLSearchParams(params);
@@ -110,13 +145,20 @@ export default function Bibliotheque() {
   };
 
   const cleParams = params.toString();
-  const liste = useMemo(() => (tout ? filtrer(tout, f, favoris, nom) : []), [tout, cleParams, favoris, nom]); // eslint-disable-line react-hooks/exhaustive-deps
+  const liste = useMemo(() => (tout ? filtrer(tout, f, favoris, nom, perso) : []), [tout, cleParams, favoris, nom, perso]); // eslint-disable-line react-hooks/exhaustive-deps
   const familles = useMemo(
     () => (tout ? [...new Set(tout.filter((e) => dansOnglet(e, f.onglet) && e.famille).map((e) => e.famille!))].sort((a, b) => famille(a).localeCompare(famille(b), 'fr')) : []),
     [tout, f.onglet, famille],
   );
   const comptes = useMemo(() => Object.fromEntries(ONGLETS.map((o) => [o.v, tout ? tout.filter((e) => dansOnglet(e, o.v)).length : 0])), [tout]);
-  const filtresActifs = !!(f.famille || f.niveau || f.pratique || f.sansInversion || f.favoris || f.schema || f.decrites);
+  const filtresActifs = !!(f.famille || f.niveau || f.pratique || f.sansInversion || f.favoris || f.schema || f.decrites || f.appuiBase || f.appuiVoltige || f.statut);
+  const enregistrerFiltres = async () => {
+    const nomF = nomFiltres?.trim();
+    if (!nomF) return;
+    await reglerUn('filtres', [...r.filtres.filter((x) => x.nom !== nomF), { nom: nomF, params: cleParams }]);
+    setNomFiltres(null);
+    toast.success(t('filtresEnregistresOk'));
+  };
 
   useEffect(() => setMontres(PAS), [params]);
   useEffect(() => {
@@ -208,7 +250,50 @@ export default function Bibliotheque() {
               <SelectItem value="famille">{t('triFamille')}</SelectItem>
             </SelectContent>
           </Select>
+          <Select value={f.statut || 'tout'} onValueChange={(v) => regler('st', v === 'tout' ? null : v)}>
+            <SelectTrigger className="w-full sm:w-48" aria-label={t('filtreStatut')}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="tout">{t('statutTous')}</SelectItem>
+              <SelectItem value="aucun">{t('statutNonSuivie')}</SelectItem>
+              <SelectItem value="en-cours">{t('statut_en-cours')}</SelectItem>
+              <SelectItem value="acquise">{t('statut_acquise')}</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
+
+        <details className="group rounded-xl border bg-card px-4" open={!!(f.appuiBase || f.appuiVoltige)}>
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium marker:hidden">
+            {t('appuis')}
+            {(f.appuiBase || f.appuiVoltige) && (
+              <span className="text-muted-foreground">
+                · {f.appuiBase ? t(clePartie(f.appuiBase)) : t('partout')} → {f.appuiVoltige ? t(clePartie(f.appuiVoltige)) : t('partout')}
+              </span>
+            )}
+          </summary>
+          <div className="flex flex-col gap-3 pb-4">
+            {(
+              [
+                ['ab', 'appuiBase', PARTIES_BASE, f.appuiBase],
+                ['av', 'appuiVoltige', PARTIES_VOLTIGE, f.appuiVoltige],
+              ] as const
+            ).map(([cle, libelle, parties, valeur]) => (
+              <div key={cle} className="flex flex-col gap-1.5">
+                <p className="text-sm text-muted-foreground" id={`l-${cle}`}>
+                  {t(libelle)}
+                </p>
+                <ToggleGroup type="single" variant="outline" size="sm" value={valeur || ''} onValueChange={(v) => regler(cle, v || null)} aria-labelledby={`l-${cle}`} className="flex-wrap justify-start">
+                  {parties.map((p) => (
+                    <ToggleGroupItem key={p} value={p} className="px-3">
+                      {t(clePartie(p))}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </div>
+            ))}
+          </div>
+        </details>
 
         <div className="flex flex-wrap items-center gap-1.5">
           {(
@@ -224,6 +309,12 @@ export default function Bibliotheque() {
             </Toggle>
           ))}
           {filtresActifs && (
+            <Button variant="outline" size="sm" onClick={() => setNomFiltres('')}>
+              <Bookmark aria-hidden="true" />
+              {t('enregistrerFiltres')}
+            </Button>
+          )}
+          {filtresActifs && (
             <Button variant="ghost" size="sm" onClick={() => setParams(f.q ? { q: f.q, ...(f.onglet !== 'tout' ? { t: f.onglet } : {}) } : f.onglet !== 'tout' ? { t: f.onglet } : {}, { replace: true })}>
               {t('effacerFiltres')}
             </Button>
@@ -238,6 +329,47 @@ export default function Bibliotheque() {
           </ToggleGroup>
         </div>
       </div>
+
+      {r.filtres.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center gap-1.5" role="group" aria-label={t('filtresEnregistres')}>
+          <span className="mr-1 text-sm text-muted-foreground">{t('filtresEnregistres')}</span>
+          {r.filtres.map((x) => (
+            <span key={x.nom} className="inline-flex items-center rounded-md border bg-card">
+              <Button variant="ghost" size="sm" className="rounded-r-none" aria-pressed={cleParams === x.params} onClick={() => setParams(new URLSearchParams(x.params), { replace: true })}>
+                {x.nom}
+              </Button>
+              <Button variant="ghost" size="icon-sm" className="rounded-l-none" aria-label={t('retirerFiltres', { nom: x.nom })} onClick={() => reglerUn('filtres', r.filtres.filter((y) => y.nom !== x.nom))}>
+                <X aria-hidden="true" />
+              </Button>
+            </span>
+          ))}
+        </div>
+      )}
+
+      <Dialog open={nomFiltres !== null} onOpenChange={(o) => !o && setNomFiltres(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('enregistrerFiltres')}</DialogTitle>
+          </DialogHeader>
+          <form
+            className="flex flex-col gap-4"
+            onSubmit={(e) => {
+              e.preventDefault();
+              enregistrerFiltres();
+            }}
+          >
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="nom-filtres">{t('nomFiltres')}</Label>
+              <Input id="nom-filtres" value={nomFiltres ?? ''} onChange={(e) => setNomFiltres(e.target.value)} maxLength={60} autoFocus />
+            </div>
+            <DialogFooter>
+              <Button type="submit" disabled={!nomFiltres?.trim()}>
+                {t('enregistrer')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
 
       {!tout ? (
         <Chargement />

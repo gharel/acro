@@ -1,6 +1,6 @@
 // Coque (spec 001) : barre du haut, barre latérale dès 900 px, onglets en bas sur téléphone.
 import { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
 import { BookOpen, ChartNoAxesColumn, Ellipsis, GraduationCap, Languages, Play, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
@@ -28,10 +28,11 @@ export const NAVIGATION: Lien[] = [
     vers: '/pratiquer',
     cle: 'navPratiquer',
     icone: Play,
-    actifSi: ['/pratiquer', '/tirage', '/atelier', '/partage'],
+    actifSi: ['/pratiquer', '/tirage', '/atelier', '/partage', '/carte'],
     sous: [
       { vers: '/atelier', cle: 'nouvelEnchainement' },
       { vers: '/tirage', cle: 'tirageTitre' },
+      { vers: '/carte', cle: 'carteTitre' },
     ],
   },
   { vers: '/progres', cle: 'navProgres', icone: ChartNoAxesColumn },
@@ -84,6 +85,9 @@ export function Coque() {
     window.addEventListener('keydown', touche);
     return () => window.removeEventListener('keydown', touche);
   }, []);
+
+  // Premier passage sur l’accueil : la vitrine d’abord, puis les trois questions (spec 025). Un lien partagé ouvre directement sa page.
+  if (r.pret && !r.accueilFait && !r.vitrineVue && pathname === '/') return <Navigate to="/decouvrir" replace />;
 
   return (
     <div className="min-h-dvh">

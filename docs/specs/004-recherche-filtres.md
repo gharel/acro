@@ -1,6 +1,6 @@
 # 004 : recherche, filtres et palette de commandes
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : filtres enregistrés et recherche par appuis à faire. Lot 1.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : recherche par appuis, filtre par statut personnel et filtres enregistrés ajoutés. Lot 1.
 
 ## Pourquoi
 
