@@ -1,6 +1,6 @@
 # 009 : échauffement, préparation physique et souplesse
 
-Statut : brouillon, 4 décembre 2026. Lot 2.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : échauffement court dans le lecteur et exercices dans la bibliothèque ; minuteur dédié à faire. Lot 2.
 
 ## Pourquoi
 

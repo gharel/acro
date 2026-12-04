@@ -1,6 +1,6 @@
 # 021 : qualité, accessibilité, tests et publication
 
-Statut : brouillon, 4 décembre 2026. Tous les lots.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0).
 
 ## Pourquoi
 

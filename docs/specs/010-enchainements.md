@@ -1,6 +1,6 @@
 # 010 : enchaînements, atelier, tirage et partage
 
-Statut : brouillon, 4 décembre 2026. Lot 1.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : atelier, tirage et partage codés ; glisser-déposer à faire. Lot 1.
 
 ## Pourquoi
 

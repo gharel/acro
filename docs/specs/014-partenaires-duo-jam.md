@@ -1,6 +1,6 @@
 # 014 : partenaires, Duo et jam
 
-Statut : brouillon, 4 décembre 2026. Lot 2.
+Statut : validée le 5 décembre 2026, à coder. Lot 2.
 
 ## Pourquoi
 

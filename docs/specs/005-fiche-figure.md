@@ -1,6 +1,6 @@
 # 005 : fiche d’une figure
 
-Statut : brouillon, 4 décembre 2026. Lot 1.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 1.
 
 ## Pourquoi
 

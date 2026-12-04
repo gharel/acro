@@ -1,6 +1,6 @@
 # 024 : sources, vidéos et crédits
 
-Statut : brouillon, 4 décembre 2026. Lot 1 (liens et crédits), lot 2 (contrôle des liens).
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : sources et vidéos sur chaque fiche ; contrôle des liens à faire. Lot 1 (liens et crédits), lot 2 (contrôle des liens).
 
 ## Pourquoi
 

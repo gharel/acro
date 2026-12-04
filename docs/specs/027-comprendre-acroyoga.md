@@ -1,6 +1,6 @@
 # 027 : comprendre l’acroyoga (rôles, formes du corps, notions partagées)
 
-Statut : brouillon, 5 décembre 2026. Lot 1 (rôles et notions), lot 2 (formes du corps avec exercices et quiz).
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 1 (rôles et notions), lot 2 (formes du corps avec exercices et quiz).
 
 ## Pourquoi
 

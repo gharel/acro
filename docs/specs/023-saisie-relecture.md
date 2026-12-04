@@ -1,6 +1,6 @@
 # 023 : saisie et relecture de la bibliothèque
 
-Statut : brouillon, 4 décembre 2026. Lot 1 (chaîne de saisie, statuts, premières familles), lot 4 (bibliothèque complète relue).
+Statut : validée le 5 décembre 2026, à coder. Lot 1 (chaîne de saisie, statuts, premières familles), lot 4 (bibliothèque complète relue).
 
 ## Pourquoi
 

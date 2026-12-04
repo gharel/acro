@@ -1,6 +1,6 @@
 # 003 : bibliothèque exhaustive, modèle et couverture
 
-Statut : brouillon, 4 décembre 2026. Lot 1 (modèle et premières familles), puis complétée à chaque lot.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 1 (modèle et premières familles), puis complétée à chaque lot.
 
 ## Pourquoi
 

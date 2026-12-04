@@ -1,6 +1,6 @@
 # 007 : transitions, machines à laver, pops et carte des figures
 
-Statut : brouillon, 4 décembre 2026. Lot 1.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : passages d’une figure à l’autre et plus court chemin codés ; carte des figures à faire. Lot 1.
 
 ## Pourquoi
 

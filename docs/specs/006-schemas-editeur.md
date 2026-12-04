@@ -1,6 +1,6 @@
 # 006 : schémas, animation des transitions et éditeur de silhouettes
 
-Statut : brouillon, 4 décembre 2026. Rendu et éditeur interne au lot 1, animation et éditeur public au lot 2.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : schémas des 20 figures du lot 1 codés ; éditeur et animation à faire.
 
 ## Pourquoi
 

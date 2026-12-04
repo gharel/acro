@@ -1,6 +1,6 @@
 # 013 : journal de pratique et statistiques
 
-Statut : brouillon, 4 décembre 2026. Lot 2.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : séances enregistrées avec ressenti ; statistiques à faire. Lot 2.
 
 ## Pourquoi
 

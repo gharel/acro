@@ -1,6 +1,6 @@
 # 028 : acroyoga solaire et acroyoga lunaire
 
-Statut : brouillon, 5 décembre 2026. Lot 1 (étiquette et filtre), lot 2 (pages et séances types).
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 1 (étiquette et filtre), lot 2 (pages et séances types).
 
 ## Pourquoi
 

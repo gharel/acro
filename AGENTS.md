@@ -6,28 +6,31 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 30 specs sont **en brouillon, à valider** : aucun code de l’appli avant ce feu vert. La maquette `maquette/` (HTML sans framework) est la référence de comportement du prototype v0.
+**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 30 specs sont **validées** (5 décembre 2026) ; le statut de chacune (codée, codée en partie, à coder) est en tête de son fichier. **v0.1.0 publiée le 5 décembre 2026** sur https://gharel.github.io/acro/ (voir `CHANGELOG.md`). Illustrations : code (pictogrammes, schémas) et IA locale au style éditorial, en WebP, relues une à une (spec 030). La maquette `maquette/` (HTML sans framework) n’évolue plus.
 
 ## Le produit
 
 Une appli web installable, hors ligne et sans compte, pour pratiquer et enseigner l’acroyoga : bibliothèque exhaustive des figures documentées (noms anglais et français, consignes par rôle, parade, sources), transitions et machines à laver, enchaînements, lecteur de séance à voix haute, progression par rôle, lexique et quiz, échauffement, journal, Duo et jam, vidéos personnelles, espace enseignant (élèves, plans de cours, mode classe, fiches imprimables).
 
-## Organisation (prévue)
+## Organisation
 
 ```
 src/
   components/ui/   Composants shadcn/ui (code du projet, ajusté aux règles ci-dessous)
   components/      Composants de l’appli (schéma, carte de figure, lecteur…)
-  routes/          Un dossier par écran (bibliotheque, figure, enchainements, lecteur, progres, apprendre, enseigner, reglages)
-  data/            Bibliothèque : figures, transitions, exercices, lexique (TypeScript typé, un fichier par famille)
+  routes/          Un fichier par écran (Bibliotheque, Fiche, Atelier, Tirage, Lecteur, Progres, Apprendre, PageBases…)
+  data/            Types et chargement par groupe ; gen/ écrit par scripts/donnees.mjs (figures, mouvements, exercices, bases, graphe, pictos, illustrations)
   lib/             Logique sans interface : graphe, tirage, schémas (cinématique), répétition espacée, minuteur, partage
   db/              Dexie : tables, migrations, export et import (Zod)
-  i18n/            fr.json, en.json, clés typées
+  i18n/            fr.ts, en.ts, clés typées
+e2e/               Parcours Playwright et axe-core
+public/illustrations/  Illustrations relues (WebP) et relues.json
+scripts/           donnees.mjs
 maquette/          Prototype v0 en HTML (référence, ne plus le faire évoluer)
 docs/              PLAN.md, BENCHMARK.md, BIBLIOTHEQUE.md, adr/, specs/, captures/
 ```
 
-## Commandes (prévues)
+## Commandes
 
 | Commande | Rôle |
 |---|---|
@@ -37,6 +40,7 @@ docs/              PLAN.md, BENCHMARK.md, BIBLIOTHEQUE.md, adr/, specs/, capture
 | `npm run lint` | ESLint, aucun avertissement accepté |
 | `npm test` | Vitest (logique, données, composants) |
 | `npm run test:e2e` | Playwright et axe-core (320, 390, 1440 px ; clair et sombre ; FR et EN) |
+| `npm run donnees` | Écrit `src/data/gen/` (ignoré par git) depuis `docs/inventaire/bibliotheque.json` ; à lancer avant typecheck et tests |
 | `npm run build` | Construction pour GitHub Pages (`base: '/acro/'`) |
 
 Maquette : `cd maquette && npm test` (tests node des données du prototype).
@@ -49,7 +53,7 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 - **Noms** : le nom le plus répandu pour chaque figure. Le français seulement s’il est très utilisé (au moins deux sources francophones, `fr` et `frSource`) ; sinon l’anglais, en français aussi, le nom français relevé en alias. Mots de la pratique (« washing machine », « pop », « whip ») en anglais. Les textes (descriptions, consignes) sont toujours dans les deux langues.
 - **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`) ; jamais de conseil médical.
 - **Rôles sans genre** : base, voltige, parade (« à deux » pour les figures au sol).
-- **Pictogrammes et schémas** (specs 022 et 006) : tracés par le code à partir de la pose de la figure. **Illustrations** (spec 030) : redessinées par une IA locale à partir de cette pose, vectorisées, relues une par une avant publication ; jamais d’IA dans l’appli ni de service en ligne. Une banque d’images sert de référence de style, jamais de source à décalquer.
+- **Pictogrammes et schémas** (specs 022 et 006) : tracés par le code à partir de la pose de la figure. **Illustrations** (spec 030) : redessinées par une IA locale à partir de cette pose (style éditorial, WebP), relues une par une avant publication ; jamais d’IA dans l’appli ni de service en ligne. Une banque d’images sert de référence de style, jamais de source à décalquer.
 - Chaque figure à inversion, pop ou whip affiche son avertissement ; chaque figure de niveau 3 ou plus a une consigne de parade (test automatique).
 
 ### Design

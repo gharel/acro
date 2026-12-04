@@ -1,6 +1,6 @@
 # 026 : mises à jour de l’appli et de la bibliothèque
 
-Statut : brouillon, 4 décembre 2026. Lot 2.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 2.
 
 ## Pourquoi
 

@@ -1,6 +1,6 @@
 # 029 : massage et vol thérapeutique
 
-Statut : brouillon, 5 décembre 2026. Lot 2.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 2.
 
 ## Pourquoi
 

@@ -1,6 +1,6 @@
 # 020 : fiches pédagogiques et documents imprimables
 
-Statut : brouillon, 4 décembre 2026. Lot 3.
+Statut : validée le 5 décembre 2026, à coder. Lot 3.
 
 ## Pourquoi
 
