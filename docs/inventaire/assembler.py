@@ -22,6 +22,7 @@ DFR = lire('descriptions-fr.json', {})
 D = lire('dynamique.json', [])
 A = lire('acropedia.json', [])
 E = lire('exercices.json', [])
+N = lire('notions.json', {})
 L = lire('lexique.json', [])
 
 NBSP, FINE = '\u00a0', '\u202f'
@@ -147,6 +148,119 @@ for x in E:
         'sources': [x['source']] + [u for u in x.get('alsoIn', []) if u != x['source']],
     })
 
+# Les bases, solaire et lunaire, massage (notions.json).
+def champ(x, *cles):
+    for c in cles:
+        v = x.get(c)
+        if v:
+            return v
+    return None
+
+def textes(x, cle, langue='fr'):
+    """Liste de textes dans une langue, quelle que soit la forme du champ."""
+    v = x.get(cle + ('Fr' if langue == 'fr' else 'En')) or x.get(cle)
+    if isinstance(v, dict):
+        v = v.get(langue) or v.get(langue.upper()) or v.get('fr' if langue == 'fr' else 'en')
+    if isinstance(v, str):
+        return [v]
+    out = []
+    for e in v or []:
+        if isinstance(e, dict):
+            e = e.get(langue) or e.get('fr' if langue == 'fr' else 'en') or e.get('text')
+        if e:
+            out.append(typo(e) if langue == 'fr' else e)
+    return out
+
+def texte(x, *cles):
+    v = champ(x, *cles)
+    if isinstance(v, dict):
+        v = v.get('fr') or v.get('en')
+    if isinstance(v, list):
+        v = ', '.join(typo(w) for w in v if isinstance(w, str)) or None
+    return typo(v) if isinstance(v, str) else v
+
+REGISTRE = {r['id']: r['url'] for r in N.get('sourceRegistry', [])}
+
+def sources(x):
+    v = x.get('sources') or ([x['source']] if x.get('source') else [])
+    out = []
+    for u in v:
+        if isinstance(u, dict):
+            u = u.get('url') or REGISTRE.get(u.get('id'))
+        elif isinstance(u, str) and not u.startswith('http'):
+            u = REGISTRE.get(u)
+        if u and u not in out:
+            out.append(u)
+    return out
+
+def court(nom):
+    """« Écart (jambes écartées) » → « Écart », le reste en alias."""
+    if not nom:
+        return nom, []
+    alias = []
+    m = re.match(r'^(.*?)\s*\((.*)\)\s*(.*)$', nom)
+    if m and m.group(1):
+        nom = (m.group(1) + (' ' + m.group(3) if m.group(3) and not m.group(3).startswith(';') else '')).strip()
+        alias += [a.strip() for a in re.split(r'[,;·]', m.group(2)) if a.strip()]
+    if ';' in nom:
+        nom, *reste = [t.strip() for t in nom.split(';')]
+        alias += [r for r in reste if r]
+    return nom.strip(' ;'), alias
+
+def nom_fr(x):
+    fr = court(x.get('fr'))[0]
+    return typo(fr) if fr and fr != court(x.get('en'))[0] else None
+
+def alias_de(x):
+    return court(x.get('fr'))[1] + court(x.get('en'))[1] + x.get('aliasFr', []) + x.get('aliasEn', []) + x.get('aliases', [])
+
+for x in N.get('roles', []):
+    entrees.append({'id': ident('role', x['en']), 'type': 'role', 'en': court(x['en'])[0], 'fr': nom_fr(x), 'alias': alias_de(x),
+                    'famille': 'Rôles', 'description': texte(x, 'definitionFr', 'descriptionFr'), 'descriptionEn': champ(x, 'definition', 'description'),
+                    'responsabilites': textes(x, 'responsibilities'), 'sources': sources(x)})
+for x in N.get('bodyShapes', []):
+    entrees.append({'id': ident('forme', x['en']), 'type': 'forme', 'en': court(x['en'])[0], 'fr': nom_fr(x), 'alias': alias_de(x),
+                    'famille': 'Formes du corps', 'description': texte(x, 'definitionFr', 'descriptionFr'), 'descriptionEn': champ(x, 'definition', 'description'),
+                    'consignes': textes(x, 'cues'), 'figures': [w if isinstance(w, str) else (w.get('en') or w.get('name')) for w in x.get('whereUsed', [])],
+                    'sources': sources(x) + ([x['frSource']] if x.get('frSource') and x['frSource'] not in sources(x) else [])})
+for x in N.get('notions', []):
+    entrees.append({'id': ident('notion', x['en']), 'type': 'notion', 'en': court(x['en'])[0], 'fr': nom_fr(x), 'alias': alias_de(x),
+                    'famille': 'Notions partagées', 'description': texte(x, 'explanationFr', 'definitionFr', 'descriptionFr'), 'descriptionEn': champ(x, 'explanation', 'definition'),
+                    'conseils': textes(x, 'practicalTips'), 'sources': sources(x)})
+for cle, fam in (('solaire', 'Solaire'), ('lunaire', 'Lunaire')):
+    x = N.get(cle)
+    if isinstance(x, list):
+        x = x[0] if x else None
+    if x:
+        entrees.append({'id': 'pratique-' + cle, 'type': 'pratique', 'en': court(x.get('en'))[0] or ('Solar AcroYoga' if cle == 'solaire' else 'Lunar AcroYoga'),
+                        'fr': nom_fr(x) or ('Acroyoga solaire' if cle == 'solaire' else 'Acroyoga lunaire'), 'alias': alias_de(x), 'famille': fam, 'pratique': fam,
+                        'description': texte(x, 'definitionFr', 'descriptionFr'), 'descriptionEn': champ(x, 'definition', 'description'),
+                        'elements': textes(x, 'elements'), 'figures': [w if isinstance(w, str) else (w.get('en') or w.get('name')) for w in x.get('exampleFigures', [])],
+                        'seance': textes(x, 'sessionTips'), 'sources': sources(x)})
+MASSAGE = N.get('massage', [])
+SECU = N.get('massageSafety') or (MASSAGE.get('massageSafety') if isinstance(MASSAGE, dict) else None)
+if isinstance(MASSAGE, dict):
+    MASSAGE = MASSAGE.get('techniques', [])
+for x in MASSAGE:
+    entrees.append({'id': ident('massage', x['en']), 'type': 'massage', 'en': court(x['en'])[0], 'fr': nom_fr(x), 'alias': alias_de(x),
+                    'famille': 'Technique', 'pratique': 'Lunaire', 'position': texte(x, 'positionFr', 'position'),
+                    'pour': texte(x, 'forWhomFr', 'forWhom'), 'description': texte(x, 'descriptionFr'), 'descriptionEn': x.get('description'),
+                    'precautions': ' '.join(textes(x, 'precautions')) or None, 'sources': sources(x)})
+if SECU:
+    entrees.append({'id': 'massage-securite', 'type': 'massage', 'en': 'Massage safety', 'fr': 'Sécurité du massage', 'alias': [], 'famille': 'Sécurité',
+                    'pratique': 'Lunaire', 'description': 'Précautions générales relevées dans les sources, avant toute technique.',
+                    'conseils': textes({'l': SECU}, 'l'), 'sources': sorted({u for m in SECU if isinstance(m, dict) for u in sources(m)})})
+
+# Pratique solaire ou lunaire (définitions d’AcroYoga, voir notions.json).
+SOLAIRE_FAM = {'Base allongée', 'Base debout', 'Base assise ou à genoux', 'À trois et plus'}
+for e in entrees:
+    if e.get('pratique'):
+        continue
+    if e['type'] == 'figure' and e.get('famille') == 'Vol thérapeutique':
+        e['pratique'] = 'Lunaire'
+    elif (e['type'] == 'figure' and e.get('famille') in SOLAIRE_FAM) or e['type'] in ('machine', 'pop', 'whip', 'transition'):
+        e['pratique'] = 'Solaire'
+
 # Identifiants uniques.
 vus = collections.Counter()
 for e in entrees:
@@ -173,7 +287,7 @@ def niv(e):
     return '—' if not n else (f'≈{n["n"]}' if n['estime'] else str(n['n']))
 
 o = ['# Bibliothèque proposée', '',
-     'Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, washing machines, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.', '',
+     'Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, washing machines, transitions, pops et whips, exercices de préparation, rôles, formes du corps, notions partagées, acroyoga solaire et lunaire, massage. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.', '',
      '## En chiffres', '', '| Ensemble | Entrées |', '|---|---|']
 for fam in ORDRE_FAMILLES:
     o.append(f'| Figures : {fam[0].lower() + fam[1:]} | {par_fam[fam]} |')
@@ -229,6 +343,14 @@ if ex:
     for e in sorted(ex, key=lambda e: (e['famille'] or '', e['en'].lower())):
         nom = f'{e["fr"]} ({e["en"]})' if e['fr'] else e['en']
         o.append(f'| {cel(nom)} | {cel(e["famille"])} | {cel(e.get("pour"))} | {"oui" if e.get("aDeux") else ""} | {lien(e["sources"][0])} |')
+for t, titre in (('role', 'Les bases : rôles'), ('forme', 'Les bases : formes du corps'), ('notion', 'Les bases : notions partagées'),
+                 ('pratique', 'Acroyoga solaire et lunaire'), ('massage', 'Massage et vol thérapeutique')):
+    xs = [e for e in entrees if e['type'] == t]
+    if not xs:
+        continue
+    o += ['', f'## {titre} ({len(xs)})', '', '| Nom | Anglais | Description | Source |', '|---|---|---|---|']
+    for e in xs:
+        o.append(f'| {cel(e["fr"] or e["en"])} | {cel(e["en"])} | {cel(e.get("description"))} | {lien(e["sources"][0]) if e["sources"] else ""} |')
 o.append('')
 texte = '\n'.join(o)
 texte = re.sub(r' :(?=\s)', NBSP + ':', texte).replace(' ;', FINE + ';').replace('« ', '«' + FINE).replace(' »', FINE + '»')

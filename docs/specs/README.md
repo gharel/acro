@@ -26,6 +26,9 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 | [023](023-saisie-relecture.md) | Saisie et relecture de la bibliothèque, statuts, signalement |
 | [024](024-sources-videos.md) | Sources, vidéos et crédits |
 | [025](025-accueil-vitrine.md) | Premier lancement, vitrine et aide |
+| [027](027-comprendre-acroyoga.md) | Les bases : rôles et notions partagées |
+| [028](028-solaire-lunaire.md) | Acroyoga solaire et lunaire : étiquette et filtre |
+| [030](030-illustrations.md) | Illustrations : chaîne de production, figures du lot 1 |
 
 ### Lot 2 : apprendre et pratiquer à plusieurs (v0.2)
 
@@ -39,6 +42,9 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 | [006](006-schemas-editeur.md) | Animation des transitions, éditeur de figures personnelles |
 | [024](024-sources-videos.md) | Contrôle hebdomadaire des liens |
 | [026](026-mises-a-jour.md) | Mises à jour de l’appli et de la bibliothèque |
+| [027](027-comprendre-acroyoga.md) | Les bases : formes du corps, exercices et quiz |
+| [028](028-solaire-lunaire.md) | Pages solaire et lunaire, séances types |
+| [029](029-massage.md) | Massage et vol thérapeutique |
 
 ### Lot 3 : enseigner (v0.3)
 
@@ -51,7 +57,7 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 
 ### Lot 4 : bibliothèque complète (v1.0)
 
-Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas et leurs pictogrammes (specs 022 et 023), relecture par un enseignant, version 1.0.
+Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, pictogrammes et illustrations (specs 022, 023 et 030), relecture par un enseignant, version 1.0.
 
 ## Modèle
 

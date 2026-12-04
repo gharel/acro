@@ -2,10 +2,8 @@
 // à bouts ronds, la voltige détourée sur la base. Cinématique directe (angles
 // absolus, 0 = droite, 90 = bas) et inverse à deux segments pour les prises.
 // Prototype de la spec 022, avant le code de l'appli (src/lib/schemas).
-// Usage : node docs/pictos/pictos.mjs docs/pictos  (un SVG par figure et pictos.json)
-import fs from 'node:fs';
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+// Poses des figures (FIGURES), tracé en bâtons (dessiner). Les pictogrammes publiés
+// sont écrits par publier.mjs (corps en volume, corps.mjs).
 
 const L = { torso: 26, neck: 11, head: 6.5, thigh: 19, shin: 19, upper: 14, fore: 13 };
 const W = { torso: 10, thigh: 8.5, shin: 7.5, upper: 6.5, fore: 5.5 };
@@ -31,6 +29,9 @@ function limb(root, s, l1, l2) {
   return [j, at(j, s.a[1], l2)];
 }
 
+// Journal des personnes créées par le dernier dessin (lu par corps.mjs).
+export const journal = [];
+
 // spec : { hip | sh, torso, head?, legs: [s, s?], arms: [s, s?], noHead? }
 function personne(s) {
   const hip = s.hip ?? at(s.sh, s.torso + 180, L.torso);
@@ -54,7 +55,9 @@ function personne(s) {
   prims.push({ a: hip, b: sh, w: W.torso });
   const tete = { c: head, r: L.head };
   if (!s.noHead) prims.push(tete);
-  return { pts, prims, tete };
+  const res = { pts, prims, tete, spec: s };
+  journal.push(res);
+  return res;
 }
 
 const f = (n) => +n.toFixed(1);
@@ -94,7 +97,7 @@ const SOL = 104;
 const allongee = (legs, arms) => personne({ hip: [60, 94], torso: 180, legs, arms });
 const VERT = { a: [-90, -90] };
 
-const FIGURES = {
+export const FIGURES = {
   'fig-front-bird': () => {
     const b = allongee([VERT], [{ to: [25, 70], bend: 1 }]);
     const v = personne({ hip: [60, 47.5], torso: 180, head: 186, legs: [{ a: [-4, -4] }], arms: [{ to: [25, 70], bend: -1 }] });
@@ -124,7 +127,7 @@ const FIGURES = {
   },
   'fig-star': () => {
     const b = allongee([VERT], [{ to: [42, 70], bend: 1 }]);
-    const v = personne({ sh: [60, 50.5], torso: -90, head: 92, noHead: true, legs: [{ a: [-116, -116] }, { a: [-64, -64] }], arms: [{ to: [42, 70], bend: -1 }] });
+    const v = personne({ sh: [60, 50.5], torso: 90, head: 90, noHead: true, legs: [{ a: [-116, -116] }, { a: [-64, -64] }], arms: [{ to: [42, 70], bend: -1 }] });
     return [[[v.tete], b.prims, v.prims], SOL];
   },
   'fig-foot-to-hand': () => {
@@ -134,7 +137,7 @@ const FIGURES = {
   },
   'fig-hand-to-hand': () => {
     const b = allongee([{ a: [-48, 52] }], [VERT]);
-    const v = personne({ sh: [38, 37], torso: -92, head: 62, legs: [{ a: [-98, -98] }, { a: [-82, -82] }], arms: [{ to: [34, 63.5], bend: 1 }] });
+    const v = personne({ sh: [38, 37], torso: 88, head: 62, legs: [{ a: [-98, -98] }, { a: [-82, -82] }], arms: [{ to: [34, 63.5], bend: 1 }] });
     return [[b.prims, v.prims], SOL];
   },
   'fig-double-plank': () => {
@@ -161,6 +164,23 @@ const FIGURES = {
   },
 };
 
+// Formes du corps (une personne) : sol à 100 pour les formes au sol.
+const SOL1 = 100.5;
+export const FORMES = {
+  'forme-straight': () => [[personne({ hip: [50, 62], torso: -90, legs: [{ a: [90, 90] }], arms: [{ a: [-90, -90] }] }).prims], 100 + 4],
+  'forme-tuck': () => {
+    const p = personne({ hip: [50, 92], torso: -78, head: -72, legs: [{ a: [-48, 98] }], arms: [{ to: [64, 80], bend: 1 }] });
+    return [[p.prims], 98 + 6];
+  },
+  'forme-pike': () => [[personne({ hip: [36, 93], torso: -32, head: -22, legs: [{ a: [0, 0] }], arms: [{ to: [70, 89], bend: -1 }] }).prims], 98 + 6],
+  'forme-straddle': () => [[personne({ hip: [50, 93], torso: -90, legs: [{ a: [174, 174] }, { a: [6, 6] }], arms: [{ a: [160, 160] }, { a: [20, 20] }] }).prims], 98 + 6],
+  'forme-star': () => [[personne({ hip: [50, 62], torso: -90, legs: [{ a: [114, 114] }, { a: [66, 66] }], arms: [{ a: [-145, -145] }, { a: [-35, -35] }] }).prims], 98 + 6],
+  'forme-hollow': () => [[personne({ hip: [56, 93], torso: 191, head: 194, legs: [{ a: [-13, -13] }], arms: [{ a: [192, 192] }] }).prims], SOL1],
+  'forme-arch': () => [[personne({ hip: [56, 92], torso: 193, head: 203, legs: [{ a: [-9, -11] }], arms: [{ a: [202, 202] }] }).prims], SOL1],
+  'forme-candlestick': () => [[personne({ sh: [44, 95], torso: 90, head: 178, legs: [{ a: [-90, -90] }], arms: [{ a: [180, 180] }] }).prims], SOL1],
+};
+Object.assign(FIGURES, FORMES);
+
 export function dessiner(id) {
   const [couches, sol, devant] = FIGURES[id]();
   if (devant) couches.push([devant]);
@@ -168,14 +188,4 @@ export function dessiner(id) {
 }
 export const IDS = Object.keys(FIGURES);
 
-if (import.meta.url === pathToFileURL(process.argv[1]).href && process.argv[2]) {
-  const out = process.argv[2];
-  fs.mkdirSync(out, { recursive: true });
-  const tous = {};
-  for (const id of IDS) {
-    tous[id] = dessiner(id);
-    fs.writeFileSync(path.join(out, id.replace(/^fig-/, '') + '.svg'), `${tous[id]}\n`);
-  }
-  fs.writeFileSync(path.join(out, 'pictos.json'), `${JSON.stringify(tous, null, 1)}\n`);
-  console.log(IDS.length, 'pictogrammes');
-}
+// Les pictogrammes publiés (pictos.json et *.svg) sont écrits par publier.mjs.

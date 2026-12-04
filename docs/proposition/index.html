@@ -38,6 +38,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 
 .grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .carte{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
 .carte .picto{align-self:flex-start;width:84px;height:84px;margin:0 0 2px;color:var(--marque,#953e7c)}.carte .picto svg{width:100%;height:100%;display:block}
+.carte .bloc ul{margin:4px 0 0;padding-left:20px}.carte .bloc li{margin:2px 0}.attention{border-left:3px solid var(--marque);padding-left:10px}
 .carte h2{font-size:18px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em}
 .sous{color:var(--pale);font-size:14px;margin-top:-4px}
 .puces{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -61,7 +62,7 @@ a{color:var(--marque);text-underline-offset:2px}
     <svg viewBox="0 0 64 64" role="img" aria-label="Logo d’Acro"><rect width="64" height="64" rx="14" fill="#953e7c"/><g transform="translate(32 34) scale(0.9) translate(-32.5 -34)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="13.5" cy="36" r="5.5"/><path d="M19 30.5V41.5"/><path d="M33.9 32.1A5.5 5.5 0 1 0 33.9 39.9"/><path d="M40 41.5V30.5M40 36A5.5 5.5 0 0 1 45.5 30.5"/><circle cx="51.5" cy="24.5" r="5.5"/></g></svg>
     <h1>Bibliothèque d’Acro, proposition à valider</h1>
   </div>
-  <p class="chapo" id="chapo">Tout ce que les sources publiques nomment : figures, washing machines, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.</p>
+  <p class="chapo" id="chapo">Tout ce que les sources publiques nomment : les bases (rôles, formes du corps, notions partagées), solaire et lunaire, figures, washing machines, transitions, pops, whips, exercices et massage. Chaque fiche renvoie à sa source.</p>
   <details>
     <summary>Règles de la bibliothèque</summary>
     <ul>
@@ -87,15 +88,17 @@ a{color:var(--marque);text-underline-offset:2px}
 </main>
 <script>
 {
-const TYPES=[['tout','Tout'],['figure','Figures'],['machine','Washing machines'],['transition','Transitions'],['pw','Pops et whips'],['exercice','Exercices']];
-const NOM_TYPE={figure:'Figure',machine:'Washing machine',transition:'Transition',pop:'Pop',whip:'Whip',exercice:'Exercice'};
+const TYPES=[['tout','Tout'],['bases','Les bases'],['pratique','Solaire et lunaire'],['figure','Figures'],['machine','Washing machines'],['transition','Transitions'],['pw','Pops et whips'],['exercice','Exercices'],['massage','Massage']];
+const NOM_TYPE={role:'Rôle',forme:'Forme du corps',notion:'Notion partagée',pratique:'Pratique',massage:'Massage',figure:'Figure',machine:'Washing machine',transition:'Transition',pop:'Pop',whip:'Whip',exercice:'Exercice'};
 const PAS=60;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const plat=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const hote=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return 'source'}};
 let tout=[],type='figure',montres=PAS;
-const RANG={figure:0,exercice:1,machine:2,transition:3,pop:4,whip:5};
+const RANG={role:0,forme:1,notion:2,pratique:3,figure:4,exercice:5,massage:6,machine:7,transition:8,pop:9,whip:10};
+const BASES=['role','forme','notion'];
+const estDe=(e,t)=>t==='tout'||e.type===t||(t==='pw'&&(e.type==='pop'||e.type==='whip'))||(t==='bases'&&BASES.includes(e.type));
 try{const t=localStorage.getItem('acro-biblio-type');if(t)type=t}catch{}
 
 async function charger(){
@@ -117,9 +120,9 @@ async function chargerPictos(){
     try{const r=await fetch(url);if(r.ok){PICTOS=await r.json();return}}catch(e){}
   }
 }
-const deType=e=>type==='tout'||e.type===type||(type==='pw'&&(e.type==='pop'||e.type==='whip'));
+const deType=e=>estDe(e,type);
 function onglets(){
-  const n=t=>t==='tout'?tout.length:tout.filter(e=>e.type===t||(t==='pw'&&(e.type==='pop'||e.type==='whip'))).length;
+  const n=t=>tout.filter(e=>estDe(e,t)).length;
   $('#onglets').innerHTML=TYPES.filter(([t])=>n(t)>0).map(([t,l])=>`<button class="onglet" type="button" data-t="${t}" aria-pressed="${t===type}">${l} <b>${n(t).toLocaleString('fr-FR')}</b></button>`).join('');
 }
 function familles(){
@@ -133,7 +136,7 @@ function filtre(){
   let l=tout.filter(e=>deType(e)&&(!fam||e.famille===fam)&&(!niv||(niv==='0'?!e.niveau:e.niveau&&String(e.niveau.n)===niv)));
   if(q)l=l.filter(e=>e._t.includes(q));
   const nom=e=>e.fr||e.en;
-  const parType=(a,b)=>type==='tout'?RANG[a.type]-RANG[b.type]:0;
+  const parType=(a,b)=>type==='tout'||type==='bases'?RANG[a.type]-RANG[b.type]:0;
   l.sort($('#tri').value==='niveau'?(a,b)=>parType(a,b)||((a.niveau?.n||9)-(b.niveau?.n||9))||nom(a).localeCompare(nom(b),'fr'):(a,b)=>parType(a,b)||nom(a).localeCompare(nom(b),'fr'));
   return l;
 }
@@ -143,16 +146,18 @@ function carte(e){
   if(e.prise)puces.push(`<li>${esc(e.prise)}</li>`);
   if(e.niveau)puces.push(`<li>Niveau ${e.niveau.estime?'≈':''}${e.niveau.n}</li>`);
   if(e.inversion)puces.push('<li>Inversion</li>');
+  if(e.pratique&&e.type!=='pratique')puces.push(`<li>${esc(e.pratique)}</li>`);
   if(e.genre)puces.push(`<li>${esc(e.genre)}</li>`);
-  if(e.pour)puces.push(`<li>Pour : ${esc(e.pour)}</li>`);
   if(e.aDeux)puces.push('<li>À deux</li>');
   const suite=e.suite&&e.suite.length?`<p class="suite">${e.suite.map(s=>`<span>${esc(s)}</span>`).join('<i aria-hidden="true">→</i>')}</p>`:'';
   const desc=e.suite&&e.suite.length?'':(e.description?`<p>${esc(e.description)}</p>`:'');
+  const liste=(titre,l)=>l&&l.length?`<div class="bloc"><strong>${titre}</strong><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  const listes=liste('Responsabilités',e.responsabilites)+liste('Consignes',e.consignes)+liste('Conseils',e.conseils)+liste('Éléments',e.elements)+liste('Figures où on la retrouve',e.figures)+liste('Pour la séance',e.seance)+(e.position?`<p><strong>Position :</strong> ${esc(e.position)}</p>`:'')+(e.pour?`<p><strong>Rôles :</strong> ${esc(e.pour)}</p>`:'')+(e.precautions&&e.type==='massage'?`<p class="attention"><strong>Précautions :</strong> ${esc(e.precautions)}</p>`:'');
   const dose=e.dose?`<p><strong>Dosage :</strong> ${esc(e.dose)}</p>`:'';
   const liens=(e.sources||[]).slice(0,3).map(u=>`<a href="${esc(u)}" rel="noopener">${esc(hote(u))}</a>`).join('')+(e.video?`<a href="${esc(e.video)}" rel="noopener">Vidéo</a>`:'');
   const picto=PICTOS[e.id]?`<div class="picto" role="img" aria-label="Pictogramme : ${esc(e.fr||e.en)}">${PICTOS[e.id]}</div>`:'';
   const titre=e.titreSeul?'<p class="sous">Source sans texte : seul le titre est connu, la description reste à écrire.</p>':'';
-  return `<article class="carte">${picto}<h2>${esc(e.fr||e.en)}</h2>${e.fr?`<div class="sous">${esc(e.en)}</div>`:''}${e.alias&&e.alias.length?`<div class="sous">Aussi : ${esc(e.alias.join(', '))}</div>`:''}<ul class="puces">${puces.join('')}</ul>${desc}${titre}${suite}${dose}<div class="liens">${liens}</div></article>`;
+  return `<article class="carte">${picto}<h2>${esc(e.fr||e.en)}</h2>${e.fr?`<div class="sous">${esc(e.en)}</div>`:''}${e.alias&&e.alias.length?`<div class="sous">Aussi : ${esc(e.alias.join(', '))}</div>`:''}<ul class="puces">${puces.join('')}</ul>${desc}${titre}${listes}${suite}${dose}<div class="liens">${liens}</div></article>`;
 }
 function rendre(){
   const l=filtre();
@@ -170,7 +175,7 @@ Promise.all([charger(),chargerPictos()]).then(([d])=>{
   tout=d.map(e=>({...e,_t:plat([e.en,e.fr,...(e.alias||[]),e.famille,e.description,...(e.suite||[]),e.de,e.vers].join(' '))}));
   if(!TYPES.some(([t])=>t===type))type='tout';
   const n=tout.length.toLocaleString('fr-FR');
-  $('#chapo').textContent=`${n} entrées relevées dans les sources publiques : figures, washing machines, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.`;
+  $('#chapo').textContent=`${n} entrées relevées dans les sources publiques : les bases (rôles, formes du corps, notions partagées), solaire et lunaire, figures, washing machines, transitions, pops, whips, exercices et massage. Chaque fiche renvoie à sa source.`;
   onglets();familles();rendre();
 }).catch(()=>{$('#etat').textContent='La bibliothèque n’a pas pu être chargée. Rechargez la page.'});
 }

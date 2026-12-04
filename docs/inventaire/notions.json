@@ -1,0 +1,3782 @@
+{
+  "meta": {
+    "project": "Acro (bilingual acroyoga practice and teaching app): sourced teaching content",
+    "generated": "2026-12-05",
+    "schema": "Every item has en/fr names, EN definitions and FR definitions (…Fr fields), and a sources list of {id,url,title}. The registry of all sources actually read is in « sourceRegistry ».",
+    "frenchConventions": "Gender-neutral roles: « base », « voltige », « parade ». Words like porteur, voltigeur, pareur, spotter, flyer appear only as aliases (aliasFr). Typography: U+00A0 before « : », U+202F before « ; ! ? » and inside « », typographic apostrophe.",
+    "importantNote": "acroyoga.org is a client-rendered site (WebFetch only returns page titles). Its text was read from the site's public JavaScript language bundles (en-DoqEObo1.js and fr-DxeA9zkD.js, linked in each source's « read » field). The French version of acroyoga.org looks machine-translated (it says « Volant », « Voltigeur », « Pareur », mixes tu and vous); it is cited for vocabulary but not copied. All descriptions in this file are rewritten in our own words; items that come from a single secondary source are flagged.",
+    "sectionCounts": {
+      "roles": 8,
+      "bodyShapes": 12,
+      "notions": 23,
+      "solaire": 1,
+      "lunaire": 1,
+      "massageTechniques": 15,
+      "massageSafety": 10,
+      "unreadable": 11,
+      "gaps": 13
+    }
+  },
+  "roles": [
+    {
+      "id": "base",
+      "en": "Base",
+      "fr": "Base",
+      "aliasEn": [
+        "porteur (FR acrosport/circus)",
+        "main base (cheerleading)"
+      ],
+      "aliasFr": [
+        "porteur",
+        "porteuse"
+      ],
+      "frNote": "Sur acroyoga.org en français et dans les écoles, on dit « base ». Le mot « porteur » vient de l’acrosport et du cirque : il est cité ici comme synonyme seulement.",
+      "definition": "The person who supports the flyer from the ground and has the most points of contact with it. In L-basing the base lies on their back and holds the flyer on their legs and hands; in standing work the base stands and relies more on hands and shoulders.",
+      "definitionFr": "La personne qui porte la voltige depuis le sol et qui a le plus de points de contact avec lui. En base en L, elle est allongée sur le dos et soutient avec ses jambes et ses mains ; en acrobatie debout, elle reste debout et s’appuie surtout sur les mains et les épaules.",
+      "responsibilities": [
+        {
+          "en": "Build a stable platform by stacking bones (straight, locked arms and legs) so the skeleton carries the weight rather than the muscles.",
+          "fr": "Construire une plateforme stable en empilant les os (bras et jambes tendus et verrouillés) pour que le squelette porte le poids plutôt que les muscles."
+        },
+        {
+          "en": "Be a clear communicator and an even better listener: the flyer's safety is in the base's hands and feet.",
+          "fr": "Bien communiquer et surtout bien écouter : la sécurité de la voltige est entre les mains et les pieds de la base."
+        },
+        {
+          "en": "Act as the first spotter: stay aware of the flyer and be ready to adjust to soften a fall.",
+          "fr": "Servir de première parade : rester attentif à la voltige et être prêt à s’ajuster pour amortir une chute."
+        },
+        {
+          "en": "Place feet and hands on safe contact points (for example in Throne, feet on the flyer's glutes, not on the lower back).",
+          "fr": "Poser pieds et mains sur des points de contact sûrs (par exemple dans le Throne, pieds sur les fessiers de la voltige, pas sur le bas du dos)."
+        },
+        {
+          "en": "In therapeutic flying, stay comfortable yourself: a comfortable base gives steady, sustainable support, and is the giver of the massage.",
+          "fr": "En vol thérapeutique, rester soi-même à l’aise : une base à l’aise offre un soutien stable et durable, et c’est elle qui donne le massage."
+        },
+        {
+          "en": "Practise every role (base, flyer, spotter) to build empathy for the whole practice.",
+          "fr": "Pratiquer tous les rôles (base, voltige, parade) pour comprendre toute la pratique."
+        }
+      ],
+      "frFrenchSchoolDefinition": "Acrosport : le porteur « prend en charge le poids ou une partie du poids » et est « garant de l’équilibre et de la sécurité » du voltigeur (Université de Pau).",
+      "sources": [
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        },
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "AYO_TEACH",
+          "url": "https://www.acroyoga.org/learn/teachers",
+          "title": "Teach AcroYoga (10 Spotting Principles)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "YOGAEASY",
+          "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+          "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+        },
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        },
+        {
+          "id": "FEDEC_ACRO",
+          "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+          "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)"
+        },
+        {
+          "id": "WIKI_ACROBAL",
+          "url": "https://en.wikipedia.org/wiki/Acrobalance",
+          "title": "Acrobalance"
+        }
+      ]
+    },
+    {
+      "id": "flyer",
+      "en": "Flyer",
+      "fr": "Voltige",
+      "aliasEn": [
+        "top",
+        "voltigeur (FR)"
+      ],
+      "aliasFr": [
+        "voltigeur",
+        "voltigeuse",
+        "volant",
+        "flyer"
+      ],
+      "frNote": "Rôle de la personne portée. Pour rester neutre, on peut écrire « en voltige » ou « la personne en voltige ». « Voltigeur » (acrosport, cirque, acroyoga.org en français), « volant » (acroyoga.org en français) et « flyer » (usage courant des écoles) sont cités comme synonymes.",
+      "definition": "The person who is lifted and supported by the base and moves through the positions, relying largely on gravity and on the base's support. The flyer needs balance, confidence and core strength.",
+      "definitionFr": "La personne portée par la base, qui passe d’une position à l’autre en s’appuyant sur la gravité et sur le soutien de la base. Elle a besoin d’équilibre, de confiance et d’un tronc gainé.",
+      "responsibilities": [
+        {
+          "en": "Stay tight, not limp: keep core and body tension so the body moves as one unit and is easy to carry.",
+          "fr": "Rester gainé, pas mou : garder le tronc et le corps tendus pour former un seul bloc, plus facile à porter."
+        },
+        {
+          "en": "Lean into the base's support and let the base do the work instead of trying to help.",
+          "fr": "S’appuyer sur le soutien de la base et la laisser faire le travail plutôt que de vouloir aider."
+        },
+        {
+          "en": "Communicate clearly, know when to call « down » and when to ask for a spotter.",
+          "fr": "Communiquer clairement, savoir quand dire « down » et quand demander une parade."
+        },
+        {
+          "en": "Self-assess honestly, progress carefully and practise safe falls and bailouts.",
+          "fr": "S’évaluer honnêtement, progresser prudemment et s’entraîner à tomber et à sortir d’une figure sans risque."
+        },
+        {
+          "en": "Surrender control while staying aware: trust is what makes the flight possible.",
+          "fr": "Lâcher prise sur le contrôle tout en restant conscient : la confiance rend le vol possible."
+        }
+      ],
+      "sources": [
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        },
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "YS_PRINC",
+          "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+          "title": "YogaSlackers Principles of Acrobatics"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        },
+        {
+          "id": "FEDEC_ACRO",
+          "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+          "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)"
+        }
+      ]
+    },
+    {
+      "id": "spotter",
+      "en": "Spotter",
+      "fr": "Parade",
+      "aliasEn": [
+        "pareur (FR)",
+        "spot",
+        "third"
+      ],
+      "aliasFr": [
+        "pareur",
+        "pareuse",
+        "spotter"
+      ],
+      "frNote": "Rôle de la personne qui pare. On peut écrire « en parade » ou « la personne en parade ». « Pareur » (acrosport) et « spotter » (écoles, acroyoga.org) sont cités comme synonymes.",
+      "definition": "A person outside the base-flyer pair who watches from an objective position. Their first responsibility is the flyer's safe landing; the second is supporting the base's alignment. They can also suggest form corrections.",
+      "definitionFr": "La personne placée à l’extérieur du duo base-voltige, qui observe avec du recul. Sa première responsabilité est la réception en sécurité de la voltige ; la deuxième est d’aider la base à rester bien alignée. Elle peut aussi proposer des corrections de forme.",
+      "responsibilities": [
+        {
+          "en": "Spot from the side for most flying, from the back for most inversions, and stay at the flyer's center of gravity.",
+          "fr": "Parer depuis le côté pour la plupart des vols, depuis l’arrière pour la plupart des renversements, en restant au niveau du centre de gravité de la voltige."
+        },
+        {
+          "en": "Face your belly toward what you are spotting, keep a stable, movable stance and a straight spine.",
+          "fr": "Tourner le ventre vers ce que l’on pare, garder des appuis stables et mobiles et le dos droit."
+        },
+        {
+          "en": "Protect the head and spine first; help the flyer land and slow or redirect their momentum.",
+          "fr": "Protéger d’abord la tête et la colonne ; aider la voltige à se réceptionner et ralentir ou rediriger son élan."
+        },
+        {
+          "en": "Do the minimum: intervene early when it is a real fall, but do not grab at every wobble.",
+          "fr": "En faire le minimum : intervenir tôt pour une vraie chute, sans saisir à chaque petit déséquilibre."
+        },
+        {
+          "en": "Be ready at take-off and landing, where most of the risk is.",
+          "fr": "Anticiper le décollage et la réception, là où se trouve l’essentiel du risque."
+        },
+        {
+          "en": "Serve as a calm communication bridge between base and flyer.",
+          "fr": "Servir de lien calme entre la base et la voltige."
+        },
+        {
+          "en": "Before agreeing to spot, know the skill and where it can fail; say aloud if you decide not to spot.",
+          "fr": "Avant d’accepter de parer, connaître la figure et ses points de rupture ; dire à voix haute si l’on préfère ne pas parer."
+        }
+      ],
+      "note": "In French acrosport the « pareur » is defined as a non-intervening safety role (it does not help build the figure), whereas the « aide » helps; in AcroYoga the spotter is active and positioned to intervene.",
+      "sources": [
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        },
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_TEACH",
+          "url": "https://www.acroyoga.org/learn/teachers",
+          "title": "Teach AcroYoga (10 Spotting Principles)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        },
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        }
+      ]
+    },
+    {
+      "id": "giver",
+      "en": "Giver (lunar base)",
+      "fr": "Personne qui donne",
+      "aliasEn": [
+        "therapeutic base (term not found in sources; used here only as a descriptive label)"
+      ],
+      "aliasFr": [],
+      "kind": "role variant (lunar practice)",
+      "definition": "In lunar (therapeutic) practice the base is the giver: they support the flyer, move and massage while the flyer stays passive and relaxes.",
+      "definitionFr": "En pratique lunaire (thérapeutique), la base est la personne qui donne : elle soutient la voltige, bouge et masse pendant que la voltige reste passive et se détend.",
+      "responsibilities": [
+        {
+          "en": "Keep the receiver's comfort as the non-negotiable priority.",
+          "fr": "Faire du confort de la personne qui reçoit la priorité absolue."
+        },
+        {
+          "en": "Start light and increase pressure slowly; listen to what the receiver says.",
+          "fr": "Commencer doucement, augmenter la pression progressivement et écouter ce que dit la personne qui reçoit."
+        },
+        {
+          "en": "Stay comfortable yourself: if the giver feels good they can give much more.",
+          "fr": "Rester soi-même à l’aise : quand la personne qui donne se sent bien, elle peut donner beaucoup plus."
+        }
+      ],
+      "sources": [
+        {
+          "id": "YOGAEASY",
+          "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+          "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ]
+    },
+    {
+      "id": "receiver",
+      "en": "Receiver (lunar flyer)",
+      "fr": "Personne qui reçoit",
+      "aliasEn": [],
+      "aliasFr": [],
+      "kind": "role variant (lunar practice)",
+      "definition": "In lunar practice the flyer is the receiver: they hand over control, breathe, relax and tell the giver what they need.",
+      "definitionFr": "En pratique lunaire, la voltige est la personne qui reçoit : elle confie le contrôle, respire, se détend et dit à la base ce dont elle a besoin.",
+      "responsibilities": [
+        {
+          "en": "Breathe, let go and let gravity decompress the body.",
+          "fr": "Respirer, lâcher prise et laisser la gravité décompresser le corps."
+        },
+        {
+          "en": "Communicate needs and limits at any moment; « no » is a complete sentence.",
+          "fr": "Dire ses besoins et ses limites à tout moment ; « non » est une phrase complète."
+        },
+        {
+          "en": "Resist the urge to « help »: receive the support.",
+          "fr": "Résister à l’envie d’« aider » : recevoir le soutien."
+        }
+      ],
+      "sources": [
+        {
+          "id": "YOGAEASY",
+          "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+          "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        }
+      ]
+    },
+    {
+      "id": "helper",
+      "en": "Helper (acrosport)",
+      "fr": "Aide",
+      "aliasEn": [
+        "aide (FR)"
+      ],
+      "aliasFr": [
+        "aide"
+      ],
+      "kind": "acrosport role (school context)",
+      "definition": "In French school acrosport, a member of the group or an outsider who temporarily helps by carrying, supporting, lightening or offering extra contact points while a figure is built, held or dismantled. Over repetitions, a helper can become a spotter.",
+      "definitionFr": "En acrosport scolaire, une personne du groupe ou extérieure qui aide temporairement en portant, soutenant, allégeant ou en offrant des appuis supplémentaires pendant le montage, la tenue et le démontage d’une figure. Avec les répétitions, l’aide peut devenir pareur.",
+      "responsibilities": [],
+      "sources": [
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        }
+      ]
+    },
+    {
+      "id": "joker",
+      "en": "Joker (school acrosport)",
+      "fr": "Joker",
+      "aliasEn": [],
+      "aliasFr": [],
+      "kind": "acrosport role (school context)",
+      "definition": "A typically school-only role: a student who joins a figure as an assistant, gives ground support without carrying (« holding is not carrying »), and can add an aesthetic or acrobatic element or help with building and dismantling.",
+      "definitionFr": "Rôle typiquement scolaire : une personne qui s’ajoute à une figure comme adjointe, offre un appui au sol sans porter (« maintenir n’est pas porter ») et peut ajouter un élément esthétique ou acrobatique ou aider au montage et au démontage.",
+      "responsibilities": [],
+      "sources": [
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        }
+      ]
+    },
+    {
+      "id": "backspot",
+      "en": "Backspot (cheerleading)",
+      "fr": null,
+      "aliasEn": [
+        "third"
+      ],
+      "aliasFr": [],
+      "kind": "other discipline (cheerleading), listed because a source names it",
+      "frNote": "Aucun terme français trouvé dans les sources.",
+      "definition": "In cheerleading, the person standing behind the stunt who calls its name and counts and can stabilise the flyer's ankles, calves, thighs or buttocks.",
+      "definitionFr": "En pom-pom girl (cheerleading), la personne placée derrière la figure, qui annonce son nom, compte et peut stabiliser les chevilles, mollets, cuisses ou fessiers de la voltige.",
+      "responsibilities": [],
+      "sources": [
+        {
+          "id": "WIKI_CHEER",
+          "url": "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts",
+          "title": "List of cheerleading stunts"
+        }
+      ]
+    }
+  ],
+  "bodyShapes": [
+    {
+      "id": "straight",
+      "en": "Straight (layout)",
+      "fr": "Tendu",
+      "frSource": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+      "frSourceNote": "FIG : « tendu » parmi les positions du corps (carpé, jambes écartées, tendu). Éduscol (cycle 3) : « posture groupée, carpée, tendue ». acroyoga.org en français écrit « Droit ».",
+      "aliases": [
+        "layout",
+        "stretched",
+        "straight body",
+        "droit (acroyoga.org FR)"
+      ],
+      "definition": "The whole body in one long line from head to heels, with shoulders, hips and feet aligned.",
+      "definitionFr": "Tout le corps forme une seule ligne, de la tête aux talons, avec les épaules, le bassin et les pieds alignés.",
+      "cues": [
+        {
+          "en": "Engage your core and squeeze your glutes to keep a rigid, straight line from head to heels.",
+          "fr": "Gaine le ventre et serre les fessiers pour garder une ligne rigide de la tête aux talons."
+        },
+        {
+          "en": "Ribs down, body straightened.",
+          "fr": "Côtes vers le bas, corps allongé."
+        },
+        {
+          "en": "Arms straight by your ears, hips tucked under.",
+          "fr": "Bras tendus contre les oreilles, bassin légèrement rentré."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMHQ",
+          "url": "https://gymnasticshq.com/the-basic-shapes-in-gymnastics/amp",
+          "title": "The basic shapes in gymnastics"
+        }
+      ],
+      "whereUsed": [
+        "Front Plank",
+        "Back Plank",
+        "Handstand lines in Star, Bicepstand and Hand-to-Hand",
+        "Plank-on-plank bone stacking"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "FIG_FR",
+          "url": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+          "title": "Symboles des éléments en gymnastique artistique masculine 2013-2016"
+        },
+        {
+          "id": "EDUSCOL_C3",
+          "url": "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3epsgymsequenceenseignement765414pdf-77073.pdf",
+          "title": "EPS cycle 3, Gymnastique : éléments de construction d'une séquence d'enseignement (ressources Éduscol, mars 2016)"
+        },
+        {
+          "id": "WIKI_GLOSS",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_gymnastics",
+          "title": "Glossary of gymnastics"
+        },
+        {
+          "id": "GYMHQ",
+          "url": "https://gymnasticshq.com/the-basic-shapes-in-gymnastics/amp",
+          "title": "The basic shapes in gymnastics"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "hollow",
+      "en": "Hollow",
+      "fr": "Creux",
+      "frSource": "https://www.hingehealth.com/ca/fr/resources/articles/hollow-body-hold/",
+      "frSourceNote": "« Corps creux » défini par un site de santé et de forme physique (pas par une fédération). Le vocabulaire officiel d’Éduscol (cycle 3) parle de posture « concave avant » ; le rapprochement avec « creux » est une déduction, pas une équivalence écrite. acroyoga.org en français écrit « Creux ».",
+      "aliasesFr": [
+        "concave avant (Éduscol, rapprochement non confirmé)"
+      ],
+      "aliases": [
+        "hollow body",
+        "hollow hold"
+      ],
+      "definition": "The body slightly rounded forwards (pelvis tilted back, belly in), the lower back kept in contact with the floor if lying down. The opposite of the arch.",
+      "definitionFr": "Le corps est légèrement arrondi vers l’avant (bassin basculé, ventre rentré) et, allongé, le bas du dos reste collé au sol. C’est l’opposé du cambré.",
+      "cues": [
+        {
+          "en": "Press your lower back flat into the floor; think of drawing the navel toward the spine.",
+          "fr": "Plaque le bas du dos au sol ; pense à rapprocher le nombril de la colonne."
+        },
+        {
+          "en": "Tailbone down, belly in.",
+          "fr": "Coccyx vers le bas, ventre rentré."
+        },
+        {
+          "en": "Squeeze your glutes and core, legs slightly together in front of you.",
+          "fr": "Serre les fessiers et le ventre, jambes légèrement serrées devant toi."
+        },
+        {
+          "en": "If the lower back leaves the floor, the shape is lost: make it easier (knees bent, arms by the sides).",
+          "fr": "Si le bas du dos décolle, la forme est perdue : facilite (genoux pliés, bras le long du corps)."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMHQ",
+          "url": "https://gymnasticshq.com/the-basic-shapes-in-gymnastics/amp",
+          "title": "The basic shapes in gymnastics"
+        },
+        {
+          "id": "BARBEND_HOLLOW",
+          "url": "https://barbend.com/hollow-body-position-fitness/",
+          "title": "Hollow body position (BarBend)"
+        },
+        {
+          "id": "HINGE_FR",
+          "url": "https://www.hingehealth.com/ca/fr/resources/articles/hollow-body-hold/",
+          "title": "Comment faire une prise de corps creux : un guide d'Hinge Health"
+        }
+      ],
+      "whereUsed": [
+        "Flyer's body shape in pops and landings (Partner Acrobatics tip: keep the hollow body until landing)",
+        "Training of the shape on the floor before partner work"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMHQ",
+          "url": "https://gymnasticshq.com/the-basic-shapes-in-gymnastics/amp",
+          "title": "The basic shapes in gymnastics"
+        },
+        {
+          "id": "BARBEND_HOLLOW",
+          "url": "https://barbend.com/hollow-body-position-fitness/",
+          "title": "Hollow body position (BarBend)"
+        },
+        {
+          "id": "HINGE_FR",
+          "url": "https://www.hingehealth.com/ca/fr/resources/articles/hollow-body-hold/",
+          "title": "Comment faire une prise de corps creux : un guide d'Hinge Health"
+        },
+        {
+          "id": "EDUSCOL_C3",
+          "url": "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3epsgymsequenceenseignement765414pdf-77073.pdf",
+          "title": "EPS cycle 3, Gymnastique : éléments de construction d'une séquence d'enseignement (ressources Éduscol, mars 2016)"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "PA_HOME",
+          "url": "https://partneracrobatics.com/",
+          "title": "Partner Acrobatics home (Manual Monday tips)"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "en": "Arch",
+      "fr": "Cambré",
+      "frSource": "https://www.gymrichelieu.com/lexique",
+      "frSourceNote": "Lexique de club : « cambré : position lors de laquelle le corps est courbé en arrière » (synonyme : arqué). Le vocabulaire officiel d’Éduscol (cycle 3) parle de posture « concave arrière » ; le rapprochement avec « cambré » est une déduction. acroyoga.org en français écrit « Arche ».",
+      "aliases": [
+        "arched",
+        "back arch",
+        "arqué (FR)",
+        "arche (acroyoga.org FR)"
+      ],
+      "definition": "The body curved backwards: hips forward, head back. The opposite of the hollow.",
+      "definitionFr": "Le corps est courbé vers l’arrière : hanches vers l’avant, tête en arrière. C’est l’opposé du creux.",
+      "cues": [
+        {
+          "en": "Lift from the upper back, not the lower back.",
+          "fr": "Monte depuis le haut du dos, pas depuis le bas du dos."
+        },
+        {
+          "en": "Keep the glutes engaged to protect the lower back.",
+          "fr": "Garde les fessiers actifs pour protéger le bas du dos."
+        },
+        {
+          "en": "Hips forward, head back; keep it gentle in flying shapes.",
+          "fr": "Hanches vers l’avant, tête en arrière ; reste doux dans les positions en vol."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Front Bird (gentle arch, arms spread like wings)",
+        "Back Bird (gentle arch, arms relaxed)",
+        "Back Leaf (back bend in therapeutic flying)"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        },
+        {
+          "id": "EDUSCOL_C3",
+          "url": "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3epsgymsequenceenseignement765414pdf-77073.pdf",
+          "title": "EPS cycle 3, Gymnastique : éléments de construction d'une séquence d'enseignement (ressources Éduscol, mars 2016)"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "GYMHQ",
+          "url": "https://gymnasticshq.com/the-basic-shapes-in-gymnastics/amp",
+          "title": "The basic shapes in gymnastics"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "tuck",
+      "en": "Tuck",
+      "fr": "Groupé",
+      "frSource": "https://www.gymrichelieu.com/lexique",
+      "frSourceNote": "Lexique de club : groupé = fermeture complète du corps, jambes pliées. FIG : « groupé » aussi (saltos). Université de Pau : « posture groupée, carpée ».",
+      "aliases": [
+        "tucked",
+        "ball (cheerleading: knees to chest)",
+        "groupé (FR)"
+      ],
+      "definition": "The body folded up: knees bent and drawn to the chest, feet toward the hips.",
+      "definitionFr": "Le corps est replié : genoux pliés ramenés vers la poitrine, pieds vers les hanches.",
+      "cues": [
+        {
+          "en": "Hold below the knees, not on the shins.",
+          "fr": "Tiens-toi sous les genoux, pas sur les tibias."
+        },
+        {
+          "en": "Keep your head neutral to avoid neck strain.",
+          "fr": "Garde la tête neutre pour ne pas forcer sur la nuque."
+        },
+        {
+          "en": "In Tuck Sit, round the back and hug the knees: it makes the flyer lighter for the base.",
+          "fr": "En Tuck Sit, arrondis le dos et serre les genoux : la voltige devient plus légère pour la base."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Tuck Sit",
+        "Tuck-up entries to Hand-to-Hand",
+        "Ball-up coed toss (cheerleading: knees to chest at release)"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        },
+        {
+          "id": "FIG_FR",
+          "url": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+          "title": "Symboles des éléments en gymnastique artistique masculine 2013-2016"
+        },
+        {
+          "id": "EDUSCOL_C3",
+          "url": "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3epsgymsequenceenseignement765414pdf-77073.pdf",
+          "title": "EPS cycle 3, Gymnastique : éléments de construction d'une séquence d'enseignement (ressources Éduscol, mars 2016)"
+        },
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "WIKI_GLOSS",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_gymnastics",
+          "title": "Glossary of gymnastics"
+        },
+        {
+          "id": "WIKI_CHEER",
+          "url": "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts",
+          "title": "List of cheerleading stunts"
+        }
+      ]
+    },
+    {
+      "id": "pike",
+      "en": "Pike",
+      "fr": "Carpé",
+      "frSource": "https://www.gymrichelieu.com/lexique",
+      "frSourceNote": "Lexique de club : carpé = fermeture du corps, jambes tendues, angle jambes-tronc inférieur à 90° (synonyme : pike). FIG : « carpé » parmi les positions du corps.",
+      "aliases": [
+        "piked",
+        "carpé (FR)",
+        "brochet (acroyoga.org FR, traduction automatique)"
+      ],
+      "definition": "The body bent only at the hips, with the legs kept straight.",
+      "definitionFr": "Le corps est plié uniquement au niveau des hanches, les jambes restent tendues.",
+      "cues": [
+        {
+          "en": "Hinge at the hips, not at the waist.",
+          "fr": "Plie au niveau des hanches, pas de la taille."
+        },
+        {
+          "en": "Keep the legs active, kneecaps lifting toward the ceiling.",
+          "fr": "Garde les jambes actives, rotules tirées vers le plafond."
+        },
+        {
+          "en": "Bring the legs toward the belly.",
+          "fr": "Rapproche les jambes du ventre."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Shoulderstand (piking the feet toward the floor and back up)",
+        "Pike entries in inversions and handstand preparation"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        },
+        {
+          "id": "FIG_FR",
+          "url": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+          "title": "Symboles des éléments en gymnastique artistique masculine 2013-2016"
+        },
+        {
+          "id": "EDUSCOL_C3",
+          "url": "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3epsgymsequenceenseignement765414pdf-77073.pdf",
+          "title": "EPS cycle 3, Gymnastique : éléments de construction d'une séquence d'enseignement (ressources Éduscol, mars 2016)"
+        },
+        {
+          "id": "PAU_ACROSPORT",
+          "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+          "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "WIKI_GLOSS",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_gymnastics",
+          "title": "Glossary of gymnastics"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "straddle",
+      "en": "Straddle",
+      "fr": "Écart (jambes écartées)",
+      "frSource": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+      "frSourceNote": "FIG : « jambes écartées » parmi les positions du corps. Lexique de club : « écart » = position des jambes en grand écart de côté. acroyoga.org en français écrit « Écarté ».",
+      "aliases": [
+        "straddled",
+        "jambes écartées (FR)",
+        "écarté (acroyoga.org FR)"
+      ],
+      "definition": "Legs apart to the sides, both kept straight; can be seated, in the air or inverted.",
+      "definitionFr": "Les jambes sont écartées sur les côtés, toutes les deux tendues ; la position peut être assise, en l’air ou renversée.",
+      "cues": [
+        {
+          "en": "Rotate the thighs outward and flex the feet to protect the knees.",
+          "fr": "Tourne les cuisses vers l’extérieur et flex les pieds pour protéger les genoux."
+        },
+        {
+          "en": "Open the feet apart, then bring them back together to play with the shape.",
+          "fr": "Ouvre les pieds, puis ramène-les l’un vers l’autre pour jouer avec la forme."
+        },
+        {
+          "en": "In Straddle Bat, grip the base's ankles and engage the core to hold the open legs.",
+          "fr": "En Straddle Bat, saisis les chevilles de la base et gaine le ventre pour garder les jambes ouvertes."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Straddle Bat",
+        "Straddle press to handstand",
+        "Seated straddle (Teddy Sit in cheerleading)"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "FIG_FR",
+          "url": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+          "title": "Symboles des éléments en gymnastique artistique masculine 2013-2016"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "WIKI_GLOSS",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_gymnastics",
+          "title": "Glossary of gymnastics"
+        },
+        {
+          "id": "WIKI_CHEER",
+          "url": "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts",
+          "title": "List of cheerleading stunts"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "split",
+      "en": "Split",
+      "fr": "Grand écart",
+      "frSource": "https://www.gymrichelieu.com/lexique",
+      "frSourceNote": "Lexique de club : grand écart = écarter les jambes tendues jusqu’à toucher le sol sur toute leur longueur (synonyme : split frontal).",
+      "aliases": [
+        "front split",
+        "center split (straddle split)",
+        "grand écart facial (non sourcé)"
+      ],
+      "definition": "Both legs stretched out in opposite directions until they rest along the floor, one forward and one back (front split) or to the sides (center split).",
+      "definitionFr": "Les deux jambes sont tendues dans des directions opposées jusqu’à toucher le sol, l’une vers l’avant et l’autre vers l’arrière, ou chacune sur un côté.",
+      "cues": [
+        {
+          "en": "Square the hips and use blocks under your hands for support.",
+          "fr": "Garde le bassin face à l’avant et pose les mains sur des briques pour t’aider."
+        },
+        {
+          "en": "Consistency over intensity: build the pose gradually.",
+          "fr": "Mieux vaut la régularité que l’intensité : progresse peu à peu."
+        },
+        {
+          "en": "Center split: walk the hands forward slowly, toes pointing up, breathe into the inner thighs.",
+          "fr": "Grand écart de côté : avance les mains lentement, orteils vers le haut, respire vers l’intérieur des cuisses."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Solar yoga practices before flying",
+        "Flexibility training"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        },
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "WIKI_GLOSS",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_gymnastics",
+          "title": "Glossary of gymnastics"
+        }
+      ]
+    },
+    {
+      "id": "plank",
+      "en": "Plank",
+      "fr": "Planche",
+      "frSource": "https://www.gymrichelieu.com/lexique",
+      "frSourceNote": "Lexique de club : planche = position du corps tendu à l’horizontale. acroyoga.org en français garde « Plank » / « Front Plank ».",
+      "aliases": [
+        "straight body horizontal",
+        "Front Plank / Back Plank (flyer shapes)"
+      ],
+      "definition": "The straight body held horizontally. On the floor: palms and balls of the feet. In flying: the flyer holds a rigid plank on the base's feet.",
+      "definitionFr": "Le corps tendu tenu à l’horizontale. Au sol : appui sur les paumes et la pointe des pieds. En vol : la voltige tient une planche rigide sur les pieds de la base.",
+      "cues": [
+        {
+          "en": "One long line from crown to heels; do not let the hips sag or pike up.",
+          "fr": "Une seule ligne de la tête aux talons ; ne laisse pas le bassin s’affaisser ni monter."
+        },
+        {
+          "en": "Shoulders over wrists, elbows in, body tight.",
+          "fr": "Épaules au-dessus des poignets, coudes rentrés, corps gainé."
+        },
+        {
+          "en": "Squeeze the feet together and the hips so the body is one piece.",
+          "fr": "Serre les pieds et le bassin pour que le corps forme un seul bloc."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Front Plank (first L-base flight)",
+        "Back Plank",
+        "Bone stacking: plank on plank"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        }
+      ]
+    },
+    {
+      "id": "star",
+      "en": "Star",
+      "fr": "Étoile",
+      "frSource": "https://www.acroyoga.org/?lang=fr",
+      "frSourceNote": "Seule source trouvée : acroyoga.org en français (« en forme d’étoile »). Aucune définition de fédération de gymnastique trouvée pour « étoile ». Le Star d’acroyoga est un élément avec poids sur les mains.",
+      "aliases": [
+        "star shape",
+        "Inside Star",
+        "Outside Star",
+        "Reverse Star"
+      ],
+      "definition": "In AcroYoga, the flyer in handstand alignment with the body fully extended in a star shape, shoulders (or hip side) on the base's feet, gaze toward the base.",
+      "definitionFr": "En acroyoga, la voltige est alignée comme en équilibre sur les mains, corps entièrement étendu en forme d’étoile, épaules (ou côté du bassin) sur les pieds de la base, regard vers la base.",
+      "cues": [
+        {
+          "en": "Base: lock your arms.",
+          "fr": "Base : verrouille les bras."
+        },
+        {
+          "en": "Flyer: find your handstand alignment first, then extend into the star.",
+          "fr": "Voltige : trouve d’abord ton alignement d’équilibre sur les mains, puis étends-toi en étoile."
+        },
+        {
+          "en": "Inside Star uses a supinated grip, Outside Star a pronated grip.",
+          "fr": "L’Inside Star se fait avec une prise paume vers le haut, l’Outside Star avec une prise paume vers le bas."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Star",
+        "Inside Star",
+        "Outside Star",
+        "Reverse Star",
+        "Star entries to Hand-to-Hand"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        },
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        }
+      ]
+    },
+    {
+      "id": "handstand",
+      "en": "Handstand",
+      "fr": "Équilibre sur les mains",
+      "frSource": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+      "frSourceNote": "Manuel FEDEC : « équilibre sur les mains ». acroyoga.org en français écrit « ATR » dans la liste des formes.",
+      "aliases": [
+        "ATR (acroyoga.org FR)",
+        "inversion"
+      ],
+      "definition": "A straight body held upside down on the hands; AcroYoga calls it the seed pose because it teaches balancing a whole body you cannot see.",
+      "definitionFr": "Un corps tendu tenu à l’envers sur les mains ; AcroYoga en fait la pose « graine » car elle apprend à équilibrer tout son corps sans le voir.",
+      "cues": [
+        {
+          "en": "Stack shoulders over wrists, push the floor away, balance with the fingertips.",
+          "fr": "Empile les épaules au-dessus des poignets, repousse le sol et équilibre-toi avec le bout des doigts."
+        },
+        {
+          "en": "Hands shoulder-width apart, fingers spread; extend from fingers to toes.",
+          "fr": "Mains écartées de la largeur des épaules, doigts écartés ; étire-toi des doigts aux orteils."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Star",
+        "Bicepstand",
+        "Hand-to-Hand",
+        "Acrobatic Style Handstand Training"
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "FEDEC_ACRO",
+          "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+          "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "l-shape",
+      "en": "L-shape (L-sit, L-basing)",
+      "fr": "Équerre (L-sit) ; base en L",
+      "frSource": "https://www.gymrichelieu.com/lexique",
+      "frSourceNote": "Rapprochement par la définition (non cité tel quel par la source anglaise) : le lexique de club définit « équerre » comme un équilibre sur les mains, tronc vertical et jambes horizontales (synonyme : chaise), ce qui correspond au L-sit décrit par Wikipédia. Pour « base en L », les sites français gardent « L-base ».",
+      "aliases": [
+        "L-sit",
+        "L sit",
+        "L-base",
+        "équerre (FR)"
+      ],
+      "definition": "Legs held at a right angle to the torso, forming an L. The L-sit holds this on the hands. L-basing is the AcroYoga style where the base lies on their back with legs vertical, making an L with the body, which allows relatively long flight time.",
+      "definitionFr": "Les jambes forment un angle droit avec le tronc, comme un L. Le L-sit tient cette forme sur les mains. La base en L est le style d’acroyoga où la base est allongée sur le dos, jambes à la verticale, ce qui donne un L avec le corps et un temps de vol assez long.",
+      "cues": [
+        {
+          "en": "The L-sit needs strong abdominal strength.",
+          "fr": "Le L-sit demande beaucoup de force abdominale."
+        },
+        {
+          "en": "In L-basing, stack the base's bones: straight vertical legs under the weight.",
+          "fr": "En base en L, empile les os de la base : jambes verticales et tendues sous le poids."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "WIKI_LSIT",
+          "url": "https://en.wikipedia.org/wiki/L-sit",
+          "title": "L-sit"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        }
+      ],
+      "whereUsed": [
+        "L-basing (Front Plank, Throne, Folded Leaf...)",
+        "Tuck Sit and L Sit entries (Partner Acrobatics manual)"
+      ],
+      "sources": [
+        {
+          "id": "WIKI_LSIT",
+          "url": "https://en.wikipedia.org/wiki/L-sit",
+          "title": "L-sit"
+        },
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        },
+        {
+          "id": "GYMRICH",
+          "url": "https://www.gymrichelieu.com/lexique",
+          "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)"
+        },
+        {
+          "id": "PA_LBASING",
+          "url": "https://partneracrobatics.com/manual/l-basing/",
+          "title": "Partner Acrobatics Manual: L-Basing (index of moves)"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        }
+      ]
+    },
+    {
+      "id": "candlestick",
+      "en": "Candlestick",
+      "fr": "Chandelle",
+      "frSource": "https://www.acroyoga.org/?lang=fr",
+      "frSourceNote": "Le mot « chandelle » apparaît dans acroyoga.org en français (« en chandelle » pour le shoulderstand) et dans le manuel FEDEC (« à partir de la chandelle »). Aucune définition française de fédération trouvée.",
+      "aliases": [
+        "shoulderstand",
+        "candle",
+        "shoulder stand"
+      ],
+      "definition": "A shoulder stand: legs pointing up, body supported on the top of the shoulders.",
+      "definitionFr": "Un équilibre sur les épaules : jambes vers le haut, le poids du corps repose sur le haut des épaules.",
+      "cues": [
+        {
+          "en": "Support your lower back with your hands and keep your weight on your shoulders, never on your neck.",
+          "fr": "Soutiens le bas du dos avec les mains et garde le poids sur les épaules, jamais sur la nuque."
+        },
+        {
+          "en": "Flyer in flying shoulder stand: stack hips over shoulders and reach for the sky.",
+          "fr": "En shoulder stand en vol : empile le bassin au-dessus des épaules et pousse vers le ciel."
+        }
+      ],
+      "cuesSources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ],
+      "whereUsed": [
+        "Shoulder Stand (flight and yoga)",
+        "Reverse Shoulder Stand",
+        "Candlestick drills (gymnastics)"
+      ],
+      "sources": [
+        {
+          "id": "YUSU_VOCAB",
+          "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+          "title": "Gymnastics vocabulary"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        },
+        {
+          "id": "FEDEC_ACRO",
+          "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+          "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)"
+        }
+      ]
+    }
+  ],
+  "notions": [
+    {
+      "id": "three-roots",
+      "kind": "framework",
+      "en": "The three roots (lineages)",
+      "fr": "Les trois racines (lignées)",
+      "aliasEn": [
+        "three lineages",
+        "three pillars",
+        "three elements"
+      ],
+      "explanation": "AcroYoga International describes AcroYoga as a living tree nourished by three roots: acrobatics (the solar side), therapeutics (the lunar side) and yoga (the balance between the two). Older and third-party texts say « healing arts » or « Thai massage » for the third root; the current official wording is « therapeutics ».",
+      "explanationFr": "AcroYoga International présente l’acroyoga comme un arbre vivant nourri par trois racines : l’acrobatie (le côté solaire), la thérapeutique (le côté lunaire) et le yoga (l’équilibre entre les deux). D’anciens textes, ou des sites tiers, parlent d’« arts de guérison » ou de « massage thaï » ; le mot officiel actuel est « thérapeutique ».",
+      "practicalTips": [
+        {
+          "en": "Teach all three: a class can mix acrobatic flying, partner yoga and therapeutic touch.",
+          "fr": "Enseigner les trois : un cours peut mêler vol acrobatique, yoga à deux et toucher thérapeutique."
+        },
+        {
+          "en": "Present solar and lunar as complements, not opposites.",
+          "fr": "Présenter le solaire et le lunaire comme des compléments, pas comme des opposés."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        },
+        {
+          "id": "YOGAEASY",
+          "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+          "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+        },
+        {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      ]
+    },
+    {
+      "id": "movement-connection-play",
+      "kind": "framework",
+      "en": "Movement, Connection & Play",
+      "fr": "Mouvement, connexion et jeu",
+      "explanation": "The method of AcroYoga International rests on three pillars. Movement keeps the body alive, connection means joining with yourself, others and the world (the word comes from the Latin for « to join together », another way to say yoga), and play brings out the most authentic side of people.",
+      "explanationFr": "La méthode d’AcroYoga International repose sur trois piliers. Le mouvement garde le corps vivant, la connexion consiste à se relier à soi, aux autres et au monde (le mot vient du latin « joindre », une autre façon de dire yoga), et le jeu fait ressortir ce qu’il y a de plus authentique chez chacun.",
+      "practicalTips": [
+        {
+          "en": "Open a session with a short check-in before the first pose.",
+          "fr": "Ouvrir une séance par un court échange avant la première pose."
+        },
+        {
+          "en": "Keep some free play in every class.",
+          "fr": "Garder un temps de jeu libre dans chaque cours."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ]
+    },
+    {
+      "id": "balance-nourish-grow",
+      "kind": "framework",
+      "en": "Balance · Nourish · Grow",
+      "fr": "Équilibrer · nourrir · grandir",
+      "explanation": "The three pillars of The Tao of AcroYoga go from self to partnership to community: balance yourself through yoga and circus arts, nourish others through touch, Thai massage and therapeutic flying, and grow community through basing, flying and spotting.",
+      "explanationFr": "Les trois piliers du Tao de l’AcroYoga vont de soi au duo puis à la communauté : s’équilibrer par le yoga et les arts du cirque, nourrir les autres par le toucher, le massage thaï et le vol thérapeutique, et faire grandir la communauté par la base, la voltige et la parade.",
+      "practicalTips": [
+        {
+          "en": "Link each exercise to one level: self, partner or group.",
+          "fr": "Rattacher chaque exercice à un niveau : soi, duo ou groupe."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        }
+      ]
+    },
+    {
+      "id": "golden-rules",
+      "kind": "framework",
+      "en": "Golden rules: « If it's fun, it's right » and « If it feels good, it's right »",
+      "fr": "Règles d’or : « si c’est amusant, c’est juste » et « si c’est agréable, c’est juste »",
+      "explanation": "AcroYoga International gives one golden rule per root. In acrobatics (solar), it must be fun for everyone involved; in therapeutics (lunar), it must feel good for both giver and receiver. If either condition fails, partners communicate and adjust.",
+      "explanationFr": "AcroYoga International donne une règle d’or pour chaque racine. En acrobatie (solaire), ça doit être amusant pour toutes les personnes concernées ; en thérapeutique (lunaire), ça doit faire du bien à la personne qui donne comme à celle qui reçoit. Si l’une des deux conditions manque, on en parle et on ajuste.",
+      "practicalTips": [
+        {
+          "en": "Ask « How did that feel? » after every attempt.",
+          "fr": "Demander « Comment c’était ? » après chaque essai."
+        },
+        {
+          "en": "Stop or adapt as soon as it is no longer fun or no longer feels good for any partner.",
+          "fr": "Arrêter ou adapter dès que ce n’est plus amusant ou agréable pour l’un des partenaires."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "kind": "value",
+      "en": "Trust",
+      "fr": "Confiance",
+      "explanation": "Trust is described as « the oldest human currency », earned one positive interaction at a time. In practice it means trusting your partners, yourself and the fact that a spotter and a clear stop signal exist. It grows by starting simple, succeeding together and increasing difficulty gradually.",
+      "explanationFr": "La confiance est présentée comme « la plus ancienne monnaie humaine », qui se gagne une interaction positive à la fois. Dans la pratique, c’est faire confiance à ses partenaires, à soi-même, et au fait qu’il y a une parade et un signal d’arrêt clair. Elle grandit en commençant simple, en réussissant ensemble puis en augmentant la difficulté peu à peu.",
+      "practicalTips": [
+        {
+          "en": "Start with simple flights and progress step by step.",
+          "fr": "Commencer par des vols simples et progresser par étapes."
+        },
+        {
+          "en": "Respond immediately to a « down » call: it builds trust in the group.",
+          "fr": "Réagir tout de suite à un « down » : cela renforce la confiance du groupe."
+        },
+        {
+          "en": "Name your fears to your partners and treat them kindly.",
+          "fr": "Dire ses peurs à ses partenaires et les accueillir avec douceur."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        },
+        {
+          "id": "HUFF_TRUST",
+          "url": "https://www.huffpost.com/entry/the-yoga-of-trust-how-acr_b_6739746",
+          "title": "The Yoga of Trust: How AcroYoga Rebuilds Your Trust in Others (Sophia Herbst, 24 Feb 2015)"
+        },
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        }
+      ]
+    },
+    {
+      "id": "communication",
+      "kind": "value",
+      "en": "Communication (verbal cues)",
+      "fr": "Communication (signaux verbaux)",
+      "explanation": "Partners agree on a shared language before flying: for example « ready » and « down », plus a stop signal, and describe what they need clearly and calmly. Communication also covers feedback: check in after each attempt and use « we » phrasing (« can we go slower? »). YogaSlackers adds non-verbal cues (a breath, a squeeze, a tempo cue) and a non-violent communication approach.",
+      "explanationFr": "Les partenaires se mettent d’accord sur un langage commun avant de voler : par exemple « ready » (prêt) et « down » (descendre), avec un signal d’arrêt, et ils disent clairement et calmement ce dont ils ont besoin. La communication inclut aussi les retours : faire le point après chaque essai et parler en « nous » (« on peut aller plus lentement ? »). YogaSlackers ajoute des signaux non verbaux (une respiration, une pression, un signal de tempo) et une approche de communication non violente.",
+      "practicalTips": [
+        {
+          "en": "Agree on signals before starting: « ready », « down », and a safe word or stop signal.",
+          "fr": "Se mettre d’accord avant de commencer sur des signaux : « ready », « down » et un mot ou un signal d’arrêt."
+        },
+        {
+          "en": "Use « we » statements: « Can we go slower? » rather than « Will you slow down! ».",
+          "fr": "Parler en « nous » : « On peut aller plus lentement ? » plutôt que « Ralentis ! »."
+        },
+        {
+          "en": "Celebrate what works first, then refine with kind, specific cues.",
+          "fr": "Valoriser d’abord ce qui marche, puis corriger avec des consignes bienveillantes et précises."
+        },
+        {
+          "en": "The base and flyer handle primary communication; others share needs with the group.",
+          "fr": "La base et la voltige assurent la communication principale ; les autres expriment leurs besoins au groupe."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "YS_PRINC",
+          "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+          "title": "YogaSlackers Principles of Acrobatics"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        }
+      ]
+    },
+    {
+      "id": "consent",
+      "kind": "value",
+      "en": "Consent and boundaries",
+      "fr": "Consentement et limites",
+      "explanation": "Practice starts with explicit consent: ask whether your partner wants to try a skill, listen to the answer and respect it. AcroYoga International lists it under « Respect »; YogaSlackers is blunt that no is no, maybe is still a no, and a forced yes is also a no. « No » is a complete sentence, so nobody has to justify a boundary.",
+      "explanationFr": "La pratique commence par un consentement explicite : demander à son partenaire s’il ou elle veut essayer une figure, écouter la réponse et la respecter. AcroYoga International le range sous « Respect » ; YogaSlackers est net : non, c’est non ; peut-être, c’est aussi non ; un oui forcé est aussi un non. « Non » est une phrase complète : personne n’a à justifier une limite.",
+      "practicalTips": [
+        {
+          "en": "Ask before every new skill and before any touch in therapeutic work.",
+          "fr": "Demander avant chaque nouvelle figure et avant tout toucher en travail thérapeutique."
+        },
+        {
+          "en": "If you see consent ignored, speak up immediately or involve a teacher.",
+          "fr": "Si tu vois un consentement ignoré, interviens tout de suite ou fais appel à une personne qui enseigne."
+        },
+        {
+          "en": "Say « not today » to a pose you are not ready for; it is a brave choice.",
+          "fr": "Dire « pas aujourd’hui » à une pose qu’on ne se sent pas en état de faire est un choix courageux."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        }
+      ]
+    },
+    {
+      "id": "respect",
+      "kind": "value",
+      "en": "Respect",
+      "fr": "Respect",
+      "explanation": "Respect means stating your boundaries, saying how you do and do not want to connect, and listening when a partner states theirs. AcroYoga Montréal adds a promise to respect each student's abilities and asks students to be honest about their strengths and weaknesses.",
+      "explanationFr": "Le respect, c’est dire ses limites, dire comment on veut ou non se relier, et écouter quand un partenaire dit les siennes. AcroYoga Montréal ajoute l’engagement de respecter les capacités de chaque élève et demande aux élèves d’être honnêtes sur leurs points forts et leurs limites.",
+      "practicalTips": [
+        {
+          "en": "Let each person progress at their own pace.",
+          "fr": "Laisser chaque personne progresser à son rythme."
+        },
+        {
+          "en": "Respect your body's limits and your partner's boundaries.",
+          "fr": "Respecter les limites de son corps et celles de son partenaire."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYM_TRAINING",
+          "url": "https://www.acroyoga.com/training",
+          "title": "What we expect from you | What you expect from us"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        }
+      ]
+    },
+    {
+      "id": "kindness",
+      "kind": "value",
+      "en": "Kindness",
+      "fr": "Bienveillance",
+      "explanation": "« Be kind » is called the daily practice that sustains the community and creates the safety needed for trust and growth. It shows in how feedback is given (celebrate first, refine second), in the idea that « love heals », and in the « loving kindness » AcroYoga International attaches to its therapeutic root. YogaSlackers frames the connection between partners as guided by ahimsa (non-violence).",
+      "explanationFr": "« Be kind » (la bienveillance) est présenté comme la pratique quotidienne qui soutient la communauté et crée la sécurité nécessaire à la confiance et au progrès. Cela se voit dans la manière de donner des retours (célébrer d’abord, corriger ensuite), dans l’idée que « l’amour guérit », et dans la « bienveillance » qu’AcroYoga International associe à sa racine thérapeutique. YogaSlackers décrit le lien entre partenaires comme guidé par l’ahimsa (la non-violence).",
+      "practicalTips": [
+        {
+          "en": "Acknowledge a success before offering a correction.",
+          "fr": "Reconnaître une réussite avant de proposer une correction."
+        },
+        {
+          "en": "Avoid blunt remarks such as « you did that wrong »; ask for what you need instead.",
+          "fr": "Éviter les remarques sèches du type « tu l’as mal fait » ; demander plutôt ce dont on a besoin."
+        },
+        {
+          "en": "Never push a partner beyond their comfort zone; celebrate small wins together.",
+          "fr": "Ne jamais pousser un partenaire au-delà de sa zone de confort ; fêter ensemble les petites victoires."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "YS_PRINC",
+          "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+          "title": "YogaSlackers Principles of Acrobatics"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        }
+      ]
+    },
+    {
+      "id": "fun-play",
+      "kind": "value",
+      "en": "Fun and playfulness",
+      "fr": "Plaisir et jeu",
+      "explanation": "Fun is called the « why » of AcroYoga: as soon as it is not fun for one partner, a key pillar is out of place. Play, laughter and joy bring out the inner child and make it possible to practise for a whole lifetime. Playfulness also lowers tension and helps balance.",
+      "explanationFr": "Le plaisir est le « pourquoi » de l’acroyoga : dès que ça n’est plus amusant pour l’un des partenaires, un pilier important est déplacé. Le jeu, le rire et la joie font ressortir l’enfant intérieur et permettent de pratiquer toute sa vie. Jouer réduit aussi la tension et aide à l’équilibre.",
+      "practicalTips": [
+        {
+          "en": "If you are not smiling, lighten up.",
+          "fr": "Si tu ne souris pas, allège l’ambiance."
+        },
+        {
+          "en": "Turn training into a game (for example Flight School).",
+          "fr": "Transformer l’entraînement en jeu (par exemple avec la Flight School)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ]
+    },
+    {
+      "id": "safety",
+      "kind": "value",
+      "en": "Safety",
+      "fr": "Sécurité",
+      "explanation": "Safety is how practitioners take care of each other physically and emotionally. It rests on honest self-assessment, progressive skill building (foundations first), spotters, a clear stop word (« down ») and a prepared space. AcroYoga International lists concrete rules: warm up, use crash mats for new skills, never practise alone, clear stop signal.",
+      "explanationFr": "La sécurité, c’est prendre soin les uns des autres, physiquement et émotionnellement. Elle repose sur une auto-évaluation honnête, une progression par étapes (les bases d’abord), des personnes en parade, un mot d’arrêt clair (« down ») et un espace préparé. AcroYoga International donne des règles concrètes : s’échauffer, utiliser des tapis pour les nouvelles figures, ne jamais pratiquer seul, avoir un signal d’arrêt clair.",
+      "practicalTips": [
+        {
+          "en": "Warm up, stretch legs, arms, neck, ankles, wrists and back before each session.",
+          "fr": "S’échauffer et étirer jambes, bras, nuque, chevilles, poignets et dos avant chaque séance."
+        },
+        {
+          "en": "Leave a generous fall zone; clear the area of rocks, shoes, phones.",
+          "fr": "Prévoir une grande zone de chute dégagée ; retirer cailloux, chaussures, téléphones."
+        },
+        {
+          "en": "No jewelry, no gum or candy; manage long hair; no lotion or oil on hands or feet.",
+          "fr": "Pas de bijoux, pas de chewing-gum ni de bonbons ; attacher les cheveux longs ; pas de crème ni d’huile sur les mains ou les pieds."
+        },
+        {
+          "en": "With a medical history (seizures, neuromuscular, renal, cardiac, diabetes, pregnancy, chronic skeletal conditions), seek a physician's approval before practising.",
+          "fr": "En cas d’antécédents médicaux (convulsions, troubles neuromusculaires, rénaux, cardiaques, diabète, grossesse, problèmes osseux chroniques), demander l’avis d’un médecin avant de pratiquer."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        },
+        {
+          "id": "AYO_TEACH",
+          "url": "https://www.acroyoga.org/learn/teachers",
+          "title": "Teach AcroYoga (10 Spotting Principles)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        },
+        {
+          "id": "FEDEC_ACRO",
+          "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+          "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)"
+        }
+      ]
+    },
+    {
+      "id": "down-signal",
+      "kind": "practice",
+      "en": "The « down » call",
+      "fr": "Le mot d’arrêt « down »",
+      "explanation": "« Down » is the safety word of AcroYoga: a verbal request to stop and return to the ground. Anyone (base, flyer, spotter or onlooker) can call it, the whole group answers right away without negotiating, and agreeing on the word and the exit plan beforehand is recommended.",
+      "explanationFr": "« Down » est le mot de sécurité de l’acroyoga : une demande de s’arrêter et de revenir au sol. Toute personne (base, voltige, parade ou toute personne qui observe) peut le dire, tout le groupe réagit tout de suite sans discuter, et il est conseillé de s’accorder à l’avance sur le mot et sur la façon de sortir de la figure.",
+      "practicalTips": [
+        {
+          "en": "Agree on the word and the exit plan before the first flight.",
+          "fr": "Choisir le mot et la façon de sortir avant le premier vol."
+        },
+        {
+          "en": "Thank the person who called it.",
+          "fr": "Remercier la personne qui l’a dit."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "kind": "value",
+      "en": "Community and inclusion",
+      "fr": "Communauté et inclusion",
+      "explanation": "AcroYoga is presented as inherently a community practice (« you can't do partner acrobatics alone »). Inclusion invites people of all genders, ethnicities, abilities, ages, sizes and beliefs to play. The saying « to go fast go alone, to go far go together » sums it up, and AcroYoga Montréal names the well-being and inclusion of the other as a trademark of its style.",
+      "explanationFr": "L’acroyoga est présenté comme une pratique forcément collective (« on ne peut pas faire de l’acrobatie à deux seul »). L’inclusion invite chacun à jouer, quels que soient le genre, l’origine, les capacités, l’âge, la corpulence ou les croyances. La formule « pour aller vite, va seul ; pour aller loin, allez ensemble » le résume, et AcroYoga Montréal cite le bien-être et l’inclusion de l’autre comme marque de son style.",
+      "practicalTips": [
+        {
+          "en": "Rotate roles and welcome newcomers into the circle.",
+          "fr": "Faire tourner les rôles et accueillir les nouveaux dans le cercle."
+        },
+        {
+          "en": "Thank your spotters: a community is only as good as its spotters.",
+          "fr": "Remercier les personnes en parade : une communauté vaut ce que valent les personnes qui la parent."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        },
+        {
+          "id": "AYM_TRAINING",
+          "url": "https://www.acroyoga.com/training",
+          "title": "What we expect from you | What you expect from us"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ]
+    },
+    {
+      "id": "connection-presence",
+      "kind": "value",
+      "en": "Connection and presence",
+      "fr": "Connexion et présence",
+      "explanation": "Presence is giving full attention to your partners; acrobatics is described as an act of becoming fully invested in the present moment. Connection is physical, verbal and emotional, with partners, ground and environment, and it starts before the first pose with a check-in.",
+      "explanationFr": "La présence, c’est donner toute son attention à ses partenaires ; l’acrobatie y est décrite comme un acte d’engagement total dans l’instant. La connexion est physique, verbale et émotionnelle, avec les partenaires, le sol et l’environnement, et elle commence avant la première pose par un échange.",
+      "practicalTips": [
+        {
+          "en": "Put your phone away and make eye contact.",
+          "fr": "Ranger le téléphone et croiser le regard."
+        },
+        {
+          "en": "Check in verbally before starting.",
+          "fr": "Faire un point à voix haute avant de commencer."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "YS_PRINC",
+          "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+          "title": "YogaSlackers Principles of Acrobatics"
+        },
+        {
+          "id": "AYM_TRAINING",
+          "url": "https://www.acroyoga.com/training",
+          "title": "What we expect from you | What you expect from us"
+        }
+      ]
+    },
+    {
+      "id": "breath",
+      "kind": "value",
+      "en": "Breath",
+      "fr": "Respiration",
+      "explanation": "Yoga brings breath, mindfulness and presence to the practice. In flying, breath is used to relax, to open the body during therapeutic poses and to notice yourself and your partners. Breath awareness (ujjayi) is cited as a way to stay present and build trust.",
+      "explanationFr": "Le yoga apporte à la pratique la respiration, la pleine conscience et la présence. En vol, la respiration sert à se détendre, à ouvrir le corps dans les poses thérapeutiques et à rester attentif à soi et aux partenaires. La conscience du souffle (ujjayi) est citée comme moyen de rester présent et de construire la confiance.",
+      "practicalTips": [
+        {
+          "en": "Breathe deeply in Folded Leaf, Whale and Walnut and tell your partner what you need.",
+          "fr": "Respirer profondément dans le Folded Leaf, le Whale et le Walnut et dire à son partenaire ce dont on a besoin."
+        },
+        {
+          "en": "Take a few breaths in a pose to release the neck.",
+          "fr": "Prendre quelques respirations dans une pose pour relâcher la nuque."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        }
+      ]
+    },
+    {
+      "id": "gratitude",
+      "kind": "value",
+      "en": "Gratitude",
+      "fr": "Gratitude",
+      "explanation": "« Always thank your spotters » is one of the acrobatic principles: gratitude strengthens the trust that makes risk possible. The therapeutic root adds gratitude, contentment and patience as the inner attitudes that sustain a lifelong practice.",
+      "explanationFr": "« Remercie toujours les personnes qui te parent » est l’un des principes de l’acrobatie : la gratitude renforce la confiance qui rend le risque possible. La racine thérapeutique ajoute la gratitude, le contentement et la patience comme attitudes intérieures qui font durer la pratique toute une vie.",
+      "practicalTips": [
+        {
+          "en": "End a flight by thanking base and spotters.",
+          "fr": "Terminer un vol en remerciant la base et la parade."
+        },
+        {
+          "en": "Finish the session with a moment of stillness.",
+          "fr": "Finir la séance par un moment d’immobilité."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        }
+      ]
+    },
+    {
+      "id": "humility",
+      "kind": "value",
+      "en": "Humility and honest self-assessment (ego-free practice)",
+      "fr": "Humilité et auto-évaluation honnête (pratique sans ego)",
+      "sourceNote": "The exact phrase « ego-free » was not found in the sources read; the idea is expressed as humility, honest self-assessment and « know your edges ».",
+      "explanation": "Sources ask practitioners to be humble and repeat, to make new mistakes rather than repeat old ones, and to assess honestly their physical, emotional, mental and social state before a skill. Saying « not today » is described as the bravest thing you can do. Advanced means more versatile, not more spectacular.",
+      "explanationFr": "Les sources demandent d’être humble et de répéter, de faire de nouvelles erreurs plutôt que de répéter les anciennes, et de s’évaluer honnêtement (état physique, émotionnel, mental et social) avant une figure. Dire « pas aujourd’hui » est décrit comme la chose la plus courageuse qu’on puisse faire. Plus avancé veut dire plus polyvalent, pas plus spectaculaire.",
+      "practicalTips": [
+        {
+          "en": "Keep a low risk tolerance and practise fundamentals until the skill is hard to fail.",
+          "fr": "Garder une faible tolérance au risque et travailler les bases jusqu’à ce que la figure soit difficile à rater."
+        },
+        {
+          "en": "The first three attempts do not count: calibrate before judging.",
+          "fr": "Les trois premiers essais ne comptent pas : on se calibre avant de juger."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        }
+      ]
+    },
+    {
+      "id": "courage-falling",
+      "kind": "value",
+      "en": "Courage and falling",
+      "fr": "Courage et chute",
+      "sourceNote": "No source states « falling is part of practice » word for word. The ideas come from: HuffPost (do not be afraid to fall), YogaSlackers (practise safe falls and bailouts), Toesox (leave room to fall and tumble), AcroYoga International (courage turns « I can't » into « we got this! »).",
+      "explanation": "Courage is a catalyst: as confidence builds, « I can't » becomes « maybe I could try that with a spotter », then « come on, we got this! ». Falls are expected, so practitioners prepare for them: a spotter, a generous fall zone, safe falls and bailouts, and a stop signal. One writer sums it up as letting go of self-doubt and not being afraid to fall.",
+      "explanationFr": "Le courage est un catalyseur : en prenant confiance, « je n’y arriverai pas » devient « peut-être avec une parade », puis « allez, on y est ! ». Les chutes sont prévues, donc on s’y prépare : parade, grande zone de chute, façons de tomber et de sortir d’une figure sans risque, signal d’arrêt. Un article résume : lâcher le doute de soi et ne pas avoir peur de tomber.",
+      "practicalTips": [
+        {
+          "en": "Practise safe falls and bailouts before attempting a new skill.",
+          "fr": "S’entraîner à tomber et à sortir d’une figure avant d’essayer une nouvelle figure."
+        },
+        {
+          "en": "Give yourself enough room to fall and tumble; avoid tables, fireplaces and hard ground.",
+          "fr": "Se laisser assez de place pour tomber et rouler ; éviter tables, cheminées et sol dur."
+        },
+        {
+          "en": "Use crash mats when learning new skills.",
+          "fr": "Utiliser des tapis de chute pour apprendre de nouvelles figures."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "HUFF_TRUST",
+          "url": "https://www.huffpost.com/entry/the-yoga-of-trust-how-acr_b_6739746",
+          "title": "The Yoga of Trust: How AcroYoga Rebuilds Your Trust in Others (Sophia Herbst, 24 Feb 2015)"
+        },
+        {
+          "id": "YS_SAFETY",
+          "url": "https://yogaslackers.com/explore/acro/safety",
+          "title": "Safety In Acro"
+        },
+        {
+          "id": "TOESOX",
+          "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+          "title": "How to build trust with Acro Yoga"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        }
+      ]
+    },
+    {
+      "id": "role-rotation",
+      "kind": "practice",
+      "en": "Everyone plays every part (role rotation)",
+      "fr": "Chacun joue tous les rôles",
+      "explanation": "Practitioners swap between base, flyer and spotter. Feeling the vulnerability of flying, the responsibility of basing and the awareness of spotting builds empathy and a complete understanding of the practice.",
+      "explanationFr": "On passe de la base à la voltige puis à la parade. Sentir la vulnérabilité du vol, la responsabilité de porter et l’attention de la parade développe l’empathie et une compréhension complète de la pratique.",
+      "practicalTips": [
+        {
+          "en": "After each pose, rotate roles so everyone tries basing, flying and spotting.",
+          "fr": "Après chaque pose, faire tourner les rôles pour que chacun essaie base, voltige et parade."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_WHAT",
+          "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+          "title": "What is AcroYoga?"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        }
+      ]
+    },
+    {
+      "id": "receptivity-listening",
+      "kind": "value",
+      "en": "Receptivity and listening",
+      "fr": "Réceptivité et écoute",
+      "explanation": "« Receptive before strong »: feel and receive information from your partner before applying strength. Listening happens with the hands as much as the ears; the base is described as a clear communicator and an even better listener.",
+      "explanationFr": "« Réceptif avant d’être fort » : on ressent et on reçoit les informations de son partenaire avant d’utiliser la force. L’écoute passe par les mains autant que par les oreilles ; la base est décrite comme quelqu’un qui communique clairement et qui écoute encore mieux.",
+      "practicalTips": [
+        {
+          "en": "As flyer, resist the urge to help and receive the support.",
+          "fr": "En voltige, résister à l’envie d’aider et recevoir le soutien."
+        },
+        {
+          "en": "Feel the micro-movements your partner makes.",
+          "fr": "Sentir les micro-mouvements de son partenaire."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_PHIL",
+          "url": "https://www.acroyoga.org/philosophy",
+          "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+        }
+      ]
+    },
+    {
+      "id": "bone-stacking",
+      "kind": "principle",
+      "en": "Bone stacking (alignment before strength)",
+      "fr": "Empiler les os (l’alignement avant la force)",
+      "explanation": "When bones are aligned with gravity so that the skeleton bears the load, muscles can relax and the practice becomes steadier and more sustainable. Think skyscraper, not Leaning Tower of Pisa. The same idea appears as « tight is light » (body tension) at YogaSlackers.",
+      "explanationFr": "Quand les os sont alignés avec la gravité et que le squelette porte la charge, les muscles peuvent se relâcher et la pratique devient plus stable et plus durable. Pense gratte-ciel, pas tour de Pise. L’idée proche de « tight is light » (tension du corps) existe chez YogaSlackers.",
+      "practicalTips": [
+        {
+          "en": "Base: straight vertical lines through legs and arms; flyer: stack joints.",
+          "fr": "Base : lignes verticales et droites à travers jambes et bras ; voltige : empiler les articulations."
+        },
+        {
+          "en": "Check the foundation, primary action and stack before every pose.",
+          "fr": "Vérifier la fondation, l’action principale et l’empilement avant chaque pose."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_START",
+          "url": "https://www.acroyoga.org/learn/start-here",
+          "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+        },
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "YS_PRINC",
+          "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+          "title": "YogaSlackers Principles of Acrobatics"
+        },
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        }
+      ]
+    },
+    {
+      "id": "atb",
+      "kind": "principle",
+      "en": "ATB: Alignment, Tightness, Balance",
+      "fr": "ATB : alignement, tension, équilibre",
+      "explanation": "AcroFit builds every exercise on three pillars. Alignment stacks bones over bones so muscles can relax; tightness turns the body into one rigid unit, which makes a flyer light for the base; balance is the continuous micro-adjustment conversation between partners, never static.",
+      "explanationFr": "AcroFit construit chaque exercice sur trois piliers. L’alignement empile les os pour que les muscles puissent se relâcher ; la tension fait du corps un seul bloc rigide, ce qui rend la voltige légère pour la base ; l’équilibre est la conversation continue de micro-ajustements entre partenaires, jamais figée.",
+      "practicalTips": [
+        {
+          "en": "When a pose fails, check alignment first, then tightness, then balance.",
+          "fr": "Quand une pose échoue, vérifier d’abord l’alignement, puis la tension, puis l’équilibre."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_ACROFIT",
+          "url": "https://www.acroyoga.org/learn/acrofit",
+          "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)"
+        },
+        {
+          "id": "YS_PRINC",
+          "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+          "title": "YogaSlackers Principles of Acrobatics"
+        }
+      ]
+    },
+    {
+      "id": "progression",
+      "kind": "principle",
+      "en": "Progress step by step",
+      "fr": "Progresser par étapes",
+      "explanation": "Skills are built progressively, starting with the foundation before higher moves (L-base before standing, walk before pops). Every skill has a progression ladder and skipping a rung breaks the system. Teaching safely means going from simple to complex, always with spotters for unfamiliar work.",
+      "explanationFr": "Les figures se construisent par étapes, en commençant par les bases avant les mouvements plus hauts (base en L avant l’acrobatie debout, marcher avant les pops). Chaque figure a son échelle de progression et sauter un échelon fait tout casser. Enseigner en sécurité, c’est aller du simple au complexe, toujours avec une parade pour ce qui est nouveau.",
+      "practicalTips": [
+        {
+          "en": "Train advanced skills with smaller flyers first, then same size, then bigger.",
+          "fr": "Travailler les figures avancées d’abord avec des voltiges plus légères, puis de même gabarit, puis plus lourdes."
+        },
+        {
+          "en": "Calibrate before committing: micro-adjust the position before adding load.",
+          "fr": "Se calibrer avant de s’engager : micro-ajuster la position avant d’ajouter la charge."
+        }
+      ],
+      "sources": [
+        {
+          "id": "AYO_TEACH",
+          "url": "https://www.acroyoga.org/learn/teachers",
+          "title": "Teach AcroYoga (10 Spotting Principles)"
+        },
+        {
+          "id": "AYO_SA",
+          "url": "https://www.acroyoga.org/courses/progressions-to-standing-acrobatics",
+          "title": "Progressions to Standing Acrobatics course"
+        },
+        {
+          "id": "AYO_SAFE",
+          "url": "https://www.acroyoga.org/learn/safety-spotting",
+          "title": "Safety & Spotting"
+        },
+        {
+          "id": "FEDEC_ACRO",
+          "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+          "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)"
+        }
+      ]
+    }
+  ],
+  "solaire": {
+    "id": "solaire",
+    "en": "Solar AcroYoga (solar acrobatics)",
+    "fr": "Acroyoga solaire (acrobatie solaire)",
+    "frTerms": [
+      {
+        "term": "Acrobatie solaire",
+        "where": "acroyoga.org en français (titre du cours Solar Acrobatics)",
+        "source": {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      },
+      {
+        "term": "Entraînement acrobatique solaire",
+        "where": "acroyoga.org en français",
+        "source": {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      },
+      {
+        "term": "acroyoga solaire acrobatique",
+        "where": "titre d’un atelier parisien (Slash/Art, HelloAsso). Vu uniquement dans l’extrait d’un moteur de recherche : la page a répondu 403 et n’a pas pu être lue.",
+        "source": null,
+        "status": "unverified"
+      }
+    ],
+    "aliasEn": [
+      "solar acrobatics",
+      "acrobatic practice",
+      "acrobatic root",
+      "solar practice"
+    ],
+    "definition": "The acrobatic root of AcroYoga: the flashy, extroverted, dynamic and playful side, made of partner lifts, balances and transitions (basing, flying, spotting). It is described as active, dynamic and strength-building, « the practice of courage », and its tone is fun, trust and empowerment.",
+    "definitionFr": "La racine acrobatique de l’acroyoga : le côté éclatant, extraverti, dynamique et ludique, fait de portés, d’équilibres et de transitions à deux (base, voltige, parade). Elle est décrite comme active, dynamique et qui développe la force, « la pratique du courage », avec pour ton le plaisir, la confiance et l’élan.",
+    "goals": [
+      {
+        "en": "Cultivate fun, communication, clarity, confidence and presence (the solar noble elements).",
+        "fr": "Cultiver le plaisir, la communication, la clarté, la confiance en soi et la présence (les éléments nobles solaires)."
+      },
+      {
+        "en": "Build strength, agility, courage and trust through basing, flying and spotting.",
+        "fr": "Développer force, agilité, courage et confiance par la base, la voltige et la parade."
+      }
+    ],
+    "elements": [
+      {
+        "en": "L-basing: the base lies on their back and carries the flyer on their legs (longer flight time).",
+        "fr": "Base en L : la base est allongée sur le dos et porte la voltige sur ses jambes (temps de vol plus long)."
+      },
+      {
+        "en": "Standing acrobatics: the base stands and relies on hands and shoulders (shorter flight time); mounts and shoulder stands.",
+        "fr": "Acrobatie debout : la base est debout et s’appuie sur les mains et les épaules (temps de vol plus court) ; montées et équilibres sur les épaules."
+      },
+      {
+        "en": "Foot-to-hand and hand-to-hand progressions, including inversions and handstand training.",
+        "fr": "Progressions pied-main et main-main, avec renversements et travail de l’équilibre sur les mains."
+      },
+      {
+        "en": "Pops, dynamic entries, whips and icarian moves (dynamic transitions).",
+        "fr": "Pops, entrées dynamiques, whips et icariens (transitions dynamiques)."
+      },
+      {
+        "en": "Washing machines: continuous flows of repeated poses and transitions.",
+        "fr": "Washing machines : enchaînements continus de poses et de transitions répétées."
+      },
+      {
+        "en": "Trios and group work (for example pass the flyer, stacking).",
+        "fr": "Trios et travail en groupe (par exemple passer la voltige, empilements)."
+      },
+      {
+        "en": "Flight School: a progressive acrobatic sequence taught in Jason Nemer's The Tao of AcroYoga.",
+        "fr": "Flight School : une séquence acrobatique progressive enseignée dans The Tao of AcroYoga de Jason Nemer."
+      }
+    ],
+    "exampleFigures": [
+      "Front Plank",
+      "Front Bird",
+      "Back Plank",
+      "Back Bird",
+      "Throne",
+      "Reverse Throne",
+      "Star (Inside, Outside, Reverse)",
+      "Shoulder Stand (flight)",
+      "Reverse Shoulder Stand",
+      "Straddle Bat",
+      "Tuck Sit",
+      "Foot to Foot",
+      "Foot to Hand",
+      "Hand to Hand",
+      "Baby Hand to Hand",
+      "Bicepstand",
+      "Handstand",
+      "Washing machines named in the Partner Acrobatics manual: Ballerina, Boomerang, Corkscrew, Helicopter, Koala, Mermaid 1, Ninja Star, Satellite Spin"
+    ],
+    "exampleFiguresNote": "Figure names come from the AcroYoga Table of Elements (slugs rendered as titles) and from the titles listed in the Partner Acrobatics manual; neither source defines the washing machines.",
+    "sessionTips": [
+      {
+        "en": "Warm up thoroughly before solar sequences: solar practices build heat and strength.",
+        "fr": "S’échauffer à fond avant les séquences solaires : les pratiques solaires créent de la chaleur et de la force."
+      },
+      {
+        "en": "Build in order: L-base before standing, walk before pops, calibrate before dynamics.",
+        "fr": "Progresser dans l’ordre : base en L avant debout, marcher avant les pops, se calibrer avant le dynamique."
+      },
+      {
+        "en": "Always have a spotter for new or unfamiliar work, and a clear « down » signal.",
+        "fr": "Toujours une parade pour le travail nouveau ou inconnu, et un signal « down » clair."
+      },
+      {
+        "en": "Keep it fun for everyone: « if it's fun, it's right ».",
+        "fr": "Garder le plaisir pour tout le monde : « si c’est amusant, c’est juste »."
+      },
+      {
+        "en": "Rotate base, flyer and spotter roles.",
+        "fr": "Faire tourner les rôles de base, de voltige et de parade."
+      }
+    ],
+    "sessionMix": {
+      "en": "A typical session (Wikipedia): circle ceremony for communication and openness, warm-up, partner flow with asanas and stretching, inversions that build trust, flying and acrobatics, flexibility work at the end with a partner. AcroYoga International's 55-minute AcroFit class goes: warm-up 10 min, foundations (the alphabet of body shapes) 10 min, acrobatic training 15 min, strength circuit 10 min, flexibility and recovery with Thai massage techniques 10 min.",
+      "fr": "Une séance type (Wikipédia anglais) : cercle d’ouverture pour la communication et l’ouverture, échauffement, enchaînement à deux avec postures et étirements, renversements qui créent la confiance, vol et acrobatie, travail de souplesse à deux en fin de séance. Le cours AcroFit de 55 minutes d’AcroYoga International suit : échauffement 10 min, fondations (l’alphabet des formes du corps) 10 min, entraînement acrobatique 15 min, circuit de force 10 min, souplesse et récupération avec des techniques de massage thaï 10 min.",
+      "sources": [
+        {
+          "id": "WIKI_EN",
+          "url": "https://en.wikipedia.org/wiki/Acroyoga",
+          "title": "Acroyoga"
+        },
+        {
+          "id": "AYO_ACROFIT",
+          "url": "https://www.acroyoga.org/learn/acrofit",
+          "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "AYO_PHIL",
+        "url": "https://www.acroyoga.org/philosophy",
+        "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+      },
+      {
+        "id": "AYO_ELEM",
+        "url": "https://www.acroyoga.org/elements",
+        "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+      },
+      {
+        "id": "AYO_SOLAR",
+        "url": "https://www.acroyoga.org/courses/solar-acrobatics-course",
+        "title": "Solar Acrobatics course"
+      },
+      {
+        "id": "AYO_SA",
+        "url": "https://www.acroyoga.org/courses/progressions-to-standing-acrobatics",
+        "title": "Progressions to Standing Acrobatics course"
+      },
+      {
+        "id": "AYO_HOME",
+        "url": "https://www.acroyoga.org/",
+        "title": "AcroYoga International home page (home.* strings: solar and lunar blurbs)"
+      },
+      {
+        "id": "WIKI_EN",
+        "url": "https://en.wikipedia.org/wiki/Acroyoga",
+        "title": "Acroyoga"
+      },
+      {
+        "id": "YOGAEASY",
+        "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+        "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+      },
+      {
+        "id": "PA_MANUAL",
+        "url": "https://partneracrobatics.com/manual/",
+        "title": "Partner Acrobatics Manual (index)"
+      },
+      {
+        "id": "PA_LBASING",
+        "url": "https://partneracrobatics.com/manual/l-basing/",
+        "title": "Partner Acrobatics Manual: L-Basing (index of moves)"
+      },
+      {
+        "id": "AYO_FR",
+        "url": "https://www.acroyoga.org/?lang=fr",
+        "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+      },
+      {
+        "id": "AYO_ACROFIT",
+        "url": "https://www.acroyoga.org/learn/acrofit",
+        "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)"
+      }
+    ]
+  },
+  "lunaire": {
+    "id": "lunaire",
+    "en": "Lunar AcroYoga (therapeutic practice, therapeutic flying)",
+    "fr": "Acroyoga lunaire (pratique thérapeutique, vol thérapeutique)",
+    "frTerms": [
+      {
+        "term": "Thérapeutique lunaire",
+        "where": "acroyoga.org en français (titre du cours Lunar Therapeutics)",
+        "source": {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      },
+      {
+        "term": "Entraînement thérapeutique lunaire",
+        "where": "acroyoga.org en français",
+        "source": {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      },
+      {
+        "term": "vol thérapeutique",
+        "where": "acroyoga.org en français (cours Advanced Flying Therapeutics, Dantian médian)",
+        "source": {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      },
+      {
+        "term": "massage thaï / massage thaïlandais",
+        "where": "acroyoga.org en français",
+        "source": {
+          "id": "AYO_FR",
+          "url": "https://www.acroyoga.org/?lang=fr",
+          "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+        }
+      },
+      {
+        "term": "acroyoga lunaire thérapeutique",
+        "where": "titre d’un atelier parisien (Slash/Art, HelloAsso). Vu uniquement dans l’extrait d’un moteur de recherche : la page a répondu 403 et n’a pas pu être lue.",
+        "source": null,
+        "status": "unverified"
+      }
+    ],
+    "aliasEn": [
+      "lunar therapeutics",
+      "therapeutic root",
+      "therapeutic flying",
+      "flying therapeutics"
+    ],
+    "definition": "The therapeutic root of AcroYoga: receptive, healing and restorative. It combines therapeutic flying (inversions and supported stretches where gravity decompresses the body) with Thai-massage-inspired touch and gentle partner yoga. The base is the giver, the flyer the receiver, and the aim is deep relaxation, trust and being supported and cared for by another person.",
+    "definitionFr": "La racine thérapeutique de l’acroyoga : réceptive, apaisante et réparatrice. Elle associe le vol thérapeutique (renversements et étirements soutenus où la gravité décompresse le corps), un toucher inspiré du massage thaï et du yoga à deux doux. La base donne, la voltige reçoit, et le but est une détente profonde, la confiance et l’expérience d’être soutenu et pris en soin par une autre personne.",
+    "goals": [
+      {
+        "en": "Unwind the tension of acrobatics and support longevity in the practice.",
+        "fr": "Dénouer les tensions de l’acrobatie et soutenir la longévité de la pratique."
+      },
+      {
+        "en": "Cultivate support, listening, receptivity, trust and compassion (the lunar noble elements).",
+        "fr": "Cultiver le soutien, l’écoute, la réceptivité, la confiance et la compassion (les éléments nobles lunaires)."
+      },
+      {
+        "en": "Learn to give and receive with confidence, compassion and skill.",
+        "fr": "Apprendre à donner et à recevoir avec confiance, compassion et savoir-faire."
+      }
+    ],
+    "elements": [
+      {
+        "en": "Therapeutic flying: traction, compression, harmonics, twists, backbends, side bends and complete therapeutic flows (Advanced Flying Therapeutics course).",
+        "fr": "Vol thérapeutique : traction, compression, harmoniques, torsions, cambrures, flexions latérales et enchaînements thérapeutiques complets (cours Advanced Flying Therapeutics)."
+      },
+      {
+        "en": "Thai massage foundations and Thai massage stances, to unwind tension after acrobatics.",
+        "fr": "Bases du massage thaï et postures de massage thaï, pour dénouer les tensions après l’acrobatie."
+      },
+      {
+        "en": "Partner yoga and seated or kneeling yoga poses (Hero Pose, Thai Toe Stretch, Squat...).",
+        "fr": "Yoga à deux et postures assises ou à genoux (Hero Pose, Thai Toe Stretch, Squat...)."
+      },
+      {
+        "en": "Final rest and stillness.",
+        "fr": "Repos final et immobilité."
+      }
+    ],
+    "exampleFigures": [
+      "Folded Leaf",
+      "Lifted Butterfly",
+      "High Flying Whale (Whale)",
+      "Reverse Prayer",
+      "Walnut",
+      "Back Leaf",
+      "Bat",
+      "Shoulderstand",
+      "Super Yogi (cited as an example of therapeutic flying)",
+      "Thai Toe Stretch",
+      "Half Table",
+      "Half Kneeling",
+      "Monkey",
+      "Hero Pose",
+      "Squat",
+      "Savasana",
+      "Child's Pose"
+    ],
+    "exampleFiguresNote": "Names come from the « Lunar Therapeutic Elements » chapter of the AcroYoga Table of Elements and from the Wikipedia photo captions (Super Yogi). The source only calls a few of them therapeutic flying; the others are yoga poses grouped in the same chapter.",
+    "sessionTips": [
+      {
+        "en": "Lunar practices emphasise softness and release: move slowly and listen to your partner's breath.",
+        "fr": "Les pratiques lunaires privilégient la douceur et le relâchement : bouger lentement et écouter la respiration de son partenaire."
+      },
+      {
+        "en": "It is often a good starting point for beginners, because the receiver is passive and the giver moves.",
+        "fr": "C’est souvent un bon point de départ pour les débutants, car la personne qui reçoit est passive et celle qui donne bouge."
+      },
+      {
+        "en": "Use it to recover after acrobatics: flexibility and recovery with Thai massage techniques closes the AcroFit class.",
+        "fr": "L’utiliser pour récupérer après l’acrobatie : la souplesse et la récupération avec des techniques de massage thaï concluent le cours AcroFit."
+      },
+      {
+        "en": "The receiver's comfort is the non-negotiable priority: « if it feels good, it's right »; communicate at any moment it does not feel right.",
+        "fr": "Le confort de la personne qui reçoit est la priorité absolue : « si c’est agréable, c’est juste » ; on le dit à tout moment si ça ne va pas."
+      },
+      {
+        "en": "End the session with a moment of stillness (final rest).",
+        "fr": "Terminer la séance par un moment d’immobilité (repos final)."
+      }
+    ],
+    "sessionMix": {
+      "en": "AcroYoga International treats solar and lunar as complements: together they give rise to yoga, the union of action and receptivity. Courses go foundation first (Move, Connect, Play), then Solar Acrobatics or Lunar Therapeutics. In a class, lunar work fits the cool-down (Flexibility & Recovery) or opens a gentle beginner session.",
+      "fr": "AcroYoga International présente le solaire et le lunaire comme des compléments : ensemble ils donnent le yoga, l’union de l’action et de la réceptivité. Les cours vont d’abord aux fondations (Move, Connect, Play), puis à l’acrobatie solaire ou à la thérapeutique lunaire. Dans un cours, le travail lunaire trouve sa place dans le retour au calme (souplesse et récupération) ou ouvre une séance douce pour débutants.",
+      "sources": [
+        {
+          "id": "AYO_ELEM",
+          "url": "https://www.acroyoga.org/elements",
+          "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+        },
+        {
+          "id": "AYO_LUNAR",
+          "url": "https://www.acroyoga.org/courses/lunar-therapeutics",
+          "title": "Lunar Therapeutics course"
+        },
+        {
+          "id": "AYO_ACROFIT",
+          "url": "https://www.acroyoga.org/learn/acrofit",
+          "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)"
+        },
+        {
+          "id": "YOGAEASY",
+          "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+          "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "id": "AYO_PHIL",
+        "url": "https://www.acroyoga.org/philosophy",
+        "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+      },
+      {
+        "id": "AYO_ELEM",
+        "url": "https://www.acroyoga.org/elements",
+        "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+      },
+      {
+        "id": "AYO_LUNAR",
+        "url": "https://www.acroyoga.org/courses/lunar-therapeutics",
+        "title": "Lunar Therapeutics course"
+      },
+      {
+        "id": "AYO_AFT",
+        "url": "https://www.acroyoga.org/courses/advanced-flying-therapeutics",
+        "title": "Advanced Flying Therapeutics course (First Class Flights)"
+      },
+      {
+        "id": "AYO_HOME",
+        "url": "https://www.acroyoga.org/",
+        "title": "AcroYoga International home page (home.* strings: solar and lunar blurbs)"
+      },
+      {
+        "id": "AYO_ACROFIT",
+        "url": "https://www.acroyoga.org/learn/acrofit",
+        "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)"
+      },
+      {
+        "id": "WIKI_EN",
+        "url": "https://en.wikipedia.org/wiki/Acroyoga",
+        "title": "Acroyoga"
+      },
+      {
+        "id": "YOGAEASY",
+        "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+        "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+      },
+      {
+        "id": "AYO_FR",
+        "url": "https://www.acroyoga.org/?lang=fr",
+        "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+      }
+    ]
+  },
+  "massage": {
+    "techniques": [
+      {
+        "id": "thai-massage",
+        "en": "Thai massage (nuad boran / nuad phaen boran)",
+        "fr": "Massage thaï (nuad boran, nuad phaen boran)",
+        "description": "A traditional Thai manual therapy that combines acupressure along energy lines (sen), assisted yoga postures and Ayurvedic ideas. The work uses compression, pulling, stretching and rocking rather than rubbing; it is done clothed, without oil, with constant contact between giver and receiver. UNESCO lists it as Nuad Thai (inscribed 2019) and says therapists use hands, elbows, knees and feet. AcroYoga International teaches « Thai massage foundations » in its lunar course and uses Thai massage techniques for recovery in AcroFit.",
+        "descriptionFr": "Une thérapie manuelle traditionnelle thaïlandaise qui associe l’acupression le long de lignes d’énergie (sen), des postures de yoga assistées et des idées ayurvédiques. On y utilise compressions, tractions, étirements et balancements plutôt que des frictions ; elle se pratique habillé, sans huile, avec un contact constant entre la personne qui donne et celle qui reçoit. L’UNESCO l’inscrit sous le nom Nuad Thai (2019) et indique que les praticiens utilisent mains, coudes, genoux et pieds. AcroYoga International enseigne les « bases du massage thaï » dans son cours lunaire et utilise des techniques de massage thaï pour la récupération dans AcroFit.",
+        "position": [
+          "supine",
+          "prone",
+          "side",
+          "seated (on a floor mat)"
+        ],
+        "positionFr": [
+          "sur le dos",
+          "sur le ventre",
+          "sur le côté",
+          "assis (sur un tapis au sol)"
+        ],
+        "forWhom": "Giver and clothed receiver; in AcroYoga the giver is usually the base and the receiver the flyer or partner on the mat.",
+        "forWhomFr": "Une personne qui donne et une personne habillée qui reçoit ; en acroyoga, la base donne le plus souvent et la voltige ou le partenaire au sol reçoit.",
+        "precautions": "The AMTA article says poses are modified for clients with whiplash, knee replacements, obesity or frailty and that each giver must know and work within their limits. Wikipedia notes that some claims about its effects go beyond clinical evidence, so no health claims should be made.",
+        "precautionsFr": "L’article de l’AMTA indique que les postures sont adaptées pour les personnes ayant un coup du lapin, une prothèse de genou, de l’obésité ou une grande fragilité, et que chaque personne qui donne doit connaître ses limites et rester dans leur cadre. Wikipédia rappelle que certaines affirmations sur ses effets dépassent les études cliniques : il ne faut donc faire aucune promesse de santé.",
+        "sources": [
+          {
+            "id": "WIKI_THAI_EN",
+            "url": "https://en.wikipedia.org/wiki/Thai_massage",
+            "title": "Traditional Thai massage"
+          },
+          {
+            "id": "WIKI_THAI_FR",
+            "url": "https://fr.wikipedia.org/wiki/Massage_tha%C3%AF",
+            "title": "Massage thaï"
+          },
+          {
+            "id": "UNESCO_THAI",
+            "url": "https://ich.unesco.org/en/RL/nuad-thai-traditional-thai-massage-01384",
+            "title": "Nuad Thai, traditional Thai massage (Representative List, 2019)"
+          },
+          {
+            "id": "AMTA_THAI",
+            "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+            "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)"
+          },
+          {
+            "id": "AYO_LUNAR",
+            "url": "https://www.acroyoga.org/courses/lunar-therapeutics",
+            "title": "Lunar Therapeutics course"
+          },
+          {
+            "id": "AYO_ACROFIT",
+            "url": "https://www.acroyoga.org/learn/acrofit",
+            "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)"
+          },
+          {
+            "id": "AYO_HOME",
+            "url": "https://www.acroyoga.org/",
+            "title": "AcroYoga International home page (home.* strings: solar and lunar blurbs)"
+          }
+        ]
+      },
+      {
+        "id": "compressions",
+        "en": "Compressions (palms, feet, elbows, knees)",
+        "fr": "Compressions (paumes, pieds, coudes, genoux)",
+        "description": "Compressions are described as a core method of Thai massage. The AMTA article mentions palms used to compress and stretch, feet used for compression, and elbows and knees (for example knees against a seated client's back).",
+        "descriptionFr": "Les compressions sont décrites comme une méthode centrale du massage thaï. L’article de l’AMTA cite les paumes pour comprimer et étirer, les pieds pour comprimer, ainsi que les coudes et les genoux (par exemple les genoux contre le dos d’une personne assise).",
+        "position": [
+          "seated",
+          "prone",
+          "supine",
+          "side"
+        ],
+        "positionFr": [
+          "assis",
+          "sur le ventre",
+          "sur le dos",
+          "sur le côté"
+        ],
+        "forWhom": "Giver applies, receiver stays clothed on the mat. In AcroYoga flying, the base's feet can compress the flyer's upper back (Walnut).",
+        "forWhomFr": "La personne qui donne applique, la personne qui reçoit reste habillée sur le tapis. En vol, les pieds de la base peuvent comprimer le haut du dos de la voltige (Walnut).",
+        "precautions": "General massage source (not specific to AcroYoga): with osteoporosis avoid strong pressure and take care with deep compression; with blood clots avoid deep tissue work (IIHS). Start light and increase pressure slowly (AcroYoga Walnut cue).",
+        "precautionsFr": "Source de massage générale (pas propre à l’acroyoga) : en cas d’ostéoporose, éviter les pressions fortes et faire attention aux compressions profondes ; en cas de caillots sanguins, éviter le travail en profondeur (IIHS). Commencer doucement et augmenter la pression lentement (conseil du Walnut en acroyoga).",
+        "sources": [
+          {
+            "id": "AMTA_THAI",
+            "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+            "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)"
+          },
+          {
+            "id": "WIKI_THAI_EN",
+            "url": "https://en.wikipedia.org/wiki/Thai_massage",
+            "title": "Traditional Thai massage"
+          },
+          {
+            "id": "IIHS_CONTRA",
+            "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+            "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+          },
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "thumb-acupressure",
+        "en": "Acupressure and thumb pressure along the sen lines",
+        "fr": "Acupression et pression des pouces le long des lignes sen",
+        "description": "Thai massage includes broad and focused acupressure along sen lines. According to the French Wikipedia article, the historical Court style used only the thumbs, while the people's style also uses knees, elbows and feet; the article says the distinction mostly serves history.",
+        "descriptionFr": "Le massage thaï comprend de l’acupression large et ciblée le long des lignes sen. Selon l’article de Wikipédia en français, le style historique de la Cour n’utilisait que les pouces, alors que le style du peuple utilise aussi genoux, coudes et pieds ; l’article précise que cette distinction sert surtout à l’histoire.",
+        "position": [
+          "supine",
+          "prone",
+          "side",
+          "seated"
+        ],
+        "positionFr": [
+          "sur le dos",
+          "sur le ventre",
+          "sur le côté",
+          "assis"
+        ],
+        "forWhom": "Giver and receiver on a mat. No source found that describes thumb technique inside AcroYoga flying.",
+        "forWhomFr": "Une personne qui donne et une qui reçoit, sur un tapis. Aucune source trouvée ne décrit la technique des pouces pendant le vol en acroyoga.",
+        "precautions": "No contraindications given by these sources; see massageSafety for the general lists (osteoporosis, blood clots, pregnancy...).",
+        "precautionsFr": "Ces sources ne donnent aucune contre-indication ; voir massageSafety pour les listes générales (ostéoporose, caillots, grossesse...).",
+        "sources": [
+          {
+            "id": "WIKI_THAI_EN",
+            "url": "https://en.wikipedia.org/wiki/Thai_massage",
+            "title": "Traditional Thai massage"
+          },
+          {
+            "id": "WIKI_THAI_FR",
+            "url": "https://fr.wikipedia.org/wiki/Massage_tha%C3%AF",
+            "title": "Massage thaï"
+          }
+        ]
+      },
+      {
+        "id": "stretches-traction",
+        "en": "Assisted stretches and traction",
+        "fr": "Étirements assistés et traction",
+        "description": "Thai massage uses stretches that resemble passive yoga, accompanied by breath work (for example pulling the receiver backward over the giver's knees). In therapeutic flying, the base's legs and gravity create natural traction that decompresses the spine.",
+        "descriptionFr": "Le massage thaï utilise des étirements proches du yoga passif, accompagnés d’un travail de respiration (par exemple en tirant la personne en arrière au-dessus des genoux de celle qui donne). En vol thérapeutique, les jambes de la base et la gravité créent une traction naturelle qui décompresse la colonne.",
+        "position": [
+          "supine",
+          "seated",
+          "prone",
+          "flying (inverted)"
+        ],
+        "positionFr": [
+          "sur le dos",
+          "assis",
+          "sur le ventre",
+          "en vol (renversé)"
+        ],
+        "forWhom": "Giver guides, receiver relaxes and breathes.",
+        "forWhomFr": "La personne qui donne guide, celle qui reçoit se détend et respire.",
+        "precautions": "Work within the receiver's comfort range (AMTA); stretching and passive movement are the gentler options for osteoporosis, but avoid forcing positions (IIHS). In AcroYoga, say immediately if it does not feel right.",
+        "precautionsFr": "Rester dans la zone de confort de la personne qui reçoit (AMTA) ; étirements et mouvements passifs sont les options plus douces en cas d’ostéoporose, mais sans forcer (IIHS). En acroyoga, on le dit tout de suite si ça ne va pas.",
+        "sources": [
+          {
+            "id": "AMTA_THAI",
+            "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+            "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)"
+          },
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          },
+          {
+            "id": "AYO_PHIL",
+            "url": "https://www.acroyoga.org/philosophy",
+            "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+          },
+          {
+            "id": "IIHS_CONTRA",
+            "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+            "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+          }
+        ]
+      },
+      {
+        "id": "therapeutic-flying",
+        "en": "Therapeutic flying (aerial, inverted massage)",
+        "fr": "Vol thérapeutique (massage aérien, en position inversée)",
+        "description": "The lunar half of flying: the base supports the flyer with legs and feet while the flyer relaxes, often inverted. Gravity does the work of decompressing and restoring the body. The Advanced Flying Therapeutics curriculum covers traction, compression, harmonics, twists, backbends and emotional release, ending with complete flows. A spotter is still recommended for advanced or unfamiliar work.",
+        "descriptionFr": "La moitié lunaire du vol : la base soutient la voltige avec ses jambes et ses pieds pendant que la voltige se détend, souvent à l’envers. La gravité fait le travail de décompression et de restauration du corps. Le programme Advanced Flying Therapeutics traite traction, compression, harmoniques, torsions, cambrures et libération émotionnelle, jusqu’à des enchaînements complets. Une parade reste recommandée pour le travail avancé ou inconnu.",
+        "position": [
+          "flying"
+        ],
+        "positionFr": [
+          "en vol"
+        ],
+        "forWhom": "Base = giver; flyer = receiver (passive). Hands of the base are free for massage in some poses (Folded Leaf).",
+        "forWhomFr": "Base = personne qui donne ; voltige = personne qui reçoit (passive). Les mains de la base sont libres pour masser dans certaines poses (Folded Leaf).",
+        "precautions": "Spotter and crash mats for new skills; never practise alone; seek a physician's approval with medical history (seizures, neuromuscular, renal, cardiac, diabetes, pregnancy, chronic skeletal); no lotions or oils on hands and feet. Yogaeasy notes headstand is an inversion some people should avoid.",
+        "precautionsFr": "Parade et tapis pour les nouvelles figures ; ne jamais pratiquer seul ; avis d’un médecin en cas d’antécédents (convulsions, troubles neuromusculaires, rénaux, cardiaques, diabète, grossesse, problèmes osseux chroniques) ; pas de crème ni d’huile sur les mains et les pieds. Yogaeasy précise que le headstand est un renversement que certaines personnes doivent éviter.",
+        "sources": [
+          {
+            "id": "AYO_AFT",
+            "url": "https://www.acroyoga.org/courses/advanced-flying-therapeutics",
+            "title": "Advanced Flying Therapeutics course (First Class Flights)"
+          },
+          {
+            "id": "AYO_PHIL",
+            "url": "https://www.acroyoga.org/philosophy",
+            "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+          },
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          },
+          {
+            "id": "AYO_SAFE",
+            "url": "https://www.acroyoga.org/learn/safety-spotting",
+            "title": "Safety & Spotting"
+          },
+          {
+            "id": "YOGAEASY",
+            "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+            "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+          },
+          {
+            "id": "WIKI_EN",
+            "url": "https://en.wikipedia.org/wiki/Acroyoga",
+            "title": "Acroyoga"
+          },
+          {
+            "id": "AYO_FR",
+            "url": "https://www.acroyoga.org/?lang=fr",
+            "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+          }
+        ]
+      },
+      {
+        "id": "folded-leaf",
+        "en": "Folded Leaf",
+        "fr": "Feuille pliée (Folded Leaf)",
+        "frNote": "Nom français sur acroyoga.org (« Feuille Pliée »), traduction automatique : le plus sûr est de garder « Folded Leaf ».",
+        "description": "A basic therapeutic pose: the flyer folds forward over the base's feet (hip creases on the feet), inverted and supported on the base's vertical legs, and the spine lengthens with gravity. The base's hands are free for a back massage: upper back, shoulders and neck. AcroYoga International compares it to the down dog of therapeutic flying.",
+        "descriptionFr": "Une pose thérapeutique de base : la voltige se plie en avant sur les pieds de la base (plis des hanches sur les pieds), renversée et soutenue sur les jambes verticales de la base, et la colonne s’allonge avec la gravité. Les mains de la base sont libres pour masser le dos : haut du dos, épaules et nuque. AcroYoga International la compare au chien tête en bas du vol thérapeutique.",
+        "position": [
+          "flying"
+        ],
+        "positionFr": [
+          "en vol"
+        ],
+        "forWhom": "Base massages; flyer hangs forward, gaze soft and downward, feet soft.",
+        "forWhomFr": "La base masse ; la voltige est suspendue en avant, regard doux vers le bas, pieds détendus.",
+        "precautions": "Flyer folds forward and lets the spine lengthen; any discomfort is communicated so the base can adjust. Spotter present.",
+        "precautionsFr": "La voltige se plie en avant et laisse la colonne s’allonger ; tout inconfort est dit pour que la base ajuste. Une parade est présente.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          },
+          {
+            "id": "WIKI_EN",
+            "url": "https://en.wikipedia.org/wiki/Acroyoga",
+            "title": "Acroyoga"
+          },
+          {
+            "id": "AYO_FR",
+            "url": "https://www.acroyoga.org/?lang=fr",
+            "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+          }
+        ]
+      },
+      {
+        "id": "high-flying-whale",
+        "en": "High Flying Whale (Whale)",
+        "fr": "Baleine (High Flying Whale)",
+        "frNote": "« baleine » apparaît dans acroyoga.org en français (« vol avant, arrière et baleine »).",
+        "description": "The flyer's upper back, between the shoulder blades, rests on the base's feet. The base supports with soft hands and feet; the flyer breathes deeply, opens the upper back and says what they need.",
+        "descriptionFr": "Le haut du dos de la voltige, entre les omoplates, repose sur les pieds de la base. La base soutient avec des mains et des pieds doux ; la voltige respire profondément, ouvre le haut du dos et dit ce dont elle a besoin.",
+        "position": [
+          "flying"
+        ],
+        "positionFr": [
+          "en vol"
+        ],
+        "forWhom": "Base supports (giver); flyer opens the back and communicates (receiver).",
+        "forWhomFr": "La base soutient (donne) ; la voltige ouvre le dos et communique (reçoit).",
+        "precautions": "Base uses feet gently; flyer breathes and lets go; communicate needs throughout.",
+        "precautionsFr": "La base utilise ses pieds avec douceur ; la voltige respire et lâche prise ; on communique ses besoins tout du long.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          },
+          {
+            "id": "WIKI_EN",
+            "url": "https://en.wikipedia.org/wiki/Acroyoga",
+            "title": "Acroyoga"
+          },
+          {
+            "id": "AYO_FR",
+            "url": "https://www.acroyoga.org/?lang=fr",
+            "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)"
+          }
+        ]
+      },
+      {
+        "id": "bat",
+        "en": "Bat",
+        "fr": "Bat",
+        "description": "The flyer's knees are hooked on the base's feet and the flyer hangs inverted, holding the ankles. The base keeps the feet on the flyer's thighs near the hips. Gravity gently decompresses the spine.",
+        "descriptionFr": "Les genoux de la voltige sont accrochés aux pieds de la base et la voltige est suspendue à l’envers, en tenant ses chevilles. La base garde les pieds sur les cuisses de la voltige près des hanches. La gravité décompresse doucement la colonne.",
+        "position": [
+          "flying (inverted)"
+        ],
+        "positionFr": [
+          "en vol (renversé)"
+        ],
+        "forWhom": "Base holds (giver); flyer relaxes completely and breathes into the lower back (receiver).",
+        "forWhomFr": "La base tient (donne) ; la voltige se détend complètement et respire vers le bas du dos (reçoit).",
+        "precautions": "Inverted position: spotter present, flyer communicates their needs.",
+        "precautionsFr": "Position renversée : une parade est présente et la voltige dit ses besoins.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "back-leaf",
+        "en": "Back Leaf",
+        "fr": "Back Leaf",
+        "description": "The flyer's sacrum and lower back rest on the base's feet in a back bend. The flyer lets the arms hang heavy and surrenders to the stretch; the base keeps the feet stable on the sacrum and supports the level of the back bend.",
+        "descriptionFr": "Le sacrum et le bas du dos de la voltige reposent sur les pieds de la base dans une cambrure. La voltige laisse pendre les bras et s’abandonne à l’étirement ; la base garde les pieds stables sur le sacrum et soutient le niveau de la cambrure.",
+        "position": [
+          "flying (back bend)"
+        ],
+        "positionFr": [
+          "en vol (cambrure)"
+        ],
+        "forWhom": "Base supports the back bend; flyer relaxes and communicates.",
+        "forWhomFr": "La base soutient la cambrure ; la voltige se détend et communique.",
+        "precautions": "The base supports the level of the back bend, so the stretch stays comfortable; the flyer says when it is enough.",
+        "precautionsFr": "La base soutient le niveau de la cambrure pour que l’étirement reste confortable ; la voltige dit quand c’est suffisant.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "walnut",
+        "en": "Walnut",
+        "fr": "Walnut",
+        "description": "The flyer's upper back, between the shoulder blades, is supported on the base's feet. The base gently compresses the back with the feet, starting light and increasing pressure slowly, while the flyer takes deep breaths and communicates needs.",
+        "descriptionFr": "Le haut du dos de la voltige, entre les omoplates, est soutenu sur les pieds de la base. La base comprime doucement le dos avec les pieds, en commençant léger et en augmentant la pression lentement, pendant que la voltige respire profondément et communique ses besoins.",
+        "position": [
+          "flying"
+        ],
+        "positionFr": [
+          "en vol"
+        ],
+        "forWhom": "Base compresses gently (giver); flyer breathes and speaks up (receiver).",
+        "forWhomFr": "La base comprime doucement (donne) ; la voltige respire et parle (reçoit).",
+        "precautions": "Start light and increase pressure slowly; the flyer communicates needs (the source calls opening the body a listening and communication practice).",
+        "precautionsFr": "Commencer léger et augmenter la pression lentement ; la voltige dit ses besoins (la source parle d’une pratique d’écoute et de communication).",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "lifted-butterfly",
+        "en": "Lifted Butterfly",
+        "fr": "Lifted Butterfly",
+        "description": "The base places the feet on the flyer's inner thighs near the hip crease and gently tractions the spine; the flyer relaxes, breathes into the body to create space and takes a few breaths to relax the neck.",
+        "descriptionFr": "La base pose les pieds sur l’intérieur des cuisses de la voltige près du pli de la hanche et tracte doucement la colonne ; la voltige se détend, respire dans son corps pour créer de l’espace et prend quelques respirations pour relâcher la nuque.",
+        "position": [
+          "flying"
+        ],
+        "positionFr": [
+          "en vol"
+        ],
+        "forWhom": "Base tractions gently (giver); flyer relaxes (receiver).",
+        "forWhomFr": "La base tracte doucement (donne) ; la voltige se détend (reçoit).",
+        "precautions": "Gentle traction only; the flyer lets the traction happen through the hips.",
+        "precautionsFr": "Traction douce uniquement ; la voltige laisse la traction se faire à travers les hanches.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "reverse-prayer",
+        "en": "Reverse Prayer",
+        "fr": "Reverse Prayer",
+        "description": "The flyer's upper back rests on the base's feet with the hands in prayer behind the back. The base draws the flyer's elbows together and the flyer pushes into the base's hands with the elbows; it opens the shoulders and upper back.",
+        "descriptionFr": "Le haut du dos de la voltige repose sur les pieds de la base, mains en prière derrière le dos. La base rapproche les coudes de la voltige et la voltige pousse dans les mains de la base avec ses coudes ; la pose ouvre les épaules et le haut du dos.",
+        "position": [
+          "flying"
+        ],
+        "positionFr": [
+          "en vol"
+        ],
+        "forWhom": "Base guides the elbows (giver); flyer pushes and relaxes (receiver).",
+        "forWhomFr": "La base guide les coudes (donne) ; la voltige pousse et se détend (reçoit).",
+        "precautions": "Start with the hands at the lower back and walk them up gradually, shoulders rolled back. If the stretch is too much, open the elbows wider or push down into the base. The base should not move too much because the shoulders are in a big stretch.",
+        "precautionsFr": "Commencer avec les mains au bas du dos et les remonter progressivement, épaules roulées en arrière. Si l’étirement est trop fort, ouvrir davantage les coudes ou pousser vers la base. La base évite de trop bouger car les épaules sont très étirées.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "shoulderstand-lunar",
+        "en": "Shoulderstand (lunar yoga practice)",
+        "fr": "Chandelle (shoulderstand)",
+        "description": "A yoga inversion taught as a lunar practice: hands support the lower back, legs extend up, the weight rests on the shoulders and never on the neck.",
+        "descriptionFr": "Une inversion de yoga enseignée comme pratique lunaire : les mains soutiennent le bas du dos, les jambes montent, le poids repose sur les épaules et jamais sur la nuque.",
+        "position": [
+          "supine (inverted)"
+        ],
+        "positionFr": [
+          "sur le dos (renversé)"
+        ],
+        "forWhom": "Solo or with a partner's help; no giver or receiver role.",
+        "forWhomFr": "Seul ou avec l’aide d’un partenaire ; pas de rôle de personne qui donne ou reçoit.",
+        "precautions": "Keep the weight on the shoulders, never on the neck. Yogaeasy notes some people should avoid regular inversions such as headstand.",
+        "precautionsFr": "Garder le poids sur les épaules, jamais sur la nuque. Yogaeasy note que certaines personnes doivent éviter les renversements courants comme le headstand.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          },
+          {
+            "id": "YOGAEASY",
+            "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+            "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+          }
+        ]
+      },
+      {
+        "id": "thai-toe-stretch",
+        "en": "Thai Toe Stretch and other grounded lunar poses",
+        "fr": "Thai Toe Stretch et autres postures lunaires au sol",
+        "description": "Seated and kneeling poses listed in the lunar chapter: Thai Toe Stretch (tuck the toes under and sit back onto the heels), Hero Pose, Squat, Half Kneeling, Half Table, Seiza and Easy Pose. The cues stress padding the knees, using blocks or folded blankets, and easing in gradually.",
+        "descriptionFr": "Postures assises et à genoux listées dans le chapitre lunaire : Thai Toe Stretch (orteils repliés, on s’assoit doucement sur les talons), Hero Pose, Squat, Half Kneeling, Half Table, Seiza et Easy Pose. Les conseils insistent pour protéger les genoux, utiliser des briques ou des couvertures pliées et entrer progressivement dans la pose.",
+        "position": [
+          "seated",
+          "kneeling"
+        ],
+        "positionFr": [
+          "assis",
+          "à genoux"
+        ],
+        "forWhom": "Solo yoga poses that can be done beside a partner; they help transition and rest between therapeutic sequences.",
+        "forWhomFr": "Postures de yoga individuelles qui peuvent se faire à côté d’un partenaire ; elles servent de transition et de repos entre séquences thérapeutiques.",
+        "precautions": "Thai Toe Stretch can be intense: breathe and ease in gradually. Sit on a block if the knees complain (Hero Pose).",
+        "precautionsFr": "Le Thai Toe Stretch peut être intense : respirer et y entrer progressivement. S’asseoir sur une brique si les genoux protestent (Hero Pose).",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      },
+      {
+        "id": "final-rest",
+        "en": "Final rest (Savasana)",
+        "fr": "Repos final (Savasana)",
+        "description": "End the session in stillness: close the eyes, release all effort and let the earth support the body. The Table of Elements also recommends finishing every session with a moment of stillness to let the practice settle.",
+        "descriptionFr": "Terminer la séance dans l’immobilité : fermer les yeux, relâcher tout effort et laisser la terre soutenir le corps. Le Tableau des éléments recommande aussi de finir chaque séance par un moment d’immobilité pour laisser la pratique se déposer.",
+        "position": [
+          "supine"
+        ],
+        "positionFr": [
+          "sur le dos"
+        ],
+        "forWhom": "Everyone.",
+        "forWhomFr": "Tout le monde.",
+        "precautions": "None given by the source.",
+        "precautionsFr": "Aucune précaution indiquée par la source.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          }
+        ]
+      }
+    ],
+    "massageSafety": [
+      {
+        "topic": "oils and lotions",
+        "en": "Do not apply lotions or oils to hands or feet before partner work (AcroYoga International pre-flight checklist). Traditional Thai massage is also done without oil.",
+        "fr": "Ne pas appliquer de crème ni d’huile sur les mains ou les pieds avant le travail à deux (liste de contrôle d’AcroYoga International). Le massage thaï traditionnel se fait lui aussi sans huile.",
+        "sources": [
+          {
+            "id": "AYO_SAFE",
+            "url": "https://www.acroyoga.org/learn/safety-spotting",
+            "title": "Safety & Spotting"
+          },
+          {
+            "id": "WIKI_THAI_EN",
+            "url": "https://en.wikipedia.org/wiki/Thai_massage",
+            "title": "Traditional Thai massage"
+          },
+          {
+            "id": "AMTA_THAI",
+            "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+            "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)"
+          }
+        ]
+      },
+      {
+        "topic": "medical history",
+        "en": "With a medical history (seizures, neuromuscular, renal, cardiac, insulin/diabetic, pregnancy, chronic skeletal conditions), AcroYoga International says to seek a physician's approval before practising.",
+        "fr": "En cas d’antécédents médicaux (convulsions, troubles neuromusculaires, rénaux, cardiaques, insuline ou diabète, grossesse, problèmes osseux chroniques), AcroYoga International demande l’avis d’un médecin avant de pratiquer.",
+        "sources": [
+          {
+            "id": "AYO_SAFE",
+            "url": "https://www.acroyoga.org/learn/safety-spotting",
+            "title": "Safety & Spotting"
+          }
+        ]
+      },
+      {
+        "topic": "receiver's comfort",
+        "en": "The receiver's comfort is the non-negotiable priority: « if it feels good, it's right ». Communicate at any moment it does not feel right so partners can adjust.",
+        "fr": "Le confort de la personne qui reçoit est la priorité absolue : « si c’est agréable, c’est juste ». On le dit à tout moment si ça ne va pas, pour que les partenaires ajustent.",
+        "sources": [
+          {
+            "id": "AYO_PHIL",
+            "url": "https://www.acroyoga.org/philosophy",
+            "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+          },
+          {
+            "id": "AYO_START",
+            "url": "https://www.acroyoga.org/learn/start-here",
+            "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)"
+          }
+        ]
+      },
+      {
+        "topic": "consent",
+        "en": "Obtain explicit consent, state boundaries, and listen: « no » is a complete sentence, maybe is still a no, and a forced yes is also a no.",
+        "fr": "Obtenir un consentement explicite, dire ses limites et écouter : « non » est une phrase complète, peut-être veut dire non, et un oui forcé est aussi un non.",
+        "sources": [
+          {
+            "id": "AYO_PHIL",
+            "url": "https://www.acroyoga.org/philosophy",
+            "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)"
+          },
+          {
+            "id": "YS_SAFETY",
+            "url": "https://yogaslackers.com/explore/acro/safety",
+            "title": "Safety In Acro"
+          }
+        ]
+      },
+      {
+        "topic": "pressure communication",
+        "en": "No source gives a formal pressure scale. AcroYoga cues say: start light and increase pressure slowly (Walnut); the flyer communicates needs; for Thai massage, always work within the receiver's comfort range (AMTA). Create a clear signal for stopping immediately.",
+        "fr": "Aucune source ne donne d’échelle de pression officielle. Les conseils d’acroyoga disent : commencer léger et augmenter la pression lentement (Walnut) ; la voltige dit ses besoins ; en massage thaï, toujours rester dans la zone de confort de la personne qui reçoit (AMTA). Prévoir un signal clair pour s’arrêter tout de suite.",
+        "sources": [
+          {
+            "id": "AYO_ELEM",
+            "url": "https://www.acroyoga.org/elements",
+            "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)"
+          },
+          {
+            "id": "AMTA_THAI",
+            "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+            "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)"
+          },
+          {
+            "id": "AYO_SAFE",
+            "url": "https://www.acroyoga.org/learn/safety-spotting",
+            "title": "Safety & Spotting"
+          }
+        ]
+      },
+      {
+        "topic": "pain",
+        "en": "Pain signals the need to adjust, not to push through (YogaSlackers).",
+        "fr": "La douleur indique qu’il faut ajuster, pas insister (YogaSlackers).",
+        "sources": [
+          {
+            "id": "YS_PRINC",
+            "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+            "title": "YogaSlackers Principles of Acrobatics"
+          }
+        ]
+      },
+      {
+        "topic": "giver's limits",
+        "en": "Each giver has to know their limits and work within them; poses are modified for whiplash, knee replacements, obesity or frailty, and moves are dropped when a client is too heavy or inflexible (AMTA).",
+        "fr": "Chaque personne qui donne doit connaître ses limites et rester dans leur cadre ; les postures sont adaptées en cas de coup du lapin, de prothèse de genou, d’obésité ou de fragilité, et on renonce à certains gestes quand la personne est trop lourde ou trop raide (AMTA).",
+        "sources": [
+          {
+            "id": "AMTA_THAI",
+            "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+            "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)"
+          }
+        ]
+      },
+      {
+        "topic": "spotter and mats",
+        "en": "Therapeutic flying is still flying: spotter for advanced or unfamiliar work, crash mats for new skills, never practise alone.",
+        "fr": "Le vol thérapeutique reste du vol : une parade pour le travail avancé ou inconnu, des tapis pour les nouvelles figures, ne jamais pratiquer seul.",
+        "sources": [
+          {
+            "id": "AYO_SAFE",
+            "url": "https://www.acroyoga.org/learn/safety-spotting",
+            "title": "Safety & Spotting"
+          },
+          {
+            "id": "YOGAEASY",
+            "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+            "title": "What is Acroyoga? (formerly on ekhartyoga.com)"
+          }
+        ]
+      },
+      {
+        "topic": "general contraindications listed by massage sources",
+        "scope": "General massage and Thai spa sources, not AcroYoga-specific. Listed as the sources list them; this is not medical advice: ask a doctor.",
+        "scopeFr": "Sources générales de massage et de spa thaï, pas propres à l’acroyoga. Listées telles que les sources les donnent ; ce n’est pas un avis médical : demander l’avis d’un médecin.",
+        "items": [
+          {
+            "en": "Fever (100.4 °F / 38 °C or higher): postpone therapeutic work.",
+            "fr": "Fièvre (38 °C ou plus) : reporter le travail thérapeutique.",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "Blood clots: no deep tissue work (deep work may release a clot).",
+            "fr": "Caillots sanguins : pas de travail en profondeur (il pourrait libérer un caillot).",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "Hemophilia or blood thinners: higher risk of bruising and bleeding.",
+            "fr": "Hémophilie ou anticoagulants : risque accru d’ecchymoses et de saignements.",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "Osteoporosis: avoid strong pressure (fracture risk, especially near the spine); gentler passive movement or stretching are alternatives; use care with deep compression.",
+            "fr": "Ostéoporose : éviter les pressions fortes (risque de fracture, surtout près de la colonne) ; mouvement passif doux ou étirements en alternative ; prudence avec les compressions profondes.",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "Severe platelet deficiency: easy bruising, use ultralight work.",
+            "fr": "Déficit sévère en plaquettes : ecchymoses faciles, travail très léger.",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "High-risk pregnancy: consult a doctor first; only a therapist trained in prenatal massage.",
+            "fr": "Grossesse à risque : consulter un médecin d’abord ; seulement avec une personne formée au massage prénatal.",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "Autoimmune flare-ups, cellulitis, meningitis (acute stage), intoxication: avoid or postpone.",
+            "fr": "Poussées auto-immunes, cellulite infectieuse, méningite (phase aiguë), intoxication : éviter ou reporter.",
+            "source": {
+              "id": "IIHS_CONTRA",
+              "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+              "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+            }
+          },
+          {
+            "en": "Thai spa list: serious heart disease, high blood pressure, osteoporosis, recent surgery, fractures or joint damage, varicose veins, skin conditions (psoriasis, eczema), prostheses, cancer, acute illness; consult a specialist if pregnant; do not eat within two hours before.",
+            "fr": "Liste d’un spa thaï : maladie cardiaque grave, hypertension, ostéoporose, chirurgie, fracture ou atteinte articulaire récentes, varices, maladies de peau (psoriasis, eczéma), prothèses, cancer, maladie aiguë ; avis d’un spécialiste en cas de grossesse ; ne pas manger dans les deux heures qui précèdent.",
+            "source": {
+              "id": "ROYALTHAI",
+              "url": "https://royalthaispa.com.ua/en/contraindications/",
+              "title": "Contraindications for Thai massage"
+            }
+          }
+        ],
+        "sources": [
+          {
+            "id": "IIHS_CONTRA",
+            "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+            "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)"
+          },
+          {
+            "id": "ROYALTHAI",
+            "url": "https://royalthaispa.com.ua/en/contraindications/",
+            "title": "Contraindications for Thai massage"
+          }
+        ]
+      },
+      {
+        "topic": "no health claims",
+        "en": "Wikipedia notes that some practitioners' claims about Thai massage go well beyond what clinical studies show. The app should present lunar practice as relaxation and restoration of comfort, with no medical promise.",
+        "fr": "Wikipédia note que certaines affirmations de praticiens sur le massage thaï dépassent largement ce que montrent les études cliniques. L’appli doit présenter la pratique lunaire comme de la détente et du confort, sans promesse médicale.",
+        "sources": [
+          {
+            "id": "WIKI_THAI_EN",
+            "url": "https://en.wikipedia.org/wiki/Thai_massage",
+            "title": "Traditional Thai massage"
+          }
+        ]
+      }
+    ]
+  },
+  "unreadable": [
+    {
+      "url": "https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/",
+      "reason": "Redirected to a login (outsideonline.com). Only seen in search-result summaries ('down' call, Folded Leaf). Not used as a source."
+    },
+    {
+      "url": "https://www.masterclass.com/articles/acroyoga-guide",
+      "reason": "HTTP 403. Not used."
+    },
+    {
+      "url": "https://www.24hourfitness.com/24life/fitness/2017/meet-the-co-founder-of-acroyoga",
+      "reason": "HTTP 403 (Jason Nemer interview). Not used."
+    },
+    {
+      "url": "https://www.helloasso.com/associations/slash-art/evenements/acroyoga-paris-janvier-fevrier-mars-avril-mai-2026",
+      "reason": "HTTP 403. The phrases « acroyoga solaire acrobatique » and « acroyoga lunaire thérapeutique » were seen only in a search-engine snippet; they are flagged status:unverified in frTerms."
+    },
+    {
+      "url": "https://eps.discip.ac-caen.fr/IMG/pdf/3_acrosport_indicateurs_formes_base.pdf",
+      "reason": "Host not found (ENOTFOUND). Also eps.discip.ac-caen.fr/IMG/pdf/2011_10_01_doc_gt_acrosport.pdf."
+    },
+    {
+      "url": "https://cirque-cnac.bnf.fr/fr/acrobatie/au-sol/techniques/les-bases-techniques",
+      "reason": "Connection refused."
+    },
+    {
+      "url": "https://ecampus.paris-saclay.fr/pluginfile.php/4474025/mod_resource/content/1/poly%20GYM%20L1%2025%2026.pdf",
+      "reason": "Login page returned (a 2024-2025 copy returned 404). The definitions of groupé / carpé / tendu quoted in a search summary were not read first-hand; the GymRichelieu lexicon and the FIG booklet were used instead."
+    },
+    {
+      "url": "https://cdn.ymaws.com/aobta.org/resource/resmgr/docs/ABT_Forms/Nuad_Bo'Rarn_Long_Definitio.pdf",
+      "reason": "Served an XML error instead of a PDF. Its definition of Nuad Bo'Rarn (rhythmic compressions with thumbs, palms, soles, elbows, knees; slow pace) was seen only in a search snippet and is not used."
+    },
+    {
+      "url": "https://eduscol.education.fr/document/25570/download",
+      "reason": "Acrosport lycée resource (PDF converted with pdftotext): no definitions of the body shapes inside. Not cited for shapes. The cycle 3 gymnastics resource (document 16699) was read and is cited for official vocabulary only."
+    },
+    {
+      "url": "https://www.acropedia.org/?p=15171 (old Acropedia)",
+      "reason": "Redirects to https://www.acrolove.org/acropedia/, a JavaScript catalogue of skills (since 2010) with no teaching text; the earlier snippet 'The Lunar Therapeutic Practice includes massage, therapeutic flying and partner yoga' could not be verified."
+    },
+    {
+      "url": "https://partneracrobatics.com/ (manual, l-basing)",
+      "reason": "Read, but pages only list move titles and short social posts; no definitions of roles or body shapes. Used only for names of figures and washing machines and the hollow-body landing tip."
+    }
+  ],
+  "gaps": [
+    "Roles « technical spotter », « safety spotter » and « therapeutic base » were searched and not found in any source; « giver » and « receiver » (Yogaeasy) are the only lunar role names found. « Therapeutic base » appears only as a descriptive alias flagged as not found.",
+    "« Semi » (French acrosport) is named in Wikipédia without any definition; the trio roles (two bases, one flyer) of the Partner Acrobatics manual appear only as category titles.",
+    "Body shapes: « stag » appears only as a photo caption (« Stag shoulder stand », Wikipedia Acrobalance) and is not defined in any source read; « banana » for the hollow shape was seen in a search snippet from an unidentified coaching page and is not confirmed; « ball » in French (« boule ») is not sourced (cheerleading « ball up » is cited under tuck).",
+    "French gymnastics definitions: « carpé », « groupé », « cambré », « écart », « grand écart », « planche », « équerre » come from a club lexicon (Gym-Richelieu) and « carpé / jambes écartées / tendu / groupé » from the FIG French booklet; Éduscol (cycle 3) lists the postures « groupée, carpée, tendue, concave avant, concave arrière » without defining them. « Creux » is defined only by a health/fitness site (Hinge Health), and its link with « concave avant » (and « cambré » with « concave arrière ») is our inference. « Étoile » and « chandelle » have no French gymnastics definition (acroyoga.org French and the FEDEC manual only use the words). No FFGym definition of écart, creux or cambré could be read.",
+    "Mapping « équerre » to L-sit and « Écart » to straddle is inferred from similar definitions, not stated by a source (flagged in frSourceNote).",
+    "Notions: the exact phrases « ego-free practice » and « falling is part of practice » are not in the sources; they are covered by humility / honest self-assessment and by courage-and-falling, with the sources noted in sourceNote.",
+    "Jason Nemer interviews could not be read (24Hour Fitness blocked); his statements come from the official site and the book excerpts (« Move, Connect, Play ») quoted on acroyoga.org.",
+    "AcroYoga Montréal: only the About and Training pages were read; no statement on solar/lunar, consent or code of conduct was found there (the Code of Conduct page was not read).",
+    "French schools: no French school page describing « acroyoga solaire / lunaire » in detail could be read (Slash/Art blocked); the French vocabulary comes from the machine-translated acroyoga.org French UI.",
+    "Massage: no AcroYoga-specific hand technique, pressure scale or contraindication list was found beyond the AcroYoga International safety page; « palming », « back walking » and « foot massage during flying » as named techniques were not sourced. Thai massage descriptions come from Wikipedia, UNESCO and an AMTA article; contraindications come from two general massage sources (IIHS, Royal Thai Spa) and are not AcroYoga-specific.",
+    "Wikipédia FR « Acroyoga » is a stub without roles, solar/lunar or Thai massage content.",
+    "Acropedia (acrolove.org) is a catalogue app; its washing-machine names were not extracted.",
+    "The solar figure names and several lunar figure names (Folded Leaf, Walnut, Back Leaf, Lifted Butterfly...) are rendered from slugs in the AcroYoga Table of Elements; French equivalents exist on acroyoga.org only for Feuille pliée and baleine."
+  ],
+  "sourceRegistry": [
+    {
+      "id": "AMTA_THAI",
+      "url": "https://www.amtamassage.org/articles/3/MTJ/detail/2943/thai-massage",
+      "title": "Discover Thai Massage (Clare La Plante, Massage Therapy Journal, 28 May 2014)",
+      "publisher": "AMTA",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "AYM_TRAINING",
+      "url": "https://www.acroyoga.com/training",
+      "title": "What we expect from you | What you expect from us",
+      "publisher": "AcroYoga Montréal",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "AYO_ACROFIT",
+      "url": "https://www.acroyoga.org/learn/acrofit",
+      "title": "AcroFit (class format: foundations, acrobatic training, strength, flexibility)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_AFT",
+      "url": "https://www.acroyoga.org/courses/advanced-flying-therapeutics",
+      "title": "Advanced Flying Therapeutics course (First Class Flights)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_ELEM",
+      "url": "https://www.acroyoga.org/elements",
+      "title": "AcroYoga Poses - Table of Elements (shapes, flight, therapeutics, noble elements)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_FR",
+      "url": "https://www.acroyoga.org/?lang=fr",
+      "title": "AcroYoga.org, interface en français (Acrobatie solaire, Thérapeutique lunaire, vol thérapeutique, Droit/Arche/Creux/Groupé/Carpé/Écarté)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "fr",
+      "read": "text read from the site's public French language bundle https://www.acroyoga.org/assets/fr-DxeA9zkD.js (French UI of acroyoga.org, apparently machine-translated)"
+    },
+    {
+      "id": "AYO_HOME",
+      "url": "https://www.acroyoga.org/",
+      "title": "AcroYoga International home page (home.* strings: solar and lunar blurbs)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_LUNAR",
+      "url": "https://www.acroyoga.org/courses/lunar-therapeutics",
+      "title": "Lunar Therapeutics course",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_PHIL",
+      "url": "https://www.acroyoga.org/philosophy",
+      "title": "The Philosophy of AcroYoga (Philosophy & Principles, Three Roots, Balance-Nourish-Grow)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_SA",
+      "url": "https://www.acroyoga.org/courses/progressions-to-standing-acrobatics",
+      "title": "Progressions to Standing Acrobatics course",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_SAFE",
+      "url": "https://www.acroyoga.org/learn/safety-spotting",
+      "title": "Safety & Spotting",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_SOLAR",
+      "url": "https://www.acroyoga.org/courses/solar-acrobatics-course",
+      "title": "Solar Acrobatics course",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_START",
+      "url": "https://www.acroyoga.org/learn/start-here",
+      "title": "Start AcroYoga: Free Beginner Lessons (roles, golden rules, three keys)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_TEACH",
+      "url": "https://www.acroyoga.org/learn/teachers",
+      "title": "Teach AcroYoga (10 Spotting Principles)",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "AYO_WHAT",
+      "url": "https://www.acroyoga.org/learn/what-is-acroyoga",
+      "title": "What is AcroYoga?",
+      "publisher": "AcroYoga International (acroyoga.org)",
+      "lang": "en",
+      "read": "text read from the site's public English language bundle https://www.acroyoga.org/assets/en-DoqEObo1.js (the pages are rendered client-side and WebFetch only returns the title)"
+    },
+    {
+      "id": "BARBEND_HOLLOW",
+      "url": "https://barbend.com/hollow-body-position-fitness/",
+      "title": "Hollow body position (BarBend)",
+      "publisher": "BarBend",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "EDUSCOL_C3",
+      "url": "https://eduscol.education.gouv.fr/sites/default/files/document/ra16c3epsgymsequenceenseignement765414pdf-77073.pdf",
+      "title": "EPS cycle 3, Gymnastique : éléments de construction d'une séquence d'enseignement (ressources Éduscol, mars 2016)",
+      "publisher": "Ministère de l'Éducation nationale (Éduscol)",
+      "lang": "fr",
+      "read": "PDF downloaded, read with pdftotext"
+    },
+    {
+      "id": "FEDEC_ACRO",
+      "url": "https://www.esactolido.com/wp-content/uploads/FEDEC_manuel-EPE_Acrobatie_FR.pdf",
+      "title": "Acrobatie : équilibre sur les mains, portés acrobatiques et banquine (manuel FEDEC EPE)",
+      "publisher": "FEDEC (Fédération européenne des écoles de cirque), hosted on esactolido.com",
+      "lang": "fr",
+      "read": "PDF downloaded, read with pdftotext"
+    },
+    {
+      "id": "FIG_FR",
+      "url": "https://www.gymnastics.sport/publicdir/rules/files/fr_MAG%20Element%20Symbols%20Booklet.pdf",
+      "title": "Symboles des éléments en gymnastique artistique masculine 2013-2016",
+      "publisher": "Fédération internationale de gymnastique (FIG)",
+      "lang": "fr",
+      "read": "PDF downloaded, read with pdftotext"
+    },
+    {
+      "id": "GYMHQ",
+      "url": "https://gymnasticshq.com/the-basic-shapes-in-gymnastics/amp",
+      "title": "The basic shapes in gymnastics",
+      "publisher": "Gymnastics HQ",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "GYMRICH",
+      "url": "https://www.gymrichelieu.com/lexique",
+      "title": "Lexique (carpé, groupé, cambré, écart, grand écart, équerre, planche)",
+      "publisher": "Club Gym-Richelieu",
+      "lang": "fr",
+      "read": "WebFetch"
+    },
+    {
+      "id": "HINGE_FR",
+      "url": "https://www.hingehealth.com/ca/fr/resources/articles/hollow-body-hold/",
+      "title": "Comment faire une prise de corps creux : un guide d'Hinge Health",
+      "publisher": "Hinge Health (Canada, FR)",
+      "lang": "fr",
+      "read": "WebFetch"
+    },
+    {
+      "id": "HUFF_TRUST",
+      "url": "https://www.huffpost.com/entry/the-yoga-of-trust-how-acr_b_6739746",
+      "title": "The Yoga of Trust: How AcroYoga Rebuilds Your Trust in Others (Sophia Herbst, 24 Feb 2015)",
+      "publisher": "HuffPost",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "IIHS_CONTRA",
+      "url": "https://www.integrativehealthcare.org/mt/14-massage-contraindications-when-to-avoid-modify-treatment/",
+      "title": "14 Massage Contraindications: When to Avoid or Modify Treatment (Yvonne Zipter, 18 July 2025)",
+      "publisher": "Institute for Integrative Healthcare Studies",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "PAU_ACROSPORT",
+      "url": "https://elearn.univ-pau.fr/pluginfile.php/1398921/course/summary/2025%202026%20-%20Acrosport%20-%20Didactique%20Cours%20Etudiants.pdf",
+      "title": "Didactique des APSA L3 2025/2026 : L'acrosport (Caroline Lassus)",
+      "publisher": "Université de Pau et des Pays de l'Adour (cours)",
+      "lang": "fr",
+      "read": "PDF downloaded, read with pdftotext"
+    },
+    {
+      "id": "PA_HOME",
+      "url": "https://partneracrobatics.com/",
+      "title": "Partner Acrobatics home (Manual Monday tips)",
+      "publisher": "Partner Acrobatics",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "PA_LBASING",
+      "url": "https://partneracrobatics.com/manual/l-basing/",
+      "title": "Partner Acrobatics Manual: L-Basing (index of moves)",
+      "publisher": "Partner Acrobatics",
+      "lang": "en",
+      "read": "WebFetch (first 100000 characters; titles only)"
+    },
+    {
+      "id": "PA_MANUAL",
+      "url": "https://partneracrobatics.com/manual/",
+      "title": "Partner Acrobatics Manual (index)",
+      "publisher": "Partner Acrobatics",
+      "lang": "en",
+      "read": "WebFetch (titles only, no definitions)"
+    },
+    {
+      "id": "ROYALTHAI",
+      "url": "https://royalthaispa.com.ua/en/contraindications/",
+      "title": "Contraindications for Thai massage",
+      "publisher": "Royal Thai Spa (commercial spa)",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "TOESOX",
+      "url": "https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga",
+      "title": "How to build trust with Acro Yoga",
+      "publisher": "Toesox (blog)",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "UNESCO_THAI",
+      "url": "https://ich.unesco.org/en/RL/nuad-thai-traditional-thai-massage-01384",
+      "title": "Nuad Thai, traditional Thai massage (Representative List, 2019)",
+      "publisher": "UNESCO Intangible Cultural Heritage",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "WIKI_ACROBAL",
+      "url": "https://en.wikipedia.org/wiki/Acrobalance",
+      "title": "Acrobalance",
+      "publisher": "Wikipedia (EN)",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "WIKI_CHEER",
+      "url": "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts",
+      "title": "List of cheerleading stunts",
+      "publisher": "Wikipedia (EN)",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "WIKI_EN",
+      "url": "https://en.wikipedia.org/wiki/Acroyoga",
+      "title": "Acroyoga",
+      "publisher": "Wikipedia (EN)",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "WIKI_GLOSS",
+      "url": "https://en.wikipedia.org/wiki/Glossary_of_gymnastics",
+      "title": "Glossary of gymnastics",
+      "publisher": "Wikipedia (EN)",
+      "lang": "en",
+      "read": "WebFetch (first 100000 characters)"
+    },
+    {
+      "id": "WIKI_LSIT",
+      "url": "https://en.wikipedia.org/wiki/L-sit",
+      "title": "L-sit",
+      "publisher": "Wikipedia (EN)",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "WIKI_THAI_EN",
+      "url": "https://en.wikipedia.org/wiki/Thai_massage",
+      "title": "Traditional Thai massage",
+      "publisher": "Wikipedia (EN)",
+      "lang": "en",
+      "read": "WebFetch (first 100000 characters)"
+    },
+    {
+      "id": "WIKI_THAI_FR",
+      "url": "https://fr.wikipedia.org/wiki/Massage_tha%C3%AF",
+      "title": "Massage thaï",
+      "publisher": "Wikipédia (FR)",
+      "lang": "fr",
+      "read": "WebFetch"
+    },
+    {
+      "id": "YOGAEASY",
+      "url": "https://www.yogaeasy.com/artikel/what-is-acroyoga",
+      "title": "What is Acroyoga? (formerly on ekhartyoga.com)",
+      "publisher": "Yogaeasy / Ekhart Yoga",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "YS_PRINC",
+      "url": "https://yogaslackers.com/blog/yogaslackers-principles-of-acrobatics/",
+      "title": "YogaSlackers Principles of Acrobatics",
+      "publisher": "YogaSlackers",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "YS_SAFETY",
+      "url": "https://yogaslackers.com/explore/acro/safety",
+      "title": "Safety In Acro",
+      "publisher": "YogaSlackers",
+      "lang": "en",
+      "read": "WebFetch"
+    },
+    {
+      "id": "YUSU_VOCAB",
+      "url": "https://sites.google.com/a/yusu.org/gymnastics/vocabulary",
+      "title": "Gymnastics vocabulary",
+      "publisher": "YUSU gymnastics (school site)",
+      "lang": "en",
+      "read": "WebFetch"
+    }
+  ]
+}

@@ -28,12 +28,12 @@ L’appli d’acroyoga pour pratiquer et pour enseigner : la bibliothèque la p
 
 ## Fonctions, par lot
 
-Le détail est dans `docs/specs/` (26 specs), l’inventaire de la bibliothèque dans `docs/BIBLIOTHEQUE.md`.
+Le détail est dans `docs/specs/` (30 specs), l’inventaire de la bibliothèque dans `docs/BIBLIOTHEQUE.md`.
 
-- **Lot 1, pratiquer (v0.1)** : coque bilingue, données locales et sauvegarde, bibliothèque (modèle et premières familles), recherche et palette de commandes, fiche par figure et par rôle, schémas, transitions et machines à laver, carte des figures, atelier et tirage d’enchaînements, partage par lien et QR, lecteur de séance à voix haute, progression par rôle, sécurité, pictogrammes des figures, saisie et relecture de la bibliothèque, sources et vidéos, premier lancement et vitrine.
-- **Lot 2, apprendre et pratiquer à plusieurs (v0.2)** : lexique et quiz à répétition espacée, échauffement et préparation physique avec minuteur, journal, partenaires, Duo, jam (appariement, rotations), vidéos personnelles en ralenti et miroir, animation des transitions, figures personnelles, mises à jour sans perte de données.
+- **Lot 1, pratiquer (v0.1)** : coque bilingue, données locales et sauvegarde, bibliothèque (modèle et premières familles), recherche et palette de commandes, fiche par figure et par rôle, schémas, transitions et machines à laver, carte des figures, atelier et tirage d’enchaînements, partage par lien et QR, lecteur de séance à voix haute, progression par rôle, sécurité, pictogrammes des figures, saisie et relecture de la bibliothèque, sources et vidéos, premier lancement et vitrine, page « Les bases » (rôles, notions partagées), étiquette solaire ou lunaire, illustrations des figures du lot.
+- **Lot 2, apprendre et pratiquer à plusieurs (v0.2)** : lexique et quiz à répétition espacée, échauffement et préparation physique avec minuteur, journal, partenaires, Duo, jam (appariement, rotations), vidéos personnelles en ralenti et miroir, animation des transitions, figures personnelles, mises à jour sans perte de données, formes du corps, pages solaire et lunaire, massage et vol thérapeutique.
 - **Lot 3, enseigner (v0.3)** : élèves, groupes, présences, évaluations, plans de cours et cycles, mode classe avec vue présentateur, fiches pédagogiques et documents imprimables.
-- **Lot 4, bibliothèque complète (v1.0)** : toutes les familles saisies avec schémas et pictogrammes, relecture.
+- **Lot 4, bibliothèque complète (v1.0)** : toutes les familles saisies avec schémas, pictogrammes et illustrations, relecture.
 
 ## L’idée « Duo »
 
@@ -49,8 +49,8 @@ La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 f
 
 ## Questions de validation
 
-1. **Specs** : les 26 specs et leur découpage en lots conviennent-ils ?
+1. **Specs** : les 30 specs et leur découpage en lots conviennent-ils ?
 2. **Bibliothèque** : la bibliothèque proposée (inventaire complet) convient-elle ?
-3. **Pictogrammes** : le style de la planche `docs/captures/pictos-style.png` (une couleur, voltige détourée, profil ou face) convient-il pour toutes les figures ?
+3. **Illustrations** : quel style de la planche `docs/captures/illustrations-styles.png` pour les fiches et les pages, et la méthode proposée (code pour les pictogrammes et schémas, IA locale guidée par la pose pour les illustrations) convient-elle ?
 4. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
 5. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?

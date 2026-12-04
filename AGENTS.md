@@ -6,7 +6,7 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 26 specs sont **en brouillon, à valider** : aucun code de l’appli avant ce feu vert. La maquette `maquette/` (HTML sans framework) est la référence de comportement du prototype v0.
+**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 30 specs sont **en brouillon, à valider** : aucun code de l’appli avant ce feu vert. La maquette `maquette/` (HTML sans framework) est la référence de comportement du prototype v0.
 
 ## Le produit
 
@@ -49,7 +49,7 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 - **Noms** : le nom le plus répandu pour chaque figure. Le français seulement s’il est très utilisé (au moins deux sources francophones, `fr` et `frSource`) ; sinon l’anglais, en français aussi, le nom français relevé en alias. Mots de la pratique (« washing machine », « pop », « whip ») en anglais. Les textes (descriptions, consignes) sont toujours dans les deux langues.
 - **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`) ; jamais de conseil médical.
 - **Rôles sans genre** : base, voltige, parade (« à deux » pour les figures au sol).
-- **Pictogrammes** (spec 022) : dessins originaux générés par le code à partir de la pose de la figure, une seule couleur, voltige détourée. Une banque d’images sert de référence de style, jamais de source à décalquer.
+- **Pictogrammes et schémas** (specs 022 et 006) : tracés par le code à partir de la pose de la figure. **Illustrations** (spec 030) : redessinées par une IA locale à partir de cette pose, vectorisées, relues une par une avant publication ; jamais d’IA dans l’appli ni de service en ligne. Une banque d’images sert de référence de style, jamais de source à décalquer.
 - Chaque figure à inversion, pop ou whip affiche son avertissement ; chaque figure de niveau 3 ou plus a une consigne de parade (test automatique).
 
 ### Design

@@ -11,7 +11,7 @@ Dans une liste de 260 figures, le nom ne suffit pas : on reconnaît une figure 
 - **Un pictogramme par figure**, tiré de la même description de pose que le schéma (ADR 0002, spec 006) : une seule saisie, deux rendus.
   - Le **schéma** explique : couleurs par rôle, légende, membres lointains atténués, grand format dans la fiche.
   - Le **pictogramme** fait reconnaître : silhouette pleine d’une seule couleur, sans légende.
-- **Style** (planche `docs/captures/pictos-style.png`, prototype `docs/pictos/pictos.mjs`) :
+- **Style** (planche `docs/captures/pictos-style.png`, prototype `docs/pictos/pictos.mjs` pour les poses, `docs/pictos/corps.mjs` pour les corps en volume, `docs/pictos/publier.mjs` pour écrire `pictos.json`) :
   - traits épais à bouts ronds, tête ronde pleine, proportions identiques pour tout le monde ;
   - une seule couleur (`currentColor`), la voltige **détourée** sur la base par un liseré vide : on lit qui est devant sans seconde couleur ;
   - trait de sol sous les figures au sol ou à base allongée ;
