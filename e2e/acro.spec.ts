@@ -37,7 +37,7 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
   await page.evaluate(
     async ({ langue, theme }) => {
       localStorage.setItem('acro:langue', langue);
-      localStorage.setItem('skazy-outils:theme', theme);
+      localStorage.setItem('skazy-outils:theme', JSON.stringify(theme));
       const base = await new Promise<IDBDatabase>((ok, ko) => {
         const r = indexedDB.open('acro');
         r.onsuccess = () => ok(r.result);
@@ -83,8 +83,9 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
   await page.reload();
 }
 
-async function verifier(page: Page, chemin: string) {
+async function verifier(page: Page, chemin: string, theme: Combinaison['theme']) {
   await page.goto(`./#${chemin}`);
+  await expect(page.locator('html')).toHaveAttribute('data-mode', theme);
   await expect(page.locator('h1').first()).toBeVisible();
   await expect(page.getByText(/Chargement…|Loading…/)).toHaveCount(0, { timeout: 15_000 });
   await page.waitForTimeout(150);
@@ -128,6 +129,6 @@ for (const c of COMBINAISONS) {
     // Les quatre combinaisons à 390 px ; deux à 320 et 1440 px pour garder une durée raisonnable.
     test.skip(info.project.name !== '390' && (c.langue === 'fr') !== (c.theme === 'light'), 'combinaison couverte à 390 px');
     await remplir(page, c);
-    for (const chemin of ECRANS) await verifier(page, chemin);
+    for (const chemin of ECRANS) await verifier(page, chemin, c.theme);
   });
 }

@@ -98,7 +98,8 @@ export function Coque() {
           </Link>
           <Button variant="outline" className="ml-2 h-9 min-w-0 flex-1 justify-start gap-2 text-muted-foreground sm:max-w-80" onClick={() => setPalette(true)} aria-keyshortcuts="Control+K">
             <Search aria-hidden="true" />
-            <span className="truncate max-sm:sr-only">{t('rechercherRaccourci')}</span>
+            <span className="truncate sm:hidden">{t('rechercher')}</span>
+            <span className="truncate max-sm:hidden">{t('rechercherRaccourci')}</span>
             <kbd className="ml-auto hidden rounded border px-1.5 text-xs md:inline" aria-hidden="true">Ctrl K</kbd>
           </Button>
           <div className="ml-auto flex items-center gap-1">
