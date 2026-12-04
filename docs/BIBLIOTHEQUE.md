@@ -148,7 +148,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Shin to Feet | Shin-2-Foot, Shin-to-Foot, Shin2Foot | pieds-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Shins in Hands | Shin to Hands | mains-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Shoulderstand Holding the Ankles | Shoulderstand with Ankle grip, Shoulderstand with Ankle holds, Shoulderstand with ankle holds, Shoulderstand, Holding Ankles of the Base | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Shoulderstand on Hands | Regular Shoulderstand, shoulderstand, Shoulderstand, Shoulderstand (Supported), Shoulderstand (transitional), Supported Shoulderstand | mains-épaules | 3 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
+| Shoulderstand on Hands | Regular Shoulderstand, Shoulderstand, shoulderstand, Shoulderstand (Supported), Shoulderstand (transitional), Supported Shoulderstand | mains-épaules | 3 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
 | Shoulderstand on Thighs (Reverse Table) | Reverse Table, Shoulderstand on Thighs | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
 | Side Back Fly | Side Backfly | pieds-dos | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Side Star |  | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
@@ -162,11 +162,11 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Straddle Throne Warrior |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Sunset |  | mixte | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Throne with Straight Body | Throne with straight body | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/23/throne-with-straight-body/) |
-| Tuck Sit on Feet | Tuck Sit, tuck sit | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Tuck Sit on Feet | tuck sit, Tuck Sit | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Tuck Sit on Hands |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Vishnu's Couch | Couch Vishnus, Vishnu couch, Vishnu Couch, Vishnus | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/side-positions/) |
 | Z-Throne | Z-throne | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/z-throne/) |
-| Bicep Stand on Feet | Biceps Stand, Biceps stand | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Bicep Stand on Feet | Biceps stand, Biceps Stand | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Bicep Stand on Hands | Bicep Stand, Biceps Stand in Hands | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Bird to Handstand on Palms |  | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/bird-handstand-palms/) |
 | Camel on Shoulders | Gazing Inversion | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
@@ -205,17 +205,17 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Mono Foot to Hand | Mono F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/mono-f2h-l-basing/) |
 | Mono Limb Shoulderstand | Mono Limb (One Arm) | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
 | Needle | Needel, Needle : Free shoulderstand, Shoulderstand Needle | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| One-Legged Throne | Goofy One-legged Throne, Goofy one-legged throne, One-legged Goofy Throne, One-legged Throne (normal and goofy) | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/one-legged-throne-normal-and-goofy/) |
+| One-Legged Throne | Goofy one-legged throne, Goofy One-legged Throne, One-legged Goofy Throne, One-legged Throne (normal and goofy) | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/one-legged-throne-normal-and-goofy/) |
 | Orion | Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Outside Star | Outside side star, Outside star | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/06/outside-star/) |
 | Reverse Back Bird on Hands |  | mains-dos | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/20/reverse-back-bird-on-hands/) |
 | Reverse Foot to Foot | Reverse F2F | pieds-pieds | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/) |
-| Reverse Foot to Hand | Reverse F2H, Reverse High Foot-to-Hand, Reverse High Foot2Hand, Reverse Low Foot to Hand, Reverse Low Foot-2-hand, Reverse low foot-to-hand, Reverse Low Foot2Hand, Reverse Low Foot2hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
+| Reverse Foot to Hand | Reverse F2H, Reverse High Foot-to-Hand, Reverse High Foot2Hand, Reverse Low Foot to Hand, Reverse Low Foot-2-hand, Reverse low foot-to-hand, Reverse Low Foot2hand, Reverse Low Foot2Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
 | Reverse Hand to Hand | Hand To Hand Reverse Extended, Reverse H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/) |
 | Reverse Inside Star | Reverse inside Star, Reverse inside star, Reverse inside star (left), Reverse inside star (right), Reversed inside star | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/05/reverse-inside-star/) |
 | Reverse L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Reverse L Sit on Hands |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Reverse One-Legged Shin2Foot | Reverese one-legged Shin2foot, Reverse One-legged Shin-2-Foot, Reverse One-legged Shin-2-foot, Reverse one-legged shin-to-foot, Reverse One-legged Shin2Foot, Reverse one-legged Shin2Foot | pieds-tibias | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/15/reverse-one-legged-shin2foot/) |
+| Reverse One-Legged Shin2Foot | Reverese one-legged Shin2foot, Reverse One-legged Shin-2-foot, Reverse One-legged Shin-2-Foot, Reverse one-legged shin-to-foot, Reverse one-legged Shin2Foot, Reverse One-legged Shin2Foot | pieds-tibias | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/15/reverse-one-legged-shin2foot/) |
 | Reverse Outside Star |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Reverse Shoulderstand on Hands | Reverse Shoulderstand, Reverse shoulderstand, Reverse Shoulderstand with ankle holds, Shoulderstand Supported Reverse | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/) |
 | Reverse Shoulderstand with Forearm Hold | Reverse Shoulderstand with Forearm hold, Reverse Shoulderstand with forearm hold | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/28/reverse-shoulderstand-with-forearm-grip/) |
@@ -226,7 +226,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Shoulderstand Lotus |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Shoulderstand on Prone Base's Feet |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Shoulderstand Supported Scorpion |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Shoulderstand with Forearm Holds | Shoulderstand (forearm holds), Shoulderstand with Forearm holds, Shoulderstand with forearm holds | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/06/shoulderstand-with-forearm-holds/) |
+| Shoulderstand with Forearm Holds | Shoulderstand (forearm holds), Shoulderstand with forearm holds, Shoulderstand with Forearm holds | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/06/shoulderstand-with-forearm-holds/) |
 | Side Orion | Side Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Slacker Star |  | pieds-épaules | ≈4 | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
 | Star Free Tuck |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
