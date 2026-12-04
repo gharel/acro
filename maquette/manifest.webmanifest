@@ -1,0 +1,16 @@
+{
+  "name": "Acro, carnet d’acroyoga",
+  "short_name": "Acro",
+  "description": "Postures d’acroyoga, enchaînements guidés et suivi de vos figures.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "icones/envol.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icones/envol-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/envol-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,10 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Planche des schémas</title>
+<style>body{font:14px system-ui;margin:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+figure{margin:0;border:1px solid #ddd;border-radius:12px;padding:8px}svg{width:100%;aspect-ratio:5/4;display:block}
+.schema path,.schema circle{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:6}
+.schema circle{stroke:none}.fig-base path{stroke:#555}.fig-base circle{fill:#555}.fig-voltige path{stroke:#953e7c}.fig-voltige circle{fill:#953e7c}
+.schema .loin{opacity:.5}.schema .sol{stroke:#ccc;stroke-width:1.5}</style></head><body>
+<script type="module">
+import { POSTURES } from '../js/postures.js'; import { schema } from '../js/figures.js'; // planche de réglage des schémas
+for (const p of POSTURES) document.body.insertAdjacentHTML('beforeend', `<figure>${schema(p.figure)}<figcaption>${p.nom}</figcaption></figure>`);
+</script></body></html>

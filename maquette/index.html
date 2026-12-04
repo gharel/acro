@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Scripts de ce site seulement, aucune ressource externe. Styles en ligne permis : le mode nuit
+     de Brave (Dark Reader) en ajoute, et la barre de temps de la lecture en pose un. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="color-scheme" content="light dark">
+<meta name="darkreader-lock">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<title>Acro, carnet d’acroyoga</title>
+<meta name="description" content="Bibliothèque de postures d’acroyoga avec schémas, consignes pour la base, la voltige et la parade, enchaînements guidés et suivi de vos figures.">
+<script src="theme.js"></script>
+<link rel="icon" href="icones/envol.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="socle-shadcn.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-postures" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-enchainements" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+  <symbol id="i-progres" viewBox="0 0 24 24"><path d="M16 7h6v6"/><path d="m22 7-8.5 8.5-5-5L2 17"/></symbol>
+  <symbol id="i-securite" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-lecture" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-suivant" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+  <symbol id="i-precedent" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+  <symbol id="i-retour" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-ajouter" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-hasard" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
+  <symbol id="i-supprimer" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-annuler" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+  <symbol id="i-enregistrer" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7"/><path d="M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-attention" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-systeme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></symbol>
+  <symbol id="i-soleil" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-lune" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-installer" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+</svg>
+
+<a class="evitement ui-btn" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="ui-appbar entete__barre">
+    <a class="ui-appbar__brand" href="#postures">
+      <svg class="ui-appbar__icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect class="icone-tuile" width="64" height="64" rx="14"/><g class="icone-dessin-trait" fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 51H38V30"/><path d="M24 27L54 23"/><path d="M24 27L15 33"/></g><g class="icone-dessin"><circle cx="13" cy="50" r="5"/><circle cx="17" cy="20" r="5"/></g></svg>
+      Acro
+    </a>
+    <div class="ui-appbar__actions">
+      <button id="bouton-installer" class="ui-btn ui-btn--outline ui-btn--sm" type="button" hidden><svg aria-hidden="true"><use href="#i-installer"/></svg>Installer</button>
+      <button id="bouton-theme" class="ui-btn ui-btn--ghost ui-btn--icon" type="button" aria-label="Thème : celui du système. Changer de thème" title="Thème : celui du système. Changer de thème"><svg width="16" height="16" aria-hidden="true"><use href="#i-systeme"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="coque">
+  <nav class="barre-laterale" aria-label="Navigation principale">
+    <a href="#postures" data-ecran="postures"><svg aria-hidden="true"><use href="#i-postures"/></svg>Postures</a>
+    <a href="#enchainements" data-ecran="enchainements"><svg aria-hidden="true"><use href="#i-enchainements"/></svg>Enchaînements</a>
+    <a href="#progres" data-ecran="progres"><svg aria-hidden="true"><use href="#i-progres"/></svg>Progrès</a>
+    <a href="#securite" data-ecran="securite"><svg aria-hidden="true"><use href="#i-securite"/></svg>Avant de voler</a>
+  </nav>
+
+  <main id="contenu" tabindex="-1">
+    <noscript><p class="ui-note">Acro a besoin de JavaScript pour afficher la bibliothèque.</p></noscript>
+  </main>
+</div>
+
+<footer class="pied">
+  <p class="ui-note">Vos données restent sur cet appareil. Acro ne remplace pas un enseignant : apprenez les figures avec une parade et quelqu’un d’expérimenté.</p>
+</footer>
+
+<nav class="onglets" aria-label="Navigation principale">
+  <a href="#postures" data-ecran="postures"><svg aria-hidden="true"><use href="#i-postures"/></svg><span>Postures</span></a>
+  <a href="#enchainements" data-ecran="enchainements"><svg aria-hidden="true"><use href="#i-enchainements"/></svg><span>Enchaînements</span></a>
+  <a href="#progres" data-ecran="progres"><svg aria-hidden="true"><use href="#i-progres"/></svg><span>Progrès</span></a>
+  <a href="#securite" data-ecran="securite"><svg aria-hidden="true"><use href="#i-securite"/></svg><span>Sécurité</span></a>
+</nav>
+
+<section id="lecteur" class="lecteur" role="dialog" aria-modal="true" aria-labelledby="lecteur-titre" hidden></section>
+<p id="annonce" class="sr-only" aria-live="polite"></p>
+</body>
+</html>
