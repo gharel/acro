@@ -1,0 +1,58 @@
+// Réglages (spec 001, spec 025) : dans Dexie, avec la langue recopiée dans localStorage pour le premier affichage.
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from './db';
+
+export interface Reglages {
+  langue: 'fr' | 'en';
+  role: 'base' | 'voltige' | 'parade' | 'plusieurs' | null;
+  niveau: 'decouvre' | 'pratique' | 'enseigne' | null;
+  accueilFait: boolean;
+  voix: boolean;
+  vitesseVoix: number;
+  vue: 'grille' | 'liste';
+  rappelSauvegarde: boolean;
+  derniereSauvegarde: number | null;
+  rappelFerme: number | null;
+}
+
+export const langueInitiale = (): 'fr' | 'en' => {
+  try {
+    const l = localStorage.getItem('acro:langue');
+    if (l === 'fr' || l === 'en') return l;
+  } catch {
+    /* rien */
+  }
+  return typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('fr') ? 'fr' : navigator?.language ? 'en' : 'fr';
+};
+
+export const DEFAUTS: Reglages = {
+  langue: langueInitiale(),
+  role: null,
+  niveau: null,
+  accueilFait: false,
+  voix: true,
+  vitesseVoix: 1,
+  vue: 'grille',
+  rappelSauvegarde: true,
+  derniereSauvegarde: null,
+  rappelFerme: null,
+};
+
+export async function reglerUn<K extends keyof Reglages>(cle: K, valeur: Reglages[K]) {
+  if (cle === 'langue') {
+    try {
+      localStorage.setItem('acro:langue', valeur as string);
+    } catch {
+      /* rien */
+    }
+  }
+  await db.reglages.put({ cle, valeur });
+}
+
+/** Réglages courants ; les valeurs par défaut tant que la base n’a pas répondu. */
+export function useReglages(): Reglages & { pret: boolean } {
+  const lignes = useLiveQuery(() => db.reglages.toArray(), []);
+  const r = { ...DEFAUTS, pret: lignes !== undefined } as Reglages & { pret: boolean };
+  for (const l of lignes ?? []) (r as unknown as Record<string, unknown>)[l.cle] = l.valeur;
+  return r;
+}

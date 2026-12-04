@@ -1,0 +1,46 @@
+// Aide : questions fréquentes.
+import { Link } from 'react-router';
+import { EnTete } from '@/components/EnTete';
+import { useI18n } from '@/i18n';
+import type { Cle } from '@/i18n/fr';
+
+const QUESTIONS: [Cle, Cle | null][] = [
+  ['aideInstallerQ', null],
+  ['aideSauvegardeQ', 'aideSauvegardeR'],
+  ['aidePartageQ', 'aidePartageR'],
+  ['aideNiveauQ', 'aideNiveauR'],
+  ['aideRelectureQ', 'aideRelectureR'],
+];
+
+export default function Aide() {
+  const { t } = useI18n();
+  return (
+    <>
+      <EnTete titre={t('aideTitre')} />
+      <div className="flex max-w-[70ch] flex-col gap-3">
+        {QUESTIONS.map(([q, r]) => (
+          <details key={q} className="group rounded-xl border bg-card px-4 shadow-sm open:pb-4">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center font-medium marker:hidden">{t(q)}</summary>
+            {r ? (
+              <p>{t(r)}</p>
+            ) : (
+              <ul className="flex list-disc flex-col gap-1 pl-5">
+                <li>{t('installerAndroid')}</li>
+                <li>{t('installerIos')}</li>
+                <li>{t('installerOrdi')}</li>
+              </ul>
+            )}
+          </details>
+        ))}
+      </div>
+      <p className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+        <Link to="/apprendre/securite" className="lien">
+          {t('avantDeVoler')}
+        </Link>
+        <Link to="/confidentialite" className="lien">
+          {t('confidentialiteTitre')}
+        </Link>
+      </p>
+    </>
+  );
+}

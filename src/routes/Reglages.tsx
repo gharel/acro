@@ -1,0 +1,126 @@
+// Réglages (spec 001, spec 025) : langue, thème, rôle, niveau, voix du lecteur, rappel de sauvegarde.
+import type { ReactNode } from 'react';
+import { Button } from '@/components/ui/button';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { EnTete } from '@/components/EnTete';
+import { useI18n } from '@/i18n';
+import { reglerUn, useReglages, type Reglages as R } from '@/db/reglages';
+import { changerTheme, useTheme, type Theme } from '@/lib/theme';
+import { dire } from '@/lib/voix';
+import type { Cle } from '@/i18n/fr';
+
+function Ligne({ id, titre, aide, children }: { id: string; titre: string; aide?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+      <div className="min-w-0">
+        <Label htmlFor={id} className="text-base">
+          {titre}
+        </Label>
+        {aide && <p className="mt-0.5 text-sm text-muted-foreground">{aide}</p>}
+      </div>
+      <div className="shrink-0">{children}</div>
+    </div>
+  );
+}
+
+const AUCUN = 'aucun';
+
+export default function Reglages() {
+  const { t, langue } = useI18n();
+  const r = useReglages();
+  const theme = useTheme();
+
+  return (
+    <>
+      <EnTete titre={t('reglagesTitre')} intro={t('reglagesIntro')} />
+      <div className="flex flex-col divide-y rounded-xl border bg-card shadow-sm">
+        <Ligne id="langue" titre={t('langue')}>
+          <ToggleGroup id="langue" type="single" variant="outline" value={r.langue} onValueChange={(v) => v && reglerUn('langue', v as R['langue'])} aria-label={t('langue')}>
+            <ToggleGroupItem value="fr" lang="fr" className="px-4">
+              Français
+            </ToggleGroupItem>
+            <ToggleGroupItem value="en" lang="en" className="px-4">
+              English
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </Ligne>
+        <Ligne id="theme" titre={t('theme')}>
+          <ToggleGroup id="theme" type="single" variant="outline" value={theme} onValueChange={(v) => v && changerTheme(v as Theme)} aria-label={t('theme')}>
+            {(['systeme', 'light', 'dark'] as const).map((v) => (
+              <ToggleGroupItem key={v} value={v} className="px-3">
+                {t(`theme_${v}`)}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        </Ligne>
+        <Ligne id="role" titre={t('monRole')}>
+          <Select value={r.role ?? AUCUN} onValueChange={(v) => reglerUn('role', v === AUCUN ? null : (v as R['role']))}>
+            <SelectTrigger id="role" className="w-full sm:w-52">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={AUCUN}>{t('nonPrecise')}</SelectItem>
+              {(['base', 'voltige', 'parade', 'plusieurs'] as const).map((v) => (
+                <SelectItem key={v} value={v}>
+                  {t(`role_${v}` as Cle)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Ligne>
+        <Ligne id="niveau" titre={t('monNiveau')}>
+          <Select value={r.niveau ?? AUCUN} onValueChange={(v) => reglerUn('niveau', v === AUCUN ? null : (v as R['niveau']))}>
+            <SelectTrigger id="niveau" className="w-full sm:w-52">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={AUCUN}>{t('nonPrecise')}</SelectItem>
+              {(['decouvre', 'pratique', 'enseigne'] as const).map((v) => (
+                <SelectItem key={v} value={v}>
+                  {t(`niveau_${v}` as Cle)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Ligne>
+        <Ligne id="voix" titre={t('voixLecteur')}>
+          <Switch id="voix" checked={r.voix} onCheckedChange={(v) => reglerUn('voix', v)} />
+        </Ligne>
+        <Ligne id="vitesse" titre={t('vitesseVoix')}>
+          <div className="flex items-center gap-2">
+            <Select
+              value={String(r.vitesseVoix)}
+              onValueChange={(v) => {
+                reglerUn('vitesseVoix', Number(v));
+                dire(langue === 'fr' ? 'Étoile' : 'Star', langue, Number(v));
+              }}
+              disabled={!r.voix}
+            >
+              <SelectTrigger id="vitesse" className="w-full sm:w-32">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {[0.8, 0.9, 1, 1.1, 1.25].map((v) => (
+                  <SelectItem key={v} value={String(v)}>
+                    {`× ${String(v).replace('.', langue === 'fr' ? ',' : '.')}`}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </Ligne>
+        <Ligne id="rappel" titre={t('rappelSauvegarde')}>
+          <Switch id="rappel" checked={r.rappelSauvegarde} onCheckedChange={(v) => reglerUn('rappelSauvegarde', v)} />
+        </Ligne>
+        <div className="px-4 py-4">
+          <Button variant="outline" onClick={() => reglerUn('accueilFait', false)}>
+            {t('revoirAccueil')}
+          </Button>
+        </div>
+      </div>
+    </>
+  );
+}

@@ -2,3 +2,9 @@ node_modules/
 .env
 .vscode/
 .idea/
+dist/
+dev-dist/
+test-results/
+playwright-report/
+*.tsbuildinfo
+src/data/gen/
