@@ -22,6 +22,10 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 | [012](012-progression.md) | Progression par rôle, arbre de compétences |
 | [016](016-securite-pratique.md) | Sécurité de la pratique |
 | [021](021-qualite-publication.md) | Qualité, accessibilité, tests, publication |
+| [022](022-pictogrammes.md) | Pictogrammes des figures : style, générateur, figures du lot 1 |
+| [023](023-saisie-relecture.md) | Saisie et relecture de la bibliothèque, statuts, signalement |
+| [024](024-sources-videos.md) | Sources, vidéos et crédits |
+| [025](025-accueil-vitrine.md) | Premier lancement, vitrine et aide |
 
 ### Lot 2 : apprendre et pratiquer à plusieurs (v0.2)
 
@@ -33,6 +37,8 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 | [014](014-partenaires-duo-jam.md) | Partenaires, Duo, jam |
 | [015](015-medias-personnels.md) | Médias personnels |
 | [006](006-schemas-editeur.md) | Animation des transitions, éditeur de figures personnelles |
+| [024](024-sources-videos.md) | Contrôle hebdomadaire des liens |
+| [026](026-mises-a-jour.md) | Mises à jour de l’appli et de la bibliothèque |
 
 ### Lot 3 : enseigner (v0.3)
 
@@ -45,7 +51,7 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 
 ### Lot 4 : bibliothèque complète (v1.0)
 
-Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, relecture par un enseignant, version 1.0.
+Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas et leurs pictogrammes (specs 022 et 023), relecture par un enseignant, version 1.0.
 
 ## Modèle
 

@@ -48,9 +48,10 @@ CAT_EXERCICES = {
     'partner-warmup': 'Échauffement à deux', 'trust-games': 'Jeux de confiance',
 }
 POUR = {'base': 'base', 'flyer': 'voltige', 'both': 'base et voltige', 'spotter': 'parade'}
-# Noms français en usage (lexique.json, sources francophones).
-FR_FIGURES = {'Front Bird': 'Oiseau', 'Throne': 'Trône', 'Folded Leaf': 'Feuille pliée', 'Whale': 'Baleine',
-              'Paschimo': 'Goutte d’eau'}
+# Nom le plus répandu : le français seulement s’il est très utilisé, c’est-à-dire employé comme nom
+# courant par au moins deux sources francophones (lexique.json) ; sinon l’anglais, le français en alias.
+FR_FIGURES = {'Front Bird': 'Oiseau', 'Throne': 'Trône', 'Folded Leaf': 'Feuille pliée', 'Whale': 'Baleine'}
+FR_ALIAS = {'Paschimo': ['Goutte d’eau']}
 
 def cle(s):
     s = unicodedata.normalize('NFKD', s.lower())
@@ -82,7 +83,7 @@ for p in S + C.get('additions', []):
     d_fr = DFR.get(p['en']) or p.get('descriptionFr')
     entrees.append({
         'id': ident('fig', p['en']), 'type': 'figure', 'en': p['en'], 'fr': FR_FIGURES.get(p['en']),
-        'alias': sorted(set(p.get('aliases', []) + alias_en_plus.get(p['en'], [])), key=str.lower),
+        'alias': sorted(set(p.get('aliases', []) + alias_en_plus.get(p['en'], []) + FR_ALIAS.get(p['en'], [])), key=str.lower),
         'famille': FAMILLES.get(p['category'], p['category']), 'prise': PRISES.get(p.get('contact'), None),
         'niveau': niveau(p.get('level'), p.get('levelSource') == 'source'), 'inversion': bool(p.get('inverted')),
         'description': typo(d_fr) if d_fr else None, 'descriptionEn': p.get('description'),
@@ -140,7 +141,9 @@ for x in E:
         'id': ident('ex', x['en']), 'type': 'exercice', 'en': x['en'], 'fr': x.get('fr'),
         'alias': x.get('aliases', []), 'famille': CAT_EXERCICES.get(x.get('category'), x.get('category')),
         'pour': POUR.get(x.get('forWho')), 'aDeux': bool(x.get('partner')), 'niveau': None, 'inversion': False,
-        'description': typo(x.get('descriptionFr')), 'dose': x.get('dose'), 'precautions': x.get('precautions'),
+        'description': typo(x.get('descriptionFr')), 'descriptionEn': x.get('description'),
+        'dose': typo(x.get('doseFr') or x.get('dose')), 'precautions': typo(x.get('precautionsFr') or x.get('precautions')),
+        'titreSeul': x.get('descriptionBasis') == 'title-only',
         'sources': [x['source']] + [u for u in x.get('alsoIn', []) if u != x['source']],
     })
 
@@ -170,21 +173,21 @@ def niv(e):
     return '—' if not n else (f'≈{n["n"]}' if n['estime'] else str(n['n']))
 
 o = ['# Bibliothèque proposée', '',
-     'Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, machines à laver, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.', '',
+     'Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, washing machines, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.', '',
      '## En chiffres', '', '| Ensemble | Entrées |', '|---|---|']
 for fam in ORDRE_FAMILLES:
     o.append(f'| Figures : {fam[0].lower() + fam[1:]} | {par_fam[fam]} |')
 o += [f'| **Figures, total** | **{par_type["figure"]}** |',
-      f'| Machines à laver | {par_type["machine"]} |', f'| Transitions | {par_type["transition"]} |',
+      f'| Washing machines | {par_type["machine"]} |', f'| Transitions | {par_type["transition"]} |',
       f'| Pops | {par_type["pop"]} |', f'| Whips | {par_type["whip"]} |',
       f'| Exercices de préparation | {par_type["exercice"]} |',
       f'| **Total** | **{len(entrees)}** |', '',
       '## Règles', '',
-      '- **Noms** : le nom français seulement s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau…), sinon le nom anglais, en français aussi (validé le 4 décembre 2026). Les descriptions sont en français et en anglais.',
+      '- **Noms** : pour chaque figure, le nom le plus répandu. Le français seulement s’il est très utilisé (au moins deux sources francophones l’emploient comme nom courant : Oiseau, Trône, Feuille pliée, Baleine) ; sinon l’anglais, le nom français relevé restant cherchable en alias (Goutte d’eau pour Paschimo). Même règle pour les mots de la pratique : « washing machine », « pop », « whip » restent en anglais. Les descriptions sont en français et en anglais.',
       '- **Rôles** : « base », « voltige » et « parade », sans genre (validé le 4 décembre 2026), là où les sources francophones disent « porteur » et « voltigeur ».',
       '- **Niveaux** : indicatifs, il n’existe pas d’échelle officielle. « ≈ » marque une estimation, « — » l’absence de niveau dans les sources.',
       '- **Descriptions** : courtes et neutres, reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.',
-      '- **Machines à laver d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.', '']
+      '- **Washing machines d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.', '']
 o += ['## Noms en usage dans les sources francophones', '', '| Anglais | Français | Autres formes |', '|---|---|---|']
 for t in L:
     if (t.get('frStatus') or '').startswith('attested-french'):
@@ -200,7 +203,7 @@ for fam in ORDRE_FAMILLES:
     o.append('')
 mach = [e for e in entrees if e['type'] == 'machine']
 avec = sorted((e for e in mach if e['suite']), key=lambda e: e['en'].lower())
-o += [f'## Machines à laver ({len(mach)})', '', f'### Avec leur suite de figures ({len(avec)})', '',
+o += [f'## Washing machines ({len(mach)})', '', f'### Avec leur suite de figures ({len(avec)})', '',
       '| Nom | Niveau | Suite | Source |', '|---|---|---|---|']
 for e in avec:
     o.append(f'| {cel(e["en"])} | {niv(e)} | {cel(" → ".join(e["suite"]))} | {lien(e["sources"][0])} |')

@@ -37,6 +37,7 @@ input,select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 
 .etat{color:var(--pale);margin:18px 0 10px;font-size:15px}
 .grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .carte{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.carte .picto{align-self:flex-start;width:84px;height:84px;margin:0 0 2px;color:var(--marque,#953e7c)}.carte .picto svg{width:100%;height:100%;display:block}
 .carte h2{font-size:18px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em}
 .sous{color:var(--pale);font-size:14px;margin-top:-4px}
 .puces{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
@@ -60,15 +61,17 @@ a{color:var(--marque);text-underline-offset:2px}
     <svg viewBox="0 0 64 64" role="img" aria-label="Logo d’Acro"><rect width="64" height="64" rx="14" fill="#953e7c"/><g transform="translate(32 34) scale(0.9) translate(-32.5 -34)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="13.5" cy="36" r="5.5"/><path d="M19 30.5V41.5"/><path d="M33.9 32.1A5.5 5.5 0 1 0 33.9 39.9"/><path d="M40 41.5V30.5M40 36A5.5 5.5 0 0 1 45.5 30.5"/><circle cx="51.5" cy="24.5" r="5.5"/></g></svg>
     <h1>Bibliothèque d’Acro, proposition à valider</h1>
   </div>
-  <p class="chapo" id="chapo">Tout ce que les sources publiques nomment : figures, machines à laver, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.</p>
+  <p class="chapo" id="chapo">Tout ce que les sources publiques nomment : figures, washing machines, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.</p>
   <details>
     <summary>Règles de la bibliothèque</summary>
     <ul>
-      <li>Le nom français n’apparaît que s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau) ; sinon le nom anglais reste, en français aussi.</li>
+      <li>Chaque figure porte son nom le plus répandu : le français s’il est très utilisé (Oiseau, Trône, Feuille pliée, Baleine), sinon l’anglais. Les noms français relevés restent cherchables. Les mots de la pratique suivent la même règle : washing machine, pop, whip.</li>
       <li>Les rôles sont nommés sans genre : base, voltige, parade.</li>
       <li>Les niveaux vont de 1 (découverte) à 5 (expert). Ils sont indicatifs : « ≈ » marque une estimation, faute d’échelle officielle.</li>
       <li>Les descriptions sont courtes et reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.</li>
-      <li>Beaucoup de machines à laver d’Acropedia ne sont connues que par leur nom et une vidéo : elles entrent comme noms, à compléter.</li>
+      <li>Beaucoup de washing machines d’Acropedia ne sont connues que par leur nom et une vidéo : elles entrent comme noms, à compléter.</li>
+      <li>Douze figures portent déjà un pictogramme d’essai (Oiseau, Trône, Star, Two High…) : dessin original d’une seule couleur, la voltige détourée sur la base. Les autres suivront le même style une fois celui-ci validé.</li>
+      <li>Certains exercices ne sont connus que par leur titre (vidéo sans texte) : la fiche le signale.</li>
     </ul>
   </details>
   <div class="onglets" id="onglets" role="group" aria-label="Type d’entrée"></div>
@@ -84,8 +87,8 @@ a{color:var(--marque);text-underline-offset:2px}
 </main>
 <script>
 {
-const TYPES=[['tout','Tout'],['figure','Figures'],['machine','Machines à laver'],['transition','Transitions'],['pw','Pops et whips'],['exercice','Exercices']];
-const NOM_TYPE={figure:'Figure',machine:'Machine à laver',transition:'Transition',pop:'Pop',whip:'Whip',exercice:'Exercice'};
+const TYPES=[['tout','Tout'],['figure','Figures'],['machine','Washing machines'],['transition','Transitions'],['pw','Pops et whips'],['exercice','Exercices']];
+const NOM_TYPE={figure:'Figure',machine:'Washing machine',transition:'Transition',pop:'Pop',whip:'Whip',exercice:'Exercice'};
 const PAS=60;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -107,6 +110,12 @@ async function charger(){
     }catch(e){}
   }
   throw new Error('introuvable');
+}
+let PICTOS={};
+async function chargerPictos(){
+  for(const url of ['pictos.json','../pictos/pictos.json']){
+    try{const r=await fetch(url);if(r.ok){PICTOS=await r.json();return}}catch(e){}
+  }
 }
 const deType=e=>type==='tout'||e.type===type||(type==='pw'&&(e.type==='pop'||e.type==='whip'));
 function onglets(){
@@ -141,7 +150,9 @@ function carte(e){
   const desc=e.suite&&e.suite.length?'':(e.description?`<p>${esc(e.description)}</p>`:'');
   const dose=e.dose?`<p><strong>Dosage :</strong> ${esc(e.dose)}</p>`:'';
   const liens=(e.sources||[]).slice(0,3).map(u=>`<a href="${esc(u)}" rel="noopener">${esc(hote(u))}</a>`).join('')+(e.video?`<a href="${esc(e.video)}" rel="noopener">Vidéo</a>`:'');
-  return `<article class="carte"><h2>${esc(e.fr||e.en)}</h2>${e.fr?`<div class="sous">${esc(e.en)}</div>`:''}${e.alias&&e.alias.length?`<div class="sous">Aussi : ${esc(e.alias.join(', '))}</div>`:''}<ul class="puces">${puces.join('')}</ul>${desc}${suite}${dose}<div class="liens">${liens}</div></article>`;
+  const picto=PICTOS[e.id]?`<div class="picto" role="img" aria-label="Pictogramme : ${esc(e.fr||e.en)}">${PICTOS[e.id]}</div>`:'';
+  const titre=e.titreSeul?'<p class="sous">Source sans texte : seul le titre est connu, la description reste à écrire.</p>':'';
+  return `<article class="carte">${picto}<h2>${esc(e.fr||e.en)}</h2>${e.fr?`<div class="sous">${esc(e.en)}</div>`:''}${e.alias&&e.alias.length?`<div class="sous">Aussi : ${esc(e.alias.join(', '))}</div>`:''}<ul class="puces">${puces.join('')}</ul>${desc}${titre}${suite}${dose}<div class="liens">${liens}</div></article>`;
 }
 function rendre(){
   const l=filtre();
@@ -155,11 +166,11 @@ $('#onglets').addEventListener('click',ev=>{const b=ev.target.closest('.onglet')
 $('#q').addEventListener('input',relancer);
 for(const id of ['#fam','#niv','#tri'])$(id).addEventListener('change',relancer);
 $('#plus').addEventListener('click',()=>{montres+=PAS;rendre()});
-charger().then(d=>{
+Promise.all([charger(),chargerPictos()]).then(([d])=>{
   tout=d.map(e=>({...e,_t:plat([e.en,e.fr,...(e.alias||[]),e.famille,e.description,...(e.suite||[]),e.de,e.vers].join(' '))}));
   if(!TYPES.some(([t])=>t===type))type='tout';
   const n=tout.length.toLocaleString('fr-FR');
-  $('#chapo').textContent=`${n} entrées relevées dans les sources publiques : figures, machines à laver, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.`;
+  $('#chapo').textContent=`${n} entrées relevées dans les sources publiques : figures, washing machines, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.`;
   onglets();familles();rendre();
 }).catch(()=>{$('#etat').textContent='La bibliothèque n’a pas pu être chargée. Rechargez la page.'});
 }

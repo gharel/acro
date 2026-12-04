@@ -1,6 +1,6 @@
 # Bibliothèque proposée
 
-Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, machines à laver, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.
+Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, washing machines, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.
 
 ## En chiffres
 
@@ -13,20 +13,20 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Figures : base debout | 31 |
 | Figures : à trois et plus | 35 |
 | **Figures, total** | **260** |
-| Machines à laver | 1247 |
+| Washing machines | 1247 |
 | Transitions | 320 |
 | Pops | 59 |
 | Whips | 26 |
-| Exercices de préparation | 0 |
-| **Total** | **1912** |
+| Exercices de préparation | 254 |
+| **Total** | **2166** |
 
 ## Règles
 
-- **Noms** : le nom français seulement s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau…), sinon le nom anglais, en français aussi (validé le 4 décembre 2026). Les descriptions sont en français et en anglais.
+- **Noms** : pour chaque figure, le nom le plus répandu. Le français seulement s’il est très utilisé (au moins deux sources francophones l’emploient comme nom courant : Oiseau, Trône, Feuille pliée, Baleine) ; sinon l’anglais, le nom français relevé restant cherchable en alias (Goutte d’eau pour Paschimo). Même règle pour les mots de la pratique : « washing machine », « pop », « whip » restent en anglais. Les descriptions sont en français et en anglais.
 - **Rôles** : « base », « voltige » et « parade », sans genre (validé le 4 décembre 2026), là où les sources francophones disent « porteur » et « voltigeur ».
 - **Niveaux** : indicatifs, il n’existe pas d’échelle officielle. « ≈ » marque une estimation, « — » l’absence de niveau dans les sources.
 - **Descriptions** : courtes et neutres, reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.
-- **Machines à laver d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.
+- **Washing machines d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.
 
 ## Noms en usage dans les sources francophones
 
@@ -162,7 +162,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Straddle Throne Warrior |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Sunset |  | mixte | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Throne with Straight Body | Throne with straight body | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/23/throne-with-straight-body/) |
-| Tuck Sit on Feet | Tuck Sit, tuck sit | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Tuck Sit on Feet | tuck sit, Tuck Sit | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Tuck Sit on Hands |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Vishnu's Couch | Couch Vishnus, Vishnu couch, Vishnu Couch, Vishnus | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/side-positions/) |
 | Z-Throne | Z-throne | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/z-throne/) |
@@ -198,27 +198,27 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Happy Baby Handstand |  | mains-pieds | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/happy-baby-handstand/) |
 | Hollow-Back Handstand |  | mains-épaules | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| L Sit on Hands | L Sit, L sit, L-Sit, L-sit | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| L Sit on Hands | L sit, L Sit, L-sit, L-Sit | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | L Sit with Bent Arms |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Liberty | liberty | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Low Hand to Hand | Low H2H, Low Long Arms Hand to Hand | mains-mains | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Mono Foot to Hand | Mono F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/mono-f2h-l-basing/) |
 | Mono Limb Shoulderstand | Mono Limb (One Arm) | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
 | Needle | Needel, Needle : Free shoulderstand, Shoulderstand Needle | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| One-Legged Throne | Goofy one-legged throne, Goofy One-legged Throne, One-legged Goofy Throne, One-legged Throne (normal and goofy) | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/one-legged-throne-normal-and-goofy/) |
+| One-Legged Throne | Goofy One-legged Throne, Goofy one-legged throne, One-legged Goofy Throne, One-legged Throne (normal and goofy) | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/one-legged-throne-normal-and-goofy/) |
 | Orion | Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Outside Star | Outside side star, Outside star | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/06/outside-star/) |
 | Reverse Back Bird on Hands |  | mains-dos | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/20/reverse-back-bird-on-hands/) |
 | Reverse Foot to Foot | Reverse F2F | pieds-pieds | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/) |
-| Reverse Foot to Hand | Reverse F2H, Reverse High Foot-to-Hand, Reverse High Foot2Hand, Reverse Low Foot to Hand, Reverse Low Foot-2-hand, Reverse low foot-to-hand, Reverse Low Foot2Hand, Reverse Low Foot2hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
+| Reverse Foot to Hand | Reverse F2H, Reverse High Foot-to-Hand, Reverse High Foot2Hand, Reverse Low Foot to Hand, Reverse Low Foot-2-hand, Reverse low foot-to-hand, Reverse Low Foot2hand, Reverse Low Foot2Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
 | Reverse Hand to Hand | Hand To Hand Reverse Extended, Reverse H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/) |
 | Reverse Inside Star | Reverse inside Star, Reverse inside star, Reverse inside star (left), Reverse inside star (right), Reversed inside star | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/05/reverse-inside-star/) |
 | Reverse L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Reverse L Sit on Hands |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Reverse One-Legged Shin2Foot | Reverese one-legged Shin2foot, Reverse One-legged Shin-2-Foot, Reverse One-legged Shin-2-foot, Reverse one-legged shin-to-foot, Reverse one-legged Shin2Foot, Reverse One-legged Shin2Foot | pieds-tibias | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/15/reverse-one-legged-shin2foot/) |
+| Reverse One-Legged Shin2Foot | Reverese one-legged Shin2foot, Reverse One-legged Shin-2-foot, Reverse One-legged Shin-2-Foot, Reverse one-legged shin-to-foot, Reverse one-legged Shin2Foot, Reverse One-legged Shin2Foot | pieds-tibias | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/15/reverse-one-legged-shin2foot/) |
 | Reverse Outside Star |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Reverse Shoulderstand on Hands | Reverse Shoulderstand, Reverse shoulderstand, Reverse Shoulderstand with ankle holds, Shoulderstand Supported Reverse | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/) |
-| Reverse Shoulderstand with Forearm Hold | Reverse Shoulderstand with Forearm hold, Reverse Shoulderstand with forearm hold | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/28/reverse-shoulderstand-with-forearm-grip/) |
+| Reverse Shoulderstand with Forearm Hold | Reverse Shoulderstand with forearm hold, Reverse Shoulderstand with Forearm hold | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/28/reverse-shoulderstand-with-forearm-grip/) |
 | Reverse Star | rev. star, Rev. star, Reverse Shoulderstand on Feet | pieds-épaules | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
 | Reverse Star Variation (one leg out) | Mono Limb Reverse Star, Reverse Star Variation | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Reverse Wheel |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
@@ -226,7 +226,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Shoulderstand Lotus |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Shoulderstand on Prone Base's Feet |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Shoulderstand Supported Scorpion |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Shoulderstand with Forearm Holds | Shoulderstand (forearm holds), Shoulderstand with forearm holds, Shoulderstand with Forearm holds | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/06/shoulderstand-with-forearm-holds/) |
+| Shoulderstand with Forearm Holds | Shoulderstand (forearm holds), Shoulderstand with Forearm holds, Shoulderstand with forearm holds | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/06/shoulderstand-with-forearm-holds/) |
 | Side Orion | Side Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Slacker Star |  | pieds-épaules | ≈4 | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
 | Star Free Tuck |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
@@ -243,7 +243,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Feuille pliée (Folded Leaf) | Folded Leaf Bird, Hanging Leaf | pieds-hanches | 1 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
 | Bat |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Hangle Dangle |  | pieds-hanches | ≈2 | oui | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Goutte d’eau (Paschimo) | Floating Paschi, Paschimo (Seated Forward Bend), pashi, Pashi Float | mains-pieds | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Paschimo | Floating Paschi, Goutte d’eau, Paschimo (Seated Forward Bend), pashi, Pashi Float | mains-pieds | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Pashi Float on Feet | Pashi Float Feet, Pashi Float Wide | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Resting Bat |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Straddle Bat | Straddle bat (bat tic-toc), Straddle Bat (Prasarita twist), Straddlebat | pieds-hanches | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/) |
@@ -340,7 +340,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Two Bases One Flyer Shoulderstand on Hands |  | mains-épaules | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Two High in Throne | 2high with throne | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/two-high-throne/) |
 
-## Machines à laver (1247)
+## Washing machines (1247)
 
 ### Avec leur suite de figures (88)
 
@@ -1875,3 +1875,262 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Waterfall - Transition from Reverse Straddle Throne | Reverse Straddle Throne |  |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/31/waterfall-transition-from-reverse-straddle-throne/) |
 | Whale to Table pose | Whale | Table pose |  | — | [acrodemy.eu](https://acrodemy.eu/2026/07/23/from-whale-to-table-pose/) |
 | Z-throne to Straddle Throne | Z-throne | Straddle Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/26/from-z-throne-to-straddle-throne/) |
+
+## Exercices de préparation (254)
+
+| Nom | Catégorie | Pour | À deux | Source |
+|---|---|---|---|---|
+| Stop on démonte ('Down' call) | Chutes et sorties de secours | base et voltige | oui | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Plan d’action : montage - démontage - parade - réchappe (MonDéPaR) (Action plan: mount, dismount, spot, escape (MonDéPaR)) | Chutes et sorties de secours | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Auto spot (self spot): learning to fall and bail | Chutes et sorties de secours | voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/safety) |
+| Base catch when the flyer tips forward | Chutes et sorties de secours | base | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Base exit: reverse the entry | Chutes et sorties de secours | base | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Cartwheel to tuck hold on the wall | Chutes et sorties de secours | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Controlled dismount from Bird | Chutes et sorties de secours | base et voltige | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Controlled dismount from Foot to Shin | Chutes et sorties de secours | base et voltige | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Controlled dismount from Leaf | Chutes et sorties de secours | base et voltige | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Controlled dismount from Whale | Chutes et sorties de secours | base et voltige | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Descendre (Dismounting progression (descendre)) | Chutes et sorties de secours | base et voltige | oui | [mobilesport.ch](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf) |
+| Exit strategy discussion | Chutes et sorties de secours | base et voltige | oui | [slackrobats.com](https://slackrobats.com/cultivating-a-safe-acroyoga-practice/) |
+| Fall zone check | Chutes et sorties de secours | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/safety) |
+| Falling drills (from handstand) | Chutes et sorties de secours | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Flyer exit: release one hand at a time | Chutes et sorties de secours | voltige | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Flyer fall technique: land feet-first or shoulder roll | Chutes et sorties de secours | voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Folded Leaf dismount (absorb through the feet) | Chutes et sorties de secours | base et voltige | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Roulade avant (Forward roll (roulade avant)) | Chutes et sorties de secours | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/seance.pdf) |
+| Inversion exit: tuck the chin and roll to one side | Chutes et sorties de secours | voltige | oui | [myfitnessyoga.com](https://www.myfitnessyoga.com/acro-yoga-poses-for-beginners/) |
+| Réception « pilée » (Landing absorption (réception pilée)) | Chutes et sorties de secours | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/seance.pdf) |
+| Landing mats and quick-exit standard | Chutes et sorties de secours | base et voltige | oui | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Zone de réception (Landing zone avoiding the carrier (zone de réception)) | Chutes et sorties de secours | base et voltige | oui | [lyon8-2.circo.ac-lyon.fr](https://lyon8-2.circo.ac-lyon.fr/spip/IMG/pdf/document_acrosport_enseignants_.pdf) |
+| Ressentir la position du dos : dos plat, dos creux, dos rond (Back position awareness (flat, hollow, round)) | Colonne | base et voltige |  | [lyon8-2.circo.ac-lyon.fr](https://lyon8-2.circo.ac-lyon.fr/spip/IMG/pdf/document_acrosport_enseignants_.pdf) |
+| Back roll to standing | Colonne | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/prehab-manual-entries/back-roll-to-standing/) |
+| Back-to-back seated twist | Colonne | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/back-back-seated-twist/) |
+| Backbend of your choice | Colonne | base et voltige |  | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Cat-Cow | Colonne | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Culbuto (Culbuto (rocking roll)) | Colonne | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/seance.pdf) |
+| Réveil articulaire (Full-body joint wake-up (réveil articulaire)) | Colonne | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Pelvic tilts | Colonne | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/pelvic-tilts-2/) |
+| Plow rocking | Colonne | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Seated side bend (partner) | Colonne | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/seated-side-bend/) |
+| Seated twist (partner) | Colonne | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/seated-twist/) |
+| Enroulement vertébral (Spinal roll-down (enroulement vertébral)) | Colonne | base et voltige |  | [lyon8-2.circo.ac-lyon.fr](https://lyon8-2.circo.ac-lyon.fr/spip/IMG/pdf/document_acrosport_enseignants_.pdf) |
+| Standing side bend (partner) | Colonne | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/standing-side-bend/) |
+| Sun Salutations (Surya Namaskar) | Colonne | base et voltige |  | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Supine bridge rotation | Colonne | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/manual-entries/supine-bridge-rotation/) |
+| Arch body shape | Gainage | base et voltige |  | [slackrobats.com](https://slackrobats.com/learning-acroyoga-terminology-cues/) |
+| Army crawl to down dog | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/army-crawl-dog/) |
+| Bear crawl | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/bear-crawl/) |
+| Boat pose (Navasana) | Gainage | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Bridge lifts | Gainage | base |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Chest raises | Gainage | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/chest-raises/) |
+| Crab walk | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/crab-walk/) |
+| Double plank (stacked tabletop) | Gainage | base et voltige | oui | [myfitnessyoga.com](https://www.myfitnessyoga.com/acro-yoga-poses-for-beginners/) |
+| Dynamique : B.A.D.J (Bras, Abdos, Dorsaux, Jambes) (Dynamic strengthening circuit (arms, abs, back, legs: B.A.D.J)) | Gainage | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Flamingo leg | Gainage | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Flashlights | Gainage | base et voltige |  | [slackrobats.com](https://slackrobats.com/cultivating-a-safe-acroyoga-practice/) |
+| Forearm plank | Gainage | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Free crunches | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/free-crunches/) |
+| Front under | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/down-under/) |
+| Hand-leg opposite lifts | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/hand-leg-opposite-lifts/) |
+| Handstand sit-ups, partner push-ups | Gainage | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/handstand-sit-ups-partner-push-ups/) |
+| Hip lift | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/hip-lift/) |
+| Hollow body | Gainage | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Hollow body rocks | Gainage | base et voltige |  | [slackrobats.com](https://slackrobats.com/cultivating-a-safe-acroyoga-practice/) |
+| Hooklying knee pillow squeezes | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/hooklying-knee-pillow-squeezes/) |
+| Inch worm | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/inch-worm/) |
+| Jeu des 4 zones (Jeu des 4 zones (limp and rigid game)) | Gainage | base et voltige |  | [lyon8-2.circo.ac-lyon.fr](https://lyon8-2.circo.ac-lyon.fr/spip/IMG/pdf/document_acrosport_enseignants_.pdf) |
+| Knee switch / foot switch | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/knee-switch-foot-switch/) |
+| Lateral bear crawl | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/lateral-bear-crawl/) |
+| Gainage en appui quadrupédique facial (Plank) | Gainage | base et voltige |  | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| L’horloge (Plank clock (l'horloge)) | Gainage | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/seance.pdf) |
+| Plank on plank (stacked plank) | Gainage | base et voltige | oui | [myfitnessyoga.com](https://www.myfitnessyoga.com/acro-yoga-poses-for-beginners/) |
+| Enlever alternativement chacun des quatre appuis et maintenir la position en gainage (Plank with limb lifts) | Gainage | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/seance.pdf) |
+| Quadruped switch | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/quadruped-switch/) |
+| Gainage en appui quadrupédique dorsal (Reverse plank (back-facing quadrupedal support)) | Gainage | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/seance.pdf) |
+| Par 3, faire rouler un partenaire, tout mou, tout dur (Rolling a partner, limp then rigid) | Gainage | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Sit-up to stand | Gainage | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/sit-up-to-stand/) |
+| Smiling Buddha | Gainage | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Supine pike-ups (hollow body position) | Gainage | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Tabletop abdominal brace | Gainage | base |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Tightness drills | Gainage | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/tightness-drills/) |
+| Tuck sit (hand-to-hand drill) | Gainage | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/hand-grips/) |
+| V-up | Gainage | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Badakonasana with backbend (partner) | Hanches | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/badakonasana-with-backbend/) |
+| Butterfly | Hanches | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Butterfly forward bend (partner) | Hanches | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/butterfly-forward-bend/) |
+| Cossack hip protocol | Hanches | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/cossack-hip-protocol/) |
+| Cossack roll down | Hanches | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/cossack-roll-down/) |
+| Hip crossover stretch | Hanches | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/hip-crossover-stretch/) |
+| Janu twist (partner) | Hanches | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/janu-twist/) |
+| Lateral lunge | Hanches | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/lateral-lunge/) |
+| Low lunge (Anjaneyasana) hip-flexor warm-up | Hanches | base |  | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Mating Pigeon | Hanches | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Psoas stretch with added pressure | Hanches | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/psoas-stretch-w-added-pressure/) |
+| Supine partner leg lifts | Hanches | base et voltige | oui | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Twisted Lunge | Hanches | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Wind-relieving pose (Supta Pavanamuktasana) | Hanches | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Ankle rolls | Jambes de la base | base |  | [slackrobats.com](https://slackrobats.com/acroyoga-warm-ups-legs/) |
+| Backpack step-ups / step-downs | Jambes de la base | base et voltige | oui | [slackrobats.com](https://slackrobats.com/acroyoga-warm-ups-legs/) |
+| Box foot-to-hand push-ups | Jambes de la base | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/box-foot-hand-push-ups/) |
+| Chair pose (Utkatasana) | Jambes de la base | base |  | [slackrobats.com](https://slackrobats.com/acroyoga-warm-ups-legs/) |
+| Elevators | Jambes de la base | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/elevators/) |
+| Foot circle, point and flex | Jambes de la base | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/foot-circle-point-flex/) |
+| Foot-to-hand push-ups | Jambes de la base | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/foot-hand-push-ups/) |
+| Hand-to-hand push-ups | Jambes de la base | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/hand-hand-push-ups/) |
+| Koala crawl | Jambes de la base | base et voltige | oui | [slackrobats.com](https://slackrobats.com/acroyoga-warm-ups-legs/) |
+| Lateral step down | Jambes de la base | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/prehab-manual-entries/lateral-step-down/) |
+| Fixation des jambes (Leg fixation (partner pushes the legs)) | Jambes de la base | base | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Leg presses in bird (bird push-up) | Jambes de la base | base et voltige | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/05/bird-flips/) |
+| Leg push | Jambes de la base | base | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/leg-push/) |
+| Leg warm-ups and jumping improvement drills | Jambes de la base | base | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/leg-warm-ups/) |
+| Longarm foot-to-hand squats | Jambes de la base | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/longarm-foot-hand-squats/) |
+| Mountain climbers | Jambes de la base | base |  | [slackrobats.com](https://slackrobats.com/acroyoga-warm-ups-legs/) |
+| One-leg dead lift | Jambes de la base | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/one-leg-dead-lift/) |
+| Solide comme un roc (Rock-solid stance (Solide comme un roc)) | Jambes de la base | base | oui | [mobilesport.ch](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf) |
+| Ski presses | Jambes de la base | base et voltige | oui | [yogachicago.com](https://yogachicago.com/2017/02/yoga-pose-acroyoga-flying-bird-pose-in-four-parts/) |
+| Split squat | Jambes de la base | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/split-squat/) |
+| Squat jumps | Jambes de la base | base |  | [slackrobats.com](https://slackrobats.com/acroyoga-warm-ups-legs/) |
+| Squats | Jambes de la base | base |  | [slackrobats.com](https://slackrobats.com/cultivating-a-safe-acroyoga-practice/) |
+| Squats in two high | Jambes de la base | base | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/squats-two-high/) |
+| Standing push-ups (partner) | Jambes de la base | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/standing-pushups/) |
+| Stork walk | Jambes de la base | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/stork-walk-single/) |
+| Straight-leg press | Jambes de la base | base |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Supported bridge hold | Jambes de la base | base |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Brouette (Wheelbarrow) | Jambes de la base | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Breath and eye contact before moving | Jeux de confiance | base et voltige | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Consent check | Jeux de confiance | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/safety) |
+| Honest self-assessment and check-in | Jeux de confiance | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/safety) |
+| Tadasana with eyes closed (understanding stillness) | Jeux de confiance | base et voltige |  | [toesox.com](https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga) |
+| Ujjayi breath while moving | Jeux de confiance | base et voltige |  | [toesox.com](https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga) |
+| Verbal and non-verbal communication practice | Jeux de confiance | base et voltige | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/safety) |
+| Communication / code verbal : début - urgence / porteur voltigeur - fin (Verbal code: start, emergency, end) | Jeux de confiance | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Active spotter (close, arms up) | Parade | parade | oui | [slackrobats.com](https://slackrobats.com/cultivating-a-safe-acroyoga-practice/) |
+| Jedi spotting (progressive spotting) | Parade | parade | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Manipulation, aide, parade (Manipulation, help and spotting (manipulation, aide, parade)) | Parade | parade | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/j1_-_pratique-2.pdf) |
+| Safety spot vs assist | Parade | parade | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/safety) |
+| Course contre la montre (Spotter rotation in groups of four (course contre la montre)) | Parade | parade | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/j1_-_pratique-2.pdf) |
+| Spotter stance and cues (ready, up, down, weight) | Parade | parade | oui | [myfitnessyoga.com](https://www.myfitnessyoga.com/acro-yoga-poses-for-beginners/) |
+| Spotter staying within reach and protecting the head | Parade | parade | oui | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Spotting Back Bird and Boat | Parade | parade | oui | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Spotting Chair pose on shins and Camel pose | Parade | parade | oui | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Spotting Foot to Shin | Parade | parade | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Spotting from a solid Warrior 1 stance | Parade | parade | oui | [yogachicago.com](https://yogachicago.com/2017/02/yoga-pose-acroyoga-flying-bird-pose-in-four-parts/) |
+| Spotting Front Plank | Parade | parade | oui | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Spotting Leaf and Bird | Parade | parade | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Spotting Whale | Parade | parade | oui | [trainmoveplay.com](https://www.trainmoveplay.com/post/5-acroyoga-poses-for-complete-beginners) |
+| Forearm roll | Poignets | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/forearm-roll/) |
+| Knuckle push-ups | Poignets | base |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Prayer-position wrist stretch | Poignets | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Tabletop wrist flexion and extension | Poignets | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Wrist and finger warm-up (wiggle, squeeze, flick, self-massage) | Poignets | base et voltige |  | [skool.com](https://www.skool.com/risingsunacroyoga-2176/intro-to-acroyoga-class-video-1-wrist-warm-up-acro-chat) |
+| Rotation des poignets (Wrist circles) | Poignets | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Wrist push-ups | Poignets | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/wrist-push-ups/) |
+| Wrist push-ups, fingers pointing inward | Poignets | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/wrist-push-ups-fingers-point-inside/) |
+| Wrist roll | Poignets | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/wrist-roll-2/) |
+| Wrist roll up | Poignets | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/wrist-roll-up/) |
+| Suspension en croix (Cross suspension (Suspension en croix)) | Préparation de la voltige | base et voltige | oui | [mobilesport.ch](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf) |
+| Front plank (front bird), the first step | Préparation de la voltige | voltige | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/04/front-plank-bird-the-first-step/) |
+| Half Moon (Ardha Chandrasana) as Side Star preparation | Préparation de la voltige | voltige |  | [slackrobats.com](https://slackrobats.com/5-yoga-poses-to-support-your-acroyoga-practice/) |
+| Station sur les hanches (Hip-station on the base (Station sur les hanches)) | Préparation de la voltige | base et voltige | oui | [mobilesport.ch](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf) |
+| Jedi planch Superman | Préparation de la voltige | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/jedi-planch-superman/) |
+| Joystick (hand-to-hand drill) | Préparation de la voltige | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/hand-grips/) |
+| Locust pose (Salabhasana) as Bird preparation | Préparation de la voltige | voltige |  | [slackrobats.com](https://slackrobats.com/5-yoga-poses-to-support-your-acroyoga-practice/) |
+| Mermaid (Eka Pada Rajakapotasana) | Préparation de la voltige | voltige |  | [slackrobats.com](https://slackrobats.com/5-yoga-poses-to-support-your-acroyoga-practice/) |
+| Monter (Mounting progression (monter)) | Préparation de la voltige | base et voltige | oui | [mobilesport.ch](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf) |
+| Presses and small pops into star (Icarian courbette drill) | Préparation de la voltige | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/hand-grips/) |
+| Takeaways (removing points of contact) | Préparation de la voltige | base et voltige | oui | [yogachicago.com](https://yogachicago.com/2017/02/yoga-pose-acroyoga-flying-bird-pose-in-four-parts/) |
+| Throws from reverse throne to reverse throne (Icarian courbette drill) | Préparation de la voltige | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/hand-grips/) |
+| Tripod headstand (Sirsasana II) as Star preparation | Préparation de la voltige | voltige |  | [slackrobats.com](https://slackrobats.com/5-yoga-poses-to-support-your-acroyoga-practice/) |
+| Warm-up for thigh stand | Préparation de la voltige | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/warm-thigh-stand/) |
+| Warrior III (Virabhadrasana III) against a wall | Préparation de la voltige | voltige |  | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Wide-legged standing forward fold (Prasarita Padottanasana) as Super Yogi preparation | Préparation de la voltige | voltige |  | [slackrobats.com](https://slackrobats.com/5-yoga-poses-to-support-your-acroyoga-practice/) |
+| Assisted splits (partner) | Souplesse | base et voltige | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Back bend on forward fold (partner) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/back-bend-forward-fold/) |
+| Back bend, twist and side bend (partner) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/back-bend-twist-side-bend/) |
+| Backbend on down dog | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/backbend-on-downdog/) |
+| Backpack (partner stretch) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/backpack/) |
+| Backpack back bend | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/backpack-back-bend/) |
+| Bridge pose | Souplesse | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Down dog stretch in trio | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/dog-stretch-trio/) |
+| Folded Leaf or simple partner stretch (cool-down) | Souplesse | base et voltige | oui | [yogadesignlab.com](https://yogadesignlab.com/blogs/beginner-yoga/7-beginner-acro-yoga-poses-to-build-trust-and-strength) |
+| Forward bend counter balance | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/forward-bend-counter-balance/) |
+| Forward bend stretch (partner) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/forward-bend-stretch/) |
+| Forward fold with small pulses | Souplesse | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Front splits | Souplesse | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Étirements (Leg stretching series (acrosport warm-up)) | Souplesse | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| One-arm bridge | Souplesse | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/one-arm-bridge/) |
+| Pancake | Souplesse | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Partner hamstring and hip-flexor stretch (PNF) | Souplesse | base et voltige | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Scorpion on down dog (partner) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/scorpion-on-down-dog/) |
+| Threading bridge | Souplesse | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/threading-bridge/) |
+| Tripod bridge | Souplesse | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/tripod-bridge/) |
+| Wheel | Souplesse | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Wide-leg forward fold (partner) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/wide-leg-forward-fold/) |
+| Wide-leg side bend and twist (partner) | Souplesse | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/wide-leg-side-bend-twist/) |
+| 'Hello' pose warm-up (calibrating with a new partner) | Échauffement à deux | base et voltige | oui | [slackrobats.com](https://slackrobats.com/cultivating-a-safe-acroyoga-practice/) |
+| Back-to-back breathing | Échauffement à deux | base et voltige | oui | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Bird swivels | Échauffement à deux | base et voltige | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/05/bird-flips/) |
+| Bird tilts | Échauffement à deux | base et voltige | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/05/bird-flips/) |
+| A à plat ventre / B franchissent (Crossing over and under a partner (franchissements)) | Échauffement à deux | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Down dog counterbalance with feet on bum | Échauffement à deux | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/dog-counter-balance-w-feet-bum/) |
+| Down dog on down dog | Échauffement à deux | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/down-dog-on-down-dog/) |
+| Arrêts sur signal verbal « Top », puis relance (Freeze stops on signal (arrêts)) | Échauffement à deux | base et voltige |  | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Jedi box | Échauffement à deux | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/jedi-box/) |
+| Jedi crawl | Échauffement à deux | base et voltige | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
+| Saute-mouton (Leapfrog (saute-mouton)) | Échauffement à deux | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Compensation de masses (Mass compensation (counterbalance) exercises) | Échauffement à deux | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Roulade avant avec porteur (Partner forward roll (roulade avant avec porteur)) | Échauffement à deux | base et voltige | oui | [eps-pedagogie.web.ac-grenoble.fr](https://eps-pedagogie.web.ac-grenoble.fr/sites/default/files/media-d7/media-fichiers/2019-07/aborder_l_activite_en_securite-2.pdf) |
+| Partner seated forward folds | Échauffement à deux | base et voltige | oui | [studioanya.com](https://studioanya.com/acroyoga-partner-poses-for-trust-and-fun/) |
+| Jeu du chat perché (Perch game (jeu du chat perché)) | Échauffement à deux | base et voltige | oui | [lyon8-2.circo.ac-lyon.fr](https://lyon8-2.circo.ac-lyon.fr/spip/IMG/pdf/document_acrosport_enseignants_.pdf) |
+| Reverse hand-to-hand push-ups | Échauffement à deux | base et voltige | oui | [yogajournal.com](https://www.yogajournal.com/practice/yoga-sequences/7-must-try-acroyoga-poses/?scope=anon) |
+| Reverse table on reverse table | Échauffement à deux | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/reverse-table-reverse-table/) |
+| Jeu des statues « J’en rajoute un puis deux » (Statues game (jeu des statues « J'en rajoute un puis deux »)) | Échauffement à deux | base et voltige | oui | [lyon8-2.circo.ac-lyon.fr](https://lyon8-2.circo.ac-lyon.fr/spip/IMG/pdf/document_acrosport_enseignants_.pdf) |
+| Teeter totter | Échauffement à deux | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/partner-drills/teeter-totter/) |
+| Weight-shifting calibration (hold hands and lean away) | Échauffement à deux | base et voltige | oui | [yogadesignlab.com](https://yogadesignlab.com/blogs/beginner-yoga/7-beginner-acro-yoga-poses-to-build-trust-and-strength) |
+| Stabilité des bras (Arm stability test (partner shakes the locked arms)) | Épaules | base | oui | [mobilesport.ch](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf) |
+| Bird's Wing | Épaules | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Chaturanga Dandasana | Épaules | base |  | [yogalith.com](https://yogalith.com/acro-yoga-poses/) |
+| Counter stretch / shoulder opener | Épaules | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/counter-stretchshoulder-opener/) |
+| Cross-body shoulder stretch | Épaules | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Elbow curls | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/prehab/elbow-circles/) |
+| Elbow roll | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/elbow-roll/) |
+| End range scapular rotations | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/prehab-manual-entries/shoulders-martin/) |
+| Extended puppy pose (Anahatasana) | Épaules | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Fons arm pull-up (parallel and interlaced) | Épaules | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/fons-arm-pull-parallel-interlaced/) |
+| Forearm-shoulder bridge | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/forearm-shoulder-bridge/) |
+| Full can | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/full-can/) |
+| Nikos shoulder stretch | Épaules | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/nikos-shoulder-stretch/) |
+| Partner arm stretch (assisted arm lift) | Épaules | base et voltige | oui | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Partner shoulder opener | Épaules | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/recovery/partner-stretching/shoulder-opener/) |
+| Pre-handstand warm-up (wrists and shoulders) | Épaules | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Shoulder opening (hand-to-hand drill) | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/hand-grips/) |
+| Rotation des épaules (Shoulder rolls) | Épaules | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Snail | Épaules | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Standing arm circle | Épaules | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/recovery/standing-arm-circle/) |
+| Tabletop thread-the-needle | Épaules | base et voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Walrus (sphinx threading) | Épaules | base et voltige |  | [slideshare.net](https://www.slideshare.net/slideshow/free-acroyoga-manual/77093894) |
+| Belly to the wall | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Booty bumps | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/booty-bumps/) |
+| Dish checking (arms, belly, legs) | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/dish-checking-arms-belly-legs/) |
+| First-position hold on the wall | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Forearm balance on the wall | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Forearm stand | Équilibres et inversions | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/forearm-stand/) |
+| Handstand basics (core drills and shoulder openers) | Équilibres et inversions | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/handstand-basics/) |
+| Handstand leg switches | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/handstand-leg-switches/) |
+| Handstand on elbows (hand-to-hand drill) | Équilibres et inversions | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/warm-ups/hand-grips/) |
+| Headstand to crow to headstand | Équilibres et inversions | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/headstand-crow-headstand/) |
+| Headstand to handstand press | Équilibres et inversions | base et voltige |  | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/headstand-to-handstand-press/) |
+| Hold the line pendulum | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/hold-line-pendulum/) |
+| Kick switches | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/kick-switches-2/) |
+| Kick-up handstand | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/kick-up-handstand/) |
+| L-handstand on the wall | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Practise inversions alone first (upside-down Tadasana) | Équilibres et inversions | base et voltige |  | [toesox.com](https://toesox.com/blogs/toe-sox/how-to-build-trust-with-acro-yoga) |
+| Single-leg balance | Équilibres et inversions | voltige |  | [yogalith.com](https://yogalith.com/acro-yoga/) |
+| Straddle up and down | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/straddle-up-and-down/) |
+| Thumb-next-to-thumb handstand | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/thumb-next-thumb-handstand/) |
+| Thumb-on-thumb handstand | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/thumb-thumb-handstand/) |
+| Tuck extension handstand | Équilibres et inversions | base et voltige | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstand-drills-assisted/tuck-extension-handstand/) |
+| Wall scissors (alternating legs) | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Wall slide away | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Wall straddle press down | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |
+| Wall tightness drill | Équilibres et inversions | base et voltige |  | [yogaslackers.com](https://yogaslackers.com/explore/handstands/) |

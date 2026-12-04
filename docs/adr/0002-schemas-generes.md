@@ -17,4 +17,5 @@ Parce que la saisie d’angles à la main ne tient pas sur des centaines de figu
 - Aucune image à télécharger ; les schémas suivent le thème et restent nets à toute taille.
 - Ce sont des schémas, pas des illustrations : ils montrent les appuis, pas le détail des prises.
 - Une figure sans schéma relu affiche « schéma à venir » plutôt qu’un dessin faux.
+- La même pose donne aussi le pictogramme de la figure (spec 022) : silhouette d’une seule couleur, voltige détourée, pour les listes et les petites tailles.
 - Des dessins fournis pourront remplacer les schémas figure par figure, dans un style unique.

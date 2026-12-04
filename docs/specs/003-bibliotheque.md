@@ -17,7 +17,9 @@ L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`.
 5. **Base debout** : sur les cuisses, sur les épaules, deux étages, main à main et pied à main debout.
 6. **À trois et en groupe**.
 7. **Transitions, machines à laver, pops et whips** (spec 007).
-8. **Exercices solo** d’échauffement et de préparation (spec 009).
+8. **Exercices solo et à deux** d’échauffement et de préparation (spec 009) : 254 relevés, par catégorie (poignets, épaules, gainage, chutes et sorties, parade, jeux de confiance…).
+
+Chaque figure porte un pictogramme (spec 022) ; la saisie et la relecture suivent la spec 023.
 
 ## Modèle d’une figure
 
@@ -43,7 +45,7 @@ L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`.
 ## Règles de contenu
 
 - **Aucune invention** : une figure n’entre que si une source publique la nomme ; ses consignes restent prudentes tant qu’elle n’est pas relue.
-- **Noms français** : seulement ceux en usage dans une source francophone citée ; sinon le nom anglais est gardé, en français aussi, sans traduction (validé le 4 décembre 2026). Les descriptions et consignes, elles, sont toujours dans les deux langues.
+- **Noms** : pour chaque figure, le nom le plus répandu (validé le 4 décembre 2026). Le français seulement s’il est très utilisé, c’est-à-dire employé comme nom courant par au moins deux sources francophones (aujourd’hui Oiseau, Trône, Feuille pliée, Baleine) ; sinon l’anglais, en français aussi, et le nom français relevé reste cherchable en alias. Même règle pour les mots de la pratique (« washing machine », « pop », « whip », « L-basing »). Les descriptions et consignes sont toujours dans les deux langues.
 - **Niveaux** : indicatifs, il n’existe pas d’échelle officielle ; c’est dit dans l’appli.
 - **Relecture** : chaque fiche affiche son état ; une page « Contribuer » explique comment proposer une correction (ticket GitHub prérempli).
 

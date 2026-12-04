@@ -23,17 +23,17 @@ L’appli d’acroyoga pour pratiquer et pour enseigner : la bibliothèque la p
 | Couleur de marque | Framboise, teinte 340 (`oklch(0.5 0.139 340)`) |
 | Publication | GitHub Pages, appli installable (ADR 0006) |
 | Logo | n° 7, « Le mot » (`docs/logo/acro.svg`) |
-| Noms des figures | Nom français seulement s’il est en usage, sinon le nom anglais |
+| Noms des figures | Le nom le plus répandu : le français s’il est très utilisé (Oiseau, Trône, Feuille pliée, Baleine), sinon l’anglais |
 | Rôles | « base », « voltige », « parade » : sans genre, plutôt que « porteur » et « voltigeur » des sources |
 
 ## Fonctions, par lot
 
-Le détail est dans `docs/specs/` (21 specs), l’inventaire de la bibliothèque dans `docs/BIBLIOTHEQUE.md`.
+Le détail est dans `docs/specs/` (26 specs), l’inventaire de la bibliothèque dans `docs/BIBLIOTHEQUE.md`.
 
-- **Lot 1, pratiquer (v0.1)** : coque bilingue, données locales et sauvegarde, bibliothèque (modèle et premières familles), recherche et palette de commandes, fiche par figure et par rôle, schémas, transitions et machines à laver, carte des figures, atelier et tirage d’enchaînements, partage par lien et QR, lecteur de séance à voix haute, progression par rôle, sécurité.
-- **Lot 2, apprendre et pratiquer à plusieurs (v0.2)** : lexique et quiz à répétition espacée, échauffement et préparation physique avec minuteur, journal, partenaires, Duo, jam (appariement, rotations), vidéos personnelles en ralenti et miroir, animation des transitions, figures personnelles.
+- **Lot 1, pratiquer (v0.1)** : coque bilingue, données locales et sauvegarde, bibliothèque (modèle et premières familles), recherche et palette de commandes, fiche par figure et par rôle, schémas, transitions et machines à laver, carte des figures, atelier et tirage d’enchaînements, partage par lien et QR, lecteur de séance à voix haute, progression par rôle, sécurité, pictogrammes des figures, saisie et relecture de la bibliothèque, sources et vidéos, premier lancement et vitrine.
+- **Lot 2, apprendre et pratiquer à plusieurs (v0.2)** : lexique et quiz à répétition espacée, échauffement et préparation physique avec minuteur, journal, partenaires, Duo, jam (appariement, rotations), vidéos personnelles en ralenti et miroir, animation des transitions, figures personnelles, mises à jour sans perte de données.
 - **Lot 3, enseigner (v0.3)** : élèves, groupes, présences, évaluations, plans de cours et cycles, mode classe avec vue présentateur, fiches pédagogiques et documents imprimables.
-- **Lot 4, bibliothèque complète (v1.0)** : toutes les familles saisies avec schémas, relecture.
+- **Lot 4, bibliothèque complète (v1.0)** : toutes les familles saisies avec schémas et pictogrammes, relecture.
 
 ## L’idée « Duo »
 
@@ -49,7 +49,8 @@ La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 f
 
 ## Questions de validation
 
-1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils ?
+1. **Specs** : les 26 specs et leur découpage en lots conviennent-ils ?
 2. **Bibliothèque** : la bibliothèque proposée (inventaire complet) convient-elle ?
-3. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
-4. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?
+3. **Pictogrammes** : le style de la planche `docs/captures/pictos-style.png` (une couleur, voltige détourée, profil ou face) convient-il pour toutes les figures ?
+4. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
+5. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?
