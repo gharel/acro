@@ -181,6 +181,7 @@ o += [f'| **Figures, total** | **{par_type["figure"]}** |',
       f'| **Total** | **{len(entrees)}** |', '',
       '## Règles', '',
       '- **Noms** : le nom français seulement s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau…), sinon le nom anglais, en français aussi (validé le 4 décembre 2026). Les descriptions sont en français et en anglais.',
+      '- **Rôles** : « base », « voltige » et « parade », sans genre (validé le 4 décembre 2026), là où les sources francophones disent « porteur » et « voltigeur ».',
       '- **Niveaux** : indicatifs, il n’existe pas d’échelle officielle. « ≈ » marque une estimation, « — » l’absence de niveau dans les sources.',
       '- **Descriptions** : courtes et neutres, reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.',
       '- **Machines à laver d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.', '']

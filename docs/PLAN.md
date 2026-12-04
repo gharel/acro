@@ -24,6 +24,7 @@ L’appli d’acroyoga pour pratiquer et pour enseigner : la bibliothèque la pl
 | Publication | GitHub Pages, appli installable (ADR 0006) |
 | Logo | n° 7, « Le mot » (`docs/logo/acro.svg`) |
 | Noms des figures | Nom français seulement s’il est en usage, sinon le nom anglais |
+| Rôles | « base », « voltige », « parade » : sans genre, plutôt que « porteur » et « voltigeur » des sources |
 
 ## Fonctions, par lot
 
@@ -50,6 +51,5 @@ La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 fi
 
 1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils ?
 2. **Bibliothèque** : la bibliothèque proposée (inventaire complet) convient-elle ?
-3. **Rôles** : les sources francophones disent « porteur » et « voltigeur ». Acro garde « base », « voltige » et « parade » pour rester sans genre ?
-4. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
-5. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?
+3. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
+4. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?
