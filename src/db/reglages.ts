@@ -2,6 +2,15 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from './db';
 
+/** Routine du minuteur d’intervalles enregistrée (spec 009). */
+export interface Routine {
+  nom: string;
+  travail: number;
+  repos: number;
+  tours: number;
+  exercices?: string[];
+}
+
 export interface Reglages {
   langue: 'fr' | 'en';
   role: 'base' | 'voltige' | 'parade' | 'plusieurs' | null;
@@ -20,6 +29,9 @@ export interface Reglages {
   quoiDeNeufVu: string | null;
   /** Vitrine vue au premier passage (spec 025) : l’accueil n’y renvoie plus. */
   vitrineVue: boolean;
+  /** Jours où des cartes ont été révisées (AAAA-MM-JJ), pour la série de jours (spec 008). */
+  joursRevision: string[];
+  minuteurs: Routine[];
 }
 
 export const langueInitiale = (): 'fr' | 'en' => {
@@ -48,6 +60,8 @@ export const DEFAUTS: Reglages = {
   modeEnseignant: false,
   quoiDeNeufVu: null,
   vitrineVue: false,
+  joursRevision: [],
+  minuteurs: [],
 };
 
 export async function reglerUn<K extends keyof Reglages>(cle: K, valeur: Reglages[K]) {

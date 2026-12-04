@@ -32,6 +32,12 @@ const APropos = lazy(() => import('@/routes/APropos'));
 const Aide = lazy(() => import('@/routes/Aide'));
 const Introuvable = lazy(() => import('@/routes/Introuvable'));
 const Vitrine = lazy(() => import('@/routes/Vitrine'));
+const Lexique = lazy(() => import('@/routes/Lexique'));
+const Quiz = lazy(() => import('@/routes/Quiz'));
+const Cartes = lazy(() => import('@/routes/Cartes'));
+const Minuteur = lazy(() => import('@/routes/Minuteur'));
+const Journal = lazy(() => import('@/routes/Journal'));
+const MinuteurLecture = lazy(() => import('@/routes/MinuteurLecture'));
 
 const s = (n: ReactNode) => <Suspense fallback={<Chargement />}>{n}</Suspense>;
 
@@ -48,6 +54,7 @@ const routeur = createHashRouter([
       { path: '/atelier/:id', element: s(<Atelier />) },
       { path: '/partage/:code', element: s(<Partage />) },
       { path: '/progres', element: s(<Progres />) },
+      { path: '/journal', element: s(<Journal />) },
       { path: '/carte', element: s(<Carte />) },
       { path: '/contribuer', element: s(<Contribuer />) },
       { path: '/apprendre', element: s(<Apprendre />) },
@@ -58,6 +65,10 @@ const routeur = createHashRouter([
       { path: '/apprendre/lunaire', element: s(<PagePratique cle="lunaire" />) },
       { path: '/apprendre/massage', element: s(<Massage />) },
       { path: '/apprendre/securite', element: s(<Securite />) },
+      { path: '/apprendre/lexique', element: s(<Lexique />) },
+      { path: '/apprendre/quiz', element: s(<Quiz />) },
+      { path: '/apprendre/cartes', element: s(<Cartes />) },
+      { path: '/apprendre/minuteur', element: s(<Minuteur />) },
       { path: '/plus', element: s(<Plus />) },
       { path: '/reglages', element: s(<Reglages />) },
       { path: '/donnees', element: s(<Donnees />) },
@@ -69,6 +80,7 @@ const routeur = createHashRouter([
   },
   { path: '/lecteur/:source', element: s(<Lecteur />) },
   { path: '/decouvrir', element: s(<Vitrine />) },
+  { path: '/minuteur', element: s(<MinuteurLecture />) },
 ]);
 
 export function App() {

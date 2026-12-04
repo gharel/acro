@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Dices, Play, Plus, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { BookOpen, Dices, NotebookPen, Play, Plus, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CarteEntree } from '@/components/CarteEntree';
 import { EnTete, Section } from '@/components/EnTete';
@@ -140,6 +140,12 @@ export default function Accueil() {
             <Link to="/tirage">
               <Dices aria-hidden="true" />
               {t('tirerAuSort')}
+            </Link>
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/journal?ajouter=1">
+              <NotebookPen aria-hidden="true" />
+              {t('noterSeanceCourt')}
             </Link>
           </Button>
         </div>

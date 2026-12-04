@@ -248,11 +248,42 @@ const GROUPES = {
   bases: ['role', 'forme', 'notion', 'pratique', 'massage'],
 };
 fs.mkdirSync(SORTIE, { recursive: true });
+// Lexique (spec 008) : termes relevés dans les sources (lexique.json) et couche de l’appli (lexique-appli.json).
+const typoFr = (v) =>
+  String(v ?? '')
+    .replace(/ :(?=\s|$)/g, '\u00a0:')
+    .replace(/ ([;!?])/g, '\u202f$1')
+    .replace(/« /g, '«\u202f')
+    .replace(/ »/g, '\u202f»')
+    .replace(/'/g, '’');
+const lexSources = JSON.parse(fs.readFileSync(path.join(RACINE, 'docs/inventaire/lexique.json'), 'utf8'));
+const lexAppli = JSON.parse(fs.readFileSync(path.join(RACINE, 'docs/inventaire/lexique-appli.json'), 'utf8'));
+const entreeDeNom = new Map();
+for (const e of entrees) for (const n of [e.en, e.fr, ...e.alias]) if (n && !entreeDeNom.has(plat(n))) entreeDeNom.set(plat(n), e.id);
+const lexique = lexSources.map((x) => {
+  const a = lexAppli[x.en];
+  if (!a) throw new Error(`lexique-appli.json : terme absent, ${x.en}`);
+  const court = x.en.replace(/\s*\(.*\)$/, '');
+  return {
+    id: 'lex-' + plat(court).replace(/ /g, '-'),
+    en: x.en,
+    fr: typoFr(x.fr),
+    variantes: (x.frAlternatives ?? []).map(typoFr),
+    theme: a.theme,
+    definition: { fr: typoFr(a.fr), en: a.en.replace(/'/g, '’').replace(/« /g, '«\u202f').replace(/ »/g, '\u202f»') },
+    usage: { fr: typoFr(a.usageFr), en: a.usageEn.replace(/'/g, '’').replace(/« /g, '«\u202f').replace(/ »/g, '\u202f»') },
+    statut: x.frStatus,
+    sources: [...new Set([x.enSource, ...(x.frSource ?? [])].filter(Boolean))],
+    ...((a.entree !== undefined ? a.entree : entreeDeNom.get(plat(court))) ? { entree: a.entree ?? entreeDeNom.get(plat(court)) } : {}),
+  };
+});
+
 const ecrire = (nom, donnees) => fs.writeFileSync(path.join(SORTIE, nom), JSON.stringify(donnees));
 for (const [nom, types] of Object.entries(GROUPES)) ecrire(`${nom}.json`, entrees.filter((e) => types.includes(e.type)));
 ecrire('graphe.json', { noeuds: [...noeuds.values()], passages });
 ecrire('pictos.json', pictos);
 ecrire('illustrations.json', relues);
+ecrire('lexique.json', lexique);
 const ids = new Set();
 for (const e of entrees) {
   if (ids.has(e.id)) throw new Error(`identifiant en double : ${e.id}`);

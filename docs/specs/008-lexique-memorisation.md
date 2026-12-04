@@ -1,6 +1,6 @@
 # 008 : lexique bilingue et mémorisation
 
-Statut : validée le 5 décembre 2026, à coder. Lot 2.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : lexique de 33 termes avec recherche, thèmes, prononciation et sources ; quiz en six types de questions ; cartes à retourner (SM-2 simplifié) par lexique, favoris et niveau, avec statistiques. Le renvoi d’un terme mène à sa fiche quand elle existe, pas encore à toutes les figures qui l’emploient. Lot 2.
 
 ## Pourquoi
 

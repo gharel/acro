@@ -1,4 +1,5 @@
 // Données personnelles, sur l’appareil seulement (ADR 0005, spec 002) : IndexedDB par Dexie.
+import type { EtatCarte } from '@/lib/repetition';
 import Dexie, { type Table } from 'dexie';
 
 export type Role = 'base' | 'voltige';
@@ -50,6 +51,24 @@ export interface Seance {
   etapes: number;
   duree: number; // secondes
   ressenti?: string;
+  /** Champs du journal (spec 013), tous facultatifs. */
+  type?: 'libre' | 'cours' | 'jam' | 'stage' | 'preparation';
+  lieu?: string;
+  partenaires?: string[];
+  role?: 'base' | 'voltige' | 'parade' | 'plusieurs';
+  energie?: number; // 1 à 5
+  plaisir?: number; // 1 à 5
+  correction?: string;
+  figures?: string[];
+}
+
+/** Douleur notée (spec 013) : donnée sensible, jamais dans un lien de partage, effaçable à part. */
+export interface Douleur {
+  id: string;
+  date: number;
+  zone: string;
+  intensite: number; // 1 à 10
+  note?: string;
 }
 
 /** Proposition de complément d’une entrée (spec 023), exportée en fichier pour une demande de fusion. */
@@ -58,14 +77,8 @@ export interface Contribution {
   champs: Record<string, string>;
   date: number;
 }
-/** Carte de mémorisation (spec 008), boîtes de Leitner : 1 (chaque jour) à 5 (tous les 16 jours). */
-export interface Carte {
-  id: string; // type de question|entrée
-  boite: number;
-  prochaine: number;
-  vues: number;
-  justes: number;
-}
+/** Carte de mémorisation (spec 008) : « lex|lex-base » ou « fig|fig-star », état de la répétition espacée. */
+export type Carte = EtatCarte;
 /** Photo ou vidéo personnelle d’une figure (spec 015), jamais exportée dans le fichier de sauvegarde. */
 export interface Media {
   id: string;
@@ -127,6 +140,7 @@ export class AcroDB extends Dexie {
   notes!: Table<Note, string>;
   enchainements!: Table<Enchainement, string>;
   seances!: Table<Seance, number>;
+  douleurs!: Table<Douleur, string>;
   contributions!: Table<Contribution, string>;
   cartes!: Table<Carte, string>;
   medias!: Table<Media, string>;
@@ -148,19 +162,20 @@ export class AcroDB extends Dexie {
     });
     this.version(2).stores({
       contributions: 'id, date',
-      cartes: 'id, prochaine, boite',
+      cartes: 'id, prochaine',
       medias: 'id, figure, date',
       eleves: 'id, nom, groupe',
       groupes: 'id, nom',
       cours: 'id, date, groupe',
       presences: 'id, cours, eleve',
       evaluations: 'id, eleve, figure',
+      douleurs: 'id, date',
     });
   }
 }
 
 export const db = new AcroDB();
 /** Tables du fichier de sauvegarde ; les médias (fichiers lourds) restent hors du fichier. */
-export const TABLES = ['reglages', 'progression', 'favoris', 'notes', 'enchainements', 'seances', 'contributions', 'cartes', 'eleves', 'groupes', 'cours', 'presences', 'evaluations'] as const;
+export const TABLES = ['reglages', 'progression', 'favoris', 'notes', 'enchainements', 'seances', 'contributions', 'cartes', 'eleves', 'groupes', 'cours', 'presences', 'evaluations', 'douleurs'] as const;
 export type NomTable = (typeof TABLES)[number];
 export const TOUTES_TABLES = [...TABLES, 'medias'] as const;

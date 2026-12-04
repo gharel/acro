@@ -1,6 +1,6 @@
 # 009 : échauffement, préparation physique et souplesse
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : échauffement court dans le lecteur et exercices dans la bibliothèque ; minuteur dédié à faire. Lot 2.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.2.0) : exercices dans la bibliothèque, échauffement court dans le lecteur, minuteur d’intervalles (annonce vocale, bips, écran allumé, routines enregistrées) ; routines prêtes au-delà de l’échauffement court et programmes sur plusieurs semaines à faire. Lot 2.
 
 ## Pourquoi
 

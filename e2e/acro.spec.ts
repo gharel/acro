@@ -17,6 +17,12 @@ const ECRANS = [
   '/contribuer',
   '/decouvrir',
   '/lecteur/m:machine-3-step-3-1',
+  '/apprendre/lexique',
+  '/apprendre/quiz',
+  '/apprendre/cartes',
+  '/apprendre/minuteur',
+  '/minuteur?t=30&r=15&n=4&ex=ex-knuckle-push-ups',
+  '/journal',
   '/progres',
   '/apprendre',
   '/apprendre/roles',
@@ -49,7 +55,7 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
         r.onsuccess = () => ok(r.result);
         r.onerror = () => ko(r.error);
       });
-      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances'];
+      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances', 'douleurs', 'cartes'];
       const tx = base.transaction(tables, 'readwrite');
       const t = (n: string) => tx.objectStore(n);
       t('reglages').put({ cle: 'accueilFait', valeur: true });
@@ -81,6 +87,23 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
         dernierJeu: Date.now() - jour,
       });
       t('seances').put({ date: Date.now() - jour, nom: 'Séance solaire', etapes: 9, duree: 1260, ressenti: 'Bien, poignets à échauffer davantage' });
+      t('seances').put({
+        date: Date.now() - 8 * jour,
+        nom: 'Jam du jeudi au parc avec un nom assez long',
+        etapes: 0,
+        duree: 5400,
+        type: 'jam',
+        lieu: 'Parc Brun',
+        partenaires: ['Lou', 'Sam'],
+        role: 'plusieurs',
+        energie: 4,
+        plaisir: 5,
+        correction: 'Garder les bras verrouillés en base',
+        figures: ['fig-front-bird', 'fig-throne'],
+      });
+      t('douleurs').put({ id: 'd-e2e', date: Date.now() - 2 * jour, zone: 'poignets', intensite: 3, note: 'Après la jam' });
+      t('cartes').put({ id: 'lex|lex-base', facilite: 2.5, intervalle: 1, repetitions: 1, prochaine: Date.now() - jour, vues: 2, justes: 1 });
+      t('reglages').put({ cle: 'minuteurs', valeur: [{ nom: 'Gainage du lundi', travail: 40, repos: 20, tours: 6, exercices: [] }] });
       await new Promise((ok) => (tx.oncomplete = ok));
       base.close();
     },
@@ -164,6 +187,40 @@ test('tirage : aucune position sans fiche ni entrée « nom seul » par défaut'
     const sansLien = await liens.evaluateAll((l) => l.filter((li) => !li.querySelector('a')).length);
     expect(sansLien).toBe(0);
   }
+});
+
+test('quiz : une série de 10 questions se joue au clavier jusqu’au score', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/apprendre/quiz');
+  await page.getByRole('button', { name: 'Commencer une série' }).click();
+  for (let i = 1; i <= 10; i++) {
+    await expect(page.getByText(`Question ${i} sur 10`, { exact: true })).toBeVisible();
+    await page.getByRole('radio').first().check();
+    await page.getByRole('button', { name: 'Valider' }).click();
+    await page.getByRole('button', { name: i === 10 ? 'Voir le score' : 'Question suivante' }).click();
+  }
+  await expect(page.getByText(/bonnes réponses sur 10/)).toBeVisible();
+});
+
+test('cartes : une carte sue est enregistrée avec sa prochaine date', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/apprendre/cartes');
+  await page.getByRole('button', { name: 'Réviser' }).click();
+  await page.getByRole('button', { name: 'Retourner', exact: true }).click();
+  await page.getByRole('button', { name: 'Sue', exact: true }).click();
+  const cartes = await page.evaluate(
+    () =>
+      new Promise<{ id: string; prochaine: number }[]>((ok) => {
+        const r = indexedDB.open('acro');
+        r.onsuccess = () => {
+          const g = r.result.transaction('cartes').objectStore('cartes').getAll();
+          g.onsuccess = () => ok(g.result);
+        };
+      }),
+  );
+  // La carte due (lex-base) passe en premier : sue, elle revient au plus tôt dans un jour.
+  const base = cartes.find((c) => c.id === 'lex|lex-base');
+  expect(base?.prochaine ?? 0).toBeGreaterThan(Date.now() + 12 * 3_600_000);
 });
 
 const COMBINAISONS: Combinaison[] = [

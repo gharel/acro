@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Graphe, type DonneesGraphe } from '@/lib/graphe';
 import { plat, type Cherchable } from '@/lib/texte';
-import type { Entree, Groupe, Illustration, Picto } from './types';
+import type { Entree, Groupe, Illustration, Picto, Terme } from './types';
 
 export * from './types';
 
@@ -63,6 +63,9 @@ let illustrations: Promise<Record<string, Illustration>> | null = null;
 export const chargerIllustrations = () =>
   (illustrations ??= import('./gen/illustrations.json').then((m) => m.default as Record<string, Illustration>));
 
+let lexique: Promise<Terme[]> | null = null;
+export const chargerLexique = () => (lexique ??= import('./gen/lexique.json').then((m) => m.default as Terme[]));
+
 /** Hook générique : valeur d’une promesse, null tant qu’elle n’est pas résolue. */
 export function useCharge<T>(charger: () => Promise<T>, deps: unknown[] = []): T | null {
   const [v, setV] = useState<T | null>(null);
@@ -82,3 +85,4 @@ export const useGroupes = (groupes: Groupe[]) =>
 export const useGraphe = () => useCharge(chargerGraphe);
 export const usePictos = () => useCharge(chargerPictos);
 export const useIllustrations = () => useCharge(chargerIllustrations);
+export const useLexique = () => useCharge(chargerLexique);

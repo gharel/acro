@@ -1,0 +1,236 @@
+{
+  "_lisezmoi": "Couche de l'appli sur lexique.json (spec 008) : thème, définition dans les deux langues avec les rôles sans genre (base, voltige, parade), note d'usage courte tirée de la note de recherche. Les sources restent celles de lexique.json. Relecture par une personne qui enseigne : à faire. « entree » force le lien vers une fiche (null : aucun lien).",
+  "base": {
+    "theme": "roles",
+    "fr": "Partenaire qui a le plus de points de contact avec le sol et qui soutient la voltige.",
+    "en": "The partner with the most points of contact with the ground, who supports the flyer.",
+    "usageFr": "« Porteur » ou « porteuse » domine en France et au Québec, hérité de l'acrosport ; « base » s'emploie aussi tel quel.",
+    "usageEn": "French speakers mostly say « porteur », inherited from acrosport; “base” is also used as is."
+  },
+  "flyer": {
+    "theme": "roles",
+    "fr": "Partenaire soulevé du sol par la base, qui réalise les postures et les mouvements en hauteur.",
+    "en": "The partner lifted off the ground by the base, who does the poses and movements in the air.",
+    "usageFr": "« Voltigeur » ou « voltigeuse » est partagé avec l'acrosport ; « flyer » reste très courant.",
+    "usageEn": "« Voltigeur » is shared with acrosport; “flyer” is still very common in French."
+  },
+  "spotter": {
+    "theme": "roles",
+    "fr": "Personne qui veille à la sécurité du duo : elle peut ajuster les partenaires, rattraper ou accompagner une chute.",
+    "en": "The person who looks after the pair's safety: they can adjust the partners, catch or soften a fall.",
+    "usageFr": "Pas de consensus : « pareur », « la parade », « spotteur » ou « spotter ». Acro dit « parade ».",
+    "usageEn": "No consensus in French: « pareur », « la parade », « spotteur » or “spotter”. Acro says « parade »."
+  },
+  "spotting": {
+    "theme": "roles",
+    "fr": "Action de se placer et d'intervenir pour éviter l'accident ou accompagner la chute en douceur.",
+    "en": "Standing ready and stepping in to prevent an accident or soften a fall.",
+    "usageFr": "Le nom « la parade » et le verbe « parer », aussi employés en acrosport.",
+    "usageEn": "The noun « la parade » and the verb « parer », also used in acrosport."
+  },
+  "L-basing": {
+    "theme": "styles",
+    "fr": "Style où la base est allongée sur le dos et soutient la voltige avec ses jambes, et ses bras tendus.",
+    "en": "A style where the base lies on their back and supports the flyer with their legs and straight arms.",
+    "usageFr": "Terme anglais gardé dans toutes les pages françaises trouvées.",
+    "usageEn": "The English term is kept on every French page found."
+  },
+  "standing": {
+    "theme": "styles",
+    "fr": "Style où la base est debout et soutient la voltige surtout avec les mains et les épaules.",
+    "en": "A style where the base stands and supports the flyer mostly with their hands and shoulders.",
+    "usageFr": "Terme anglais gardé.",
+    "usageEn": "The English term is kept."
+  },
+  "belly basing": {
+    "theme": "styles",
+    "fr": "Variante où la base est allongée sur le ventre.",
+    "en": "A variation where the base lies on their belly.",
+    "usageFr": "Terme anglais gardé.",
+    "usageEn": "The English term is kept."
+  },
+  "stacking bones": {
+    "theme": "principes",
+    "fr": "Principe selon lequel les os, plutôt que les muscles, portent le poids de la voltige : bras et jambes de la base tendus.",
+    "en": "The principle that bones rather than muscles carry the flyer's weight: the base's arms and legs are straight.",
+    "usageFr": "Gardé en anglais, parfois glosé « alignement des os ». « Empilement » désigne autre chose en acrosport.",
+    "usageEn": "Kept in English, sometimes glossed « alignement des os ». In acrosport, « empilement » means something else."
+  },
+  "washing machine": {
+    "theme": "mouvements",
+    "fr": "Enchaînement de poses qui revient à sa pose de départ et peut donc se répéter en boucle.",
+    "en": "A sequence of poses that comes back to its starting pose, so it can loop.",
+    "usageFr": "Aucun équivalent français trouvé : « washing machine » s'emploie tel quel.",
+    "usageEn": "No French equivalent found: “washing machine” is used as is."
+  },
+  "transition": {
+    "theme": "mouvements",
+    "fr": "Mouvement qui relie deux poses statiques sans revenir au sol.",
+    "en": "A movement linking two static poses without coming back to the ground.",
+    "usageFr": "Même mot en français.",
+    "usageEn": "Same word in French."
+  },
+  "pop": {
+    "theme": "mouvements",
+    "fr": "Transition explosive où la voltige et la base rompent tout ou partie de leurs points de contact en même temps.",
+    "en": "An explosive transition where the flyer and the base break some or all of their points of contact at once.",
+    "usageFr": "Gardé en anglais : aucun usage français vérifié.",
+    "usageEn": "Kept in English: no verified French use."
+  },
+  "whip": {
+    "theme": "mouvements",
+    "fr": "Transition dynamique où la voltige glisse, souvent vite, autour du principal point d'appui de la base.",
+    "en": "A dynamic transition where the flyer swings, often fast, around the base's main point of support.",
+    "usageFr": "Gardé en anglais : aucun usage français vérifié.",
+    "usageEn": "Kept in English: no verified French use."
+  },
+  "throw and catch": {
+    "theme": "mouvements",
+    "fr": "La voltige est lancée puis réceptionnée par la ou les bases.",
+    "en": "The flyer is thrown, then caught by one or more bases.",
+    "usageFr": "« Lancer, rattraper » vient de l'acrosport ; non relevé dans une source d'acroyoga.",
+    "usageEn": "« Lancer, rattraper » comes from acrosport; not found in an acroyoga source."
+  },
+  "lift": {
+    "theme": "mouvements",
+    "fr": "Élévation de la voltige par la base.",
+    "en": "The base lifting the flyer.",
+    "usageFr": "« Porté », « des portés ».",
+    "usageEn": "« Porté », plural « portés »."
+  },
+  "hand-to-hand (H2H)": {
+    "theme": "prises",
+    "fr": "Position où la voltige est soutenue sur les mains de la base, souvent en équilibre inversé.",
+    "en": "A position where the flyer is held on the base's hands, often in a handstand.",
+    "usageFr": "Gardé en anglais ; « main à main » n'est pas confirmé en acroyoga.",
+    "usageEn": "Kept in English; « main à main » is not confirmed in acroyoga."
+  },
+  "foot-to-hand (F2H)": {
+    "theme": "prises",
+    "fr": "Position où la voltige place ses pieds sur les mains de la base.",
+    "en": "A position where the flyer stands with their feet on the base's hands.",
+    "usageFr": "« Pied à main » vient de l'acrosport ; non relevé dans une page d'acroyoga.",
+    "usageEn": "« Pied à main » comes from acrosport; not found on an acroyoga page."
+  },
+  "inversion": {
+    "theme": "pratique",
+    "entree": null,
+    "fr": "Postures inversées, tête en bas, pratiquées à deux ; elles servent à construire la confiance entre partenaires.",
+    "en": "Upside-down poses done together; they build trust between partners.",
+    "usageFr": "« Les inversions », aussi une étape de séance.",
+    "usageEn": "« Les inversions », also a part of a session."
+  },
+  "counterbalance": {
+    "theme": "principes",
+    "fr": "Équilibre obtenu en opposant les masses des partenaires : chacun se penche en sens contraire.",
+    "en": "Balance found by setting the partners' weights against each other: each leans the opposite way.",
+    "usageFr": "« Compensation des masses » vient de l'acrosport ; aucune source d'acroyoga française trouvée.",
+    "usageEn": "« Compensation des masses » comes from acrosport; no French acroyoga source found."
+  },
+  "therapeutic flying": {
+    "theme": "pratique",
+    "fr": "Pratique où la voltige se détend pendant que la base la guide entre des postures : étirement, décompression, massage.",
+    "en": "A practice where the flyer relaxes while the base guides them between poses: stretching, decompression, massage.",
+    "usageFr": "« Vol thérapeutique » relevé dans des annonces d'ateliers.",
+    "usageEn": "« Vol thérapeutique » found in workshop listings."
+  },
+  "solar practice": {
+    "theme": "pratique",
+    "fr": "Versant dynamique et acrobatique de l'acroyoga, avec portés et transitions.",
+    "en": "The dynamic, acrobatic side of acroyoga, with lifts and transitions.",
+    "usageFr": "« Acroyoga solaire ».",
+    "usageEn": "« Acroyoga solaire »."
+  },
+  "lunar practice": {
+    "theme": "pratique",
+    "fr": "Versant doux de l'acroyoga, fait de mouvements lents et d'étirements.",
+    "en": "The gentle side of acroyoga, made of slow movements and stretches.",
+    "usageFr": "« Acroyoga lunaire », ou « partie lunaire » de la séance.",
+    "usageEn": "« Acroyoga lunaire », or the « partie lunaire » of a session."
+  },
+  "jam": {
+    "theme": "pratique",
+    "fr": "Séance de pratique libre.",
+    "en": "A free practice session.",
+    "usageFr": "Gardé en anglais, glosé « session de pratique libre ».",
+    "usageEn": "Kept in English, glossed « session de pratique libre »."
+  },
+  "static pose": {
+    "theme": "pratique",
+    "fr": "Position tenue par les partenaires, par opposition aux transitions.",
+    "en": "A position held by the partners, as opposed to transitions.",
+    "usageFr": "« Posture » ou « figure statique ».",
+    "usageEn": "« Posture » or « figure statique »."
+  },
+  "acroyoga": {
+    "theme": "pratique",
+    "fr": "Discipline qui combine yoga, acrobaties et parfois massage, pratiquée à deux ou plus.",
+    "en": "A discipline combining yoga, acrobatics and sometimes massage, practised in pairs or more.",
+    "usageFr": "Aussi « acro-yoga » ou « yoga acrobatique ».",
+    "usageEn": "Also « acro-yoga » or « yoga acrobatique » in French."
+  },
+  "front bird": {
+    "theme": "figures",
+    "fr": "Posture de base où la voltige, à plat ventre, est en équilibre sur les pieds de la base, bras ouverts comme des ailes.",
+    "en": "A foundational pose where the flyer, face down, balances on the base's feet with arms out like wings.",
+    "usageFr": "« Oiseau » est courant ; « bird » ou « front plank » aussi.",
+    "usageEn": "« Oiseau » is common in French; “bird” or “front plank” too."
+  },
+  "throne": {
+    "theme": "figures",
+    "fr": "Posture où la voltige est assise sur les pieds de la base.",
+    "en": "A pose where the flyer sits on the base's feet.",
+    "usageFr": "« Trône ».",
+    "usageEn": "« Trône »."
+  },
+  "folded leaf": {
+    "theme": "figures",
+    "fr": "Posture thérapeutique où la voltige est inversée et soutenue par les jambes de la base.",
+    "en": "A therapeutic pose where the flyer hangs upside down, supported by the base's legs.",
+    "usageFr": "« Feuille pliée ».",
+    "usageEn": "« Feuille pliée »."
+  },
+  "whale": {
+    "theme": "figures",
+    "fr": "Figure statique citée parmi les plus courantes ; la baleine basse appartient à la partie lunaire de la séance.",
+    "en": "A static figure listed among the most common; the low whale belongs to the lunar part of a session.",
+    "usageFr": "« Baleine », « baleine basse » ; « whale » aussi.",
+    "usageEn": "« Baleine », « baleine basse »; “whale” too."
+  },
+  "straddle bat": {
+    "theme": "figures",
+    "fr": "Figure citée parmi celles adaptées aux plus jeunes.",
+    "en": "A figure listed among those suited to children.",
+    "usageFr": "« Chauve-souris » : correspondance non confirmée, à vérifier.",
+    "usageEn": "« Chauve-souris »: match not confirmed, to be checked."
+  },
+  "star": {
+    "theme": "figures",
+    "fr": "La voltige est en appui sur les épaules, posées sur les pieds de la base (shoulderstand on feet).",
+    "en": "The flyer is in a shoulderstand on the base's feet.",
+    "usageFr": "« Star » gardé ; « étoile » n'est pas confirmé.",
+    "usageEn": "“Star” is kept in French; « étoile » is not confirmed."
+  },
+  "reverse star": {
+    "theme": "figures",
+    "fr": "Variante inversée de la star.",
+    "en": "The reversed variation of star.",
+    "usageFr": "« Reverse star » gardé ; « étoile inversée » peu sûr.",
+    "usageEn": "“Reverse star” is kept; « étoile inversée » is uncertain."
+  },
+  "shoulderstand": {
+    "theme": "figures",
+    "entree": null,
+    "fr": "La voltige est en appui sur les épaules, jambes verticales.",
+    "en": "The flyer is supported on their shoulders, legs vertical.",
+    "usageFr": "« Shoulder stand » gardé ; « chandelle » n'est pas relevé en acroyoga.",
+    "usageEn": "“Shoulder stand” is kept; « chandelle » is not found in acroyoga."
+  },
+  "floating paschi": {
+    "theme": "figures",
+    "fr": "Posture aussi appelée « goutte d'eau » par une source française.",
+    "en": "A pose also called « goutte d'eau » by one French source.",
+    "usageFr": "« Goutte d'eau » : une seule source française.",
+    "usageEn": "« Goutte d'eau »: a single French source."
+  }
+}

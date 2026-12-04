@@ -1,6 +1,7 @@
 // Progression par rôle (spec 012) : statuts, prochaines étapes, objectif, séances jouées.
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
+import { Button } from '@/components/ui/button';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
@@ -152,7 +153,14 @@ export default function Progres() {
         )}
       </Section>
 
-      <Section titre={t('seancesJouees')}>
+      <Section
+        titre={t('seancesJouees')}
+        actions={
+          <Button variant="outline" size="sm" asChild>
+            <Link to="/journal">{t('ouvrirJournal')}</Link>
+          </Button>
+        }
+      >
         {!seances?.length ? (
           <p className="text-muted-foreground">{t('aucuneSeance')}</p>
         ) : (

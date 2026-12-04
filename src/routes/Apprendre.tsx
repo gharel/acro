@@ -1,6 +1,6 @@
 // Apprendre (specs 016, 027, 028, 029) : les bases, les deux pratiques, le massage, la sécurité.
 import { Link } from 'react-router';
-import { BookOpen, Dumbbell, HandHeart, Moon, ShieldCheck, Shapes, Sun, Users } from 'lucide-react';
+import { BookA, Timer, BookOpen, Dumbbell, GalleryVerticalEnd, HandHeart, ListChecks, Moon, ShieldCheck, Shapes, Sun, Users } from 'lucide-react';
 import { EnTete } from '@/components/EnTete';
 import { useI18n } from '@/i18n';
 import { useIllustrations } from '@/data';
@@ -15,6 +15,10 @@ const CARTES: { vers: string; titre: Cle; texte: Cle; icone: typeof Sun; illustr
   { vers: '/apprendre/lunaire', titre: 'acroLunaire', texte: 'acroLunaireTexte', icone: Moon, illustration: 'page-lunaire' },
   { vers: '/apprendre/massage', titre: 'massageTitre', texte: 'massageTexte', icone: HandHeart, illustration: 'page-massage' },
   { vers: '/bibliotheque?t=exercice', titre: 'exercicesPrep', texte: 'exercicesPrepTexte', icone: Dumbbell },
+  { vers: '/apprendre/minuteur', titre: 'minuteurTitre', texte: 'minuteurTexte', icone: Timer },
+  { vers: '/apprendre/lexique', titre: 'lexiqueTitre', texte: 'lexiqueTexte', icone: BookA },
+  { vers: '/apprendre/quiz', titre: 'quizTitre', texte: 'quizTexte', icone: ListChecks },
+  { vers: '/apprendre/cartes', titre: 'cartesTitre', texte: 'cartesTexte', icone: GalleryVerticalEnd },
 ];
 
 export default function Apprendre() {

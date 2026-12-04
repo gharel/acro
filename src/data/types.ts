@@ -74,6 +74,21 @@ export interface Entree {
   illustration?: string;
 }
 
+/** Terme du lexique (spec 008), écrit par scripts/donnees.mjs depuis docs/inventaire/lexique*.json. */
+export interface Terme {
+  id: string;
+  en: string;
+  fr: string;
+  variantes: string[];
+  theme: 'roles' | 'styles' | 'principes' | 'mouvements' | 'prises' | 'pratique' | 'figures';
+  definition: Bilingue;
+  usage: Bilingue;
+  /** Statut du terme français relevé par la recherche (attested-french, english-kept…). */
+  statut: string;
+  sources: string[];
+  entree?: string;
+}
+
 export interface Picto {
   plein: string;
   deux: string;

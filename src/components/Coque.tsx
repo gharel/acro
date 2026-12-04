@@ -35,7 +35,7 @@ export const NAVIGATION: Lien[] = [
       { vers: '/carte', cle: 'carteTitre' },
     ],
   },
-  { vers: '/progres', cle: 'navProgres', icone: ChartNoAxesColumn },
+  { vers: '/progres', cle: 'navProgres', icone: ChartNoAxesColumn, actifSi: ['/progres', '/journal'], sous: [{ vers: '/journal', cle: 'journalTitre' }] },
   {
     vers: '/apprendre',
     cle: 'navApprendre',
@@ -48,6 +48,10 @@ export const NAVIGATION: Lien[] = [
       { vers: '/apprendre/lunaire', cle: 'acroLunaire' },
       { vers: '/apprendre/massage', cle: 'massageTitre' },
       { vers: '/apprendre/securite', cle: 'avantDeVoler' },
+      { vers: '/apprendre/lexique', cle: 'lexiqueTitre' },
+      { vers: '/apprendre/quiz', cle: 'quizTitre' },
+      { vers: '/apprendre/cartes', cle: 'cartesTitre' },
+      { vers: '/apprendre/minuteur', cle: 'minuteurTitre' },
     ],
   },
   {

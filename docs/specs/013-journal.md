@@ -1,6 +1,6 @@
 # 013 : journal de pratique et statistiques
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : séances enregistrées avec ressenti ; statistiques à faire. Lot 2.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : séance complète (type, lieu, partenaires, rôle, figures, énergie, plaisir, correction), saisie rapide depuis l’accueil et le lecteur, calendrier du mois, série de semaines, statistiques, douleurs effaçables à part, export CSV et sauvegarde. La zone de douleur se choisit dans une liste plutôt que sur une silhouette, plus sûre au clavier et au lecteur d’écran. Lot 2.
 
 ## Pourquoi
 
