@@ -1,0 +1,1101 @@
+{
+  "aliases": [
+    {
+      "name": "Star with hand holds",
+      "existing": "Star"
+    },
+    {
+      "name": "Shoulderstand",
+      "existing": "Shoulderstand on Hands"
+    },
+    {
+      "name": "Classic throne",
+      "existing": "Throne"
+    },
+    {
+      "name": "Reverse Shoulderstand",
+      "existing": "Reverse Shoulderstand on Hands"
+    },
+    {
+      "name": "Reverse Low Foot-2-hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "Biceps Stand in Hands",
+      "existing": "Bicep Stand on Hands"
+    },
+    {
+      "name": "Shin-2-Foot",
+      "existing": "Shin to Feet"
+    },
+    {
+      "name": "Handbird",
+      "existing": "Bird on Hands"
+    },
+    {
+      "name": "Shoulderstand with Ankle holds",
+      "existing": "Shoulderstand Holding the Ankles"
+    },
+    {
+      "name": "Classic Throne",
+      "existing": "Throne"
+    },
+    {
+      "name": "Shoulderstand with ankle holds",
+      "existing": "Shoulderstand Holding the Ankles"
+    },
+    {
+      "name": "Reverse Low Foot2Hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "Vishnu Couch",
+      "existing": "Vishnu's Couch"
+    },
+    {
+      "name": "Back bird with upper hand grip",
+      "existing": "Back Bird"
+    },
+    {
+      "name": "Shin-to-Foot",
+      "existing": "Shin to Feet"
+    },
+    {
+      "name": "High Foot-to-Hand",
+      "existing": "Extended Foot to Hand"
+    },
+    {
+      "name": "Reverse High Foot-to-Hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "Tuck Sit",
+      "existing": "Tuck Sit on Feet"
+    },
+    {
+      "name": "Bird (Free bird, no hands)",
+      "existing": "Free Bird"
+    },
+    {
+      "name": "Front plank, bird - the first step",
+      "existing": "Front Bird"
+    },
+    {
+      "name": "Vishnu couch",
+      "existing": "Vishnu's Couch"
+    },
+    {
+      "name": "Reverse Star Variation",
+      "existing": "Reverse Star Variation (one leg out)"
+    },
+    {
+      "name": "Bird on hands - Handbird",
+      "existing": "Bird on Hands"
+    },
+    {
+      "name": "L sit",
+      "existing": "L Sit on Hands"
+    },
+    {
+      "name": "L-Sit",
+      "existing": "L Sit on Hands"
+    },
+    {
+      "name": "Reverse Shoulderstand with ankle holds",
+      "existing": "Reverse Shoulderstand on Hands"
+    },
+    {
+      "name": "Biceps stand",
+      "existing": "Bicep Stand on Feet"
+    },
+    {
+      "name": "Reverse Low Foot to Hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "Side Star Standing",
+      "existing": "High Side Star"
+    },
+    {
+      "name": "Double shoulder stand",
+      "existing": "Double shoulder stand (standing)"
+    },
+    {
+      "name": "Straddle Bat (Prasarita twist)",
+      "existing": "Straddle Bat"
+    },
+    {
+      "name": "Foot-2-Forearm",
+      "existing": "Foot to Forearms"
+    },
+    {
+      "name": "L Sit",
+      "existing": "L Sit on Hands"
+    },
+    {
+      "name": "Knee2Hand",
+      "existing": "Kneeling in Hands"
+    },
+    {
+      "name": "L-sit",
+      "existing": "L Sit on Hands"
+    },
+    {
+      "name": "Rev. star",
+      "existing": "Reverse Star"
+    },
+    {
+      "name": "Knee2Hand (Maria)",
+      "existing": "Kneeling in Hands"
+    },
+    {
+      "name": "Foot2Forearm",
+      "existing": "Foot to Forearms"
+    },
+    {
+      "name": "Throne on Hands",
+      "existing": "Straddle Throne on Hands"
+    },
+    {
+      "name": "Shoulderstand, Holding Ankles of the Base",
+      "existing": "Shoulderstand Holding the Ankles"
+    },
+    {
+      "name": "extended f2h",
+      "existing": "Extended Foot to Hand"
+    },
+    {
+      "name": "shoulder balance",
+      "existing": "Standing Shoulderstand"
+    },
+    {
+      "name": "Shin2Foot",
+      "existing": "Shin to Feet"
+    },
+    {
+      "name": "Biceps Stand",
+      "existing": "Bicep Stand on Feet"
+    },
+    {
+      "name": "Shoulderstand on Thighs",
+      "existing": "Shoulderstand on Thighs (Reverse Table)"
+    },
+    {
+      "name": "Tigh Stand",
+      "existing": "Thigh Stand"
+    },
+    {
+      "name": "Shoulderstand with Ankle grip",
+      "existing": "Shoulderstand Holding the Ankles"
+    },
+    {
+      "name": "rev. star",
+      "existing": "Reverse Star"
+    },
+    {
+      "name": "tuck sit",
+      "existing": "Tuck Sit on Feet"
+    },
+    {
+      "name": "H2H L basing",
+      "existing": "Hand to Hand"
+    },
+    {
+      "name": "Handstand on Knee",
+      "existing": "Handstand on Knees"
+    },
+    {
+      "name": "Throne back",
+      "existing": "Reverse Throne"
+    },
+    {
+      "name": "Reverse Low Foot2hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "2high no hands",
+      "existing": "Two High"
+    },
+    {
+      "name": "2high with one hand",
+      "existing": "Two High"
+    },
+    {
+      "name": "Reverse High Foot2Hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "Reversed bird",
+      "existing": "Reverse Bird"
+    },
+    {
+      "name": "Knee-2-Hand (Maria)",
+      "existing": "Kneeling in Hands"
+    },
+    {
+      "name": "Straddle bat (bat tic-toc)",
+      "existing": "Straddle Bat"
+    },
+    {
+      "name": "Bird (5th position tic-toc)",
+      "existing": "Front Bird"
+    },
+    {
+      "name": "Reverse low foot-to-hand",
+      "existing": "Reverse Foot to Hand"
+    },
+    {
+      "name": "Front plank (bird)",
+      "existing": "Front Bird"
+    },
+    {
+      "name": "Shoulderstand (transitional)",
+      "existing": "Shoulderstand on Hands"
+    },
+    {
+      "name": "Reverse shoulderstand",
+      "existing": "Reverse Shoulderstand on Hands"
+    },
+    {
+      "name": "Needle : Free shoulderstand",
+      "existing": "Needle"
+    },
+    {
+      "name": "High Foot-2-hand",
+      "existing": "Extended Foot to Hand"
+    },
+    {
+      "name": "Reverse bird (tic-toc)",
+      "existing": "Reverse Bird"
+    },
+    {
+      "name": "Star (tic-toc)",
+      "existing": "Star"
+    },
+    {
+      "name": "Bow pose",
+      "existing": "Bow on Feet"
+    },
+    {
+      "name": "Whale Bow pose",
+      "existing": "Whale Bow"
+    },
+    {
+      "name": "Ustrasana on hands",
+      "existing": "Camel in Hands"
+    },
+    {
+      "name": "pashi",
+      "existing": "Paschimo"
+    },
+    {
+      "name": "shoulderstand",
+      "existing": "Shoulderstand on Hands"
+    }
+  ],
+  "additions": [
+    {
+      "en": "Inside Star",
+      "aliases": [
+        "Inside star",
+        "Inside Star with upper handgrip",
+        "Inside side star",
+        "Inside side star (other side)"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "side",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The most popular, simplest and easiest to execute of the four side stars. The flyer faces the base, with the upper body positioned above the base's free leg. Base and flyer are in a perpendicular position.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/02/05/inside-star/",
+      "alsoIn": [],
+      "descriptionFr": "La plus populaire, la plus simple et la plus facile à exécuter des quatre side stars. La voltige est face à la base, le haut du corps placé au-dessus de la jambe libre de la base. La base et la voltige sont en position perpendiculaire."
+    },
+    {
+      "en": "Reverse Inside Star",
+      "aliases": [
+        "Reverse inside star",
+        "Reverse inside Star",
+        "Reverse inside star (right)",
+        "Reverse inside star (left)",
+        "Reversed inside star"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "side",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Base and flyer are in a perpendicular position. The flyer's upper body is above the base's free leg, with the flyer's back to the base (inside and back). Also called a bird side star, because it is easiest to mount from a Bird.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/02/05/reverse-inside-star/",
+      "alsoIn": [],
+      "descriptionFr": "La base et la voltige sont en position perpendiculaire. Le haut du corps de la voltige est au-dessus de la jambe libre de la base, la voltige tournant le dos à la base (inside and back). On l’appelle aussi side star bird, car c’est depuis l’Oiseau qu’on la monte le plus facilement."
+    },
+    {
+      "en": "Outside Star",
+      "aliases": [
+        "Outside side star",
+        "Outside star"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "side",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "A rarely used side star. The flyer's upper body faces opposite the base's free leg and the flyer faces the base (outside and face).",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/02/06/outside-star/",
+      "alsoIn": [],
+      "descriptionFr": "Une side star rarement utilisée. Le haut du corps de la voltige est tourné à l’opposé de la jambe libre de la base, et la voltige fait face à la base (outside and face)."
+    },
+    {
+      "en": "Cake with Candle",
+      "aliases": [
+        "Cake with candle",
+        "One-Legged Reverse Table"
+      ],
+      "category": "l-basing",
+      "contact": "mixed",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Full name One-Legged Reverse Table. The flyer's body is horizontal, one leg is extended vertically and the other leg is supported by the base's extended leg at the knee pit. The flyer's arms extend downward, vertically, as an extension of the base's vertically extended arms. Primarily a transitional pose, rarely used on its own and not typically entered from the ground.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/03/15/cake-with-candle/",
+      "alsoIn": [],
+      "descriptionFr": "Nom complet One-Legged Reverse Table. Le corps de la voltige est horizontal, une jambe est tendue à la verticale et l’autre jambe est soutenue par la jambe tendue de la base, au creux du genou. Les bras de la voltige sont tendus vers le bas, à la verticale, dans le prolongement des bras de la base, eux aussi tendus à la verticale. Pose surtout de transition, rarement utilisée seule et en général pas prise depuis le sol."
+    },
+    {
+      "en": "Table Pose",
+      "aliases": [
+        "Table pose",
+        "Table"
+      ],
+      "category": "therapeutic",
+      "contact": "mixed",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "A transitional pose, not taken from the ground, used to move between two other poses. The base's legs and arms are vertical, with the feet near the flyer's shoulder blades while the hands hold the flyer's feet. The flyer's body stays close to horizontal.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/05/21/table-pose/",
+      "alsoIn": [],
+      "descriptionFr": "Pose de transition, qui ne se prend pas depuis le sol et sert à passer d’une pose à une autre. Les jambes et les bras de la base sont à la verticale, les pieds près des omoplates de la voltige, tandis que les mains tiennent les pieds de la voltige. Le corps de la voltige reste proche de l’horizontale."
+    },
+    {
+      "en": "Pike Cross",
+      "aliases": [
+        "Pike cross"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-shoulder",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The flyer holds the arms extended out to the sides and the legs lifted horizontally, with the base's feet placed under the flyer's armpits. The flyer uses core strength to keep the legs raised. The pose can be imagined as the flyer being suspended by the base's feet.",
+      "prerequisites": [
+        "High Flying Whale"
+      ],
+      "source": "https://acrodemy.eu/2025/03/03/pike-cross/",
+      "alsoIn": [],
+      "descriptionFr": "La voltige tient les bras tendus sur les côtés et les jambes levées à l’horizontale, les pieds de la base placés sous ses aisselles. La voltige garde les jambes levées grâce à la force de son centre. On peut imaginer la pose comme la voltige suspendue aux pieds de la base."
+    },
+    {
+      "en": "Inverse Cross",
+      "aliases": [
+        "Invers Cross pose"
+      ],
+      "category": "l-basing",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The base holds the flyer's soles, with the base's legs on the flyer's upper arms. The flyer is face down with the arms stretched out to the sides. Rarely seen on its own and mostly used as a transition between other poses.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/07/01/invers-cross-pose/",
+      "alsoIn": [],
+      "descriptionFr": "La base tient les plantes des pieds de la voltige, ses jambes reposant sur le haut des bras de la voltige. La voltige est face vers le bas, les bras écartés sur les côtés. Pose rarement vue seule, surtout utilisée comme transition entre d’autres poses."
+    },
+    {
+      "en": "Jedi Box",
+      "aliases": [
+        "Jedibox"
+      ],
+      "category": "l-basing",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The base lies on the ground with arms and legs outstretched, hands and feet vertical. The flyer's sole is in the base's hand and the flyer's hand is on the base's sole, hands and feet vertical. A transitional pose.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/03/29/jedibox/",
+      "alsoIn": [],
+      "descriptionFr": "La base est allongée au sol, bras et jambes tendus, mains et pieds à la verticale. La plante du pied de la voltige est dans la main de la base et la main de la voltige est sur la plante du pied de la base, mains et pieds à la verticale. Pose de transition."
+    },
+    {
+      "en": "Cannonball",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "hand-to-foot",
+      "orientation": "inverted",
+      "inverted": true,
+      "level": 1,
+      "levelSource": "estimate",
+      "description": "A simple pose recommended for beginners. The flyer holds onto the base's feet and hangs upside down, curled up into a small ball. The base may hold the flyer's shoulders to support the next movement, or not.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/02/27/cannonball-pose/",
+      "alsoIn": [],
+      "descriptionFr": "Une pose simple, recommandée aux débutants. La voltige s’accroche aux pieds de la base et pend la tête en bas, recroquevillée en petite boule. La base peut tenir les épaules de la voltige pour soutenir le mouvement suivant, ou non."
+    },
+    {
+      "en": "Z-Throne",
+      "aliases": [
+        "Z-throne"
+      ],
+      "category": "l-basing",
+      "contact": "mixed",
+      "orientation": "side",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "A transition between two poses. The flyer kneels with one leg into the base's hand and turns the upper body. One leg is in the base's hands and the other leg is either simply on the base's sole or locked.",
+      "prerequisites": [
+        "Straddle Throne"
+      ],
+      "source": "https://acrodemy.eu/2025/01/25/z-throne/",
+      "alsoIn": [],
+      "descriptionFr": "Une transition entre deux poses. La voltige s’agenouille avec une jambe dans la main de la base et tourne le haut du corps. Une jambe est dans les mains de la base et l’autre jambe est soit simplement sur la plante du pied de la base, soit verrouillée."
+    },
+    {
+      "en": "Pike Throne",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The flyer sits on the base with extended legs. The upper body is vertical and the legs are extended horizontally and splayed. Similar to the Throne with a straight body, but the position of the base's legs and foot is completely different.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/01/23/pike-throne/",
+      "alsoIn": [],
+      "descriptionFr": "La voltige est assise sur la base, les jambes tendues. Le haut du corps est vertical et les jambes sont tendues à l’horizontale, écartées. Semblable au Throne with a straight body, mais la position des jambes et du pied de la base est tout à fait différente."
+    },
+    {
+      "en": "Throne with Straight Body",
+      "aliases": [
+        "Throne with straight body"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The flyer sits on the toes of the base with a straight body and extended legs. Base and flyer do not hold hands. The base can hold the flyer's legs, but the pose can be held without it.",
+      "prerequisites": [
+        "Throne"
+      ],
+      "source": "https://acrodemy.eu/2025/01/23/throne-with-straight-body/",
+      "alsoIn": [],
+      "descriptionFr": "La voltige est assise sur les orteils de la base, le corps droit et les jambes tendues. La base et la voltige ne se tiennent pas les mains. La base peut tenir les jambes de la voltige, mais la pose peut se tenir sans cela."
+    },
+    {
+      "en": "One-Legged Straddle Throne",
+      "aliases": [
+        "One-legged Straddle Throne"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Starting from the Straddle Throne, the flyer locks only one leg. The other leg is either held, or the base holds it with a hand or foot. The flyer unlocks one leg and extends it, the base provides support away from the center near the ankle, and once balance is achieved the flyer leans sideways toward the extended leg.",
+      "prerequisites": [
+        "Straddle Throne"
+      ],
+      "source": "https://acrodemy.eu/2025/01/25/one-legged-straddle-throne/",
+      "alsoIn": [],
+      "descriptionFr": "À partir du Straddle Throne, la voltige ne verrouille qu’une seule jambe. L’autre jambe est soit tenue, soit tenue par la base avec une main ou un pied. La voltige déverrouille une jambe et la tend, la base apporte son soutien loin du centre, près de la cheville, et une fois l’équilibre trouvé la voltige se penche sur le côté vers la jambe tendue."
+    },
+    {
+      "en": "One-Legged Throne",
+      "aliases": [
+        "One-legged Goofy Throne",
+        "Goofy One-legged Throne",
+        "Goofy one-legged throne",
+        "One-legged Throne (normal and goofy)"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Rarely performed on its own, it mostly appears as part of a sequence. The source does not separate the one-legged throne with a standard foot placement from the one with a crossed-leg placement, which it calls goofy. The base usually holds the flyer's feet.",
+      "prerequisites": [
+        "Throne"
+      ],
+      "source": "https://acrodemy.eu/2025/01/25/one-legged-throne-normal-and-goofy/",
+      "alsoIn": [],
+      "descriptionFr": "Rarement faite seule, elle apparaît surtout au sein d’une séquence. La source ne sépare pas le one-legged throne au placement de pied classique de celui au placement de jambes croisées, qu’elle appelle goofy. La base tient en général les pieds de la voltige."
+    },
+    {
+      "en": "Goofy Star",
+      "aliases": [
+        "Goofy star"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-shoulder",
+      "orientation": "inverted",
+      "inverted": true,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Cross-legged versions are called goofy in acroyoga. Here the base's foot is crossed under the other shoulder of the flyer. Not an easy pose, mainly recommended for advanced acroyogis.",
+      "prerequisites": [
+        "Star"
+      ],
+      "source": "https://acrodemy.eu/2025/01/28/goofy-star/",
+      "alsoIn": [],
+      "descriptionFr": "Dans l’acroyoga, les versions aux jambes croisées sont dites goofy. Ici, le pied de la base est croisé sous l’autre épaule de la voltige. Pose difficile, surtout recommandée aux acroyogis avancés."
+    },
+    {
+      "en": "Free Side Star",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "side",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "The hands-free Side Star. Mastering it requires strong core muscles and some technique. All four types of Side Star can be performed without hands.",
+      "prerequisites": [
+        "Side Star"
+      ],
+      "source": "https://acrodemy.eu/2025/02/03/free-side-star/",
+      "alsoIn": [],
+      "descriptionFr": "La Side Star sans les mains. La maîtriser demande un centre solide et un peu de technique. Les quatre types de Side Star peuvent se faire sans les mains."
+    },
+    {
+      "en": "Couch",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "side",
+      "inverted": false,
+      "level": 1,
+      "levelSource": "estimate",
+      "description": "A beautiful beginner pose that is rarely used but appears in beginner sequences. It is light, simple and easy to include in various transitions. The base places one foot on the flyer's hip and the other on the flyer's armpit, the flyer leans into it and the base lifts.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/03/22/couch/",
+      "alsoIn": [],
+      "descriptionFr": "Une belle pose pour débutants, rarement utilisée mais présente dans les séquences de débutants. Elle est légère, simple et facile à intégrer dans diverses transitions. La base place un pied sur la hanche de la voltige et l’autre sur son aisselle, la voltige s’appuie dessus et la base la soulève."
+    },
+    {
+      "en": "Reverse Couch",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "foot-to-hip",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "One of the base's feet is at the flyer's hip and the other is in the armpit. The flyer has the back to the base, keeps the body straight with the hips up and the legs in a V shape.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/09/10/reverse-couch/",
+      "alsoIn": [],
+      "descriptionFr": "Un des pieds de la base est à la hanche de la voltige et l’autre est sous son aisselle. La voltige tourne le dos à la base, garde le corps droit, les hanches hautes et les jambes en V."
+    },
+    {
+      "en": "Reverse Vishnu Couch",
+      "aliases": [
+        "Reverse Vishnu couch"
+      ],
+      "category": "l-basing",
+      "contact": "mixed",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The reversed version of the Vishnu's Couch. One of the base's legs is under the flyer's armpit and the other leg is under the flyer's inner thigh. The flyer is perpendicular to the base, facing away. Rarely used, but found in creative flows.",
+      "prerequisites": [
+        "Vishnu's Couch"
+      ],
+      "source": "https://acrodemy.eu/2025/03/02/reverse-vishnu-couch/",
+      "alsoIn": [],
+      "descriptionFr": "La version inversée du Vishnu’s Couch. Une jambe de la base est sous l’aisselle de la voltige et l’autre jambe est sous l’intérieur de sa cuisse. La voltige est perpendiculaire à la base, tournée dans l’autre sens. Pose rarement utilisée, mais présente dans des enchaînements créatifs."
+    },
+    {
+      "en": "Foot-2-Knee Balance",
+      "aliases": [
+        "Foot2Knee Balance"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-knee",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "The flyer stands on the base's knees, or more precisely just above the knees on the lower part of the base's thighs. The flyer shifts the weight backward and uses the hands to pull the base up onto the feet. The pose is stable if the balance is kept. The hands can be in a supportive position or in a stronger, pulling grip.",
+      "prerequisites": [
+        "Foot to Knee"
+      ],
+      "source": "https://acrodemy.eu/2025/03/29/foot-2-knee-balance-pose/",
+      "alsoIn": [],
+      "descriptionFr": "La voltige est debout sur les genoux de la base, ou plus précisément juste au-dessus des genoux, sur le bas des cuisses de la base. La voltige déplace son poids vers l’arrière et se sert de ses mains pour tirer la base sur ses pieds. La pose est stable si l’équilibre est gardé. Les mains peuvent être en position d’appui ou en prise de traction plus forte."
+    },
+    {
+      "en": "Shoulderstand with Forearm Holds",
+      "aliases": [
+        "Shoulderstand with forearm holds",
+        "Shoulderstand with Forearm holds",
+        "Shoulderstand (forearm holds)"
+      ],
+      "category": "l-basing",
+      "contact": "hand-to-shoulder",
+      "orientation": "inverted",
+      "inverted": true,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "The next level of the shoulderstand on hands. The base holds the flyer's shoulders with vertical arms, and the flyer holds the base's forearms and supports herself with them.",
+      "prerequisites": [
+        "Shoulderstand on Hands"
+      ],
+      "source": "https://acrodemy.eu/2025/01/06/shoulderstand-with-forearm-holds/",
+      "alsoIn": [],
+      "descriptionFr": "Le niveau suivant du shoulderstand on hands. La base tient les épaules de la voltige avec les bras à la verticale, et la voltige tient les avant-bras de la base et s’y appuie."
+    },
+    {
+      "en": "Reverse Shoulderstand with Forearm Hold",
+      "aliases": [
+        "Reverse Shoulderstand with Forearm hold",
+        "Reverse Shoulderstand with forearm hold"
+      ],
+      "category": "l-basing",
+      "contact": "hand-to-shoulder",
+      "orientation": "inverted",
+      "inverted": true,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "A reverse shoulderstand in which the flyer holds the base's forearms. Rarely held by itself and usually used as a transition in sequences. The base's hands can be placed in two ways, with the fingers facing forward or to the side.",
+      "prerequisites": [
+        "Reverse Shoulderstand on Hands"
+      ],
+      "source": "https://acrodemy.eu/2025/01/28/reverse-shoulderstand-with-forearm-grip/",
+      "alsoIn": [],
+      "descriptionFr": "Un reverse shoulderstand dans lequel la voltige tient les avant-bras de la base. Rarement tenu seul, il sert en général de transition dans les séquences. Les mains de la base peuvent être placées de deux façons, doigts vers l’avant ou sur le côté."
+    },
+    {
+      "en": "Reverse One-Legged Shin2Foot",
+      "aliases": [
+        "Reverse one-legged Shin2Foot",
+        "Reverese one-legged Shin2foot",
+        "Reverse One-legged Shin-2-foot",
+        "Reverse One-legged Shin2Foot",
+        "Reverse One-legged Shin-2-Foot",
+        "Reverse one-legged shin-to-foot"
+      ],
+      "category": "l-basing",
+      "contact": "foot-to-shin",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Typically a transitional pose, passed through between two poses rather than held. The flyer's one knee is on the base's foot while the other leg is free, extended or bent. Base and flyer hold each other's hands with a strong grip, arms extended. It can be entered from the ground or from Star.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/03/15/reverse-one-legged-shin2foot/",
+      "alsoIn": [],
+      "descriptionFr": "Pose généralement de transition, traversée entre deux poses plutôt que tenue. Un genou de la voltige est sur le pied de la base, tandis que l’autre jambe est libre, tendue ou fléchie. La base et la voltige se tiennent les mains d’une prise ferme, bras tendus. On peut l’atteindre depuis le sol ou depuis Star."
+    },
+    {
+      "en": "Reverse Bird on Hands",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "hand-to-hip",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "A variation of Bird on Hands in which the base and the flyer face opposite directions. Rarely used and hardly ever appears in sequences.",
+      "prerequisites": [
+        "Bird on Hands"
+      ],
+      "source": "https://acrodemy.eu/2025/01/20/reverse-bird-on-hands/",
+      "alsoIn": [],
+      "descriptionFr": "Une variante du Bird on Hands dans laquelle la base et la voltige sont tournées dans des directions opposées. Rarement utilisée, elle n’apparaît presque jamais dans les séquences."
+    },
+    {
+      "en": "Reverse Back Bird on Hands",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "hand-to-back",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Rarely occurs as a stand-alone pose, mostly as a transition to or from another pose.",
+      "prerequisites": [
+        "Bird on Hands"
+      ],
+      "source": "https://acrodemy.eu/2025/01/20/reverse-back-bird-on-hands/",
+      "alsoIn": [],
+      "descriptionFr": "Se présente rarement comme pose isolée, surtout comme transition vers une autre pose ou depuis une autre pose."
+    },
+    {
+      "en": "Shoulder Supported Bow Pose",
+      "aliases": [
+        "Shoulder Supported Bow pose"
+      ],
+      "category": "l-basing",
+      "contact": "hand-to-shoulder",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "The flyer keeps a bow-shaped body position while balancing with the shoulders supported in the base's hands. The base keeps the arms active and uses them to support and balance the flyer from below. Typically reached from Bow, as the base transfers the point of support from the feet to the hands while the flyer keeps the body shape.",
+      "prerequisites": [
+        "Bow on Feet"
+      ],
+      "source": "https://acrodemy.eu/2026/09/10/shoulder-supported-bow-pose/",
+      "alsoIn": [],
+      "descriptionFr": "La voltige garde un corps en forme d’arc en s’équilibrant, les épaules soutenues dans les mains de la base. La base garde les bras actifs et s’en sert pour soutenir et équilibrer la voltige par en dessous. On l’atteint en général depuis Bow, la base transférant le point d’appui de ses pieds à ses mains pendant que la voltige garde sa forme."
+    },
+    {
+      "en": "Titibasana on Hands",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "hand-to-hand",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 5,
+      "levelSource": "estimate",
+      "description": "Titibasana is a well-known yoga pose. Performed in the hands of a base instead of on the ground, it becomes an acroyoga pose. In a hand-to-hand grip the two arms are stacked vertically, the base balances and the flyer holds the pose. It requires exceptional core strength, control and trust.",
+      "prerequisites": [],
+      "source": "https://acrodemy.eu/2025/05/25/titibasana-on-hands/",
+      "alsoIn": [],
+      "descriptionFr": "Titibasana est une pose de yoga bien connue. Faite dans les mains d’une base plutôt qu’au sol, elle devient une pose d’acroyoga. Dans une prise main dans la main, les deux bras sont empilés à la verticale, la base s’équilibre et la voltige tient la pose. Elle demande une force du centre, un contrôle et une confiance exceptionnels."
+    },
+    {
+      "en": "L Sit with Bent Arms",
+      "aliases": [],
+      "category": "l-basing",
+      "contact": "hand-to-hand",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [
+        "L Sit on Hands"
+      ],
+      "source": "https://partneracrobatics.com/manual/l-basing/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Liberty",
+      "aliases": [
+        "liberty"
+      ],
+      "category": "l-basing",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [],
+      "source": "https://partneracrobatics.com/manual/l-basing/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "H2H Sitting Base",
+      "aliases": [
+        "H2H sitting base"
+      ],
+      "category": "seated-base",
+      "contact": "hand-to-hand",
+      "orientation": "facing base",
+      "inverted": true,
+      "level": 4,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [],
+      "source": "https://partneracrobatics.com/manual/l-basing/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Frog",
+      "aliases": [],
+      "category": "standing",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [],
+      "source": "https://partneracrobatics.com/manual/standing/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Cradle",
+      "aliases": [
+        "cradle"
+      ],
+      "category": "standing",
+      "contact": "mixed",
+      "orientation": "facing away",
+      "inverted": false,
+      "level": 2,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [],
+      "source": "https://partneracrobatics.com/manual/standing/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Plank on Thigh",
+      "aliases": [],
+      "category": "standing",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [],
+      "source": "https://partneracrobatics.com/manual/standing/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Book Holder Princess",
+      "aliases": [],
+      "category": "trio-group",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [
+        "Book Holder Stacks"
+      ],
+      "source": "https://partneracrobatics.com/manual/trios/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Book Holder Thigh Stand",
+      "aliases": [],
+      "category": "trio-group",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [
+        "Book Holder Stacks"
+      ],
+      "source": "https://partneracrobatics.com/manual/trios/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    },
+    {
+      "en": "Book Holder Tuck Sit",
+      "aliases": [],
+      "category": "trio-group",
+      "contact": "mixed",
+      "orientation": "facing base",
+      "inverted": false,
+      "level": 3,
+      "levelSource": "estimate",
+      "description": "Named in the source without a written description.",
+      "prerequisites": [
+        "Book Holder Stacks"
+      ],
+      "source": "https://partneracrobatics.com/manual/trios/",
+      "alsoIn": [],
+      "descriptionFr": "Nommée dans la source, sans description écrite."
+    }
+  ],
+  "skipped": [
+    {
+      "name": "ground / standing (entry)",
+      "reason": "Not a pose: entry label (from the ground or from standing)."
+    },
+    {
+      "name": "Handstand",
+      "reason": "Handstand on the ground by one person: an entry or exit of a sequence, not a partner pose (Acrodemy, \"Handstand in acroyoga\")."
+    },
+    {
+      "name": "Reverse Tarzan whippop",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Tic-toc",
+      "reason": "Tic-toc is a rocking movement between two sides, not a static pose."
+    },
+    {
+      "name": "Cross step",
+      "reason": "Step inside a washing machine (Barrel Roll beginner version), not a held pose and no pose page."
+    },
+    {
+      "name": "Bird Half Spin",
+      "reason": "Movement (half spin) in a Partner Acrobatics transition title, not a static pose."
+    },
+    {
+      "name": "Straddle Bat via Table-turn",
+      "reason": "Movement fragment of a transition title (\"Straddle Bat via Table-turn\"), not a pose."
+    },
+    {
+      "name": "Reverse F2H and 180 down",
+      "reason": "Dismount movement (\"Pitch to Reverse F2H and 180 down\"), not a static pose."
+    },
+    {
+      "name": "Chair, Facing Away",
+      "reason": "Fragment of a standing-section entry title (\"Rolling Up to Chair, Facing Away\") with no description; \"Chair\" already names Throne in L-basing, so the pose cannot be told apart."
+    },
+    {
+      "name": "Forearm holds",
+      "reason": "Grip detail only (forearm holds), not a pose by itself; the poses are the shoulderstands that use it."
+    },
+    {
+      "name": "Star step on head",
+      "reason": "Step inside a transition title (\"Star step on head to h2h\"), not a described pose."
+    },
+    {
+      "name": "Rolling Out",
+      "reason": "Movement (swing out) in a trio transition title, not a static pose."
+    },
+    {
+      "name": "Shoulderstand with F2H",
+      "reason": "Trio swing-entry title (\"Swing to Shoulderstand with F2H/H2h\"): the end pose is not described and cannot be told apart from the existing trio shoulderstands."
+    },
+    {
+      "name": "Shoulderstand with H2h",
+      "reason": "Trio swing-entry title (\"Swing to Shoulderstand with F2H/H2h\"): the end pose is not described and cannot be told apart from the existing trio shoulderstands."
+    },
+    {
+      "name": "Throne Turn",
+      "reason": "Movement (turn) in a Partner Acrobatics transition title, not a static pose."
+    },
+    {
+      "name": "Back Plank Pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Belly Pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Bird POP - Hands Free",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Calf pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Ground pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Hip Pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Icarian Bird",
+      "reason": "Part of a pop title (\"Icarian Bird to Throne and Reverse Throne\"); Icarian bird is a pop family, not a described static pose."
+    },
+    {
+      "name": "Throne and Reverse Throne",
+      "reason": "Two existing poses (Throne and Reverse Throne) named together in a pop title."
+    },
+    {
+      "name": "Pop reverse bird",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Pop star",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "whip",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Shin Pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Back whippop",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Back Whippop",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Tarzan whippop",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Tarzan Whip",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Tarzan whippop 180",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Whippop Tarzan",
+      "reason": "Whip movement (Partner Acrobatics manual), not a static pose."
+    },
+    {
+      "name": "Ninja star",
+      "reason": "Name of a washing machine; acroyoga-essentials only lists it as a step with no description, and Acrodemy describes it as a sequence through inside side stars."
+    },
+    {
+      "name": "Swimming mermaid",
+      "reason": "Intermediate step in the Swimming Mermaid washing machine; no pose page and no description."
+    },
+    {
+      "name": "H2H Tuck Down",
+      "reason": "Movement (tuck down) in a Partner Acrobatics entry title; the pose reached is the L Sit."
+    },
+    {
+      "name": "Plank",
+      "reason": "Generic word inside a transition title (\"Secretary to Plank, to Reverse Shoulderstand\"); too vague to map to one pose."
+    },
+    {
+      "name": "F2H Half Turn",
+      "reason": "Movement (turn) in a Partner Acrobatics transition title, not a static pose."
+    },
+    {
+      "name": "Star Pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    },
+    {
+      "name": "Straddle-Bat Pop",
+      "reason": "Pop (dynamic launch), not a static pose."
+    }
+  ]
+}

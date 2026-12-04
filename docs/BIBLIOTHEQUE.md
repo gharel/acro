@@ -7,18 +7,18 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Ensemble | Entrées |
 |---|---|
 | Figures : à deux au sol | 26 |
-| Figures : base allongée | 122 |
-| Figures : vol thérapeutique | 13 |
-| Figures : base assise ou à genoux | 3 |
-| Figures : base debout | 28 |
-| Figures : à trois et plus | 32 |
-| **Figures, total** | **224** |
+| Figures : base allongée | 150 |
+| Figures : vol thérapeutique | 14 |
+| Figures : base assise ou à genoux | 4 |
+| Figures : base debout | 31 |
+| Figures : à trois et plus | 35 |
+| **Figures, total** | **260** |
 | Machines à laver | 1247 |
 | Transitions | 320 |
 | Pops | 59 |
 | Whips | 26 |
 | Exercices de préparation | 0 |
-| **Total** | **1876** |
+| **Total** | **1912** |
 
 ## Règles
 
@@ -81,19 +81,21 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Partner Handstand (guided) |  | mains-chevilles | 4 | oui | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
 | The Spear | Spear | mains-jambes | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 
-## Base allongée (122)
+## Base allongée (150)
 
 | Nom | Alias | Prise | Niveau | Inversion | Source |
 |---|---|---|---|---|---|
+| Cannonball |  | mains-pieds | ≈1 | oui | [acrodemy.eu](https://acrodemy.eu/2025/02/27/cannonball-pose/) |
+| Couch |  | pieds-hanches | ≈1 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/22/couch/) |
 | Foot to Knee |  | pieds-genoux | 1 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Oiseau (Front Bird) | Bird, Front Plank | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Oiseau (Front Bird) | Bird, Bird (5th position tic-toc), Front Plank, Front plank (bird), Front plank, bird - the first step | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Reverse Straddle Throne | Reverse Straddle Throne on Hands, Reverse Straddle Throne/Secretary (Partner Acrobatics naming) | pieds-hanches | 1 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Trône (Throne) | Chair, Easy Throne Chair | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Back Bird | Back Fly, Back Flying, Backfly | pieds-dos | 2 |  | [beyogi.com](https://beyogi.com/above-and-beyond-acroyoga-sequence/) |
+| Trône (Throne) | Chair, Classic throne, Classic Throne, Easy Throne Chair | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Back Bird | Back bird with upper hand grip, Back Fly, Back Flying, Backfly | pieds-dos | 2 |  | [beyogi.com](https://beyogi.com/above-and-beyond-acroyoga-sequence/) |
 | Back Plank | Folded Leaf Back Plank | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Bird Plank |  | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Free Bird | Bird (no hands) | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Reverse Throne | Back Throne | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Free Bird | Bird (Free bird, no hands), Bird (no hands) | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Reverse Throne | Back Throne, Throne back | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Secretary | Thinker | pieds-hanches | ≈2 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Shin Mount 1 |  | pieds-tibias | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Side Plank |  | mixte | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
@@ -102,104 +104,129 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Back Bird Dancer | Backfly Dancer, Inverted Dancer, Nataraj pose | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Back Plank on Hands |  | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
 | Bird 3-Point Contact | Bird 3pt Contact | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bird on Hands | Baby Bird, Bird in Hands | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
+| Bird on Hands | Baby Bird, Bird in Hands, Bird on hands - Handbird, Handbird | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
 | Bird on One Foot |  | pieds-hanches | ≈3 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
 | Boat |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bow on Feet | Bird's Nest on Feet, Bow | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Bow on Feet | Bird's Nest on Feet, Bow, Bow pose | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Bow on Hands | Bird's Nest on Hands | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
 | Butterfly Knife |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Camel in Hands |  | mains-corps | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Cake with Candle | Cake with candle, One-Legged Reverse Table | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/15/cake-with-candle/) |
+| Camel in Hands | Ustrasana on hands | mains-corps | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Camel Low |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Candlestick | Candle Stick, Shoulderstand Candlestick | mains-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Dragonfly Dead Bug |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Extended Straddle Throne on Hands |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Foot to Foot | F2F | pieds-pieds | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Foot to Hand | F2H, Foot to Hand Low, Low Foot to Hand | pieds-mains | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Foot-2-Knee Balance | Foot2Knee Balance | pieds-genoux | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/29/foot-2-knee-balance-pose/) |
 | Hanging Back Plank |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
 | Hanging Bird |  | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Infinity |  | pieds-épaules | ≈3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Inside Star | Inside side star, Inside side star (other side), Inside star, Inside Star with upper handgrip | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/05/inside-star/) |
+| Inverse Cross | Invers Cross pose | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/07/01/invers-cross-pose/) |
+| Jedi Box | Jedibox | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/29/jedibox/) |
 | King Pigeon |  | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Kneeling in Hands | Maria in Hands | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
+| Kneeling in Hands | Knee-2-Hand (Maria), Knee2Hand, Knee2Hand (Maria), Maria in Hands | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
 | Kneeling on Feet | Maria, Prayer | pieds-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
 | Koala | Koala Hug | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Mermaid on Legs | Mermaid, Straddle Throne Mermaid Pigeon | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | One-Legged Back Bird |  | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| One-Legged Straddle Throne | One-legged Straddle Throne | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/one-legged-straddle-throne/) |
+| Pike Cross | Pike cross | pieds-épaules | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/03/pike-cross/) |
+| Pike Throne |  | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/23/pike-throne/) |
 | Prasarita Twist |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Reverse Back Bird |  | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Reverse Back Plank |  | pieds-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
-| Reverse Bird | Reverse Bird on Feet | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Bird | Reverse bird (tic-toc), Reverse Bird on Feet, Reversed bird | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Bird on Hands |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/20/reverse-bird-on-hands/) |
 | Reverse Bird's Nest | Bow pose on Reverse Bird, Reverse Bow on Feet | pieds-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
+| Reverse Couch |  | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/09/10/reverse-couch/) |
 | Reverse Kneeling in Hands |  | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
 | Reverse Tuck Sit on Feet |  | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Reverse Tuck Sit on Hands |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Shin to Feet |  | pieds-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Reverse Vishnu Couch | Reverse Vishnu couch | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/02/reverse-vishnu-couch/) |
+| Shin to Feet | Shin-2-Foot, Shin-to-Foot, Shin2Foot | pieds-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Shins in Hands | Shin to Hands | mains-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Shoulderstand Holding the Ankles |  | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Shoulderstand on Hands | Regular Shoulderstand, Shoulderstand (Supported), Supported Shoulderstand | mains-épaules | 3 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
-| Shoulderstand on Thighs (Reverse Table) | Reverse Table | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
+| Shoulderstand Holding the Ankles | Shoulderstand with Ankle grip, Shoulderstand with ankle holds, Shoulderstand with Ankle holds, Shoulderstand, Holding Ankles of the Base | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
+| Shoulderstand on Hands | Regular Shoulderstand, Shoulderstand, shoulderstand, Shoulderstand (Supported), Shoulderstand (transitional), Supported Shoulderstand | mains-épaules | 3 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
+| Shoulderstand on Thighs (Reverse Table) | Reverse Table, Shoulderstand on Thighs | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
 | Side Back Fly | Side Backfly | pieds-dos | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Side Star |  | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Stair Stepper |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Star | Shoulderstand on Feet | pieds-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Star | Shoulderstand on Feet, Star (tic-toc), Star with hand holds | pieds-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Star with Hands on Calves |  | pieds-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
 | Straddle (Star entry) | Straddle | pieds-épaules | ≈3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Straddle Mono Pigeon |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Straddle Mono Throne Thinker |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Straddle Throne on Hands |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Straddle Throne on Hands | Throne on Hands | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Straddle Throne Warrior |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Sunset |  | mixte | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Tuck Sit on Feet |  | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Throne with Straight Body | Throne with straight body | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/23/throne-with-straight-body/) |
+| Tuck Sit on Feet | Tuck Sit, tuck sit | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Tuck Sit on Hands |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Vishnu's Couch | Couch Vishnus, Vishnus | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/side-positions/) |
-| Bicep Stand on Feet |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bicep Stand on Hands | Bicep Stand | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Vishnu's Couch | Couch Vishnus, Vishnu couch, Vishnu Couch, Vishnus | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/side-positions/) |
+| Z-Throne | Z-throne | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/z-throne/) |
+| Bicep Stand on Feet | Biceps Stand, Biceps stand | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Bicep Stand on Hands | Bicep Stand, Biceps Stand in Hands | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Bird to Handstand on Palms |  | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/bird-handstand-palms/) |
 | Camel on Shoulders | Gazing Inversion | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Crocodile | Croc | mixte | 4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Double Splits |  | pieds-hanches | ≈4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Extended Foot to Hand | F2H Extended, Foot to Hand Extended, Long Arms Foot to Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
+| Extended Foot to Hand | extended f2h, F2H Extended, Foot to Hand Extended, High Foot-2-hand, High Foot-to-Hand, Long Arms Foot to Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
 | Flyer Handstand on Feet | Handstand on Feet | pieds-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-feet/) |
-| Foot to Forearms |  | pieds-avant-bras | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Foot to Forearms | Foot-2-Forearm, Foot2Forearm | pieds-avant-bras | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Forearm Star |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Free Penguin Shoulderstand | Free Penguin | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
 | Free Penguin Star | Free-Penguin (on feet) | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
 | Free Reverse Shoulderstand | Shoulderstand Free Reverse | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Free Reverse Star | Star Reverse Free | pieds-épaules | 4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Free Shoulderstand | Shoulderstand Free | mains-épaules | ≈4 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
+| Free Side Star |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/03/free-side-star/) |
 | Free Star | Star Free | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Gate Balance | Gate on Hands | mixte | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Goofy Reverse Star |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Hand to Hand | H2H, Hand to Hand Extended | mains-mains | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
+| Goofy Star | Goofy star | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/28/goofy-star/) |
+| Hand to Hand | H2H, H2H L basing, Hand to Hand Extended | mains-mains | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
 | Handstand on Ankles |  | mains-chevilles | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-ankles/) |
 | Handstand on Biceps |  | mains-bras | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-biceps/) |
 | Handstand on Elbows |  | mains-coudes | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/handstand-on-ellbows/) |
 | Handstand on Feet Reverse |  | pieds-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-feet-reverse/) |
-| Handstand on Knees | Handstand on Knees (Base Sitting) | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/handstands-different-body-parts-l-basing/) |
+| Handstand on Knees | Handstand on Knee, Handstand on Knees (Base Sitting) | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/handstands-different-body-parts-l-basing/) |
 | Handstand on Shins |  | mains-tibias | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-shins/) |
 | Handstand on Table | Lifted Handstand on Table Top | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-table/) |
 | Handstand on Triceps (Face Up) |  | mains-bras | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstands-triceps-face/) |
 | Happy Baby Handstand |  | mains-pieds | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/happy-baby-handstand/) |
 | Hollow-Back Handstand |  | mains-épaules | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| L Sit on Hands |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| L Sit on Hands | L Sit, L sit, L-Sit, L-sit | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| L Sit with Bent Arms |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
+| Liberty | liberty | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Low Hand to Hand | Low H2H, Low Long Arms Hand to Hand | mains-mains | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Mono Foot to Hand | Mono F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/mono-f2h-l-basing/) |
 | Mono Limb Shoulderstand | Mono Limb (One Arm) | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Needle | Needel, Shoulderstand Needle | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Needle | Needel, Needle : Free shoulderstand, Shoulderstand Needle | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| One-Legged Throne | Goofy one-legged throne, Goofy One-legged Throne, One-legged Goofy Throne, One-legged Throne (normal and goofy) | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/25/one-legged-throne-normal-and-goofy/) |
 | Orion | Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Outside Star | Outside side star, Outside star | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/06/outside-star/) |
+| Reverse Back Bird on Hands |  | mains-dos | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/01/20/reverse-back-bird-on-hands/) |
 | Reverse Foot to Foot | Reverse F2F | pieds-pieds | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/) |
-| Reverse Foot to Hand | Reverse F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
+| Reverse Foot to Hand | Reverse F2H, Reverse High Foot-to-Hand, Reverse High Foot2Hand, Reverse Low Foot to Hand, Reverse Low Foot-2-hand, Reverse low foot-to-hand, Reverse Low Foot2Hand, Reverse Low Foot2hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
 | Reverse Hand to Hand | Hand To Hand Reverse Extended, Reverse H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/) |
+| Reverse Inside Star | Reverse inside Star, Reverse inside star, Reverse inside star (left), Reverse inside star (right), Reversed inside star | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/02/05/reverse-inside-star/) |
 | Reverse L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
 | Reverse L Sit on Hands |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Reverse One-Legged Shin2Foot | Reverese one-legged Shin2foot, Reverse One-legged Shin-2-Foot, Reverse One-legged Shin-2-foot, Reverse one-legged shin-to-foot, Reverse one-legged Shin2Foot, Reverse One-legged Shin2Foot | pieds-tibias | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/15/reverse-one-legged-shin2foot/) |
 | Reverse Outside Star |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Reverse Shoulderstand on Hands | Shoulderstand Supported Reverse | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/) |
-| Reverse Star | Reverse Shoulderstand on Feet | pieds-épaules | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
-| Reverse Star Variation (one leg out) | Mono Limb Reverse Star | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Shoulderstand on Hands | Reverse Shoulderstand, Reverse shoulderstand, Reverse Shoulderstand with ankle holds, Shoulderstand Supported Reverse | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/) |
+| Reverse Shoulderstand with Forearm Hold | Reverse Shoulderstand with Forearm hold, Reverse Shoulderstand with forearm hold | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/28/reverse-shoulderstand-with-forearm-grip/) |
+| Reverse Star | rev. star, Rev. star, Reverse Shoulderstand on Feet | pieds-épaules | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
+| Reverse Star Variation (one leg out) | Mono Limb Reverse Star, Reverse Star Variation | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Reverse Wheel |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
+| Shoulder Supported Bow Pose | Shoulder Supported Bow pose | mains-épaules | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/2026/09/10/shoulder-supported-bow-pose/) |
 | Shoulderstand Lotus |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Shoulderstand on Prone Base's Feet |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Shoulderstand Supported Scorpion |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Shoulderstand with Forearm Holds | Shoulderstand (forearm holds), Shoulderstand with forearm holds, Shoulderstand with Forearm holds | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/2025/01/06/shoulderstand-with-forearm-holds/) |
 | Side Orion | Side Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Slacker Star |  | pieds-épaules | ≈4 | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
 | Star Free Tuck |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
@@ -207,53 +234,59 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Star with Arms at 90 Degrees | Star Arm 90 Degrees | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
 | Uneven Hand to Hand | Uneven H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/uneven-h2h/) |
 | Wheel |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
+| Titibasana on Hands |  | mains-mains | ≈5 |  | [acrodemy.eu](https://acrodemy.eu/2025/05/25/titibasana-on-hands/) |
 
-## Vol thérapeutique (13)
+## Vol thérapeutique (14)
 
 | Nom | Alias | Prise | Niveau | Inversion | Source |
 |---|---|---|---|---|---|
 | Feuille pliée (Folded Leaf) | Folded Leaf Bird, Hanging Leaf | pieds-hanches | 1 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
 | Bat |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Hangle Dangle |  | pieds-hanches | ≈2 | oui | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Goutte d’eau (Paschimo) | Floating Paschi, Paschimo (Seated Forward Bend), Pashi Float | mains-pieds | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Goutte d’eau (Paschimo) | Floating Paschi, Paschimo (Seated Forward Bend), pashi, Pashi Float | mains-pieds | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Pashi Float on Feet | Pashi Float Feet, Pashi Float Wide | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
 | Resting Bat |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Straddle Bat | Straddlebat | pieds-hanches | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/) |
+| Straddle Bat | Straddle bat (bat tic-toc), Straddle Bat (Prasarita twist), Straddlebat | pieds-hanches | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/) |
 | Baleine (Whale) | Back Whale | pieds-dos | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 | Backbow | Back Bow | pieds-dos | ≈3 |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
 | High Flying Whale |  | pieds-dos | 3 |  | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
 | Super Yogi |  | mixte | ≈3 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Whale Bow |  | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Table Pose | Table, Table pose | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/05/21/table-pose/) |
+| Whale Bow | Whale Bow pose | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Bat Box |  | pieds-dos | 4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 
-## Base assise ou à genoux (3)
+## Base assise ou à genoux (4)
 
 | Nom | Alias | Prise | Niveau | Inversion | Source |
 |---|---|---|---|---|---|
 | Shoulderstand on Sitting Base |  | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/shoulderstand-sitting-base/) |
+| H2H Sitting Base | H2H sitting base | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Handstand on Knees (Base Sitting) |  | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-knees-base-sitting/) |
 | Thighstand to Handstand on Knees |  | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/thighstand-handstand-knees/) |
 
-## Base debout (28)
+## Base debout (31)
 
 | Nom | Alias | Prise | Niveau | Inversion | Source |
 |---|---|---|---|---|---|
 | Bird on Shoulders |  | mains-épaules | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/bird-on-shoulders/) |
+| Cradle | cradle | mixte | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
 | Shoulder Sit | Sitting on Shoulders | assise-épaules | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/sitting-on-shoulders/) |
-| Thigh Stand | Facing-In Thigh Stand, Facing-Out Thigh Stand, Thighstand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
+| Thigh Stand | Facing-In Thigh Stand, Facing-Out Thigh Stand, Thighstand, Tigh Stand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
 | Back of Calves Counterbalance |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/down-to-up/back-calves-counter-balance/) |
 | Camel (Standing) | Camel | mains-corps | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/camel/) |
 | Flag on Back (Standing) |  | pieds-cuisses | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/flag-on-back-standing/) |
+| Frog |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
+| Plank on Thigh |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
 | Reverse Thigh Stand |  | pieds-cuisses | ≈3 |  | [yoga.lovetoknow.com](https://yoga.lovetoknow.com/types-yoga/simple-acrobatic-yoga-poses-beginners) |
 | Standing Foot to Hand | Standing F2H | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/) |
 | Thigh Stand Flag | Flag | pieds-cuisses | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
-| Two High | 2 High, Shoulder Stand (standing), Shoulderstand (standing) | pieds-épaules | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
+| Two High | 2 High, 2high no hands, 2high with one hand, Shoulder Stand (standing), Shoulderstand (standing) | pieds-épaules | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
 | Camel One Leg (Standing) | Camel Variation One Leg | mains-corps | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/camel-variation-one-leg/) |
 | Handstand on Shoulders |  | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/handstand-on-shoulders/) |
 | Handstand on Thighs |  | mains-cuisses | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/cartwheel-to-handstand-on-thighs/) |
 | High Bird | High Bird Hands on Shoulders | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/high-bird-hands-on-shoulders/) |
 | High Bridge |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/high-bridge/) |
-| High Side Star | Standing Side Star | mains-hanches | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/high-side-star-2/) |
+| High Side Star | Side Star Standing, Standing Side Star | mains-hanches | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/high-side-star-2/) |
 | Inlocate |  | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/inlocate/) |
 | Reverse Inlocate |  | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/reverse-inlocate/) |
 | Reverse Two High | Reverse 2 High | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/reverse-2-high-reverse-hand-2-hand/) |
@@ -264,10 +297,10 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Standing Mono Foot to Hand | Mono F2H (Standing) | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/mono-f2h-standing/) |
 | Standing Reverse Foot to Hand | Reverse F2H (Standing) | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/reverse-f2h-standing/) |
 | Standing Reverse Hand to Hand | Reverse H2H (Standing) | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/jump-to-reverse-h2h-standing/) |
-| Standing Shoulderstand | Shoulderstand on Thigh (standing) | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Standing Shoulderstand | shoulder balance, Shoulderstand on Thigh (standing) | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
 | Two High Christmas Tree |  | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
 
-## À trois et plus (32)
+## À trois et plus (35)
 
 | Nom | Alias | Prise | Niveau | Inversion | Source |
 |---|---|---|---|---|---|
@@ -275,7 +308,10 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Trio Two-Person Thigh Stand |  | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/trio-basics-two-person-thighstand/) |
 | Two Bases One Flyer Thigh Stand | 2 Bases 1 Flyer Thighstand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/2-bases-1-flyer-thighstand/) |
 | Bird Sandwich |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/bird-sandwich/) |
+| Book Holder Princess |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/trios/) |
 | Book Holder Stacks |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/book-holder-stacks/) |
+| Book Holder Thigh Stand |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/trios/) |
+| Book Holder Tuck Sit |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/manual/trios/) |
 | Bridge on Extended Arms (trio standing) |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/bridge-trio-standing/) |
 | Cathedral |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/cathedral/) |
 | Double Bird |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-bird/) |
@@ -287,7 +323,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Three-Headed Dragon |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/three-headed-dragon/) |
 | Bird and Shoulderstand on Thighs of Bird |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/bird-shoulderstand-thighs-bird/) |
 | Double Base Handstand on Thigh Stand |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-base-handstand-thigh-stand/) |
-| Double shoulder stand (standing) |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/double-shoulder-stand-h2h/) |
+| Double shoulder stand (standing) | Double shoulder stand | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/double-shoulder-stand-h2h/) |
 | Double Shoulderstands - Hands and Feet |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-shoulderstands-hands-feet/) |
 | Double Shoulderstands - Thighs and Hands |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-shoulderstands-thighs-hands/) |
 | Double Side Star | Double SideStar | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
