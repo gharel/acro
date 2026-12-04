@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ChevronLeft, ChevronRight, Download, HeartPulse, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Clapperboard, Download, HeartPulse, Pencil, Plus, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -13,6 +13,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
+import { MediasLies } from '@/components/Medias';
 import { useI18n } from '@/i18n';
 import { entree as entreeFigure, useGroupes } from '@/data';
 import { db, type Douleur, type Seance } from '@/db/db';
@@ -27,7 +28,20 @@ const ROLES = ['base', 'voltige', 'parade', 'plusieurs'] as const;
 export const ZONES = ['poignets', 'coudes', 'epaules', 'nuque', 'haut-dos', 'bas-dos', 'hanches', 'genoux', 'chevilles', 'autre'] as const;
 const AUCUN = '-';
 
-type Brouillon = { id?: number; date: string; minutes: string; nom: string; type: string; lieu: string; partenaires: string; role: string; energie: string; plaisir: string; ressenti: string; correction: string };
+type Brouillon = {
+  id?: number;
+  date: string;
+  minutes: string;
+  nom: string;
+  type: string;
+  lieu: string;
+  partenaires: string;
+  role: string;
+  energie: string;
+  plaisir: string;
+  ressenti: string;
+  correction: string;
+};
 const versDateLocale = (t: number) => cleJour(t);
 const depuisDateLocale = (s: string) => {
   const [a, m, j] = s.split('-').map(Number);
@@ -43,6 +57,7 @@ export default function Journal() {
   const figuresChargees = useGroupes(['figures']); // noms des figures les plus travaillées
   const [brouillon, setBrouillon] = useState<Brouillon | null>(null);
   const [douleur, setDouleur] = useState<{ zone: string; intensite: string; note: string } | null>(null);
+  const [mediasDe, setMediasDe] = useState<Seance | null>(null);
   const [effacerDouleurs, setEffacerDouleurs] = useState(false);
   const instant = maintenant();
   const [mois, setMois] = useState(() => {
@@ -54,7 +69,15 @@ export default function Journal() {
   const stats = useMemo(() => {
     if (!seances || !enchainements) return null;
     const parId = new Map(enchainements.map((e) => [e.id, e]));
-    const figures = seances.flatMap((s) => [...(s.figures ?? []), ...(s.enchainement ? (parId.get(s.enchainement)?.etapes.map((x) => x.cle).filter((k) => k.startsWith('fig-')) ?? []) : [])]);
+    const figures = seances.flatMap((s) => [
+      ...(s.figures ?? []),
+      ...(s.enchainement
+        ? (parId
+            .get(s.enchainement)
+            ?.etapes.map((x) => x.cle)
+            .filter((k) => k.startsWith('fig-')) ?? [])
+        : []),
+    ]);
     return {
       parMois: minutesParMois(seances, instant),
       semaines: serieSemaines(seances, instant),
@@ -252,7 +275,11 @@ export default function Journal() {
                     return (
                       <td key={k} className="p-0.5">
                         <span
-                          className={cn('chiffres mx-auto grid size-9 place-items-center rounded-md', n > 0 && 'bg-primary font-semibold text-primary-foreground', auj && n === 0 && 'ring-2 ring-primary ring-inset')}
+                          className={cn(
+                            'chiffres mx-auto grid size-9 place-items-center rounded-md',
+                            n > 0 && 'bg-primary font-semibold text-primary-foreground',
+                            auj && n === 0 && 'ring-2 ring-primary ring-inset',
+                          )}
                           aria-label={n ? t('jourNSeances', { j, n }) : undefined}
                         >
                           {j}
@@ -275,7 +302,9 @@ export default function Journal() {
               <div className="flex h-40 items-end gap-2" aria-hidden="true">
                 {stats.parMois.map((x) => (
                   <div key={x.mois} className="group relative flex h-full flex-1 flex-col items-center justify-end gap-1">
-                    <span className="pointer-events-none absolute -top-1 rounded-md bg-foreground px-2 py-0.5 text-xs whitespace-nowrap text-background opacity-0 group-hover:opacity-100">{heures(x.minutes)}</span>
+                    <span className="pointer-events-none absolute -top-1 rounded-md bg-foreground px-2 py-0.5 text-xs whitespace-nowrap text-background opacity-0 group-hover:opacity-100">
+                      {heures(x.minutes)}
+                    </span>
                     <div className="w-full max-w-10 rounded-t-[4px] bg-primary" style={{ height: `${(x.minutes / maxMois) * 100}%`, minHeight: x.minutes ? 2 : 0 }} />
                   </div>
                 ))}
@@ -349,10 +378,15 @@ export default function Journal() {
                   <div className="min-w-0 flex-1 basis-48">
                     <p className="font-medium break-words">{s.nom}</p>
                     <p className="text-sm text-muted-foreground">
-                      {[date(s.date), s.duree ? heures(Math.round(s.duree / 60)) : '', s.type ? t(`typeSeance_${s.type}` as Cle) : '', s.lieu, (s.partenaires ?? []).join(', ')].filter(Boolean).join(' · ')}
+                      {[date(s.date), s.duree ? heures(Math.round(s.duree / 60)) : '', s.type ? t(`typeSeance_${s.type}` as Cle) : '', s.lieu, (s.partenaires ?? []).join(', ')]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </p>
                     {(s.ressenti || s.correction) && <p className="mt-1 text-sm break-words">{[s.ressenti, s.correction && `${t('correctionCourt')} ${s.correction}`].filter(Boolean).join(' · ')}</p>}
                   </div>
+                  <Button variant="ghost" size="icon-sm" onClick={() => setMediasDe(s)} aria-label={`${t('mesVideos')} · ${s.nom}, ${date(s.date)}`}>
+                    <Clapperboard aria-hidden="true" />
+                  </Button>
                   <Button variant="ghost" size="icon-sm" onClick={() => ouvrir(s)} aria-label={`${t('modifier')} · ${s.nom}, ${date(s.date)}`}>
                     <Pencil aria-hidden="true" />
                   </Button>
@@ -475,14 +509,28 @@ export default function Journal() {
                 <Input id="j-lieu" value={brouillon.lieu} maxLength={120} onChange={(e) => setBrouillon({ ...brouillon, lieu: e.target.value })} />
               </Champ>
               <Champ id="j-partenaires" libelle={t('csvPartenaires')} aide={t('separerVirgules')}>
-                <Input id="j-partenaires" value={brouillon.partenaires} maxLength={300} onChange={(e) => setBrouillon({ ...brouillon, partenaires: e.target.value })} aria-describedby="j-partenaires-aide" />
+                <Input
+                  id="j-partenaires"
+                  value={brouillon.partenaires}
+                  maxLength={300}
+                  onChange={(e) => setBrouillon({ ...brouillon, partenaires: e.target.value })}
+                  aria-describedby="j-partenaires-aide"
+                />
               </Champ>
               {(['energie', 'plaisir'] as const).map((k) => (
                 <div key={k} className="flex flex-col gap-1.5">
                   <span id={`j-${k}`} className="text-sm font-medium">
                     {t(k === 'energie' ? 'csvEnergie' : 'csvPlaisir')}
                   </span>
-                  <ToggleGroup type="single" variant="outline" size="sm" value={brouillon[k]} onValueChange={(v) => setBrouillon({ ...brouillon, [k]: v })} aria-labelledby={`j-${k}`} className="justify-start">
+                  <ToggleGroup
+                    type="single"
+                    variant="outline"
+                    size="sm"
+                    value={brouillon[k]}
+                    onValueChange={(v) => setBrouillon({ ...brouillon, [k]: v })}
+                    aria-labelledby={`j-${k}`}
+                    className="justify-start"
+                  >
                     {[1, 2, 3, 4, 5].map((n) => (
                       <ToggleGroupItem key={n} value={String(n)} className="w-11" aria-label={t('noteSur5', { n })}>
                         {n}
@@ -516,7 +564,13 @@ export default function Journal() {
               className="flex flex-col gap-3"
               onSubmit={async (e) => {
                 e.preventDefault();
-                const d: Douleur = { id: nouvelId(), date: maintenant(), zone: douleur.zone, intensite: Math.min(10, Math.max(1, Number(douleur.intensite) || 1)), ...(douleur.note.trim() ? { note: douleur.note.trim() } : {}) };
+                const d: Douleur = {
+                  id: nouvelId(),
+                  date: maintenant(),
+                  zone: douleur.zone,
+                  intensite: Math.min(10, Math.max(1, Number(douleur.intensite) || 1)),
+                  ...(douleur.note.trim() ? { note: douleur.note.trim() } : {}),
+                };
                 await db.douleurs.put(d);
                 setDouleur(null);
                 toast(t('douleurNotee'));
@@ -537,7 +591,16 @@ export default function Journal() {
                 </Select>
               </Champ>
               <Champ id="d-intensite" libelle={t('intensite')} aide={t('intensiteAide')}>
-                <Input id="d-intensite" type="number" inputMode="numeric" min={1} max={10} value={douleur.intensite} onChange={(e) => setDouleur({ ...douleur, intensite: e.target.value })} aria-describedby="d-intensite-aide" />
+                <Input
+                  id="d-intensite"
+                  type="number"
+                  inputMode="numeric"
+                  min={1}
+                  max={10}
+                  value={douleur.intensite}
+                  onChange={(e) => setDouleur({ ...douleur, intensite: e.target.value })}
+                  aria-describedby="d-intensite-aide"
+                />
               </Champ>
               <Champ id="d-note" libelle={t('noteLibre')}>
                 <Textarea id="d-note" rows={2} maxLength={300} value={douleur.note} onChange={(e) => setDouleur({ ...douleur, note: e.target.value })} />
@@ -571,6 +634,15 @@ export default function Journal() {
               {t('effacer')}
             </Button>
           </DialogFooter>
+        </DialogContent>
+      </Dialog>
+      <Dialog open={mediasDe !== null} onOpenChange={(o) => !o && setMediasDe(null)}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>{t('mesVideos')}</DialogTitle>
+            <DialogDescription>{mediasDe ? `${mediasDe.nom} · ${date(mediasDe.date)}` : ''}</DialogDescription>
+          </DialogHeader>
+          {mediasDe && <MediasLies cible={`s:${mediasDe.id}`} />}
         </DialogContent>
       </Dialog>
     </>

@@ -28,11 +28,14 @@ export const NAVIGATION: Lien[] = [
     vers: '/pratiquer',
     cle: 'navPratiquer',
     icone: Play,
-    actifSi: ['/pratiquer', '/tirage', '/atelier', '/partage', '/carte'],
+    actifSi: ['/pratiquer', '/tirage', '/atelier', '/partage', '/carte', '/partenaires', '/duo', '/jam'],
     sous: [
       { vers: '/atelier', cle: 'nouvelEnchainement' },
       { vers: '/tirage', cle: 'tirageTitre' },
       { vers: '/carte', cle: 'carteTitre' },
+      { vers: '/partenaires', cle: 'partenairesTitre' },
+      { vers: '/duo', cle: 'duoTitre' },
+      { vers: '/jam', cle: 'jamTitre' },
     ],
   },
   { vers: '/progres', cle: 'navProgres', icone: ChartNoAxesColumn, actifSi: ['/progres', '/journal'], sous: [{ vers: '/journal', cle: 'journalTitre' }] },
@@ -58,10 +61,11 @@ export const NAVIGATION: Lien[] = [
     vers: '/plus',
     cle: 'navPlus',
     icone: Ellipsis,
-    actifSi: ['/plus', '/reglages', '/donnees', '/confidentialite', '/a-propos', '/aide'],
+    actifSi: ['/plus', '/reglages', '/donnees', '/medias', '/media', '/confidentialite', '/a-propos', '/aide'],
     sous: [
       { vers: '/reglages', cle: 'reglagesTitre' },
       { vers: '/donnees', cle: 'donneesTitre' },
+      { vers: '/medias', cle: 'mesMediasTitre' },
       { vers: '/confidentialite', cle: 'confidentialiteTitre' },
       { vers: '/a-propos', cle: 'aProposTitre' },
       { vers: '/aide', cle: 'aideTitre' },
@@ -108,7 +112,9 @@ export function Coque() {
             <Search aria-hidden="true" />
             <span className="truncate sm:hidden">{t('rechercher')}</span>
             <span className="truncate max-sm:hidden">{t('rechercherRaccourci')}</span>
-            <kbd className="ml-auto hidden rounded border px-1.5 text-xs md:inline" aria-hidden="true">Ctrl K</kbd>
+            <kbd className="ml-auto hidden rounded border px-1.5 text-xs md:inline" aria-hidden="true">
+              Ctrl K
+            </kbd>
           </Button>
           <div className="ml-auto flex items-center gap-1">
             <BoutonInstaller />
@@ -140,7 +146,9 @@ export function Coque() {
                         <NavLink
                           to={s.vers}
                           end
-                          className={({ isActive }) => cn('flex min-h-8 items-center rounded-md px-2 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground', isActive && 'bg-sidebar-accent text-foreground')}
+                          className={({ isActive }) =>
+                            cn('flex min-h-8 items-center rounded-md px-2 text-sm text-muted-foreground hover:bg-sidebar-accent hover:text-foreground', isActive && 'bg-sidebar-accent text-foreground')
+                          }
                         >
                           {t(s.cle)}
                         </NavLink>
@@ -169,7 +177,11 @@ export function Coque() {
             const actif = estActif(l, pathname);
             return (
               <li key={l.vers}>
-                <NavLink to={l.vers} aria-current={actif ? 'page' : undefined} className={cn('flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground', actif && 'text-foreground')}>
+                <NavLink
+                  to={l.vers}
+                  aria-current={actif ? 'page' : undefined}
+                  className={cn('flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground', actif && 'text-foreground')}
+                >
                   <l.icone className={cn('size-5', actif && 'text-primary')} aria-hidden="true" />
                   <span className="max-w-full truncate px-0.5">{t(l.cle)}</span>
                 </NavLink>

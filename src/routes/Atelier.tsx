@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
+import { MediasLies } from '@/components/Medias';
 import { useI18n } from '@/i18n';
 import { useGraphe, useGroupes } from '@/data';
 import { db, type Etape } from '@/db/db';
@@ -387,6 +388,12 @@ export default function Atelier() {
           </ul>
         )}
       </Section>
+
+      {id && (
+        <Section titre={t('mesVideos')}>
+          <MediasLies cible={`e:${id}`} />
+        </Section>
+      )}
 
       <Dialog open={!!partage} onOpenChange={(o) => !o && setPartage(null)}>
         <DialogContent className="sm:max-w-md">

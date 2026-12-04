@@ -32,6 +32,20 @@ export interface Reglages {
   /** Jours où des cartes ont été révisées (AAAA-MM-JJ), pour la série de jours (spec 008). */
   joursRevision: string[];
   minuteurs: Routine[];
+  /** Duo (spec 014) : surnom montré dans le QR et choix de partager aussi les figures en cours. */
+  surnomDuo: string;
+  duoEnCours: boolean;
+  /** Dernière jam préparée (spec 014) : présents et rythme des rotations. */
+  jam: ConfigJam | null;
+}
+
+export interface ConfigJam {
+  presents: { surnom: string; roles: ('base' | 'voltige' | 'parade')[] }[];
+  minutes: number;
+  changement: number; // secondes
+  tours: number;
+  niveau: number; // niveau maximal du défi du tour
+  graine: number;
 }
 
 export const langueInitiale = (): 'fr' | 'en' => {
@@ -62,6 +76,9 @@ export const DEFAUTS: Reglages = {
   vitrineVue: false,
   joursRevision: [],
   minuteurs: [],
+  surnomDuo: '',
+  duoEnCours: true,
+  jam: null,
 };
 
 export async function reglerUn<K extends keyof Reglages>(cle: K, valeur: Reglages[K]) {

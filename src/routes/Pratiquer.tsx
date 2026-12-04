@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Copy, Dices, Moon, Network, Pencil, Play, Plus, Repeat, Sun, SunMoon, Trash2 } from 'lucide-react';
+import { Copy, Dices, Moon, Network, Pencil, Play, Plus, QrCode, Repeat, Shuffle, Sun, SunMoon, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { EnTete, Section } from '@/components/EnTete';
@@ -23,10 +23,7 @@ export default function Pratiquer() {
   const mouvements = useGroupes(['mouvements']);
   const [toutes, setToutes] = useState(false);
   const prets = useMemo(
-    () =>
-      (mouvements ?? [])
-        .filter((e) => e.type === 'machine' && (e.suiteCles?.length ?? 0) > 1)
-        .sort((a, b) => (a.niveau?.n ?? 9) - (b.niveau?.n ?? 9) || nom(a).localeCompare(nom(b), 'fr')),
+    () => (mouvements ?? []).filter((e) => e.type === 'machine' && (e.suiteCles?.length ?? 0) > 1).sort((a, b) => (a.niveau?.n ?? 9) - (b.niveau?.n ?? 9) || nom(a).localeCompare(nom(b), 'fr')),
     [mouvements, nom],
   );
 
@@ -122,6 +119,28 @@ export default function Pratiquer() {
           </ul>
         </Section>
       )}
+
+      <Section titre={t('aPlusieurs')}>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {(
+            [
+              ['/partenaires', Users, 'partenairesTitre', 'partenairesCarte'],
+              ['/duo', QrCode, 'duoTitre', 'duoCarte'],
+              ['/jam', Shuffle, 'jamTitre', 'jamCarte'],
+            ] as const
+          ).map(([vers, I, titre, texte]) => (
+            <li key={vers}>
+              <Link to={vers} className="flex h-full flex-col gap-2 rounded-xl border bg-card p-4 shadow-sm hover:border-input">
+                <span className="flex items-center gap-2 font-semibold">
+                  <I className="size-5 text-primary" aria-hidden="true" />
+                  {t(titre)}
+                </span>
+                <span className="text-sm text-muted-foreground">{t(texte)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section titre={t('mesEnchainements')}>
         {liste && liste.length === 0 && <p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground">{t('aucunEnchainement')}</p>}

@@ -38,6 +38,15 @@ const Cartes = lazy(() => import('@/routes/Cartes'));
 const Minuteur = lazy(() => import('@/routes/Minuteur'));
 const Journal = lazy(() => import('@/routes/Journal'));
 const MinuteurLecture = lazy(() => import('@/routes/MinuteurLecture'));
+const Partenaires = lazy(() => import('@/routes/Partenaires'));
+const Partenaire = lazy(() => import('@/routes/Partenaire'));
+const Duo = lazy(() => import('@/routes/Duo'));
+const DuoRecu = lazy(() => import('@/routes/DuoRecu'));
+const Jam = lazy(() => import('@/routes/Jam'));
+const JamDirect = lazy(() => import('@/routes/JamDirect'));
+const MediaAnalyse = lazy(() => import('@/routes/MediaAnalyse'));
+const MesMedias = lazy(() => import('@/routes/MesMedias'));
+const Comparer = lazy(() => import('@/routes/Comparer'));
 
 const s = (n: ReactNode) => <Suspense fallback={<Chargement />}>{n}</Suspense>;
 
@@ -55,6 +64,14 @@ const routeur = createHashRouter([
       { path: '/partage/:code', element: s(<Partage />) },
       { path: '/progres', element: s(<Progres />) },
       { path: '/journal', element: s(<Journal />) },
+      { path: '/partenaires', element: s(<Partenaires />) },
+      { path: '/partenaires/:id', element: s(<Partenaire />) },
+      { path: '/duo', element: s(<Duo />) },
+      { path: '/duo/:code', element: s(<DuoRecu />) },
+      { path: '/jam', element: s(<Jam />) },
+      { path: '/media/:id', element: s(<MediaAnalyse />) },
+      { path: '/medias', element: s(<MesMedias />) },
+      { path: '/medias/comparer', element: s(<Comparer />) },
       { path: '/carte', element: s(<Carte />) },
       { path: '/contribuer', element: s(<Contribuer />) },
       { path: '/apprendre', element: s(<Apprendre />) },
@@ -81,6 +98,7 @@ const routeur = createHashRouter([
   { path: '/lecteur/:source', element: s(<Lecteur />) },
   { path: '/decouvrir', element: s(<Vitrine />) },
   { path: '/minuteur', element: s(<MinuteurLecture />) },
+  { path: '/jam/direct', element: s(<JamDirect />) },
 ]);
 
 export function App() {

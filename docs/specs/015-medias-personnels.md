@@ -1,6 +1,6 @@
 # 015 : médias personnels (vidéo, ralenti, miroir, boucle)
 
-Statut : validée le 5 décembre 2026, à coder. Lot 2.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : vidéos et photos rattachées à une figure, un enchaînement ou une séance (galerie ou caméra), lecteur d’analyse (ralenti, image par image, miroir, boucle A-B à l’image près, zoom, plein écran), marqueurs commentés, référence, comparaison côte à côte avec repères, place par fichier et totale, suppression groupée, alerte de stockage. Les médias restent hors du fichier de sauvegarde : l’export en .zip est à faire. Lot 2.
 
 ## Pourquoi
 

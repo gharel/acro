@@ -10,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import { Avertissements } from '@/components/Avertissements';
+import { MediasLies } from '@/components/Medias';
 import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
 import { Etiquettes } from '@/components/Etiquettes';
@@ -234,7 +235,18 @@ export default function Fiche() {
                   {t('jouerEnBoucle')}
                 </Link>
               </Button>
-              <Button variant="outline" size="sm" onClick={async () => aller(`/atelier/${await creer(nom(e), e.suiteCles!.map((cle) => ({ cle, duree: DUREE_MACHINE })))}`)}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={async () =>
+                  aller(
+                    `/atelier/${await creer(
+                      nom(e),
+                      e.suiteCles!.map((cle) => ({ cle, duree: DUREE_MACHINE })),
+                    )}`,
+                  )
+                }
+              >
                 <CopyPlus aria-hidden="true" />
                 {t('copierAtelier')}
               </Button>
@@ -256,7 +268,14 @@ export default function Fiche() {
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {e.illustration && (
             <figure className="overflow-hidden rounded-xl border bg-card">
-              <img src={`${import.meta.env.BASE_URL}illustrations/${e.illustration}`} alt={t('illustrationTexte', { nom: n })} className="aspect-square w-full object-cover" loading="lazy" width={768} height={768} />
+              <img
+                src={`${import.meta.env.BASE_URL}illustrations/${e.illustration}`}
+                alt={t('illustrationTexte', { nom: n })}
+                className="aspect-square w-full object-cover"
+                loading="lazy"
+                width={768}
+                height={768}
+              />
             </figure>
           )}
           {e.picto && (
@@ -365,7 +384,11 @@ export default function Fiche() {
               const noeud = [...graphe.noeuds.values()].find((x) => x.nom === s);
               return (
                 <li key={i} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden="true" className="text-muted-foreground">→</span>}
+                  {i > 0 && (
+                    <span aria-hidden="true" className="text-muted-foreground">
+                      →
+                    </span>
+                  )}
                   {noeud ? <NomPosition k={noeud.k} graphe={graphe} /> : <span>{s}</span>}
                 </li>
               );
@@ -458,6 +481,12 @@ export default function Fiche() {
         </Section>
       )}
 
+      {e.type === 'figure' && (
+        <Section titre={t('mesVideos')}>
+          <MediasLies cible={e.id} />
+        </Section>
+      )}
+
       <Section titre={t('sources')}>
         <ul className="flex flex-col gap-1.5">
           {e.sources.map((u) => (
@@ -478,7 +507,13 @@ export default function Fiche() {
             </li>
           )}
         </ul>
-        <a href={lienCorrection} rel="noopener noreferrer" target="_blank" className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-2 hover:underline" lang={langue}>
+        <a
+          href={lienCorrection}
+          rel="noopener noreferrer"
+          target="_blank"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-2 hover:underline"
+          lang={langue}
+        >
           <Flag className="size-4" aria-hidden="true" />
           {t('proposerCorrection')}
         </a>
@@ -486,4 +521,3 @@ export default function Fiche() {
     </article>
   );
 }
-

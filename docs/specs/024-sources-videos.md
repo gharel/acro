@@ -1,6 +1,6 @@
 # 024 : sources, vidéos et crédits
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : sources et vidéos sur chaque fiche ; contrôle des liens à faire. Lot 1 (liens et crédits), lot 2 (contrôle des liens).
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.2.0) : sources et vidéos sur chaque fiche ; contrôle hebdomadaire des liens par la CI, avec rapport et ticket des liens morts. Le signalement « source à remplacer » dans la fiche est à faire. Lot 1 (liens et crédits), lot 2 (contrôle des liens).
 
 ## Pourquoi
 

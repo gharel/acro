@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import lz from 'lz-string';
+import { fileURLToPath } from 'node:url';
 
 const ECRANS = [
   '/',
@@ -55,7 +57,7 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
         r.onsuccess = () => ok(r.result);
         r.onerror = () => ko(r.error);
       });
-      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances', 'douleurs', 'cartes'];
+      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances', 'douleurs', 'cartes', 'partenaires', 'eleves'];
       const tx = base.transaction(tables, 'readwrite');
       const t = (n: string) => tx.objectStore(n);
       t('reglages').put({ cle: 'accueilFait', valeur: true });
@@ -104,6 +106,40 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
       t('douleurs').put({ id: 'd-e2e', date: Date.now() - 2 * jour, zone: 'poignets', intensite: 3, note: 'Après la jam' });
       t('cartes').put({ id: 'lex|lex-base', facilite: 2.5, intervalle: 1, repetitions: 1, prochaine: Date.now() - jour, vues: 2, justes: 1 });
       t('reglages').put({ cle: 'minuteurs', valeur: [{ nom: 'Gainage du lundi', travail: 40, repos: 20, tours: 6, exercices: [] }] });
+      t('partenaires').put({
+        id: 'p-e2e',
+        surnom: 'Lou',
+        roles: ['voltige'],
+        objectif: 'Tenir l’étoile 10 secondes',
+        cree: Date.now(),
+        duo: {
+          date: Date.now() - jour,
+          progression: [
+            { figure: 'fig-front-bird', role: 'voltige', statut: 'maitrisee' },
+            { figure: 'fig-throne', role: 'voltige', statut: 'acquise' },
+            { figure: 'fig-star', role: 'voltige', statut: 'en-cours' },
+          ],
+        },
+      });
+      t('partenaires').put({ id: 'p-e2e-2', surnom: 'Sam avec un surnom assez long pour passer à la ligne', roles: ['base', 'parade'], cree: Date.now() });
+      t('eleves').put({ id: 'el-e2e', nom: 'Camille Élève-Secrète', cree: Date.now(), notes: 'Entorse cheville' });
+      t('reglages').put({
+        cle: 'jam',
+        valeur: {
+          presents: [
+            { surnom: 'Lou', roles: ['voltige'] },
+            { surnom: 'Sam', roles: ['base', 'parade'] },
+            { surnom: 'Alex', roles: ['base', 'voltige'] },
+            { surnom: 'Noa', roles: ['base', 'voltige', 'parade'] },
+            { surnom: 'Mina', roles: ['voltige'] },
+          ],
+          minutes: 5,
+          changement: 30,
+          tours: 6,
+          niveau: 2,
+          graine: 42,
+        },
+      });
       await new Promise((ok) => (tx.oncomplete = ok));
       base.close();
     },
@@ -122,7 +158,13 @@ async function verifier(page: Page, chemin: string, theme: Combinaison['theme'])
   expect(debord, `débordement horizontal sur ${chemin}`).toBeLessThanOrEqual(0);
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
   expect(
-    r.violations.map((v) => `${v.id} : ${v.nodes.map((n) => n.target.join(' ')).slice(0, 3).join(' | ')}`),
+    r.violations.map(
+      (v) =>
+        `${v.id} : ${v.nodes
+          .map((n) => n.target.join(' '))
+          .slice(0, 3)
+          .join(' | ')}`,
+    ),
     `axe sur ${chemin}`,
   ).toEqual([]);
 }
@@ -221,6 +263,69 @@ test('cartes : une carte sue est enregistrée avec sa prochaine date', async ({ 
   // La carte due (lex-base) passe en premier : sue, elle revient au plus tôt dans un jour.
   const base = cartes.find((c) => c.id === 'lex|lex-base');
   expect(base?.prochaine ?? 0).toBeGreaterThan(Date.now() + 12 * 3_600_000);
+});
+
+test('duo : le lien ne contient ni douleur ni donnée d’élève, et se reçoit dans le carnet', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/duo');
+  await page.getByLabel('Mon surnom').fill('Robin');
+  await page.getByLabel('Mon surnom').blur();
+  const lien = await page.getByLabel('Lien Duo à envoyer').inputValue();
+  expect(lien).toMatch(/#\/duo\/[A-Za-z0-9+\-$]+$/);
+  const code = lien.split('#/duo/')[1];
+  const brut = lz.decompressFromEncodedURIComponent(code);
+  expect(JSON.parse(brut).s).toBe('Robin');
+  // Les douleurs, notes, séances et élèves remplis par remplir() ne doivent jamais apparaître dans le lien.
+  expect(brut).not.toMatch(/poignets|Après la jam|Camille|Entorse|Séance solaire|Lou|Parc Brun/);
+  await page.goto(`./#/duo/${code}`);
+  await expect(page.locator('h1')).toHaveText('Duo avec Robin');
+  await expect(page.getByText(/Figures à deux maintenant/)).toBeVisible();
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page).toHaveURL(/#\/partenaires\/.+/);
+  await expect(page.locator('h1')).toHaveText('Robin');
+  await expect(page.getByText(/Dernier échange Duo/)).toBeVisible();
+});
+
+test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/fiche/fig-star');
+  await page.getByTestId('ajout-media').setInputFiles([fileURLToPath(new URL('./fichiers/essai.webm', import.meta.url)), fileURLToPath(new URL('./fichiers/essai.png', import.meta.url))]);
+  await expect(page.getByRole('link', { name: 'Ouvrir essai.webm' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ouvrir essai.png' })).toBeVisible();
+  await page.getByRole('link', { name: 'Ouvrir essai.webm' }).click();
+  await expect(page.locator('h1')).toHaveText('essai.webm');
+  const video = page.locator('video');
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThanOrEqual(2);
+  const aller = (t: number) => video.evaluate((v: HTMLVideoElement, t) => new Promise((ok) => ((v.onseeked = ok), (v.currentTime = t))), t);
+  // Image par image : une image de 1/30 s.
+  await aller(1);
+  await page.getByRole('button', { name: 'Image suivante' }).click();
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime)).toBeCloseTo(1 + 1 / 30, 2);
+  // Boucle A-B de 0,5 s à 1 s : la lecture ne dépasse jamais B de plus d’une image.
+  await aller(0.5);
+  await page.getByRole('button', { name: 'Début de boucle (A)' }).click();
+  await aller(1);
+  await page.getByRole('button', { name: 'Fin de boucle (B)' }).click();
+  await aller(0.5);
+  await video.evaluate((v: HTMLVideoElement) => ((v.muted = true), v.play()));
+  let max = 0;
+  for (let i = 0; i < 30; i++) {
+    max = Math.max(max, await video.evaluate((v: HTMLVideoElement) => v.currentTime));
+    await page.waitForTimeout(50);
+  }
+  expect(max).toBeLessThan(1 + 2 / 30);
+  const t = await video.evaluate((v: HTMLVideoElement) => v.currentTime);
+  expect(t).toBeGreaterThanOrEqual(0.5 - 1 / 30);
+  await video.evaluate((v: HTMLVideoElement) => v.pause());
+  // Marqueur, puis suppression : retour à la fiche, la photo reste.
+  await page.getByLabel(/Note à/).fill('Bassin trop bas ici');
+  await page.getByRole('button', { name: 'Ajouter' }).click();
+  await expect(page.getByText('Bassin trop bas ici')).toBeVisible();
+  await page.getByRole('button', { name: 'Supprimer essai.webm' }).click();
+  await expect(page).toHaveURL(/#\/fiche\/fig-star$/);
+  await expect(page.getByRole('link', { name: 'Ouvrir essai.webm' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Ouvrir essai.png' })).toBeVisible();
 });
 
 const COMBINAISONS: Combinaison[] = [

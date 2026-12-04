@@ -1,6 +1,6 @@
 # 014 : partenaires, Duo et jam
 
-Statut : validée le 5 décembre 2026, à coder. Lot 2.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : partenaires (surnom, rôles habituels, objectif commun, notes, séances ensemble), Duo par QR code ou lien sans serveur (chacun choisit son surnom et s’il partage les figures en cours ; ni douleur, ni note, ni donnée d’élève, vérifié par un test), carnet de duo (figures à deux, en cours, prochaines, enchaînement tiré à deux, historique commun), jam (présents et rôles possibles, groupes équilibrés sans duo répété avant épuisement, rotations minutées avec annonce, défi du tour, affichage plein écran). Le carnet se renvoie à l’autre par son propre code Duo. Lot 2.
 
 ## Pourquoi
 

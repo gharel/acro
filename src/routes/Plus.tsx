@@ -1,6 +1,6 @@
 // Plus (spec 001) : réglages, données, confidentialité, à propos, aide.
 import { Link } from 'react-router';
-import { ChevronRight, Database, HandHelping, Info, LifeBuoy, Settings, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Clapperboard, Database, HandHelping, Info, LifeBuoy, Settings, ShieldCheck } from 'lucide-react';
 import { useReglages } from '@/db/reglages';
 import { EnTete } from '@/components/EnTete';
 import { BoutonInstaller } from '@/components/Pwa';
@@ -10,6 +10,7 @@ import type { Cle } from '@/i18n/fr';
 const LIENS: { vers: string; cle: Cle; texte: Cle; icone: typeof Settings }[] = [
   { vers: '/reglages', cle: 'reglagesTitre', texte: 'reglagesIntro', icone: Settings },
   { vers: '/donnees', cle: 'donneesTitre', texte: 'donneesIntro', icone: Database },
+  { vers: '/medias', cle: 'mesMediasTitre', texte: 'mesMediasCourt', icone: Clapperboard },
   { vers: '/confidentialite', cle: 'confidentialiteTitre', texte: 'confNulleTexte', icone: ShieldCheck },
   { vers: '/a-propos', cle: 'aProposTitre', texte: 'aProposPhrase', icone: Info },
   { vers: '/aide', cle: 'aideTitre', texte: 'aideInstallerQ', icone: LifeBuoy },
@@ -18,7 +19,7 @@ const LIENS: { vers: string; cle: Cle; texte: Cle; icone: typeof Settings }[] = 
 export default function Plus() {
   const { t } = useI18n();
   const r = useReglages();
-  const liens = r.contributeur ? [...LIENS.slice(0, 2), { vers: '/contribuer', cle: 'contribuerTitre' as Cle, texte: 'contribuerCourt' as Cle, icone: HandHelping }, ...LIENS.slice(2)] : LIENS;
+  const liens = r.contributeur ? [...LIENS.slice(0, 3), { vers: '/contribuer', cle: 'contribuerTitre' as Cle, texte: 'contribuerCourt' as Cle, icone: HandHelping }, ...LIENS.slice(3)] : LIENS;
   return (
     <>
       <EnTete titre={t('plusTitre')} actions={<BoutonInstaller />} />

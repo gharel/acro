@@ -79,15 +79,29 @@ export interface Contribution {
 }
 /** Carte de mémorisation (spec 008) : « lex|lex-base » ou « fig|fig-star », état de la répétition espacée. */
 export type Carte = EtatCarte;
-/** Photo ou vidéo personnelle d’une figure (spec 015), jamais exportée dans le fichier de sauvegarde. */
+/** Photo ou vidéo personnelle (spec 015), jamais exportée dans le fichier de sauvegarde ni dans un lien. */
 export interface Media {
   id: string;
-  figure: string;
+  /** Rattachement : identifiant d’une figure, « e:<id> » pour un enchaînement, « s:<id> » pour une séance. */
+  cible: string;
   nom: string;
   type: string;
   taille: number;
   date: number;
   blob: Blob;
+  duree?: number; // secondes, pour une vidéo
+  reference?: boolean;
+  marqueurs?: { t: number; note: string }[];
+}
+/** Partenaire (spec 014) : un surnom suffit. Le dernier échange Duo reçu est gardé pour le carnet. */
+export interface Partenaire {
+  id: string;
+  surnom: string;
+  roles: ('base' | 'voltige' | 'parade')[];
+  notes?: string;
+  objectif?: string;
+  duo?: { date: number; progression: { figure: string; role: Role; statut: Statut }[] };
+  cree: number;
 }
 /** Espace enseignant (specs 017 à 019) : rien de tout cela n’entre dans un lien de partage. */
 export interface Eleve {
@@ -144,6 +158,7 @@ export class AcroDB extends Dexie {
   contributions!: Table<Contribution, string>;
   cartes!: Table<Carte, string>;
   medias!: Table<Media, string>;
+  partenaires!: Table<Partenaire, string>;
   eleves!: Table<Eleve, string>;
   groupes!: Table<Groupe, string>;
   cours!: Table<Cours, string>;
@@ -163,7 +178,8 @@ export class AcroDB extends Dexie {
     this.version(2).stores({
       contributions: 'id, date',
       cartes: 'id, prochaine',
-      medias: 'id, figure, date',
+      medias: 'id, cible, date',
+      partenaires: 'id, surnom',
       eleves: 'id, nom, groupe',
       groupes: 'id, nom',
       cours: 'id, date, groupe',
@@ -176,6 +192,22 @@ export class AcroDB extends Dexie {
 
 export const db = new AcroDB();
 /** Tables du fichier de sauvegarde ; les médias (fichiers lourds) restent hors du fichier. */
-export const TABLES = ['reglages', 'progression', 'favoris', 'notes', 'enchainements', 'seances', 'contributions', 'cartes', 'eleves', 'groupes', 'cours', 'presences', 'evaluations', 'douleurs'] as const;
+export const TABLES = [
+  'reglages',
+  'progression',
+  'favoris',
+  'notes',
+  'enchainements',
+  'seances',
+  'contributions',
+  'cartes',
+  'eleves',
+  'groupes',
+  'cours',
+  'presences',
+  'evaluations',
+  'douleurs',
+  'partenaires',
+] as const;
 export type NomTable = (typeof TABLES)[number];
 export const TOUTES_TABLES = [...TABLES, 'medias'] as const;

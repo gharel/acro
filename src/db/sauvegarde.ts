@@ -45,8 +45,24 @@ const SCHEMAS = {
   }),
   douleurs: z.object({ id: z.string(), date: z.number(), zone: z.string(), intensite: z.number().int().min(1).max(10), note: z.string().optional() }),
   contributions: z.object({ id: z.string(), champs: z.record(z.string(), z.string()), date: z.number() }),
-  cartes: z.object({ id: z.string(), facilite: z.number().min(1.3).max(3), intervalle: z.number().min(0), repetitions: z.number().int().min(0), prochaine: z.number(), vues: z.number(), justes: z.number(), derniere: z.number().optional() }),
-  eleves: z.object({ id: z.string(), nom: z.string(), groupe: z.string().optional(), role: z.enum(['base', 'voltige', 'parade', 'plusieurs']).optional(), notes: z.string().optional(), cree: z.number() }),
+  cartes: z.object({
+    id: z.string(),
+    facilite: z.number().min(1.3).max(3),
+    intervalle: z.number().min(0),
+    repetitions: z.number().int().min(0),
+    prochaine: z.number(),
+    vues: z.number(),
+    justes: z.number(),
+    derniere: z.number().optional(),
+  }),
+  eleves: z.object({
+    id: z.string(),
+    nom: z.string(),
+    groupe: z.string().optional(),
+    role: z.enum(['base', 'voltige', 'parade', 'plusieurs']).optional(),
+    notes: z.string().optional(),
+    cree: z.number(),
+  }),
   groupes: z.object({ id: z.string(), nom: z.string() }),
   cours: z.object({
     id: z.string(),
@@ -60,6 +76,15 @@ const SCHEMAS = {
   }),
   presences: z.object({ id: z.string(), cours: z.string(), eleve: z.string(), present: z.boolean() }),
   evaluations: z.object({ id: z.string(), eleve: z.string(), figure: z.string(), role: z.enum(['base', 'voltige']), statut, date: z.number() }),
+  partenaires: z.object({
+    id: z.string(),
+    surnom: z.string(),
+    roles: z.array(z.enum(['base', 'voltige', 'parade'])),
+    notes: z.string().optional(),
+    objectif: z.string().optional(),
+    duo: z.object({ date: z.number(), progression: z.array(z.object({ figure: z.string(), role: z.enum(['base', 'voltige']), statut })) }).optional(),
+    cree: z.number(),
+  }),
 } satisfies Record<NomTable, z.ZodType>;
 
 export const SchemaExport = z.object({
@@ -102,20 +127,28 @@ export async function lire(texte: string, base: AcroDB = db): Promise<Apercu> {
 }
 
 export async function importer(donnees: Export, mode: 'fusion' | 'remplacement', base: AcroDB = db) {
-  await base.transaction('rw', TABLES.map((t) => base.table(t)), async () => {
-    for (const t of TABLES) {
-      if (mode === 'remplacement') await base.table(t).clear();
-      const lignes = donnees.tables[t] as object[];
-      if (t === 'seances' && mode === 'fusion') await base.table(t).bulkAdd(lignes.map((l) => ({ ...l, id: undefined })));
-      else await base.table(t).bulkPut(lignes);
-    }
-  });
+  await base.transaction(
+    'rw',
+    TABLES.map((t) => base.table(t)),
+    async () => {
+      for (const t of TABLES) {
+        if (mode === 'remplacement') await base.table(t).clear();
+        const lignes = donnees.tables[t] as object[];
+        if (t === 'seances' && mode === 'fusion') await base.table(t).bulkAdd(lignes.map((l) => ({ ...l, id: undefined })));
+        else await base.table(t).bulkPut(lignes);
+      }
+    },
+  );
 }
 
 export async function effacer(base: AcroDB = db) {
-  await base.transaction('rw', TOUTES_TABLES.map((t) => base.table(t)), async () => {
-    for (const t of TOUTES_TABLES) await base.table(t).clear();
-  });
+  await base.transaction(
+    'rw',
+    TOUTES_TABLES.map((t) => base.table(t)),
+    async () => {
+      for (const t of TOUTES_TABLES) await base.table(t).clear();
+    },
+  );
 }
 
 export async function demanderStockagePersistant(): Promise<boolean | null> {
