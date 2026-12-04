@@ -1,5 +1,6 @@
 # Génère des illustrations avec FLUX.3 Klein (Invoke local, port 9191) à partir
-# d'une image de pose : python generer.py <ref.png> <sortie.png> <style> [graine]
+# d'une image de pose : python generer.py <ref.png|-> <sortie.png> <style> [graine] [scène]
+# « - » à la place de la référence : image tirée du seul texte de la scène.
 import json, sys, time, uuid, urllib.request, mimetypes
 
 API = 'http://127.0.0.1:9191/api'
@@ -32,8 +33,8 @@ STYLES = {
     'editorial': 'a warm editorial illustration in a soft risograph style, two stylized faceless people in loose yoga clothes, gentle grain texture, raspberry, coral and plum tones, plain cream background, no text',
 }
 
-def generer(ref, sortie, style, graine=7):
-    image = televerser(ref)
+def generer(ref, sortie, style, graine=7, scene=''):
+    image = televerser(ref) if ref != '-' else None
     flux = modele('flux3', 'main')
     if 'forme-' in ref:
         solo = STYLES[style].replace('two stylized faceless athletes', 'one stylized faceless athlete').replace('two faceless human silhouettes', 'one faceless human silhouette').replace('two stylized faceless people', 'one stylized faceless person')
@@ -42,18 +43,25 @@ def generer(ref, sortie, style, graine=7):
     else:
       invite = (f'Redraw the acroyoga pose shown in <ref_image_0> as {STYLES[style]}. Keep exactly the same pose, the same contact points between the two people, '
               'the same limb positions and the same framing, with feet and hands firmly touching where they touch in the reference. The blue figure is the base, the orange figure is the flyer; do not use blue or orange anywhere, hair is dark plum or brown.')
+    if scene:
+        invite += ' ' + scene
+    if image is None:
+        invite = f'{STYLES[style]}. {scene}'
     n = lambda i, t, **kw: {'id': i, 'type': t, **kw}
     noeuds = {
         'charge': n('charge', 'flux3_model_loader', model=flux, vae_model=modele('flux2', 'vae'), qwen3_vl_encoder_model=modele('any', 'qwen3_vl_encoder')),
         'invite': n('invite', 'flux3_text_encoder', prompt=invite),
-        'ref': n('ref', 'flux_kontext', image={'image_name': image}),
         'debruit': n('debruit', 'flux3_denoise', width=1024, height=1024, steps=16, seed=graine),
         'decode': n('decode', 'flux2_vae_decode', is_intermediate=False),
     }
+    if image:
+        noeuds['ref'] = n('ref', 'flux_kontext', image={'image_name': image})
     e = lambda a, fa, b, fb: {'source': {'node_id': a, 'field': fa}, 'destination': {'node_id': b, 'field': fb}}
     aretes = [e('charge', 'qwen3_vl_encoder', 'invite', 'qwen3_vl_encoder'), e('charge', 'transformer', 'debruit', 'transformer'),
               e('charge', 'vae', 'debruit', 'vae'), e('invite', 'conditioning', 'debruit', 'positive_conditioning'),
-              e('ref', 'kontext_cond', 'debruit', 'kontext_conditioning'), e('debruit', 'latents', 'decode', 'latents'), e('charge', 'vae', 'decode', 'vae')]
+              e('debruit', 'latents', 'decode', 'latents'), e('charge', 'vae', 'decode', 'vae')]
+    if image:
+        aretes.append(e('ref', 'kontext_cond', 'debruit', 'kontext_conditioning'))
     lot = {'batch': {'graph': {'id': uuid.uuid4().hex, 'nodes': noeuds, 'edges': aretes}, 'runs': 1}, 'prepend': False}
     r = req('POST', '/v1/queue/default/enqueue_batch', lot)
     ids = r.get('item_ids') or []
@@ -71,4 +79,4 @@ def generer(ref, sortie, style, graine=7):
     print(sortie, round(time.time() - t), 's')
 
 if __name__ == '__main__':
-    generer(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 7)
+    generer(sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]) if len(sys.argv) > 4 else 7, sys.argv[5] if len(sys.argv) > 5 else '')
