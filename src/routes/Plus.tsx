@@ -1,6 +1,6 @@
 // Plus (spec 001) : réglages, données, confidentialité, à propos, aide.
 import { Link } from 'react-router';
-import { ChevronRight, Clapperboard, Database, HandHelping, Info, LifeBuoy, Settings, ShieldCheck } from 'lucide-react';
+import { ChevronRight, Clapperboard, Database, HandHelping, Info, LifeBuoy, Presentation, Settings, ShieldCheck } from 'lucide-react';
 import { useReglages } from '@/db/reglages';
 import { EnTete } from '@/components/EnTete';
 import { BoutonInstaller } from '@/components/Pwa';
@@ -19,7 +19,12 @@ const LIENS: { vers: string; cle: Cle; texte: Cle; icone: typeof Settings }[] = 
 export default function Plus() {
   const { t } = useI18n();
   const r = useReglages();
-  const liens = r.contributeur ? [...LIENS.slice(0, 3), { vers: '/contribuer', cle: 'contribuerTitre' as Cle, texte: 'contribuerCourt' as Cle, icone: HandHelping }, ...LIENS.slice(3)] : LIENS;
+  const liens = [
+    ...(r.modeEnseignant ? [{ vers: '/enseigner', cle: 'enseignerTitre' as Cle, texte: 'enseignerCourt' as Cle, icone: Presentation }] : []),
+    ...LIENS.slice(0, 3),
+    ...(r.contributeur ? [{ vers: '/contribuer', cle: 'contribuerTitre' as Cle, texte: 'contribuerCourt' as Cle, icone: HandHelping }] : []),
+    ...LIENS.slice(3),
+  ];
   return (
     <>
       <EnTete titre={t('plusTitre')} actions={<BoutonInstaller />} />

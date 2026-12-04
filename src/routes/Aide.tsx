@@ -10,6 +10,7 @@ const QUESTIONS: [Cle, Cle | null][] = [
   ['aidePartageQ', 'aidePartageR'],
   ['aideNiveauQ', 'aideNiveauR'],
   ['aideRelectureQ', 'aideRelectureR'],
+  ['aideElevesQ', 'aideElevesR'],
 ];
 
 export default function Aide() {

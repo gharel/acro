@@ -1,5 +1,26 @@
 # Journal des versions
 
+## 0.2.0 : 5 décembre 2026
+
+Les trois lots des specs validées, publiés sur <https://gharel.github.io/acro/>.
+
+- **Carte des figures** : toutes les positions et leurs passages, zoom, filtre par niveau, figures acquises, chemin le plus court et « En faire un enchaînement ».
+- **Atelier** : glisser-déposer des étapes à la souris, au doigt et au clavier ; **washing machines** prêtes à jouer en boucle.
+- **Bibliothèque** : recherche par appuis, filtre par statut personnel, filtres enregistrés ; **mode contributeur** pour compléter les entrées « nom seul ».
+- **Vitrine** au premier passage et note « Quoi de neuf » après chaque mise à jour.
+- **Lexique** français-anglais (33 termes), **quiz** expliqués en séries de 10, **cartes à retourner** avec répétition espacée.
+- **Minuteur** d’intervalles plein écran et **journal** de séance complet (calendrier, série de semaines, statistiques, douleurs à part, export CSV).
+- **Partenaires**, **Duo** par QR code ou lien (sans serveur, sans donnée personnelle) et **jam** avec groupes équilibrés et rotations minutées.
+- **Vidéos et photos personnelles** : ralenti, image par image, miroir, boucle A-B, zoom, marqueurs, comparaison côte à côte. Rien ne quitte l’appareil.
+- **Espace enseignant** (mode à activer dans Réglages) : groupes, élèves, appel, évaluations rapides, vue d’un élève, import et export CSV, verrouillage par code local, export chiffré, effacement d’un élève en un geste.
+- **Plans de cours** par blocs avec modèles, contrôles (durée, niveau, prérequis, sécurité), cycles et duplication, après le cours et report des blocs non faits, export Markdown et `.ics`.
+- **Mode classe** : vue présentateur et vue projetée synchronisées, écran unique, minuteur du bloc, rappel sécurité, rotations depuis l’appel, clavier et télécommande.
+- **Documents imprimables** : fiche pédagogique, planche, enchaînement, plan de cours, cycle, aide-mémoire du lexique, feuille élève, bilan, attestation, feuille de présence.
+- CI : contrôle hebdomadaire des liens des sources.
+- Qualité : 85 tests unitaires, parcours Playwright à 320, 390 et 1440 px en clair et en sombre, en français et en anglais, axe-core sans violation.
+
+Reste à faire (specs validées, voir le statut en tête de chacune) : éditeur et animation des schémas, écran de saisie et de relecture, vue calendrier des cycles, couleur des groupes.
+
 ## 0.1.0 : 5 décembre 2026
 
 Première version de l’appli, publiée sur <https://gharel.github.io/acro/>.

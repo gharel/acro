@@ -103,34 +103,61 @@ export interface Partenaire {
   duo?: { date: number; progression: { figure: string; role: Role; statut: Statut }[] };
   cree: number;
 }
-/** Espace enseignant (specs 017 à 019) : rien de tout cela n’entre dans un lien de partage. */
+/** Espace enseignant (specs 017 à 020) : rien de tout cela n’entre dans un lien ni un QR code de partage. */
+export type RoleEleve = 'base' | 'voltige' | 'parade';
 export interface Eleve {
   id: string;
+  /** Prénom ou surnom ; le nom complet est facultatif. */
   nom: string;
+  nomComplet?: string;
   groupe?: string;
-  role?: 'base' | 'voltige' | 'parade' | 'plusieurs';
+  roles?: RoleEleve[];
+  niveau?: number; // 1 à 5
   notes?: string;
+  /** Vigilance physique déclarée par l’élève : donnée sensible, jamais imprimée sans le demander. */
+  vigilance?: string;
+  contact?: string;
   cree: number;
 }
 export interface Groupe {
   id: string;
   nom: string;
+  lieu?: string;
+  jour?: number; // 0 dimanche à 6 samedi
+  heure?: string; // « 18:30 »
+  duree?: number; // minutes
+  niveau?: number; // niveau visé, 1 à 5
+  couleur?: string;
 }
+export const TYPES_BLOC = ['accueil', 'echauffement', 'educatifs', 'figure', 'transitions', 'flow', 'jeu', 'therapeutique', 'retour-calme', 'bilan'] as const;
+export type TypeBloc = (typeof TYPES_BLOC)[number];
 export interface BlocCours {
+  type: TypeBloc;
   titre: string;
   duree: number; // minutes
   etapes: Etape[];
   consigne?: string;
+  materiel?: string;
+  fait?: boolean;
 }
 export interface Cours {
   id: string;
   titre: string;
   date: number;
+  duree?: number; // minutes prévues
   groupe?: string;
   objectif?: string;
   blocs: BlocCours[];
   notes?: string;
+  /** Après le cours : notes pour la prochaine fois. */
+  apres?: string;
   cycle?: string;
+}
+export interface Cycle {
+  id: string;
+  nom: string;
+  groupe?: string;
+  cree: number;
 }
 export interface Presence {
   id: string; // cours|eleve
@@ -145,6 +172,7 @@ export interface Evaluation {
   role: Role;
   statut: Statut;
   date: number;
+  historique?: { statut: Statut; date: number }[];
 }
 
 export class AcroDB extends Dexie {
@@ -164,6 +192,7 @@ export class AcroDB extends Dexie {
   cours!: Table<Cours, string>;
   presences!: Table<Presence, string>;
   evaluations!: Table<Evaluation, string>;
+  cycles!: Table<Cycle, string>;
 
   constructor(nom = 'acro') {
     super(nom);
@@ -187,6 +216,8 @@ export class AcroDB extends Dexie {
       evaluations: 'id, eleve, figure',
       douleurs: 'id, date',
     });
+    // v3 (lot 3) : cycles de cours. La v2 est publiée : toute nouvelle table passe par une nouvelle version.
+    this.version(3).stores({ cycles: 'id, groupe', cours: 'id, date, groupe, cycle' });
   }
 }
 
@@ -208,6 +239,7 @@ export const TABLES = [
   'evaluations',
   'douleurs',
   'partenaires',
+  'cycles',
 ] as const;
 export type NomTable = (typeof TABLES)[number];
 export const TOUTES_TABLES = [...TABLES, 'medias'] as const;

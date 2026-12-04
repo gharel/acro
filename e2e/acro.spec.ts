@@ -41,6 +41,32 @@ const ECRANS = [
   '/a-propos',
   '/aide',
   '/lecteur/echauffement',
+  '/partenaires',
+  '/partenaires/p-e2e',
+  '/duo',
+  '/jam',
+  '/jam/direct',
+  '/medias',
+  '/medias/comparer',
+  '/enseigner',
+  '/enseigner/groupe/g-e2e',
+  '/enseigner/eleves',
+  '/enseigner/eleve/el-e2e',
+  '/enseigner/cours/c-e2e',
+  '/enseigner/cycle/cy-e2e',
+  '/classe/c-e2e',
+  '/classe',
+  '/projection',
+  '/imprimer/figure/fig-star',
+  '/imprimer/planche?ids=fig-star,fig-throne,fig-front-bird',
+  '/imprimer/enchainement/e2e-1',
+  '/imprimer/cours/c-e2e',
+  '/imprimer/cycle/cy-e2e',
+  '/imprimer/lexique',
+  '/imprimer/feuille-eleve/c-e2e',
+  '/imprimer/bilan/el-e2e',
+  '/imprimer/attestation',
+  '/imprimer/presence/g-e2e',
 ];
 
 type Combinaison = { langue: 'fr' | 'en'; theme: 'light' | 'dark' };
@@ -57,7 +83,7 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
         r.onsuccess = () => ok(r.result);
         r.onerror = () => ko(r.error);
       });
-      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances', 'douleurs', 'cartes', 'partenaires', 'eleves'];
+      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances', 'douleurs', 'cartes', 'partenaires', 'eleves', 'groupes', 'cours', 'cycles', 'presences', 'evaluations'];
       const tx = base.transaction(tables, 'readwrite');
       const t = (n: string) => tx.objectStore(n);
       t('reglages').put({ cle: 'accueilFait', valeur: true });
@@ -122,7 +148,46 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
         },
       });
       t('partenaires').put({ id: 'p-e2e-2', surnom: 'Sam avec un surnom assez long pour passer à la ligne', roles: ['base', 'parade'], cree: Date.now() });
-      t('eleves').put({ id: 'el-e2e', nom: 'Camille Élève-Secrète', cree: Date.now(), notes: 'Entorse cheville' });
+      // Espace enseignant (specs 017 à 020) : un groupe, deux élèves, un cycle et un cours à venir.
+      t('reglages').put({ cle: 'modeEnseignant', valeur: true });
+      t('groupes').put({ id: 'g-e2e', nom: 'Débutants du jeudi soir au gymnase municipal', jour: 4, heure: '19:00', lieu: 'Gymnase', niveau: 2 });
+      t('eleves').put({ id: 'el-e2e', nom: 'Camille Élève-Secrète', groupe: 'g-e2e', roles: ['base', 'voltige'], niveau: 2, vigilance: 'Épaule droite', cree: Date.now(), notes: 'Entorse cheville' });
+      t('eleves').put({ id: 'el-e2e-2', nom: 'Dominique avec un prénom composé assez long', groupe: 'g-e2e', roles: ['voltige'], cree: Date.now() });
+      t('cycles').put({ id: 'cy-e2e', nom: 'Trimestre d’automne', groupe: 'g-e2e', cree: Date.now() - 9 * jour });
+      const blocs = [
+        { type: 'accueil', titre: 'Accueil', duree: 5, etapes: [] },
+        { type: 'echauffement', titre: 'Échauffement', duree: 15, etapes: [{ cle: 'ex-knuckle-push-ups', duree: 0 }], fait: true },
+        {
+          type: 'figure',
+          titre: 'Figure',
+          duree: 30,
+          etapes: [
+            { cle: 'fig-front-bird', duree: 0 },
+            { cle: 'fig-star', duree: 0 },
+          ],
+          consigne: 'Parade aux épaules',
+          materiel: 'Tapis',
+        },
+        { type: 'retour-calme', titre: 'Retour au calme', duree: 10, etapes: [] },
+      ];
+      t('cours').put({ id: 'c-e2e-0', titre: 'Premier cours', date: Date.now() - 7 * jour, duree: 60, groupe: 'g-e2e', cycle: 'cy-e2e', blocs: blocs.slice(0, 2) });
+      t('cours').put({
+        id: 'c-e2e',
+        titre: 'Oiseau et étoile, cours du jeudi',
+        date: Date.now() + jour,
+        duree: 60,
+        groupe: 'g-e2e',
+        cycle: 'cy-e2e',
+        objectif: 'Tenir l’oiseau',
+        blocs,
+        notes: 'Penser aux tapis',
+      });
+      t('presences').put({ id: 'c-e2e-0|el-e2e', cours: 'c-e2e-0', eleve: 'el-e2e', present: true });
+      t('presences').put({ id: 'c-e2e-0|el-e2e-2', cours: 'c-e2e-0', eleve: 'el-e2e-2', present: false });
+      t('presences').put({ id: 'c-e2e|el-e2e', cours: 'c-e2e', eleve: 'el-e2e', present: true });
+      t('presences').put({ id: 'c-e2e|el-e2e-2', cours: 'c-e2e', eleve: 'el-e2e-2', present: true });
+      t('evaluations').put({ id: 'el-e2e|fig-front-bird|base', eleve: 'el-e2e', figure: 'fig-front-bird', role: 'base', statut: 'acquise', date: Date.now() - 7 * jour });
+      t('evaluations').put({ id: 'el-e2e|fig-star|voltige', eleve: 'el-e2e', figure: 'fig-star', role: 'voltige', statut: 'en-cours', date: Date.now() - 7 * jour });
       t('reglages').put({
         cle: 'jam',
         valeur: {
@@ -326,6 +391,51 @@ test('médias : ajout, boucle A-B à l’image près, image par image, marqueur,
   await expect(page).toHaveURL(/#\/fiche\/fig-star$/);
   await expect(page.getByRole('link', { name: 'Ouvrir essai.webm' })).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Ouvrir essai.png' })).toBeVisible();
+});
+
+test('enseigner : effacer un élève ne laisse aucune trace, ni présence ni évaluation', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/enseigner/eleve/el-e2e');
+  await page.getByRole('button', { name: /Effacer Camille/ }).click();
+  await expect(page).toHaveURL(/#\/enseigner\/groupe\/g-e2e$/);
+  const restes = await page.evaluate(async () => {
+    const base = await new Promise<IDBDatabase>((ok, ko) => {
+      const r = indexedDB.open('acro');
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ko(r.error);
+    });
+    const tout = (n: string) => new Promise<unknown[]>((ok) => (base.transaction(n).objectStore(n).getAll().onsuccess = (e) => ok((e.target as IDBRequest).result)));
+    const l = [...(await tout('eleves')), ...(await tout('presences')), ...(await tout('evaluations'))];
+    base.close();
+    return JSON.stringify(l);
+  });
+  expect(restes).not.toMatch(/el-e2e"|Camille|Entorse|Épaule/);
+  expect(restes).toMatch(/el-e2e-2/);
+});
+
+test('mode classe : la vue projetée suit le présentateur et reprend son état quand on la rouvre', async ({ page, context }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/classe/c-e2e');
+  await expect(page.getByRole('heading', { name: 'Accueil', level: 2 })).toBeVisible();
+  const projection = await context.newPage();
+  await projection.goto('./#/projection');
+  await expect(projection.getByRole('heading', { level: 1, name: 'Accueil' })).toBeVisible();
+  // Accueil, puis l’exercice d’échauffement, puis la première figure.
+  await page.getByRole('button', { name: 'Suivant', exact: true }).click();
+  await page.getByRole('button', { name: 'Suivant', exact: true }).click();
+  await expect(projection.getByRole('heading', { level: 1 })).toHaveText('Oiseau');
+  await page.getByRole('button', { name: 'Rappel sécurité' }).click();
+  await expect(projection.getByRole('alert')).toContainText('Avant de voler');
+  await page.getByRole('button', { name: 'Rappel sécurité' }).click();
+  await projection.close();
+  const rouverte = await context.newPage();
+  await rouverte.goto('./#/projection');
+  await expect(rouverte.getByRole('heading', { level: 1 })).toHaveText('Oiseau');
+  // La télécommande (flèche droite) pilote depuis la vue projetée.
+  await rouverte.keyboard.press('ArrowRight');
+  await expect(rouverte.getByRole('heading', { level: 1 })).toHaveText(/Star|Étoile/);
+  // Aucune donnée d’élève sur l’écran projeté.
+  await expect(rouverte.locator('body')).not.toContainText(/Camille|Épaule/);
 });
 
 const COMBINAISONS: Combinaison[] = [

@@ -1,6 +1,8 @@
 // Réglages (spec 001, spec 025) : langue, thème, rôle, niveau, voix du lecteur, rappel de sauvegarde.
-import type { ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
+import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
@@ -8,6 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { EnTete } from '@/components/EnTete';
 import { useI18n } from '@/i18n';
 import { reglerUn, useReglages, type Reglages as R } from '@/db/reglages';
+import { empreinte } from '@/lib/chiffrement';
 import { changerTheme, useTheme, type Theme } from '@/lib/theme';
 import { dire } from '@/lib/voix';
 import type { Cle } from '@/i18n/fr';
@@ -118,6 +121,10 @@ export default function Reglages() {
         <Ligne id="contributeur" titre={t('modeContributeur')}>
           <Switch id="contributeur" checked={r.contributeur} onCheckedChange={(v) => reglerUn('contributeur', v)} />
         </Ligne>
+        <Ligne id="enseignant" titre={t('modeEnseignant')} aide={t('modeEnseignantAide')}>
+          <Switch id="enseignant" checked={r.modeEnseignant} onCheckedChange={(v) => reglerUn('modeEnseignant', v)} />
+        </Ligne>
+        {r.modeEnseignant && <CodeEnseignant defini={!!r.codeEnseignant} attendu={r.codeEnseignant} />}
         <div className="px-4 py-4">
           <Button variant="outline" onClick={() => reglerUn('accueilFait', false)}>
             {t('revoirAccueil')}
@@ -125,5 +132,64 @@ export default function Reglages() {
         </div>
       </div>
     </>
+  );
+}
+
+/** Code local de l’espace enseignant (spec 017) : seule son empreinte est gardée ; le retirer demande le code actuel. */
+function CodeEnseignant({ defini, attendu }: { defini: boolean; attendu: string | null }) {
+  const { t } = useI18n();
+  const [code, setCode] = useState('');
+  const [erreur, setErreur] = useState(false);
+  const valider = async (e: FormEvent) => {
+    e.preventDefault();
+    if (defini) {
+      if ((await empreinte(code)) !== attendu) {
+        setErreur(true);
+        return;
+      }
+      await reglerUn('codeEnseignant', null);
+      toast(t('codeRetire'));
+    } else {
+      await reglerUn('codeEnseignant', await empreinte(code));
+      sessionStorage.setItem('acro:enseignant', 'ouvert');
+      toast(t('codeDefini'));
+    }
+    setCode('');
+    setErreur(false);
+  };
+  return (
+    <form className="flex flex-col gap-2 px-4 py-4" onSubmit={valider}>
+      <Label htmlFor="code-enseignant" className="text-base">
+        {defini ? t('retirerCode') : t('definirCode')}
+      </Label>
+      <p className="text-sm text-muted-foreground" id="code-aide">
+        {defini ? t('retirerCodeAide') : t('definirCodeAide')}
+      </p>
+      <div className="flex max-w-md gap-2">
+        <Input
+          id="code-enseignant"
+          type="password"
+          autoComplete={defini ? 'current-password' : 'new-password'}
+          value={code}
+          onChange={(e) => {
+            setCode(e.target.value);
+            setErreur(false);
+          }}
+          minLength={4}
+          maxLength={64}
+          aria-describedby={erreur ? 'code-aide code-erreur' : 'code-aide'}
+          aria-invalid={erreur}
+          className="min-w-0 flex-1"
+        />
+        <Button type="submit" variant="outline" disabled={code.length < 4}>
+          {defini ? t('retirer') : t('definir')}
+        </Button>
+      </div>
+      {erreur && (
+        <p id="code-erreur" className="text-sm text-destructive" role="alert">
+          {t('codeFaux')}
+        </p>
+      )}
+    </form>
   );
 }

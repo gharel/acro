@@ -1,6 +1,6 @@
 # 018 : plans de cours et cycles
 
-Statut : validée le 5 décembre 2026, à coder. Lot 3.
+Statut : validée le 5 décembre 2026, **codée en partie** (v0.2.0) : plan de cours par blocs (figures, mouvements, exercices, consignes, matériel), modèles fournis et personnels, contrôles (durée, niveau du groupe, prérequis non vus dans le cycle, rappel de sécurité), cycles et duplication avec décalage de dates, après le cours et report des blocs non faits, export Markdown et `.ics`. Reste : vue calendrier des cycles, enchaînements enregistrés dans un bloc. Lot 3.
 
 ## Pourquoi
 

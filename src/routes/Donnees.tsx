@@ -1,16 +1,18 @@
 // Données (spec 002) : export, import vérifié avec aperçu, effacement confirmé, stockage persistant.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
-import { Download, Trash2, Upload } from 'lucide-react';
+import { Download, LockKeyhole, Trash2, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { EnTete, Section } from '@/components/EnTete';
 import { useI18n } from '@/i18n';
 import { demanderStockagePersistant, effacer, exporter, importer, lire, type Apercu } from '@/db/sauvegarde';
 import { reglerUn, useReglages } from '@/db/reglages';
 import { TABLES } from '@/db/db';
+import { chiffrer, dechiffrer, estChiffre, type FichierChiffre } from '@/lib/chiffrement';
 import type { Cle } from '@/i18n/fr';
 
 function octets(n: number, langue: string) {
@@ -33,6 +35,11 @@ export default function Donnees() {
   const [mot, setMot] = useState('');
   const [place, setPlace] = useState<string | null>(null);
   const [persistant, setPersistant] = useState<boolean | null>(null);
+  const [chiffre, setChiffre] = useState(false);
+  const [mdp, setMdp] = useState('');
+  const [aOuvrir, setAOuvrir] = useState<FichierChiffre | null>(null);
+  const [mdpImport, setMdpImport] = useState('');
+  const [mdpFaux, setMdpFaux] = useState(false);
 
   useEffect(() => {
     navigator.storage?.estimate?.().then((e) => setPlace(octets(e.usage ?? 0, langue)));
@@ -41,10 +48,11 @@ export default function Donnees() {
 
   async function telecharger() {
     const donnees = await exporter();
-    const blob = new Blob([JSON.stringify(donnees, null, 2)], { type: 'application/json' });
+    const texte = chiffre ? JSON.stringify(await chiffrer(JSON.stringify(donnees), mdp)) : JSON.stringify(donnees, null, 2);
+    const blob = new Blob([texte], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `acro-${new Date().toISOString().slice(0, 10)}.acro.json`;
+    a.download = `acro-${new Date().toISOString().slice(0, 10)}${chiffre ? '.chiffre' : ''}.acro.json`;
     a.click();
     URL.revokeObjectURL(a.href);
     await reglerUn('derniereSauvegarde', Date.now());
@@ -54,7 +62,15 @@ export default function Donnees() {
   async function choisir(f: File | undefined) {
     if (!f) return;
     try {
-      setApercu(await lire(await f.text()));
+      const texte = await f.text();
+      let brut: unknown = null;
+      try {
+        brut = JSON.parse(texte);
+      } catch {
+        /* lire() signale le fichier invalide */
+      }
+      if (estChiffre(brut)) setAOuvrir(brut);
+      else setApercu(await lire(texte));
     } catch {
       toast.error(t('importInvalide'));
     }
@@ -66,6 +82,25 @@ export default function Donnees() {
     await importer(apercu.donnees, mode);
     setApercu(null);
     toast.success(t('importe'));
+  }
+
+  async function ouvrir(e: FormEvent) {
+    e.preventDefault();
+    if (!aOuvrir) return;
+    let texte: string;
+    try {
+      texte = await dechiffrer(aOuvrir, mdpImport);
+    } catch {
+      setMdpFaux(true);
+      return;
+    }
+    setAOuvrir(null);
+    setMdpImport('');
+    try {
+      setApercu(await lire(texte));
+    } catch {
+      toast.error(t('importInvalide'));
+    }
   }
 
   const motAttendu = t('motEffacer');
@@ -97,7 +132,22 @@ export default function Donnees() {
       </dl>
 
       <Section titre={t('exporter')}>
-        <Button onClick={telecharger}>
+        <div className="mb-3 flex max-w-xl flex-col gap-3">
+          <div className="flex items-center gap-3">
+            <Switch id="chiffrer" checked={chiffre} onCheckedChange={setChiffre} />
+            <Label htmlFor="chiffrer">{t('chiffrerExport')}</Label>
+          </div>
+          {chiffre && (
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="mdp-export">{t('motDePasse')}</Label>
+              <Input id="mdp-export" type="password" autoComplete="new-password" value={mdp} onChange={(e) => setMdp(e.target.value)} minLength={8} aria-describedby="mdp-export-aide" />
+              <p id="mdp-export-aide" className="text-sm text-muted-foreground">
+                {t('chiffrerAide')}
+              </p>
+            </div>
+          )}
+        </div>
+        <Button onClick={telecharger} disabled={chiffre && mdp.length < 8}>
           <Download aria-hidden="true" />
           {t('exporter')}
         </Button>
@@ -121,6 +171,54 @@ export default function Donnees() {
         </Button>
       </Section>
 
+      <Dialog
+        open={!!aOuvrir}
+        onOpenChange={(o) => {
+          if (!o) {
+            setAOuvrir(null);
+            setMdpImport('');
+            setMdpFaux(false);
+          }
+        }}
+      >
+        <DialogContent>
+          <form onSubmit={ouvrir} className="flex flex-col gap-4">
+            <DialogHeader>
+              <DialogTitle className="flex items-center gap-2">
+                <LockKeyhole className="size-4" aria-hidden="true" />
+                {t('fichierChiffre')}
+              </DialogTitle>
+              <DialogDescription>{t('fichierChiffreTexte')}</DialogDescription>
+            </DialogHeader>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="mdp-import">{t('motDePasse')}</Label>
+              <Input
+                id="mdp-import"
+                type="password"
+                autoComplete="current-password"
+                value={mdpImport}
+                onChange={(e) => {
+                  setMdpImport(e.target.value);
+                  setMdpFaux(false);
+                }}
+                aria-invalid={mdpFaux}
+                aria-describedby={mdpFaux ? 'mdp-faux' : undefined}
+              />
+              {mdpFaux && (
+                <p id="mdp-faux" className="text-sm text-destructive" role="alert">
+                  {t('motDePasseFaux')}
+                </p>
+              )}
+            </div>
+            <DialogFooter>
+              <Button type="submit" disabled={!mdpImport}>
+                {t('dechiffrer')}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={!!apercu} onOpenChange={(o) => !o && setApercu(null)}>
         <DialogContent>
           <DialogHeader>
@@ -130,9 +228,7 @@ export default function Donnees() {
           <ul className="flex flex-col gap-1 text-sm">
             {apercu &&
               TABLES.map((tb) => (
-                <li key={tb}>
-                  {t('apercuLigne', { table: t(`table_${tb}` as Cle), n: apercu.compte[tb].fichier, nouveaux: apercu.compte[tb].nouveaux, remplaces: apercu.compte[tb].remplaces })}
-                </li>
+                <li key={tb}>{t('apercuLigne', { table: t(`table_${tb}` as Cle), n: apercu.compte[tb].fichier, nouveaux: apercu.compte[tb].nouveaux, remplaces: apercu.compte[tb].remplaces })}</li>
               ))}
           </ul>
           <DialogFooter className="gap-2">

@@ -11,11 +11,25 @@ export const NOUVEAUTES: Nouveautes[] = [
   {
     version: '0.2.0',
     fonctions: [
-      { fr: 'Carte des figures : toutes les positions, leurs passages et le chemin le plus court de l’une à l’autre.', en: 'Figure map: every position, its transitions and the shortest path from one to another.' },
+      {
+        fr: 'Carte des figures : toutes les positions, leurs passages et le chemin le plus court de l’une à l’autre.',
+        en: 'Figure map: every position, its transitions and the shortest path from one to another.',
+      },
       { fr: 'Washing machines prêtes à jouer en boucle, depuis Pratiquer ou leur fiche.', en: 'Washing machines ready to play on a loop, from Practice or their page.' },
       { fr: 'Atelier : les étapes se rangent en les faisant glisser, au doigt, à la souris ou au clavier.', en: 'Workshop: reorder steps by dragging them, by touch, mouse or keyboard.' },
-      { fr: 'Bibliothèque : recherche par appuis (« qui touche quoi »), filtre par statut et filtres enregistrés.', en: 'Library: search by contact points (“who touches what”), filter by status and saved filters.' },
+      {
+        fr: 'Bibliothèque : recherche par appuis (« qui touche quoi »), filtre par statut et filtres enregistrés.',
+        en: 'Library: search by contact points (“who touches what”), filter by status and saved filters.',
+      },
       { fr: 'Mode contributeur pour compléter les entrées qui n’ont qu’un nom.', en: 'Contributor mode to complete the entries that only have a name.' },
+      { fr: 'Lexique français-anglais, quiz et cartes à retourner pour mémoriser.', en: 'French-English glossary, quizzes and flashcards to memorise.' },
+      { fr: 'Minuteur de renforcement et journal de séance complet (lieu, partenaires, ressenti, douleurs).', en: 'Strength timer and a full session log (place, partners, how it felt, aches).' },
+      { fr: 'Partenaires, Duo par QR code pour comparer vos progrès, jam avec rotations minutées.', en: 'Partners, Duo by QR code to compare progress, jams with timed rotations.' },
+      { fr: 'Vos vidéos et photos : boucle A-B, image par image, ralenti, comparaison côte à côte.', en: 'Your videos and photos: A-B loop, frame by frame, slow motion, side-by-side comparison.' },
+      {
+        fr: 'Espace enseignant : élèves, appel, plans de cours, cycles, mode classe projeté et documents à imprimer.',
+        en: 'Teacher space: students, attendance, lesson plans, series, projected class mode and printable documents.',
+      },
     ],
   },
 ];

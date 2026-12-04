@@ -2,7 +2,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Dices, NotebookPen, Play, Plus, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { BookOpen, Dices, MonitorPlay, NotebookPen, Play, Plus, Presentation, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CarteEntree } from '@/components/CarteEntree';
 import { EnTete, Section } from '@/components/EnTete';
@@ -14,13 +14,32 @@ import { reglerUn, useReglages } from '@/db/reglages';
 import { noteAMontrer } from '@/data/nouveautes';
 import { generateur, graineDuJour } from '@/lib/hasard';
 import { echauffement } from '@/lib/seances';
+import { maintenant } from '@/lib/utils';
 
 export default function Accueil() {
   const { t, nom, langue } = useI18n();
   const r = useReglages();
   const tout = useGroupes(['figures', 'exercices', 'bases']);
-  const derniere = useLiveQuery(() => db.enchainements.orderBy('modifie').reverse().filter((x) => !!x.dernierJeu).first(), []);
+  const derniere = useLiveQuery(
+    () =>
+      db.enchainements
+        .orderBy('modifie')
+        .reverse()
+        .filter((x) => !!x.dernierJeu)
+        .first(),
+    [],
+  );
   const enCours = useLiveQuery(() => db.progression.where('statut').equals('en-cours').toArray(), []);
+  // Prochain cours (spec 018), en mode enseignant : jusqu’à deux heures après son début.
+  const prochainCours = useLiveQuery(
+    () =>
+      db.cours
+        .where('date')
+        .aboveOrEqual(maintenant() - 2 * 3600_000)
+        .first(),
+    [],
+  );
+  const groupeCours = useLiveQuery(() => (prochainCours?.groupe ? db.groupes.get(prochainCours.groupe) : undefined), [prochainCours?.groupe]);
 
   const figureDuJour = useMemo(() => {
     if (!tout) return null;
@@ -33,6 +52,7 @@ export default function Accueil() {
   const exos = useMemo(() => (tout ? echauffement(tout, graineDuJour()) : []), [tout]);
   const figuresEnCours = [...new Set((enCours ?? []).map((p) => p.figure))].slice(0, 6);
   const note = r.pret && r.accueilFait ? noteAMontrer(__VERSION__, r.quoiDeNeufVu) : null;
+  const dateHeure = (d: number) => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
 
   return (
     <>
@@ -64,6 +84,29 @@ export default function Accueil() {
             <Link to="/apprendre/securite">{t('lireAvantDeVoler')}</Link>
           </Button>
         </div>
+      )}
+
+      {r.modeEnseignant && prochainCours && (
+        <Section titre={t('prochainCours')}>
+          <div className="flex flex-col gap-3 rounded-xl border bg-card p-4 shadow-sm sm:flex-row sm:items-center">
+            <Presentation className="size-6 shrink-0 text-primary" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="font-semibold break-words">{prochainCours.titre}</p>
+              <p className="text-sm text-muted-foreground">{[dateHeure(prochainCours.date), groupeCours?.nom].filter(Boolean).join(' · ')}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild variant="outline">
+                <Link to={`/enseigner/cours/${prochainCours.id}`}>{t('ouvrir')}</Link>
+              </Button>
+              <Button asChild>
+                <Link to={`/classe/${prochainCours.id}`}>
+                  <MonitorPlay aria-hidden="true" />
+                  {t('derouler')}
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </Section>
       )}
 
       {derniere && (

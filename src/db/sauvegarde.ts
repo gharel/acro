@@ -1,6 +1,6 @@
 // Export, import et effacement (spec 002). Le fichier .acro.json est vérifié par Zod avant toute écriture.
 import { z } from 'zod';
-import { db, TABLES, TOUTES_TABLES, type AcroDB, type NomTable } from './db';
+import { db, TABLES, TOUTES_TABLES, TYPES_BLOC, type AcroDB, type NomTable } from './db';
 
 const statut = z.enum(['decouvrir', 'en-cours', 'acquise', 'maitrisee']);
 const etape = z.object({ cle: z.string(), duree: z.number(), note: z.string().optional() });
@@ -58,24 +58,58 @@ const SCHEMAS = {
   eleves: z.object({
     id: z.string(),
     nom: z.string(),
+    nomComplet: z.string().optional(),
     groupe: z.string().optional(),
-    role: z.enum(['base', 'voltige', 'parade', 'plusieurs']).optional(),
+    roles: z.array(z.enum(['base', 'voltige', 'parade'])).optional(),
+    niveau: z.number().int().min(1).max(5).optional(),
     notes: z.string().optional(),
+    vigilance: z.string().optional(),
+    contact: z.string().optional(),
     cree: z.number(),
   }),
-  groupes: z.object({ id: z.string(), nom: z.string() }),
+  groupes: z.object({
+    id: z.string(),
+    nom: z.string(),
+    lieu: z.string().optional(),
+    jour: z.number().int().min(0).max(6).optional(),
+    heure: z.string().optional(),
+    duree: z.number().optional(),
+    niveau: z.number().int().min(1).max(5).optional(),
+    couleur: z.string().optional(),
+  }),
   cours: z.object({
     id: z.string(),
     titre: z.string(),
     date: z.number(),
+    duree: z.number().optional(),
     groupe: z.string().optional(),
     objectif: z.string().optional(),
-    blocs: z.array(z.object({ titre: z.string(), duree: z.number(), etapes: z.array(etape), consigne: z.string().optional() })),
+    blocs: z.array(
+      z.object({
+        type: z.enum(TYPES_BLOC),
+        titre: z.string(),
+        duree: z.number(),
+        etapes: z.array(etape),
+        consigne: z.string().optional(),
+        materiel: z.string().optional(),
+        fait: z.boolean().optional(),
+      }),
+    ),
     notes: z.string().optional(),
+    apres: z.string().optional(),
     cycle: z.string().optional(),
   }),
+  cycles: z.object({ id: z.string(), nom: z.string(), groupe: z.string().optional(), cree: z.number() }),
   presences: z.object({ id: z.string(), cours: z.string(), eleve: z.string(), present: z.boolean() }),
-  evaluations: z.object({ id: z.string(), eleve: z.string(), figure: z.string(), role: z.enum(['base', 'voltige']), statut, date: z.number() }),
+  evaluations: z.object({
+    id: z.string(),
+    eleve: z.string(),
+    figure: z.string(),
+    role: z.enum(['base', 'voltige']),
+    statut,
+    date: z.number(),
+    historique: z.array(z.object({ statut, date: z.number() })).optional(),
+  }),
   partenaires: z.object({
     id: z.string(),
     surnom: z.string(),

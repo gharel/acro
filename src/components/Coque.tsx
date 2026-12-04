@@ -1,7 +1,7 @@
 // Coque (spec 001) : barre du haut, barre latérale dès 900 px, onglets en bas sur téléphone.
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
-import { BookOpen, ChartNoAxesColumn, Ellipsis, GraduationCap, Languages, Play, Search } from 'lucide-react';
+import { BookOpen, ChartNoAxesColumn, Ellipsis, GraduationCap, Languages, Play, Presentation, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
 import { reglerUn, useReglages } from '@/db/reglages';
@@ -73,6 +73,17 @@ export const NAVIGATION: Lien[] = [
   },
 ];
 
+/** Espace enseignant (specs 017 à 020) : dans la barre latérale quand le mode est activé ; sur téléphone, par la page Plus. */
+export const ENSEIGNER: Lien = {
+  vers: '/enseigner',
+  cle: 'navEnseigner',
+  icone: Presentation,
+  sous: [
+    { vers: '/enseigner/eleves', cle: 'eleves' },
+    { vers: '/classe', cle: 'modeClasse' },
+  ],
+};
+
 function estActif(l: Lien, chemin: string) {
   return (l.actifSi ?? [l.vers]).some((p) => chemin === p || chemin.startsWith(p + '/'));
 }
@@ -82,6 +93,7 @@ export function Coque() {
   const r = useReglages();
   const { pathname } = useLocation();
   const [palette, setPalette] = useState(false);
+  const laterale = r.modeEnseignant ? [...NAVIGATION.slice(0, 4), ENSEIGNER, ...NAVIGATION.slice(4)] : NAVIGATION;
 
   useEffect(() => {
     const touche = (e: KeyboardEvent) => {
@@ -129,7 +141,7 @@ export function Coque() {
       <div className="min-[900px]:grid min-[900px]:grid-cols-[240px_1fr]">
         <nav aria-label={t('navPrincipale')} className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto border-r bg-sidebar p-3 min-[900px]:block">
           <ul className="flex flex-col gap-0.5">
-            {NAVIGATION.map((l) => (
+            {laterale.map((l) => (
               <li key={l.vers}>
                 <NavLink
                   to={l.vers}
@@ -174,7 +186,7 @@ export function Coque() {
       <nav aria-label={t('navPrincipale')} className="zone-sure-bas fixed inset-x-0 bottom-0 z-30 border-t bg-background min-[900px]:hidden">
         <ul className="grid grid-cols-5">
           {NAVIGATION.map((l) => {
-            const actif = estActif(l, pathname);
+            const actif = estActif(l, pathname) || (l.vers === '/plus' && estActif(ENSEIGNER, pathname));
             return (
               <li key={l.vers}>
                 <NavLink

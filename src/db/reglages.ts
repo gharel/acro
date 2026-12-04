@@ -1,6 +1,6 @@
 // Réglages (spec 001, spec 025) : dans Dexie, avec la langue recopiée dans localStorage pour le premier affichage.
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from './db';
+import { db, type BlocCours } from './db';
 
 /** Routine du minuteur d’intervalles enregistrée (spec 009). */
 export interface Routine {
@@ -37,6 +37,10 @@ export interface Reglages {
   duoEnCours: boolean;
   /** Dernière jam préparée (spec 014) : présents et rythme des rotations. */
   jam: ConfigJam | null;
+  /** Empreinte SHA-256 du code local de l’espace enseignant (spec 017) ; null sans verrou. */
+  codeEnseignant: string | null;
+  /** Modèles de cours personnels (spec 018) : une structure de blocs réutilisable. */
+  modelesCours: { nom: string; blocs: BlocCours[] }[];
 }
 
 export interface ConfigJam {
@@ -79,6 +83,8 @@ export const DEFAUTS: Reglages = {
   surnomDuo: '',
   duoEnCours: true,
   jam: null,
+  codeEnseignant: null,
+  modelesCours: [],
 };
 
 export async function reglerUn<K extends keyof Reglages>(cle: K, valeur: Reglages[K]) {

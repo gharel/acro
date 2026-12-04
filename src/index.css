@@ -1,5 +1,5 @@
-@import "tailwindcss";
-@import "tw-animate-css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
 /* Mode sombre : réglage explicite (data-theme) ou thème du système, résolu dans data-mode (src/lib/theme.ts). */
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
@@ -50,7 +50,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-theme='light']) {
     --primary: var(--marque-sombre);
     --primary-foreground: oklch(0.145 0 0);
     --background: oklch(0.145 0 0);
@@ -82,7 +82,7 @@
   }
 }
 
-:root[data-theme="dark"] {
+:root[data-theme='dark'] {
   --primary: var(--marque-sombre);
   --primary-foreground: oklch(0.145 0 0);
   --background: oklch(0.145 0 0);
@@ -114,7 +114,7 @@
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -162,7 +162,7 @@
     font-family: var(--font-sans);
     font-size: 16px;
     line-height: 1.5;
-    font-feature-settings: "cv11";
+    font-feature-settings: 'cv11';
   }
   h1,
   h2,
@@ -223,4 +223,37 @@
 }
 .zone-sure-bas {
   padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Impression (spec 020) : toujours en clair, lisible en noir et blanc, sans coupure de schéma entre deux pages. */
+@media print {
+  :root {
+    --background: #fff !important;
+    --foreground: #000 !important;
+    --card: #fff !important;
+    --card-foreground: #000 !important;
+    --muted: #fff !important;
+    --muted-foreground: #333 !important;
+    --border: #888 !important;
+    --primary: #000 !important;
+    --primary-soft: #fff !important;
+    --schema-base: #222 !important;
+    --schema-voltige: #777 !important;
+    --schema-sol: #aaa !important;
+    color-scheme: light;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+  .sans-coupure {
+    break-inside: avoid;
+  }
+}
+.case {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+  vertical-align: -0.1em;
 }

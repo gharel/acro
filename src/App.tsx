@@ -47,6 +47,15 @@ const JamDirect = lazy(() => import('@/routes/JamDirect'));
 const MediaAnalyse = lazy(() => import('@/routes/MediaAnalyse'));
 const MesMedias = lazy(() => import('@/routes/MesMedias'));
 const Comparer = lazy(() => import('@/routes/Comparer'));
+const Enseigner = lazy(() => import('@/routes/Enseigner'));
+const GroupeEns = lazy(() => import('@/routes/GroupeEns'));
+const Eleves = lazy(() => import('@/routes/Eleves'));
+const Eleve = lazy(() => import('@/routes/Eleve'));
+const Cours = lazy(() => import('@/routes/Cours'));
+const Cycle = lazy(() => import('@/routes/Cycle'));
+const Classe = lazy(() => import('@/routes/Classe'));
+const Projection = lazy(() => import('@/routes/Projection'));
+const Imprimer = lazy(() => import('@/routes/Imprimer'));
 
 const s = (n: ReactNode) => <Suspense fallback={<Chargement />}>{n}</Suspense>;
 
@@ -72,6 +81,12 @@ const routeur = createHashRouter([
       { path: '/media/:id', element: s(<MediaAnalyse />) },
       { path: '/medias', element: s(<MesMedias />) },
       { path: '/medias/comparer', element: s(<Comparer />) },
+      { path: '/enseigner', element: s(<Enseigner />) },
+      { path: '/enseigner/groupe/:id', element: s(<GroupeEns />) },
+      { path: '/enseigner/eleves', element: s(<Eleves />) },
+      { path: '/enseigner/eleve/:id', element: s(<Eleve />) },
+      { path: '/enseigner/cours/:id', element: s(<Cours />) },
+      { path: '/enseigner/cycle/:id', element: s(<Cycle />) },
       { path: '/carte', element: s(<Carte />) },
       { path: '/contribuer', element: s(<Contribuer />) },
       { path: '/apprendre', element: s(<Apprendre />) },
@@ -99,6 +114,9 @@ const routeur = createHashRouter([
   { path: '/decouvrir', element: s(<Vitrine />) },
   { path: '/minuteur', element: s(<MinuteurLecture />) },
   { path: '/jam/direct', element: s(<JamDirect />) },
+  { path: '/classe/:id?', element: s(<Classe />) },
+  { path: '/projection', element: s(<Projection />) },
+  { path: '/imprimer/:doc/:id?', element: s(<Imprimer />) },
 ]);
 
 export function App() {

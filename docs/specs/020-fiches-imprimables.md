@@ -1,6 +1,6 @@
 # 020 : fiches pédagogiques et documents imprimables
 
-Statut : validée le 5 décembre 2026, à coder. Lot 3.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : fiche pédagogique (données de la bibliothèque, lignes vierges pour ce qui reste à préparer : rien n’est inventé), planche, enchaînement, plan de cours, cycle, aide-mémoire du lexique, feuille élève, bilan, attestation (nom saisi à l’impression, rien d’enregistré), feuille de présence ; CSS d’impression A4 et Letter, toujours en clair ; export PDF par l’impression du navigateur, Markdown et `.ics`. Lot 3.
 
 ## Pourquoi
 
