@@ -1,532 +1,1430 @@
-# Inventaire de la bibliothèque
+# Bibliothèque proposée
 
-Relevé du 4 décembre 2026 dans les sources publiques citées plus bas. C’est la liste de ce qui existe et qui est nommé quelque part : elle sert à saisir la bibliothèque d’Acro famille par famille (spec 003). Aucune figure n’y est inventée. Les données brutes, avec une description et toutes les adresses de chaque entrée, sont dans `docs/inventaire/` (`postures-statiques.json`, `dynamique.json`, `lexique.json`).
+Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, machines à laver, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.
 
 ## En chiffres
 
 | Ensemble | Entrées |
 |---|---|
 | Figures : à deux au sol | 26 |
-| Figures : base allongée (L-basing) | 122 |
+| Figures : base allongée | 122 |
 | Figures : vol thérapeutique | 13 |
 | Figures : base assise ou à genoux | 3 |
-| Figures : base debout (standing) | 28 |
-| Figures : à trois et en groupe | 32 |
-| **Figures statiques, total** | **224** |
-| Machines à laver | 190 |
+| Figures : base debout | 28 |
+| Figures : à trois et plus | 32 |
+| **Figures, total** | **224** |
+| Machines à laver | 1247 |
 | Transitions | 320 |
 | Pops | 59 |
 | Whips | 26 |
-| **Mouvements, total** | **595** |
-| Termes du lexique | 33 |
+| Exercices de préparation | 0 |
+| **Total** | **1876** |
 
-## Ce qu’il faut savoir avant de saisir
+## Règles
 
-- **Niveaux** : il n’existe pas d’échelle officielle. 34 niveaux de figures sur 224 viennent d’une source ; les autres sont estimés et notés « ≈ ». Pour les mouvements, les sources ne donnent que des tranches (débutant, intermédiaire, avancé) : 2, 3 ou 4 sont des estimations, « — » veut dire qu’aucune source ne donne de niveau.
-- **Descriptions** : beaucoup de pages de Partner Acrobatics ne sont que des vidéos. Ces figures sont nommées sans description écrite : leurs consignes seront à rédiger et à faire relire.
-- **Acropedia** a déménagé sur acrolove.org. Elle recense 1 147 machines à laver (nom, famille, vidéo), sans niveau ni suite de figures, et aucune figure statique. L’inventaire en garde les classiques et celles que décrivent Acrodemy ou Partner Acrobatics ; les autres pourront être importées comme noms seuls.
-- **Vol thérapeutique** : aucune source ne nomme d’enchaînement thérapeutique ; seules les figures le sont.
-- **Base assise ou à genoux** : peu documentée (3 figures).
-- **Synonymes fusionnés** : Bird et Front Plank, Back Bird et Back Fly, Paschimo et Floating Paschi, Double Plank et Stacked Planks.
+- **Noms** : le nom français seulement s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau…), sinon le nom anglais, en français aussi (validé le 4 décembre 2026). Les descriptions sont en français et en anglais.
+- **Niveaux** : indicatifs, il n’existe pas d’échelle officielle. « ≈ » marque une estimation, « — » l’absence de niveau dans les sources.
+- **Descriptions** : courtes et neutres, reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.
+- **Machines à laver d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.
 
-## Noms français
+## Noms en usage dans les sources francophones
 
-Très peu de noms de figures ont un équivalent français relevé dans une école ou un site francophone. Les pratiquants francophones gardent le plus souvent le nom anglais (Star, Shoulderstand, Washing machine).
-
-| Anglais | Français relevé | Autres formes | État |
-|---|---|---|---|
-| base | porteur | porteuse, porteur.euse, la base, base | en usage |
-| flyer | voltigeur | voltigeuse, voltigeur.euse, flyer, flyeur.euse | en usage |
-| spotter | pareur | parade, spotteur, spot, gardien, barreur | en usage |
-| spotting | parade | parer | en usage |
-| L-basing | L-basing |  | anglais gardé |
-| standing | standing | porteur debout (description) | anglais gardé |
-| belly basing | belly basing |  | anglais gardé |
-| stacking bones | bone stacking | alignement des os (glose Meozen) | anglais gardé |
-| washing machine | washing machine |  | anglais gardé (page non ouverte) |
-| transition | transition | changement de position (code FIG de gymnastique acrobatique) | en usage |
-| pop | pop |  | anglais gardé (à vérifier) |
-| whip | whip |  | anglais gardé (à vérifier) |
-| throw and catch | lancer / rattraper | envol, rattrape (code FIG) | acrosport seulement |
-| lift | porté | portés | en usage |
-| hand-to-hand (H2H) | hand-to-hand | H2H | anglais gardé (à vérifier) |
-| foot-to-hand (F2H) | pied à main | F2H | acrosport seulement |
-| inversion | inversions |  | en usage |
-| counterbalance | compensation (des masses) |  | acrosport seulement |
-| therapeutic flying | vol thérapeutique | acroyoga lunaire thérapeutique | en usage (page non ouverte) |
-| solar practice | acroyoga solaire | acro-yoga solaire | en usage |
-| lunar practice | acroyoga lunaire | partie lunaire (de la séance) | en usage |
-| jam | jam | session de pratique libre | anglais gardé |
-| static pose | posture | figure statique | en usage |
-| acroyoga | acroyoga | acro-yoga, acro yoga, yoga acrobatique | en usage |
-| front bird | oiseau | bird, front plank, planche avant | en usage |
-| throne | trône |  | en usage |
-| folded leaf | feuille pliée |  | en usage |
-| whale | baleine | baleine basse (low whale), whale | en usage |
-| straddle bat | chauve-souris |  | correspondance non confirmée |
-| star | star | étoile (non confirmé) | anglais gardé |
-| reverse star | reverse star | étoile inversée (faible confiance) | peu fiable |
-| shoulderstand | shoulder stand |  | anglais gardé |
-| floating paschi | goutte d'eau | floating paschi | en usage |
-
-**Rôles.** Les sources francophones disent « porteur, porteuse » et « voltigeur, voltigeuse », parfois « base » et « flyer » ; pour la personne qui pare, « pareur » ou « spotter », et « parade » pour l’action. Les specs d’Acro emploient « base », « voltige » et « parade » pour rester sans genre : à confirmer (question 4 du plan).
-
-Aucune source acroyoga n’emploie « machine à laver » : Acro l’utilisera comme traduction proposée. Mots relevés mais non retenus faute de source qui les relie à une figure : « main à main », « chandelle », « étoile », « avion », « chaise », « hamac », « drapeau ».
+| Anglais | Français | Autres formes |
+|---|---|---|
+| base | porteur | porteuse, porteur.euse, la base, base |
+| flyer | voltigeur | voltigeuse, voltigeur.euse, flyer, flyeur.euse |
+| spotter | pareur | parade, spotteur, spot, gardien, barreur |
+| spotting | parade | parer |
+| transition | transition | changement de position (code FIG de gymnastique acrobatique) |
+| lift | porté | portés |
+| inversion | inversions |  |
+| therapeutic flying | vol thérapeutique | acroyoga lunaire thérapeutique |
+| solar practice | acroyoga solaire | acro-yoga solaire |
+| lunar practice | acroyoga lunaire | partie lunaire (de la séance) |
+| static pose | posture | figure statique |
+| acroyoga | acroyoga | acro-yoga, acro yoga, yoga acrobatique |
+| front bird | oiseau | bird, front plank, planche avant |
+| throne | trône |  |
+| folded leaf | feuille pliée |  |
+| whale | baleine | baleine basse (low whale), whale |
+| floating paschi | goutte d'eau | floating paschi |
 
 ## À deux au sol (26)
 
-| Nom anglais | Nom français | Alias | Prise | Niveau | Inversion | Source |
-|---|---|---|---|---|---|---|
-| Airplane |  |  | pieds-hanches | 1 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
-| Back-to-Back Breathing |  | Partner Breathing | dos à dos | ≈1 |  | [vinyasayogaacademy.com](https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/) |
-| Back-to-Back Chair |  | Partner Chair, Double Chair, Back-to-Back Chair Pose | dos à dos | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Double Cat-Cow |  |  | — | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Double Child's Pose |  |  | dos à dos | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Down Dog L-Shape |  | Down Dog L Shape | pieds-hanches | 1 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
-| Fish on a Rock |  |  | dos à dos | 1 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
-| Partner Forward Fold |  |  | pieds-pieds | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Partner Savasana |  |  | mains-mains | 1 |  | [purewow.com](https://www.purewow.com/wellness/couples-yoga-poses) |
-| Partner Seated Twist |  | Seated Twist | dos à dos | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Seated Forward and Backbend |  | Backbend/Forward Fold | dos à dos | ≈1 |  | [vinyasayogaacademy.com](https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/) |
-| Standing Back-to-Back Forward Fold |  | Standing Forward Fold (partner), Partner Forward Folds (back to back, elbows hooked) | mains-jambes | 1 |  | [purewow.com](https://www.purewow.com/wellness/couples-yoga-poses) |
-| Temple |  |  | mains-mains | 1 |  | [purewow.com](https://www.purewow.com/wellness/couples-yoga-poses) |
-| Double Plank |  | Stacked Planks, Plank on Plank, Partner Plank Hold | mains-chevilles | ≈2 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
-| Double Downward Dog |  | Double Down Dog | pieds-dos | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Four Palms |  | 4 Palms | mains-dos | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Jedi Crawl |  | Jedi Crawls | mixte | ≈3 |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
-| Partner Boat |  | Double Navasana, Boat Pose (partner), Buddy Boat | pieds-pieds | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Partner Warrior III |  |  | mains-mains | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Side-by-Side Tree |  | Twin Tree | bras-dos | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| The Thinkers |  |  | pieds-dos | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Double Wheel |  |  | mains-mains | 4 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Flying Bow |  |  | pieds-hanches | 4 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Flying Pigeon |  |  | pieds-hanches | 4 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| Partner Handstand (guided) |  |  | mains-chevilles | 4 | oui | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
-| The Spear |  | Spear | mains-jambes | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Nom | Alias | Prise | Niveau | Inversion | Source |
+|---|---|---|---|---|---|
+| Airplane |  | pieds-hanches | 1 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
+| Back-to-Back Breathing | Partner Breathing | dos à dos | ≈1 |  | [vinyasayogaacademy.com](https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/) |
+| Back-to-Back Chair | Back-to-Back Chair Pose, Double Chair, Partner Chair | dos à dos | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Double Cat-Cow |  | — | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Double Child's Pose |  | dos à dos | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Down Dog L-Shape | Down Dog L Shape | pieds-hanches | 1 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
+| Fish on a Rock |  | dos à dos | 1 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
+| Partner Forward Fold |  | pieds-pieds | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Partner Savasana |  | mains-mains | 1 |  | [purewow.com](https://www.purewow.com/wellness/couples-yoga-poses) |
+| Partner Seated Twist | Seated Twist | dos à dos | 1 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Seated Forward and Backbend | Backbend/Forward Fold | dos à dos | ≈1 |  | [vinyasayogaacademy.com](https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/) |
+| Standing Back-to-Back Forward Fold | Partner Forward Folds (back to back, elbows hooked), Standing Forward Fold (partner) | mains-jambes | 1 |  | [purewow.com](https://www.purewow.com/wellness/couples-yoga-poses) |
+| Temple |  | mains-mains | 1 |  | [purewow.com](https://www.purewow.com/wellness/couples-yoga-poses) |
+| Double Plank | Partner Plank Hold, Plank on Plank, Stacked Planks | mains-chevilles | ≈2 |  | [dailyburn.com](https://dailyburn.com/life/fitness/beginner-acroyoga-poses/) |
+| Double Downward Dog | Double Down Dog | pieds-dos | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Four Palms | 4 Palms | mains-dos | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Jedi Crawl | Jedi Crawls | mixte | ≈3 |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
+| Partner Boat | Boat Pose (partner), Buddy Boat, Double Navasana | pieds-pieds | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Partner Warrior III |  | mains-mains | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Side-by-Side Tree | Twin Tree | bras-dos | 3 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| The Thinkers |  | pieds-dos | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Double Wheel |  | mains-mains | 4 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Flying Bow |  | pieds-hanches | 4 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Flying Pigeon |  | pieds-hanches | 4 |  | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| Partner Handstand (guided) |  | mains-chevilles | 4 | oui | [myyogateacher.com](https://myyogateacher.com/articles/partner-yoga-poses) |
+| The Spear | Spear | mains-jambes | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 
-## Base allongée (L-basing) (122)
+## Base allongée (122)
 
-| Nom anglais | Nom français | Alias | Prise | Niveau | Inversion | Source |
-|---|---|---|---|---|---|---|
-| Foot to Knee |  |  | pieds-genoux | 1 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Front Bird | Oiseau | Bird, Front Plank | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Reverse Straddle Throne |  | Reverse Straddle Throne on Hands, Reverse Straddle Throne/Secretary (Partner Acrobatics naming) | pieds-hanches | 1 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Throne | Trône | Chair, Easy Throne Chair | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Back Bird |  | Back Fly, Back Flying, Backfly | pieds-dos | 2 |  | [beyogi.com](https://beyogi.com/above-and-beyond-acroyoga-sequence/) |
-| Back Plank |  | Folded Leaf Back Plank | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Bird Plank |  |  | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Free Bird |  | Bird (no hands) | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Reverse Throne |  | Back Throne | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Secretary |  | Thinker | pieds-hanches | ≈2 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Shin Mount 1 |  |  | pieds-tibias | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Side Plank |  |  | mixte | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Standing on Shins |  | Shin Mount 2, Foot to Shin, Foot to Shins | pieds-tibias | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Straddle Throne |  | Straddle Throne on Feet | pieds-hanches | ≈2 |  | [vinyasayogaacademy.com](https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/) |
-| Back Bird Dancer |  | Backfly Dancer, Nataraj pose, Inverted Dancer | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Back Plank on Hands |  |  | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
-| Bird 3-Point Contact |  | Bird 3pt Contact | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bird on Hands |  | Bird in Hands, Baby Bird | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
-| Bird on One Foot |  |  | pieds-hanches | ≈3 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Boat |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bow on Feet |  | Bow, Bird's Nest on Feet | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Bow on Hands |  | Bird's Nest on Hands | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
-| Butterfly Knife |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Camel in Hands |  |  | mains-corps | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Camel Low |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Candlestick |  | Candle Stick, Shoulderstand Candlestick | mains-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Dragonfly Dead Bug |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Extended Straddle Throne on Hands |  |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Foot to Foot |  | F2F | pieds-pieds | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Foot to Hand |  | F2H, Low Foot to Hand, Foot to Hand Low | pieds-mains | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Hanging Back Plank |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
-| Hanging Bird |  |  | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Infinity |  |  | pieds-épaules | ≈3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| King Pigeon |  |  | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Kneeling in Hands |  | Maria in Hands | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
-| Kneeling on Feet |  | Prayer, Maria | pieds-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
-| Koala |  | Koala Hug | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Mermaid on Legs |  | Mermaid, Straddle Throne Mermaid Pigeon | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| One-Legged Back Bird |  |  | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Prasarita Twist |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Reverse Back Bird |  |  | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Reverse Back Plank |  |  | pieds-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
-| Reverse Bird |  | Reverse Bird on Feet | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Reverse Bird's Nest |  | Reverse Bow on Feet, Bow pose on Reverse Bird | pieds-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
-| Reverse Kneeling in Hands |  |  | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
-| Reverse Tuck Sit on Feet |  |  | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Reverse Tuck Sit on Hands |  |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Shin to Feet |  |  | pieds-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Shins in Hands |  | Shin to Hands | mains-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Shoulderstand Holding the Ankles |  |  | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Shoulderstand on Hands |  | Supported Shoulderstand, Shoulderstand (Supported), Regular Shoulderstand | mains-épaules | 3 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
-| Shoulderstand on Thighs (Reverse Table) |  | Reverse Table | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Side Back Fly |  | Side Backfly | pieds-dos | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Side Star |  |  | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Stair Stepper |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Star |  | Shoulderstand on Feet | pieds-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Star with Hands on Calves |  |  | pieds-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
-| Straddle (Star entry) |  | Straddle | pieds-épaules | ≈3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Straddle Mono Pigeon |  |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Straddle Mono Throne Thinker |  |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Straddle Throne on Hands |  |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Straddle Throne Warrior |  |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Sunset |  |  | mixte | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Tuck Sit on Feet |  |  | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Tuck Sit on Hands |  |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Vishnu's Couch |  | Vishnus, Couch Vishnus | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/side-positions/) |
-| Bicep Stand on Feet |  |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bicep Stand on Hands |  | Bicep Stand | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Bird to Handstand on Palms |  |  | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/bird-handstand-palms/) |
-| Camel on Shoulders |  | Gazing Inversion | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Crocodile |  | Croc | mixte | 4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Double Splits |  |  | pieds-hanches | ≈4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Extended Foot to Hand |  | F2H Extended, Long Arms Foot to Hand, Foot to Hand Extended | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
-| Flyer Handstand on Feet |  | Handstand on Feet | pieds-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-feet/) |
-| Foot to Forearms |  |  | pieds-avant-bras | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Forearm Star |  |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Free Penguin Shoulderstand |  | Free Penguin | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Free Penguin Star |  | Free-Penguin (on feet) | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
-| Free Reverse Shoulderstand |  | Shoulderstand Free Reverse | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Free Reverse Star |  | Star Reverse Free | pieds-épaules | 4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Free Shoulderstand |  | Shoulderstand Free | mains-épaules | ≈4 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
-| Free Star |  | Star Free | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Gate Balance |  | Gate on Hands | mixte | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Goofy Reverse Star |  |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Hand to Hand |  | H2H, Hand to Hand Extended | mains-mains | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
-| Handstand on Ankles |  |  | mains-chevilles | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-ankles/) |
-| Handstand on Biceps |  |  | mains-bras | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-biceps/) |
-| Handstand on Elbows |  |  | mains-coudes | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/handstand-on-ellbows/) |
-| Handstand on Feet Reverse |  |  | pieds-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-feet-reverse/) |
-| Handstand on Knees |  | Handstand on Knees (Base Sitting) | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/handstands-different-body-parts-l-basing/) |
-| Handstand on Shins |  |  | mains-tibias | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-shins/) |
-| Handstand on Table |  | Lifted Handstand on Table Top | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-table/) |
-| Handstand on Triceps (Face Up) |  |  | mains-bras | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstands-triceps-face/) |
-| Happy Baby Handstand |  |  | mains-pieds | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/happy-baby-handstand/) |
-| Hollow-Back Handstand |  |  | mains-épaules | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| L Sit on Feet |  |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| L Sit on Hands |  |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Low Hand to Hand |  | Low Long Arms Hand to Hand, Low H2H | mains-mains | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Mono Foot to Hand |  | Mono F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/mono-f2h-l-basing/) |
-| Mono Limb Shoulderstand |  | Mono Limb (One Arm) | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
-| Needle |  | Shoulderstand Needle, Needel | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Orion |  | Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Reverse Foot to Foot |  | Reverse F2F | pieds-pieds | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/) |
-| Reverse Foot to Hand |  | Reverse F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
-| Reverse Hand to Hand |  | Reverse H2H, Hand To Hand Reverse Extended | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/) |
-| Reverse L Sit on Feet |  |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Reverse L Sit on Hands |  |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
-| Reverse Outside Star |  |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Reverse Shoulderstand on Hands |  | Shoulderstand Supported Reverse | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/) |
-| Reverse Star |  | Reverse Shoulderstand on Feet | pieds-épaules | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
-| Reverse Star Variation (one leg out) |  | Mono Limb Reverse Star | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Reverse Wheel |  |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
-| Shoulderstand Lotus |  |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Shoulderstand on Prone Base's Feet |  |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Shoulderstand Supported Scorpion |  |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Side Orion |  | Side Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Slacker Star |  |  | pieds-épaules | ≈4 | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
-| Star Free Tuck |  |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Star Scorpion |  |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Star with Arms at 90 Degrees |  | Star Arm 90 Degrees | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
-| Uneven Hand to Hand |  | Uneven H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/uneven-h2h/) |
-| Wheel |  |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
+| Nom | Alias | Prise | Niveau | Inversion | Source |
+|---|---|---|---|---|---|
+| Foot to Knee |  | pieds-genoux | 1 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Oiseau (Front Bird) | Bird, Front Plank | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Reverse Straddle Throne | Reverse Straddle Throne on Hands, Reverse Straddle Throne/Secretary (Partner Acrobatics naming) | pieds-hanches | 1 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Trône (Throne) | Chair, Easy Throne Chair | pieds-hanches | 1 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Back Bird | Back Fly, Back Flying, Backfly | pieds-dos | 2 |  | [beyogi.com](https://beyogi.com/above-and-beyond-acroyoga-sequence/) |
+| Back Plank | Folded Leaf Back Plank | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Bird Plank |  | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Free Bird | Bird (no hands) | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Reverse Throne | Back Throne | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Secretary | Thinker | pieds-hanches | ≈2 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Shin Mount 1 |  | pieds-tibias | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Side Plank |  | mixte | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Standing on Shins | Foot to Shin, Foot to Shins, Shin Mount 2 | pieds-tibias | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Straddle Throne | Straddle Throne on Feet | pieds-hanches | ≈2 |  | [vinyasayogaacademy.com](https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/) |
+| Back Bird Dancer | Backfly Dancer, Inverted Dancer, Nataraj pose | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Back Plank on Hands |  | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
+| Bird 3-Point Contact | Bird 3pt Contact | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Bird on Hands | Baby Bird, Bird in Hands | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
+| Bird on One Foot |  | pieds-hanches | ≈3 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
+| Boat |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Bow on Feet | Bird's Nest on Feet, Bow | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Bow on Hands | Bird's Nest on Hands | mains-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
+| Butterfly Knife |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Camel in Hands |  | mains-corps | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Camel Low |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Candlestick | Candle Stick, Shoulderstand Candlestick | mains-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Dragonfly Dead Bug |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Extended Straddle Throne on Hands |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Foot to Foot | F2F | pieds-pieds | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Foot to Hand | F2H, Foot to Hand Low, Low Foot to Hand | pieds-mains | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Hanging Back Plank |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
+| Hanging Bird |  | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Infinity |  | pieds-épaules | ≈3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| King Pigeon |  | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Kneeling in Hands | Maria in Hands | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
+| Kneeling on Feet | Maria, Prayer | pieds-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
+| Koala | Koala Hug | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Mermaid on Legs | Mermaid, Straddle Throne Mermaid Pigeon | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| One-Legged Back Bird |  | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Prasarita Twist |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Reverse Back Bird |  | pieds-dos | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Back Plank |  | pieds-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/back-plank/) |
+| Reverse Bird | Reverse Bird on Feet | pieds-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Bird's Nest | Bow pose on Reverse Bird, Reverse Bow on Feet | pieds-hanches | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/) |
+| Reverse Kneeling in Hands |  | mains-genoux | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/) |
+| Reverse Tuck Sit on Feet |  | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Reverse Tuck Sit on Hands |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Shin to Feet |  | pieds-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Shins in Hands | Shin to Hands | mains-tibias | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Shoulderstand Holding the Ankles |  | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
+| Shoulderstand on Hands | Regular Shoulderstand, Shoulderstand (Supported), Supported Shoulderstand | mains-épaules | 3 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
+| Shoulderstand on Thighs (Reverse Table) | Reverse Table | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
+| Side Back Fly | Side Backfly | pieds-dos | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Side Star |  | pieds-hanches | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Stair Stepper |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Star | Shoulderstand on Feet | pieds-épaules | 3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Star with Hands on Calves |  | pieds-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
+| Straddle (Star entry) | Straddle | pieds-épaules | ≈3 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Straddle Mono Pigeon |  | mixte | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Straddle Mono Throne Thinker |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Straddle Throne on Hands |  | mains-hanches | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Straddle Throne Warrior |  | pieds-hanches | ≈3 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Sunset |  | mixte | ≈3 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Tuck Sit on Feet |  | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Tuck Sit on Hands |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Vishnu's Couch | Couch Vishnus, Vishnus | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/side-positions/) |
+| Bicep Stand on Feet |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Bicep Stand on Hands | Bicep Stand | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Bird to Handstand on Palms |  | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/bird-handstand-palms/) |
+| Camel on Shoulders | Gazing Inversion | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Crocodile | Croc | mixte | 4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Double Splits |  | pieds-hanches | ≈4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Extended Foot to Hand | F2H Extended, Foot to Hand Extended, Long Arms Foot to Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
+| Flyer Handstand on Feet | Handstand on Feet | pieds-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-feet/) |
+| Foot to Forearms |  | pieds-avant-bras | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Forearm Star |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Free Penguin Shoulderstand | Free Penguin | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
+| Free Penguin Star | Free-Penguin (on feet) | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
+| Free Reverse Shoulderstand | Shoulderstand Free Reverse | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Free Reverse Star | Star Reverse Free | pieds-épaules | 4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Free Shoulderstand | Shoulderstand Free | mains-épaules | ≈4 | oui | [yogainternational.com](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) |
+| Free Star | Star Free | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Gate Balance | Gate on Hands | mixte | ≈4 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Goofy Reverse Star |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Hand to Hand | H2H, Hand to Hand Extended | mains-mains | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
+| Handstand on Ankles |  | mains-chevilles | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-ankles/) |
+| Handstand on Biceps |  | mains-bras | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-biceps/) |
+| Handstand on Elbows |  | mains-coudes | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/handstand-on-ellbows/) |
+| Handstand on Feet Reverse |  | pieds-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-feet-reverse/) |
+| Handstand on Knees | Handstand on Knees (Base Sitting) | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/handstands-different-body-parts-l-basing/) |
+| Handstand on Shins |  | mains-tibias | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-shins/) |
+| Handstand on Table | Lifted Handstand on Table Top | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-table/) |
+| Handstand on Triceps (Face Up) |  | mains-bras | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstands-triceps-face/) |
+| Happy Baby Handstand |  | mains-pieds | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/happy-baby-handstand/) |
+| Hollow-Back Handstand |  | mains-épaules | ≈4 | oui | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| L Sit on Hands |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Low Hand to Hand | Low H2H, Low Long Arms Hand to Hand | mains-mains | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Mono Foot to Hand | Mono F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/mono-f2h-l-basing/) |
+| Mono Limb Shoulderstand | Mono Limb (One Arm) | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/) |
+| Needle | Needel, Shoulderstand Needle | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Orion | Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Foot to Foot | Reverse F2F | pieds-pieds | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/) |
+| Reverse Foot to Hand | Reverse F2H | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/) |
+| Reverse Hand to Hand | Hand To Hand Reverse Extended, Reverse H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/) |
+| Reverse L Sit on Feet |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Reverse L Sit on Hands |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/) |
+| Reverse Outside Star |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Shoulderstand on Hands | Shoulderstand Supported Reverse | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/) |
+| Reverse Star | Reverse Shoulderstand on Feet | pieds-épaules | 4 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
+| Reverse Star Variation (one leg out) | Mono Limb Reverse Star | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Reverse Wheel |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
+| Shoulderstand Lotus |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Shoulderstand on Prone Base's Feet |  | pieds-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Shoulderstand Supported Scorpion |  | mains-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Side Orion | Side Orion pose | mains-corps | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Slacker Star |  | pieds-épaules | ≈4 | oui | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
+| Star Free Tuck |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Star Scorpion |  | pieds-épaules | ≈4 | oui | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Star with Arms at 90 Degrees | Star Arm 90 Degrees | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/) |
+| Uneven Hand to Hand | Uneven H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/uneven-h2h/) |
+| Wheel |  | mixte | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/backbends/) |
 
 ## Vol thérapeutique (13)
 
-| Nom anglais | Nom français | Alias | Prise | Niveau | Inversion | Source |
-|---|---|---|---|---|---|---|
-| Folded Leaf | Feuille pliée | Hanging Leaf, Folded Leaf Bird | pieds-hanches | 1 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
-| Bat |  |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Hangle Dangle |  |  | pieds-hanches | ≈2 | oui | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Paschimo | Goutte d’eau | Floating Paschi, Pashi Float, Paschimo (Seated Forward Bend) | mains-pieds | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Pashi Float on Feet |  | Pashi Float Feet, Pashi Float Wide | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
-| Resting Bat |  |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Straddle Bat |  | Straddlebat | pieds-hanches | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/) |
-| Whale | Baleine | Back Whale | pieds-dos | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
-| Backbow |  | Back Bow | pieds-dos | ≈3 |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
-| High Flying Whale |  |  | pieds-dos | 3 |  | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
-| Super Yogi |  |  | mixte | ≈3 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Whale Bow |  |  | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Bat Box |  |  | pieds-dos | 4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Nom | Alias | Prise | Niveau | Inversion | Source |
+|---|---|---|---|---|---|
+| Feuille pliée (Folded Leaf) | Folded Leaf Bird, Hanging Leaf | pieds-hanches | 1 | oui | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
+| Bat |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Hangle Dangle |  | pieds-hanches | ≈2 | oui | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
+| Goutte d’eau (Paschimo) | Floating Paschi, Paschimo (Seated Forward Bend), Pashi Float | mains-pieds | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Pashi Float on Feet | Pashi Float Feet, Pashi Float Wide | pieds-hanches | ≈2 |  | [acroyoga757.com](https://acroyoga757.com/acro-yoga-poses/) |
+| Resting Bat |  | pieds-hanches | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Straddle Bat | Straddlebat | pieds-hanches | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/) |
+| Baleine (Whale) | Back Whale | pieds-dos | ≈2 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
+| Backbow | Back Bow | pieds-dos | ≈3 |  | [yogaslackers.com](https://yogaslackers.com/explore/acro/) |
+| High Flying Whale |  | pieds-dos | 3 |  | [internationalyogaconference.com](https://www.internationalyogaconference.com/acro-yoga-poses/) |
+| Super Yogi |  | mixte | ≈3 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
+| Whale Bow |  | mixte | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Bat Box |  | pieds-dos | 4 |  | [slideshare.net](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) |
 
 ## Base assise ou à genoux (3)
 
-| Nom anglais | Nom français | Alias | Prise | Niveau | Inversion | Source |
-|---|---|---|---|---|---|---|
-| Shoulderstand on Sitting Base |  |  | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/shoulderstand-sitting-base/) |
-| Handstand on Knees (Base Sitting) |  |  | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-knees-base-sitting/) |
-| Thighstand to Handstand on Knees |  |  | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/thighstand-handstand-knees/) |
+| Nom | Alias | Prise | Niveau | Inversion | Source |
+|---|---|---|---|---|---|
+| Shoulderstand on Sitting Base |  | mains-épaules | ≈3 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/inversion-basics/shoulderstand-sitting-base/) |
+| Handstand on Knees (Base Sitting) |  | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/handstand-knees-base-sitting/) |
+| Thighstand to Handstand on Knees |  | mains-genoux | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/inversions/handstands-on-body/thighstand-handstand-knees/) |
 
-## Base debout (standing) (28)
+## Base debout (28)
 
-| Nom anglais | Nom français | Alias | Prise | Niveau | Inversion | Source |
-|---|---|---|---|---|---|---|
-| Bird on Shoulders |  |  | mains-épaules | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/bird-on-shoulders/) |
-| Shoulder Sit |  | Sitting on Shoulders | assise-épaules | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/sitting-on-shoulders/) |
-| Thigh Stand |  | Thighstand, Facing-In Thigh Stand, Facing-Out Thigh Stand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
-| Back of Calves Counterbalance |  |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/down-to-up/back-calves-counter-balance/) |
-| Camel (Standing) |  | Camel | mains-corps | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/camel/) |
-| Flag on Back (Standing) |  |  | pieds-cuisses | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/flag-on-back-standing/) |
-| Reverse Thigh Stand |  |  | pieds-cuisses | ≈3 |  | [yoga.lovetoknow.com](https://yoga.lovetoknow.com/types-yoga/simple-acrobatic-yoga-poses-beginners) |
-| Standing Foot to Hand |  | Standing F2H | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/) |
-| Thigh Stand Flag |  | Flag | pieds-cuisses | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
-| Two High |  | 2 High, Shoulder Stand (standing), Shoulderstand (standing) | pieds-épaules | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
-| Camel One Leg (Standing) |  | Camel Variation One Leg | mains-corps | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/camel-variation-one-leg/) |
-| Handstand on Shoulders |  |  | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/handstand-on-shoulders/) |
-| Handstand on Thighs |  |  | mains-cuisses | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/cartwheel-to-handstand-on-thighs/) |
-| High Bird |  | High Bird Hands on Shoulders | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/high-bird-hands-on-shoulders/) |
-| High Bridge |  |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/high-bridge/) |
-| High Side Star |  | Standing Side Star | mains-hanches | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/high-side-star-2/) |
-| Inlocate |  |  | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/inlocate/) |
-| Reverse Inlocate |  |  | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/reverse-inlocate/) |
-| Reverse Two High |  | Reverse 2 High | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/reverse-2-high-reverse-hand-2-hand/) |
-| Standing Back Flying |  |  | mains-dos | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/back-flying-h2h/) |
-| Standing Bird on Hands |  | Standing Back Bird on Hand | mains-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Standing Hand to Hand |  | Standing H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
-| Standing Long-Arm Foot to Hand |  | Long Arm Foot to Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/) |
-| Standing Mono Foot to Hand |  | Mono F2H (Standing) | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/mono-f2h-standing/) |
-| Standing Reverse Foot to Hand |  | Reverse F2H (Standing) | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/reverse-f2h-standing/) |
-| Standing Reverse Hand to Hand |  | Reverse H2H (Standing) | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/jump-to-reverse-h2h-standing/) |
-| Standing Shoulderstand |  | Shoulderstand on Thigh (standing) | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Two High Christmas Tree |  |  | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
+| Nom | Alias | Prise | Niveau | Inversion | Source |
+|---|---|---|---|---|---|
+| Bird on Shoulders |  | mains-épaules | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/bird-on-shoulders/) |
+| Shoulder Sit | Sitting on Shoulders | assise-épaules | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/sitting-on-shoulders/) |
+| Thigh Stand | Facing-In Thigh Stand, Facing-Out Thigh Stand, Thighstand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
+| Back of Calves Counterbalance |  | mains-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/down-to-up/back-calves-counter-balance/) |
+| Camel (Standing) | Camel | mains-corps | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/camel/) |
+| Flag on Back (Standing) |  | pieds-cuisses | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/flag-on-back-standing/) |
+| Reverse Thigh Stand |  | pieds-cuisses | ≈3 |  | [yoga.lovetoknow.com](https://yoga.lovetoknow.com/types-yoga/simple-acrobatic-yoga-poses-beginners) |
+| Standing Foot to Hand | Standing F2H | pieds-mains | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/) |
+| Thigh Stand Flag | Flag | pieds-cuisses | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/) |
+| Two High | 2 High, Shoulder Stand (standing), Shoulderstand (standing) | pieds-épaules | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
+| Camel One Leg (Standing) | Camel Variation One Leg | mains-corps | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/camel-variation-one-leg/) |
+| Handstand on Shoulders |  | mains-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/handstand-on-shoulders/) |
+| Handstand on Thighs |  | mains-cuisses | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/cartwheel-to-handstand-on-thighs/) |
+| High Bird | High Bird Hands on Shoulders | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/high-bird-hands-on-shoulders/) |
+| High Bridge |  | mains-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/high-bridge/) |
+| High Side Star | Standing Side Star | mains-hanches | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/high-side-star-2/) |
+| Inlocate |  | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/inlocate/) |
+| Reverse Inlocate |  | mains-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/reverse-inlocate/) |
+| Reverse Two High | Reverse 2 High | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/reverse-2-high-reverse-hand-2-hand/) |
+| Standing Back Flying |  | mains-dos | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/back-flying-h2h/) |
+| Standing Bird on Hands | Standing Back Bird on Hand | mains-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Standing Hand to Hand | Standing H2H | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
+| Standing Long-Arm Foot to Hand | Long Arm Foot to Hand | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/) |
+| Standing Mono Foot to Hand | Mono F2H (Standing) | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/mono-f2h-standing/) |
+| Standing Reverse Foot to Hand | Reverse F2H (Standing) | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/reverse-f2h-standing/) |
+| Standing Reverse Hand to Hand | Reverse H2H (Standing) | mains-mains | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/jump-to-reverse-h2h-standing/) |
+| Standing Shoulderstand | Shoulderstand on Thigh (standing) | mains-épaules | ≈4 | oui | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Two High Christmas Tree |  | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/) |
 
-## À trois et en groupe (32)
+## À trois et plus (32)
 
-| Nom anglais | Nom français | Alias | Prise | Niveau | Inversion | Source |
-|---|---|---|---|---|---|---|
-| Plank Stack |  |  | mixte | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/plank-stack/) |
-| Trio Two-Person Thigh Stand |  |  | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/trio-basics-two-person-thighstand/) |
-| Two Bases One Flyer Thigh Stand |  | 2 Bases 1 Flyer Thighstand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/2-bases-1-flyer-thighstand/) |
-| Bird Sandwich |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/bird-sandwich/) |
-| Book Holder Stacks |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/book-holder-stacks/) |
-| Bridge on Extended Arms (trio standing) |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/bridge-trio-standing/) |
-| Cathedral |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/cathedral/) |
-| Double Bird |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-bird/) |
-| Down Dog Back Bends |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/dog-back-bends/) |
-| Down Dog Trio Pyramid |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/dog-trio-pyramid/) |
-| Downdog on Extended Arms (trio standing) |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/downdog-trio-standing/) |
-| Knee Breaker |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/knee-breaker/) |
-| Stacking Reverse Tables |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/stacking-reverse-tables/) |
-| Three-Headed Dragon |  |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/three-headed-dragon/) |
-| Bird and Shoulderstand on Thighs of Bird |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/bird-shoulderstand-thighs-bird/) |
-| Double Base Handstand on Thigh Stand |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-base-handstand-thigh-stand/) |
-| Double shoulder stand (standing) |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/double-shoulder-stand-h2h/) |
-| Double Shoulderstands - Hands and Feet |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-shoulderstands-hands-feet/) |
-| Double Shoulderstands - Thighs and Hands |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-shoulderstands-thighs-hands/) |
-| Double Side Star |  | Double SideStar | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Double Side Star with Bird |  |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Double Throne |  |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Foot to Hand and Foot to Foot (trio) |  |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/foot-hand-foot-foot/) |
-| Handstand on Feet (trio standing) |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/handstand-on-feet-trio-standing/) |
-| Shoulder Stand Holding Wrists, L Base (trio) |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/shoulder-stand-holding-wrists-l-base/) |
-| Star on Stacked Bases |  |  | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/star-on-stacked-bases/) |
-| The W |  |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Three-Person Back Bird Balance |  |  | pieds-dos | ≈4 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Three-Person Foot-to-Foot Downward Dog with Foot-Hang Flyer |  |  | pieds-pieds | ≈4 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
-| Throne with Shoulderstand |  |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/throne-with-shoulderstand/) |
-| Two Bases One Flyer Shoulderstand on Hands |  |  | mains-épaules | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
-| Two High in Throne |  | 2high with throne | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/two-high-throne/) |
+| Nom | Alias | Prise | Niveau | Inversion | Source |
+|---|---|---|---|---|---|
+| Plank Stack |  | mixte | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/plank-stack/) |
+| Trio Two-Person Thigh Stand |  | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/trio-basics-two-person-thighstand/) |
+| Two Bases One Flyer Thigh Stand | 2 Bases 1 Flyer Thighstand | pieds-cuisses | ≈2 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/2-bases-1-flyer-thighstand/) |
+| Bird Sandwich |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/bird-sandwich/) |
+| Book Holder Stacks |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/book-holder-stacks/) |
+| Bridge on Extended Arms (trio standing) |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/bridge-trio-standing/) |
+| Cathedral |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/cathedral/) |
+| Double Bird |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-bird/) |
+| Down Dog Back Bends |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/dog-back-bends/) |
+| Down Dog Trio Pyramid |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/dog-trio-pyramid/) |
+| Downdog on Extended Arms (trio standing) |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/downdog-trio-standing/) |
+| Knee Breaker |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/knee-breaker/) |
+| Stacking Reverse Tables |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/stacking-reverse-tables/) |
+| Three-Headed Dragon |  | mixte | ≈3 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/three-headed-dragon/) |
+| Bird and Shoulderstand on Thighs of Bird |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/bird-shoulderstand-thighs-bird/) |
+| Double Base Handstand on Thigh Stand |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-base-handstand-thigh-stand/) |
+| Double shoulder stand (standing) |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/double-shoulder-stand-h2h/) |
+| Double Shoulderstands - Hands and Feet |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-shoulderstands-hands-feet/) |
+| Double Shoulderstands - Thighs and Hands |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/double-shoulderstands-thighs-hands/) |
+| Double Side Star | Double SideStar | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Double Side Star with Bird |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Double Throne |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Foot to Hand and Foot to Foot (trio) |  | pieds-mains | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/foot-hand-foot-foot/) |
+| Handstand on Feet (trio standing) |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/standing-acrobatics/handstand-on-feet-trio-standing/) |
+| Shoulder Stand Holding Wrists, L Base (trio) |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/shoulder-stand-holding-wrists-l-base/) |
+| Star on Stacked Bases |  | pieds-épaules | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/star-on-stacked-bases/) |
+| The W |  | pieds-hanches | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Three-Person Back Bird Balance |  | pieds-dos | ≈4 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
+| Three-Person Foot-to-Foot Downward Dog with Foot-Hang Flyer |  | pieds-pieds | ≈4 |  | [en.wikipedia.org](https://en.wikipedia.org/wiki/Acroyoga) |
+| Throne with Shoulderstand |  | mixte | ≈4 | oui | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/throne-with-shoulderstand/) |
+| Two Bases One Flyer Shoulderstand on Hands |  | mains-épaules | ≈4 |  | [acrodemy.eu](https://acrodemy.eu/acroyoga-poses/) |
+| Two High in Throne | 2high with throne | pieds-épaules | ≈4 |  | [partneracrobatics.com](https://partneracrobatics.com/trios/stacking/two-high-throne/) |
 
-## Machines à laver (190)
+## Machines à laver (1247)
 
-Enchaînements qui reviennent à leur point de départ. 88 ont une suite de figures donnée par la source ; les autres ne sont connues que par leur nom.
+### Avec leur suite de figures (88)
 
-| Nom | Alias | Niveau | Figures | Source |
-|---|---|---|---|---|
-| 3 Step 3.1. |  | ≈3 | Star with hand holds → Cake with Candle → Back bird with upper hand grip | [acrodemy.eu](https://acrodemy.eu/2025/08/18/3-step-3-1/) |
-| 3 Step 3.2 |  | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Back bird with upper hand grip | [acrodemy.eu](https://acrodemy.eu/2025/08/18/3-step-3-2/) |
-| 3 Step 3.3 |  | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Cake with Candle | [acrodemy.eu](https://acrodemy.eu/2025/08/20/3-step-3-3/) |
-| 4 Step |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Angry Birds |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/angry-birds/) |
-| Angry Birds 2 |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/angry-birds-2/) |
-| Around the World |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/around-the-world/) |
-| Baby Ninja Star | Bat Ninja, Ninja Star (bat version), Ninja Star washing machine (Bat, or Baby Ninja Star) | ≈2 | Straddle bat → Tic-toc → Reversed bird → Straddle bat → Tic-toc | [acrodemy.eu](https://acrodemy.eu/2025/05/25/ninja-star-washing-machine-bat/) |
-| Back Orbit |  | ≈3 | Reverse Star → Reverse Back Bird → Knee-2-Hand (Maria) | [acrodemy.eu](https://acrodemy.eu/2026/07/08/back-orbit-washing-machine/) |
-| Ballerina |  | ≈3 | Pike Throne → Reverse Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/03/ballerina/) |
-| Ballerina (from Goofy Throne) |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/08/02/ballerina-from-goofy-throne/) |
-| Barrel Roll |  | ≈3 | Straddle bat (bat tic-toc) → Inside star → Bird (5th position tic-toc) | [acrodemy.eu](https://acrodemy.eu/2025/06/06/barrel-roll/) |
-| Barrel Roll (beginner version) | Simplified barrel roll | ≈2 | Bird → Reverse inside star → Cross step → Straddle bat → Inside star → Cross step → Bird | [acrodemy.eu](https://acrodemy.eu/2025/03/24/barrel-roll-beginner-version/) |
-| Bat Throne Machine |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/bat-throne-machine/) |
-| Bicep Stand Barrel Roll |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/bicep-stand-barrel-roll/) |
-| BiCeprise |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/biceprise/) |
-| Bicepticon |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/bicepticon/) |
-| BigLemoi | Big Lemoi | ≈3 | Bird → Reverse inside star → Goofy one-legged throne | [acrodemy.eu](https://acrodemy.eu/2025/05/29/biglemoi/) |
-| Bird Shoulderstand Reverse |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/bird-shoulderstand-reverse/) |
-| Bird Spotting |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/bird-spotting/) |
-| Blue Mermaid |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/blue-mermaid/) |
-| Boomerang |  | ≈3 | Star → Reverse inside star | [acrodemy.eu](https://acrodemy.eu/2025/07/07/boomerang/) |
-| Boomerang - Outside Star variation |  | ≈3 | Star with hand holds → Reverse Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/07/07/boomerang-outside-star-variation/) |
-| Boomerang - Reversed Direction variation |  | ≈3 | Star with hand holds → Reverse Inside Star | [acrodemy.eu](https://acrodemy.eu/2025/07/07/boomerang-reversed-direction-variation/) |
-| Boomerangs (H2H Ver.) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/boomerangs-h2h-ver/) |
-| Broken Throne |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/broken-throne/) |
-| Butterfly Knife |  | ≈3 | Reverse Couch → Side Orion pose | [acrodemy.eu](https://acrodemy.eu/2025/09/10/butterfly-knife-washing-machine/) |
-| Catherine's Wheel | Catherines Wheel, Catherines Wheels | ≈3 | Bird → Shoulderstand (forearm holds) → Reverse back bird → Reverse low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/03/15/catherines-wheel/) |
-| Catherine's Wheel Backwards |  | ≈3 | Bird (Free bird, no hands) → Reverse Low Foot-2-hand → Reverse Back Bird → Shoulderstand with forearm holds | [acrodemy.eu](https://acrodemy.eu/2026/06/28/catherines-wheel-backwards/) |
-| Catherines Wheels 1 RH2H |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/catherines-wheels-1-rh2h/) |
-| Catherines Wheels 2 H2H |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/catherines-wheels-2-h2h/) |
-| Catherines Wheels Reverse Bicep |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/catherines-wheels-reverse-bicep/) |
-| Cheer the Throne |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/cheer-the-throne/) |
-| Coindrop |  | ≈3 | Front plank, bird - the first step → Reverse Inside Star → High flying whale | [acrodemy.eu](https://acrodemy.eu/2025/06/25/coindrop/) |
-| Corkscrew |  | ≈3 | Folded leaf → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/06/corkscrew/) |
-| Corkscrew, Legs Closed |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Croc Around the Clock (3 Person) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/croc-around-the-clock-3-person/) |
-| Dolphin |  | ≈3 | Star with hand holds → Reverse Bird on Hands → Back bird with upper hand grip → Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2025/08/16/dolphin/) |
-| Double Mermaid |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/double-mermaid/) |
-| Dragon flag parade |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Dragonfly Mermaid |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/dragonfly-mermaid/) |
-| DreamWalk |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/30/dreamwalk/) |
-| Drinking Bird |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/drinking-bird/) |
-| Drunken Ballerina |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Dust Buster |  | ≈3 | Inside Star → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/06/23/dust-buster/) |
-| Espresso Shot |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/11/espresso-shot/) |
-| Eucalyptus Leap |  | ≈3 | Bird (Free bird, no hands) → Reverse Inside Star → Koala Hug → One-legged back bird | [acrodemy.eu](https://acrodemy.eu/2025/06/12/eucalyptus-leap/) |
-| F2H Spinner |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/f2h-spinner/) |
-| Figure8 V2 |  | ≈3 | Reverse Bird → Back bird → Inside Star | [acrodemy.eu](https://acrodemy.eu/2026/10/07/figure8-v2/) |
-| Final Washing Machine |  | — | Reverse star → Throne → Bird → Outside side star → Star → Straddle bat → Ninja star | [acroyoga-essentials.com](https://acroyoga-essentials.com/03-08.html) |
-| Foot-to-Foot Catherine's Wheel |  | ≈3 | Shoulderstand with forearm holds → Foot to Foot | [acrodemy.eu](https://acrodemy.eu/2026/09/08/foot-to-foot-catherines-wheel/) |
-| Four Step | 4 Step, Four Step washing machine | ≈3 | Star → Reverse one-legged shin-to-foot → Cake with candle → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/03/14/four-step-washing-machine/) |
-| Four Step - Without hands |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/16/four-step-without-hands/) |
-| Four Step in Reverse direction |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/03/16/four-step-in-reverse-direction/) |
-| Freedom |  | ≈3 | Inside star → Reverse bird → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/07/05/freedom/) |
-| Frontisserie |  | ≈3 | Back bird → Side star → Front plank (bird) | [acrodemy.eu](https://acrodemy.eu/2025/06/06/frontisserie/) |
-| Fullmoon |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Game of Thrones 2 (2B3F) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/game-of-thrones-2-2b3f/) |
-| Headspin |  | ≈3 | Reverse Star → Goofy star | [acrodemy.eu](https://acrodemy.eu/2026/07/04/headspin-washing-machine/) |
-| Helicopter |  | ≈3 | Straddle bat → Shoulderstand (transitional) → Straddle bat | [acrodemy.eu](https://acrodemy.eu/2025/06/13/helicopter/) |
-| Helicopters 3 Person |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/helicopters-3-person/) |
-| High Barrel Roll |  | ≈3 | Front bird → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/07/high-barrel-roll/) |
-| High Barrel Roll (Butterfly) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-barrel-roll-butterfly/) |
-| High Barrel Roll (Group Machine) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-barrel-roll-group-machine/) |
-| High Barrel Roll and Corkscrew |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/07/high-barrel-roll-and-corkscrew/) |
-| High Jumper |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-jumper/) |
-| High Keep Austin Goofy |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-keep-austin-goofy/) |
-| High Ninja Star |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/18/high-ninja-star/) |
-| High Somersault |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-somersault/) |
-| High Spider Roll |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-spider-roll/) |
-| High Wind Mill |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/high-wind-mill/) |
-| Hummingbird |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/hummingbird/) |
-| Icing on the Cake I |  | ≈3 | Inside Star → Cake with Candle | [acrodemy.eu](https://acrodemy.eu/2025/06/27/icing-on-the-cake-i/) |
-| Icing on the Cake II. |  | ≈3 | Inside Star → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/07/01/icing-on-the-cake-ii/) |
-| Iron Bicep |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/iron-bicep/) |
-| Kings platform |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Koala | Koala Washing Machine | ≈3 | Bird → Koala → One-legged back bird → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/08/koala-washing-machine/) |
-| Koala Queen |  | ≈3 | Star with hand holds → Straddle throne → Croc → Koala Hug → One-legged back bird | [acrodemy.eu](https://acrodemy.eu/2026/06/26/koala-queen/) |
-| Koala Rotisserie |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2026/09/28/koala-rotisserie/) |
-| Koala Walla |  | ≈3 | Reverse Inside Star → Koala Hug → One-legged back bird → Reverse Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/09/23/koala-walla/) |
-| L'épopée Junior |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/l-pop-e-junior/) |
-| La Nave |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| La Nave with Pop |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Lazy Throne |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/lazy-throne/) |
-| Little Dipper |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Logroll |  | ≈3 | Bird → Back bird → Inside star | [acrodemy.eu](https://acrodemy.eu/2025/05/24/logroll/) |
-| Logroll Pop |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2026/10/03/logroll-pop/) |
-| London Spin Shoulder Stand |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/london-spin-shoulder-stand/) |
-| Lorenzo's Spin |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Maha Catherine's Wheel | Maha Cahterine's Wheel (spelling on source page) | ≈3 | Reverse Star → Table pose → Classic throne → Reverse Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/07/22/maha-cahterines-wheel/) |
-| Majestic Throne |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/majestic-throne/) |
-| Malom (Mill) |  | ≈3 | Back bird → Low Foot-2-hand → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2026/03/24/malom-mill-washing-machine/) |
-| Mermaid 1 |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Mermaid Spree |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/mermaid-spree/) |
-| Merry Go Round |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/07/21/mary-go-round/) |
-| Midnight Tumbleweed |  | ≈3 | Biceps Stand in Hands → Back bird → Low Foot-2-hand → Star with hand holds | [acrodemy.eu](https://acrodemy.eu/2025/08/14/midnight-tumbleweed-an-acroyoga-washing-machine/) |
-| Monkey Frog | Monkey Frog washing machine | ≈3 | Reverse straddle throne → Reverse shoulderstand | [acrodemy.eu](https://acrodemy.eu/2025/05/23/monkey-frog-washing-machine/) |
-| Monkey Frog Conveyer belt |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2026/03/10/monkey-frog-conveyer-belt/) |
-| Monkey Frog Super |  | ≈3 | Reverse Straddle Throne → Reverse Bird on Hands | [acrodemy.eu](https://acrodemy.eu/2026/06/20/monkey-frog-super/) |
-| Monkey Frog with Pop |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2026/03/09/monkey-frog-with-pop/) |
-| Naked Singularity |  | ≈3 | Inside star → Reverse outside star | [acrodemy.eu](https://acrodemy.eu/2025/06/19/naked-singularity/) |
-| Nataraj | Nataraj washing machine | ≈3 | Inside star → Reverse outside star → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/23/nataraj-washing-machine/) |
-| Needle Catherine's Wheel |  | ≈3 | Bird (Free bird, no hands) → Needle : Free shoulderstand → Reverse Back Bird → Reverse Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/06/29/needle-catherines-wheel/) |
-| Ninja Copter | Ninjacopter | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/16/ninja-copter/) |
-| Ninja Lumberjack |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/05/24/ninja-lumberjack-washing-machine/) |
-| Ninja Queen |  | ≈3 | Vishnu couch → Inside Star → Reverse Outside Star → Straddle throne | [acrodemy.eu](https://acrodemy.eu/2025/07/05/ninja-queen/) |
-| Ninja Star | Ninja Star washing machine (original), Ninja Stars | ≈3 | Inside side star → Reverse bird → Inside side star (other side) → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/05/25/ninja-star-washing-machine-original/) |
-| Ninja Star deLux |  | ≈3 | Inside star → Reverse bird → Star → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/07/05/ninja-star-delux/) |
-| Ninja Star Progression |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Ninja Throne |  | ≈3 | Reverse Straddle Throne → Inside Star | [acrodemy.eu](https://acrodemy.eu/2025/06/24/ninja-throne/) |
-| Ninja Throne Variation |  | ≈3 | Inside Star → Straddle Bat → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/07/06/ninja-throne-variation/) |
-| Ninja Trio |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/05/26/ninja-trio-washing-machine/) |
-| Nunchucks | Nunchuck | ≈3 | Reverse inside star (right) → Reverse inside star (left) | [acrodemy.eu](https://acrodemy.eu/2025/06/17/nunchucks/) |
-| Peacock Tumble |  | ≈3 | Biceps Stand in Hands → Back bird → Low Foot-2-hand → High Foot-2-hand → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/08/15/peacock-tumble/) |
-| Perfect Storms (F2H) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/perfect-storms-f2h/) |
-| Pick Pocket |  | — | Bird → Reversed inside star | [acroyoga-essentials.com](https://acroyoga-essentials.com/04-04.html) |
-| Pierre's Flaire |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/07/08/pierres-flaire/) |
-| Pistons, H2H |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/pistons-h2h/) |
-| Prasarita Twist | Prasarita Twist washing machine | ≈2 | Folded leaf → Straddle bat | [acrodemy.eu](https://acrodemy.eu/2025/03/24/prasarita-twist-washing-machine-for-beginners/) |
-| Prasarita Twist 3 Person |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/prasarita-twist-3-person/) |
-| Propeller | Propeller (flatspin) | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/10/propeller-flatspin/) |
-| Queen's Landing |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Reverse 2 Step (with L-sit) |  | ≈3 | Back bird → L-Sit on hands → Star with hand holds | [acrodemy.eu](https://acrodemy.eu/2025/08/17/reverse-2-step/) |
-| Reverse 3 step |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Reverse Back Catherine's Wheel |  | ≈3 | Back bird → Low Foot-2-hand → Reverse Bird → Reverse Shoulderstand with Forearm hold | [acrodemy.eu](https://acrodemy.eu/2026/09/07/reverse-back-catherines-wheel/) |
-| Reverse Ballerina (Inside Star) no Hands |  | ≈3 | Back Throne → Inside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/06/reverse-ballerina-backwards-no-hands/) |
-| Reverse Ballerina (Outside Star) |  | ≈3 | Back Throne → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/04/reverse-ballerina-backwards/) |
-| Reverse Bird Tumbleweed |  | ≈3 | Star with hand holds → Reverse Bird → Low Foot-2-hand → Back bird | [acrodemy.eu](https://acrodemy.eu/2026/10/02/reverse-bird-tumbleweed/) |
-| Reverse Catherine's Wheel |  | ≈3 | Back bird with upper hand grip → Reverse Shoulderstand with Forearm hold → Reverse Bird → Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/08/12/reverse-catherines-wheel/) |
-| Reverse Merry Go Round |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/07/21/reverse-mary-go-round/) |
-| Reverse Monkey Frog |  | ≈3 | Reverse Straddle Throne → Reverse Shoulderstand with Forearm hold | [acrodemy.eu](https://acrodemy.eu/2026/06/21/reverse-monkey-frog/) |
-| Reverse Spider Roll |  | ≈3 | Star with hand holds → Reverse Straddle Throne → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2025/07/14/reverse-spider-roll/) |
-| Reverse Straddle Throne Walk |  | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/07/15/reverse-straddle-throne-walk/) |
-| Reverse Tumbleweed |  | ≈3 | Back bird → Star → Low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/03/14/reverse-tumbleweed/) |
-| Revolution |  | ≈3 | Inside star → Reverse outside star → One-legged back bird | [acrodemy.eu](https://acrodemy.eu/2025/06/05/revolution/) |
-| Rocking the Throne |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/rocking-the-throne/) |
-| Roll the Throne |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/roll-the-throne/) |
-| Rotisserie (3 steps) | Rotisserie 3 Steps, Rotisseries | ≈3 | Inside star → Reverse outside star → One-legged back bird → Outside star → Reverse inside star | [acrodemy.eu](https://acrodemy.eu/2025/06/04/rotisserie-3-steps/) |
-| Rotisserie 1 Step (Fox Rotisserie by Bryan Flanders) |  | ≈3 | Inside Star → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/06/10/rotisserie-1-step-fox-rotisserie-by-bryan-flanders/) |
-| Rotor | Flatspin, Rotor (flatspin) | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/11/rotor/) |
-| Rubicon |  | ≈3 | Reverse straddle throne → Reverse star | [acrodemy.eu](https://acrodemy.eu/2025/07/04/rubicon/) |
-| Rubik's Cube | Rubiks Cube | ≈3 | Straddle throne → Star | [acrodemy.eu](https://acrodemy.eu/2025/07/03/rubiks-cube/) |
-| Russian Roulette |  | ≈3 | Bird on hands - Handbird → Side Orion pose → Reverse Inside Star → Front plank, bird - the first step | [acrodemy.eu](https://acrodemy.eu/2026/03/04/russian-roulette-washing-machine/) |
-| Satellite Spin |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Sewing Machine (Koala Hug variation) |  | ≈3 | Reverse Inside Star → Koala Hug → One-legged back bird → Reverse Star → Monolimb Reverse Star | [acrodemy.eu](https://acrodemy.eu/2026/09/27/sewing-machine-koala-hug-variation/) |
-| Shoulder Meat |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/shoulder-meat/) |
-| Shoulderang |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/shoulderang/) |
-| Slacker Cycle |  | ≈3 | Reverse Star Variation → Table pose → Classic throne | [acrodemy.eu](https://acrodemy.eu/2026/07/15/slacker-cycle/) |
-| Slide 360 at Shoulder |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/slide-360-at-shoulder/) |
-| Spider Roll |  | ≈3 | Star with hand holds → Straddle Bat → Reverse Straddle Throne → Titibasana on Hands | [acrodemy.eu](https://acrodemy.eu/2025/05/24/spider-roll-washing-machine/) |
-| Spider Roll 2. |  | ≈3 | Star with hand holds → Straddle Bat → Inside Star → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/07/14/spider-roll-2/) |
-| Spiral |  | ≈3 | Straddle throne → One-legged Straddle Throne → Invers Cross pose | [acrodemy.eu](https://acrodemy.eu/2025/07/01/spiral-washing-machine/) |
-| Spiral washing machine with Extended legs |  | ≈3 | Throne with straight body → Invers Cross pose | [acrodemy.eu](https://acrodemy.eu/2025/07/08/spiral-washing-machine-with-extended-legs/) |
-| Splosion |  | ≈3 | Inside star → Reverse outside star → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/20/splosion/) |
-| Squirrel Roll |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Star Ninja |  | ≈3 | Reverse bird (tic-toc) → Star (tic-toc) | [acrodemy.eu](https://acrodemy.eu/2025/05/25/star-ninja/) |
-| Star Tumbler and Star Whipper |  | ≈3 | Star with hand holds → Jedibox → Low Foot-2-hand → Reverse Straddle Throne → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2025/08/16/star-tumbler-and-star-whipper/) |
-| Star Wars |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Strawberry Whipped Cream Machine |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/strawberry-whipped-cream-machine/) |
-| Swimming Mermaid |  | ≈3 | High flying whale → Swimming mermaid → Bird on hands → Pike cross | [acrodemy.eu](https://acrodemy.eu/2025/05/21/swimming-mermaid-washing-machine/) |
-| Swimming Mermaid (Blue) |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/swimming-mermaid-blue/) |
-| Swimming Mermaid Backwards |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/swimming-mermaid-backwards/) |
-| Swimming Mermaid Free Reverse |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/swimming-mermaid-free-reverse/) |
-| Swimming Mermaid Reverse |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/swimming-mermaid-reverse/) |
-| Tangled Web |  | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Cake with Candle → Inside Star → Reverse Bird | [acrodemy.eu](https://acrodemy.eu/2025/06/17/tangled-web/) |
-| Tel Aviv |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Tempo Humming Birds |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/tempo-humming-birds/) |
-| The Blender | Pike Barrel Roll | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/06/06/the-blender/) |
-| The Bowcycle |  | ≈3 | Bow pose → Shoulder Supported Bow pose → Whale Bow pose → Ustrasana on hands | [acrodemy.eu](https://acrodemy.eu/2026/09/08/the-bowcycle-washing-machine/) |
-| The layover |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Thigh Sandwich |  | ≈3 | Reverse Inside Star → One-legged Throne (normal and goofy) → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/07/21/thigh-sandwich/) |
-| Throne Around |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Throne Bat Group Machine |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/throne-bat-group-machine/) |
-| Throne Flop |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/throne-flop/) |
-| Throne in the River |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/throne-in-the-river/) |
-| Throne Rotation |  | ≈2 | Straddle throne → Z-throne → Reverse straddle throne | [acrodemy.eu](https://acrodemy.eu/2025/03/19/throne-rotation-acroyoga-tutorial/) |
-| Throne to Vishnu |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Tic Tocks |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Trapdoor | Trap Door | ≈3 | Reverse bird → Back bird → Low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/05/21/trap-door-washing-machine/) |
-| Trapdoor via Star |  | ≈3 | Reverse Bird → Back bird → Star with hand holds | [acrodemy.eu](https://acrodemy.eu/2026/10/04/trapdoor-via-star/) |
-| Trapdoor via Straddle Bat |  | ≈3 | Reverse Bird → Back bird → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2026/10/04/trapdoor-via-straddle-bat/) |
-| Tumbleweed | Tumbleweed washing machine | 3 | Star → Back bird → Low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/03/14/tumbleweed-washing-machine/) |
-| Tumbleweed (with elbow) |  | ≈3 | Bird on hands - Handbird → Hanging Bird | [acrodemy.eu](https://acrodemy.eu/2025/08/17/tumbleweed-with-elbow/) |
-| Twirly Birdie |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/twirly-birdie/) |
-| Twisty Bird |  | — |  | [acrolove.org](https://www.acrolove.org/acropedia/skill/twisty-bird/) |
-| Two Step Up (Reverse Ballerina variation) |  | ≈3 | Back Throne → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/10/two-step-up-reverse-ballerina-variation/) |
-| Vishnu's couch |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
-| Walk in the Park |  | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Cake with Candle → Inside Star → Shoulderstand with forearm holds | [acrodemy.eu](https://acrodemy.eu/2025/06/16/walk-in-the-park/) |
-| Whirly Gig | Carousel, Whirlygig | ≈3 |  | [acrodemy.eu](https://acrodemy.eu/2025/07/22/whirly-gig-carousel/) |
-| Wild Rumpus |  | — |  | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/#filter=Washing%20Machines) |
+| Nom | Niveau | Suite | Source |
+|---|---|---|---|
+| 3 Step 3.1. | ≈3 | Star with hand holds → Cake with Candle → Back bird with upper hand grip | [acrodemy.eu](https://acrodemy.eu/2025/08/18/3-step-3-1/) |
+| 3 Step 3.2 | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Back bird with upper hand grip | [acrodemy.eu](https://acrodemy.eu/2025/08/18/3-step-3-2/) |
+| 3 Step 3.3 | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Cake with Candle | [acrodemy.eu](https://acrodemy.eu/2025/08/20/3-step-3-3/) |
+| Baby Ninja Star | ≈2 | Straddle bat → Tic-toc → Reversed bird → Straddle bat → Tic-toc | [acrodemy.eu](https://acrodemy.eu/2025/05/25/ninja-star-washing-machine-bat/) |
+| Back Orbit | ≈3 | Reverse Star → Reverse Back Bird → Knee-2-Hand (Maria) | [acrodemy.eu](https://acrodemy.eu/2026/07/08/back-orbit-washing-machine/) |
+| Ballerina | ≈3 | Pike Throne → Reverse Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/03/ballerina/) |
+| Barrel Roll | ≈3 | Straddle bat (bat tic-toc) → Inside star → Bird (5th position tic-toc) | [acrodemy.eu](https://acrodemy.eu/2025/06/06/barrel-roll/) |
+| Barrel Roll (beginner version) | ≈2 | Bird → Reverse inside star → Cross step → Straddle bat → Inside star → Cross step → Bird | [acrodemy.eu](https://acrodemy.eu/2025/03/24/barrel-roll-beginner-version/) |
+| BigLemoi | ≈3 | Bird → Reverse inside star → Goofy one-legged throne | [acrodemy.eu](https://acrodemy.eu/2025/05/29/biglemoi/) |
+| Boomerang | ≈3 | Star → Reverse inside star | [acrodemy.eu](https://acrodemy.eu/2025/07/07/boomerang/) |
+| Boomerang - Outside Star variation | ≈3 | Star with hand holds → Reverse Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/07/07/boomerang-outside-star-variation/) |
+| Boomerang - Reversed Direction variation | ≈3 | Star with hand holds → Reverse Inside Star | [acrodemy.eu](https://acrodemy.eu/2025/07/07/boomerang-reversed-direction-variation/) |
+| Butterfly Knife | ≈3 | Reverse Couch → Side Orion pose | [acrodemy.eu](https://acrodemy.eu/2025/09/10/butterfly-knife-washing-machine/) |
+| Catherine's Wheel | ≈3 | Bird → Shoulderstand (forearm holds) → Reverse back bird → Reverse low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/03/15/catherines-wheel/) |
+| Catherine's Wheel Backwards | ≈3 | Bird (Free bird, no hands) → Reverse Low Foot-2-hand → Reverse Back Bird → Shoulderstand with forearm holds | [acrodemy.eu](https://acrodemy.eu/2026/06/28/catherines-wheel-backwards/) |
+| Coindrop | ≈3 | Front plank, bird - the first step → Reverse Inside Star → High flying whale | [acrodemy.eu](https://acrodemy.eu/2025/06/25/coindrop/) |
+| Corkscrew | ≈3 | Folded leaf → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/06/corkscrew/) |
+| Dolphin | ≈3 | Star with hand holds → Reverse Bird on Hands → Back bird with upper hand grip → Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2025/08/16/dolphin/) |
+| Dust Buster | ≈3 | Inside Star → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/06/23/dust-buster/) |
+| Eucalyptus Leap | ≈3 | Bird (Free bird, no hands) → Reverse Inside Star → Koala Hug → One-legged back bird | [acrodemy.eu](https://acrodemy.eu/2025/06/12/eucalyptus-leap/) |
+| Figure8 V2 | ≈3 | Reverse Bird → Back bird → Inside Star | [acrodemy.eu](https://acrodemy.eu/2026/10/07/figure8-v2/) |
+| Final Washing Machine | — | Reverse star → Throne → Bird → Outside side star → Star → Straddle bat → Ninja star | [acroyoga-essentials.com](https://acroyoga-essentials.com/03-08.html) |
+| Foot-to-Foot Catherine's Wheel | ≈3 | Shoulderstand with forearm holds → Foot to Foot | [acrodemy.eu](https://acrodemy.eu/2026/09/08/foot-to-foot-catherines-wheel/) |
+| Four Step | ≈3 | Star → Reverse one-legged shin-to-foot → Cake with candle → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/03/14/four-step-washing-machine/) |
+| Freedom | ≈3 | Inside star → Reverse bird → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/07/05/freedom/) |
+| Frontisserie | ≈3 | Back bird → Side star → Front plank (bird) | [acrodemy.eu](https://acrodemy.eu/2025/06/06/frontisserie/) |
+| Headspin | ≈3 | Reverse Star → Goofy star | [acrodemy.eu](https://acrodemy.eu/2026/07/04/headspin-washing-machine/) |
+| Helicopter | ≈3 | Straddle bat → Shoulderstand (transitional) → Straddle bat | [acrodemy.eu](https://acrodemy.eu/2025/06/13/helicopter/) |
+| High Barrel Roll | ≈3 | Front bird → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/07/high-barrel-roll/) |
+| Icing on the Cake I | ≈3 | Inside Star → Cake with Candle | [acrodemy.eu](https://acrodemy.eu/2025/06/27/icing-on-the-cake-i/) |
+| Icing on the Cake II. | ≈3 | Inside Star → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/07/01/icing-on-the-cake-ii/) |
+| Koala | ≈3 | Bird → Koala → One-legged back bird → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/08/koala-washing-machine/) |
+| Koala Queen | ≈3 | Star with hand holds → Straddle throne → Croc → Koala Hug → One-legged back bird | [acrodemy.eu](https://acrodemy.eu/2026/06/26/koala-queen/) |
+| Koala Walla | ≈3 | Reverse Inside Star → Koala Hug → One-legged back bird → Reverse Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/09/23/koala-walla/) |
+| Logroll | ≈3 | Bird → Back bird → Inside star | [acrodemy.eu](https://acrodemy.eu/2025/05/24/logroll/) |
+| Maha Catherine's Wheel | ≈3 | Reverse Star → Table pose → Classic throne → Reverse Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/07/22/maha-cahterines-wheel/) |
+| Malom (Mill) | ≈3 | Back bird → Low Foot-2-hand → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2026/03/24/malom-mill-washing-machine/) |
+| Midnight Tumbleweed | ≈3 | Biceps Stand in Hands → Back bird → Low Foot-2-hand → Star with hand holds | [acrodemy.eu](https://acrodemy.eu/2025/08/14/midnight-tumbleweed-an-acroyoga-washing-machine/) |
+| Monkey Frog | ≈3 | Reverse straddle throne → Reverse shoulderstand | [acrodemy.eu](https://acrodemy.eu/2025/05/23/monkey-frog-washing-machine/) |
+| Monkey Frog Super | ≈3 | Reverse Straddle Throne → Reverse Bird on Hands | [acrodemy.eu](https://acrodemy.eu/2026/06/20/monkey-frog-super/) |
+| Naked Singularity | ≈3 | Inside star → Reverse outside star | [acrodemy.eu](https://acrodemy.eu/2025/06/19/naked-singularity/) |
+| Nataraj | ≈3 | Inside star → Reverse outside star → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/23/nataraj-washing-machine/) |
+| Needle Catherine's Wheel | ≈3 | Bird (Free bird, no hands) → Needle : Free shoulderstand → Reverse Back Bird → Reverse Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/06/29/needle-catherines-wheel/) |
+| Ninja Queen | ≈3 | Vishnu couch → Inside Star → Reverse Outside Star → Straddle throne | [acrodemy.eu](https://acrodemy.eu/2025/07/05/ninja-queen/) |
+| Ninja Star | ≈3 | Inside side star → Reverse bird → Inside side star (other side) → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/05/25/ninja-star-washing-machine-original/) |
+| Ninja Star deLux | ≈3 | Inside star → Reverse bird → Star → Back bird | [acrodemy.eu](https://acrodemy.eu/2025/07/05/ninja-star-delux/) |
+| Ninja Throne | ≈3 | Reverse Straddle Throne → Inside Star | [acrodemy.eu](https://acrodemy.eu/2025/06/24/ninja-throne/) |
+| Ninja Throne Variation | ≈3 | Inside Star → Straddle Bat → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/07/06/ninja-throne-variation/) |
+| Nunchucks | ≈3 | Reverse inside star (right) → Reverse inside star (left) | [acrodemy.eu](https://acrodemy.eu/2025/06/17/nunchucks/) |
+| Peacock Tumble | ≈3 | Biceps Stand in Hands → Back bird → Low Foot-2-hand → High Foot-2-hand → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/08/15/peacock-tumble/) |
+| Pick Pocket | — | Bird → Reversed inside star | [acroyoga-essentials.com](https://acroyoga-essentials.com/04-04.html) |
+| Prasarita Twist | ≈2 | Folded leaf → Straddle bat | [acrodemy.eu](https://acrodemy.eu/2025/03/24/prasarita-twist-washing-machine-for-beginners/) |
+| Reverse 2 Step (with L-sit) | ≈3 | Back bird → L-Sit on hands → Star with hand holds | [acrodemy.eu](https://acrodemy.eu/2025/08/17/reverse-2-step/) |
+| Reverse Back Catherine's Wheel | ≈3 | Back bird → Low Foot-2-hand → Reverse Bird → Reverse Shoulderstand with Forearm hold | [acrodemy.eu](https://acrodemy.eu/2026/09/07/reverse-back-catherines-wheel/) |
+| Reverse Ballerina (Inside Star) no Hands | ≈3 | Back Throne → Inside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/06/reverse-ballerina-backwards-no-hands/) |
+| Reverse Ballerina (Outside Star) | ≈3 | Back Throne → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/04/reverse-ballerina-backwards/) |
+| Reverse Bird Tumbleweed | ≈3 | Star with hand holds → Reverse Bird → Low Foot-2-hand → Back bird | [acrodemy.eu](https://acrodemy.eu/2026/10/02/reverse-bird-tumbleweed/) |
+| Reverse Catherine's Wheel | ≈3 | Back bird with upper hand grip → Reverse Shoulderstand with Forearm hold → Reverse Bird → Low Foot-2-hand | [acrodemy.eu](https://acrodemy.eu/2026/08/12/reverse-catherines-wheel/) |
+| Reverse Monkey Frog | ≈3 | Reverse Straddle Throne → Reverse Shoulderstand with Forearm hold | [acrodemy.eu](https://acrodemy.eu/2026/06/21/reverse-monkey-frog/) |
+| Reverse Spider Roll | ≈3 | Star with hand holds → Reverse Straddle Throne → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2025/07/14/reverse-spider-roll/) |
+| Reverse Tumbleweed | ≈3 | Back bird → Star → Low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/03/14/reverse-tumbleweed/) |
+| Revolution | ≈3 | Inside star → Reverse outside star → One-legged back bird | [acrodemy.eu](https://acrodemy.eu/2025/06/05/revolution/) |
+| Rotisserie (3 steps) | ≈3 | Inside star → Reverse outside star → One-legged back bird → Outside star → Reverse inside star | [acrodemy.eu](https://acrodemy.eu/2025/06/04/rotisserie-3-steps/) |
+| Rotisserie 1 Step (Fox Rotisserie by Bryan Flanders) | ≈3 | Inside Star → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/06/10/rotisserie-1-step-fox-rotisserie-by-bryan-flanders/) |
+| Rubicon | ≈3 | Reverse straddle throne → Reverse star | [acrodemy.eu](https://acrodemy.eu/2025/07/04/rubicon/) |
+| Rubik's Cube | ≈3 | Straddle throne → Star | [acrodemy.eu](https://acrodemy.eu/2025/07/03/rubiks-cube/) |
+| Russian Roulette | ≈3 | Bird on hands - Handbird → Side Orion pose → Reverse Inside Star → Front plank, bird - the first step | [acrodemy.eu](https://acrodemy.eu/2026/03/04/russian-roulette-washing-machine/) |
+| Sewing Machine (Koala Hug variation) | ≈3 | Reverse Inside Star → Koala Hug → One-legged back bird → Reverse Star → Monolimb Reverse Star | [acrodemy.eu](https://acrodemy.eu/2026/09/27/sewing-machine-koala-hug-variation/) |
+| Slacker Cycle | ≈3 | Reverse Star Variation → Table pose → Classic throne | [acrodemy.eu](https://acrodemy.eu/2026/07/15/slacker-cycle/) |
+| Spider Roll | ≈3 | Star with hand holds → Straddle Bat → Reverse Straddle Throne → Titibasana on Hands | [acrodemy.eu](https://acrodemy.eu/2025/05/24/spider-roll-washing-machine/) |
+| Spider Roll 2. | ≈3 | Star with hand holds → Straddle Bat → Inside Star → Reverse Straddle Throne | [acrodemy.eu](https://acrodemy.eu/2025/07/14/spider-roll-2/) |
+| Spiral | ≈3 | Straddle throne → One-legged Straddle Throne → Invers Cross pose | [acrodemy.eu](https://acrodemy.eu/2025/07/01/spiral-washing-machine/) |
+| Spiral washing machine with Extended legs | ≈3 | Throne with straight body → Invers Cross pose | [acrodemy.eu](https://acrodemy.eu/2025/07/08/spiral-washing-machine-with-extended-legs/) |
+| Splosion | ≈3 | Inside star → Reverse outside star → Star | [acrodemy.eu](https://acrodemy.eu/2025/06/20/splosion/) |
+| Star Ninja | ≈3 | Reverse bird (tic-toc) → Star (tic-toc) | [acrodemy.eu](https://acrodemy.eu/2025/05/25/star-ninja/) |
+| Star Tumbler and Star Whipper | ≈3 | Star with hand holds → Jedibox → Low Foot-2-hand → Reverse Straddle Throne → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2025/08/16/star-tumbler-and-star-whipper/) |
+| Swimming Mermaid | ≈3 | High flying whale → Swimming mermaid → Bird on hands → Pike cross | [acrodemy.eu](https://acrodemy.eu/2025/05/21/swimming-mermaid-washing-machine/) |
+| Tangled Web | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Cake with Candle → Inside Star → Reverse Bird | [acrodemy.eu](https://acrodemy.eu/2025/06/17/tangled-web/) |
+| The Bowcycle | ≈3 | Bow pose → Shoulder Supported Bow pose → Whale Bow pose → Ustrasana on hands | [acrodemy.eu](https://acrodemy.eu/2026/09/08/the-bowcycle-washing-machine/) |
+| Thigh Sandwich | ≈3 | Reverse Inside Star → One-legged Throne (normal and goofy) → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/07/21/thigh-sandwich/) |
+| Throne Rotation | ≈2 | Straddle throne → Z-throne → Reverse straddle throne | [acrodemy.eu](https://acrodemy.eu/2025/03/19/throne-rotation-acroyoga-tutorial/) |
+| Trapdoor | ≈3 | Reverse bird → Back bird → Low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/05/21/trap-door-washing-machine/) |
+| Trapdoor via Star | ≈3 | Reverse Bird → Back bird → Star with hand holds | [acrodemy.eu](https://acrodemy.eu/2026/10/04/trapdoor-via-star/) |
+| Trapdoor via Straddle Bat | ≈3 | Reverse Bird → Back bird → Straddle Bat | [acrodemy.eu](https://acrodemy.eu/2026/10/04/trapdoor-via-straddle-bat/) |
+| Tumbleweed | 3 | Star → Back bird → Low foot-to-hand | [acrodemy.eu](https://acrodemy.eu/2025/03/14/tumbleweed-washing-machine/) |
+| Tumbleweed (with elbow) | ≈3 | Bird on hands - Handbird → Hanging Bird | [acrodemy.eu](https://acrodemy.eu/2025/08/17/tumbleweed-with-elbow/) |
+| Two Step Up (Reverse Ballerina variation) | ≈3 | Back Throne → Outside Star | [acrodemy.eu](https://acrodemy.eu/2025/08/10/two-step-up-reverse-ballerina-variation/) |
+| Walk in the Park | ≈3 | Star with hand holds → Reverse one-legged Shin2Foot → Cake with Candle → Inside Star → Shoulderstand with forearm holds | [acrodemy.eu](https://acrodemy.eu/2025/06/16/walk-in-the-park/) |
+
+### Connues par leur nom (1159), par famille
+
+- **420 machine** : 420 Machine
+- **420 machine (reverse)** : 420 Machine (Reverse)
+- **acid wash** : Acid Wash
+- **acro air flair** : Acro Air Flair
+- **acro air flair symmetrical** : Acro Air Flair Symmetrical
+- **acronyx spin** : AcroNYX Spin
+- **acroural** : Acroural
+- **act** : ACT 306 - 2
+- **adam trevor flow** : Adam Trevor Flow
+- **addict** : Addict
+- **alexarina** : Alexarina
+- **alexena** : AleXena
+- **alioop** : Alioop
+- **alpine butterfly loop** : Alpine Butterfly Loop
+- **amazon** : Amazon
+- **amitai roni** : Amitai & Roni Machine
+- **angry bird** : Angry Birds, Angry Birds 2
+- **apache helicopter** : Apache Helicopter
+- **apple pres** : Apple Press
+- **apres step** : Apres 4 Step
+- **aquaba** : Aquaba
+- **archer** : Archer
+- **ardra** : Ardra (Reverse)
+- **aristocroc** : Aristocroc
+- **around the world** : Around the World
+- **asym spin** : Asym Spin
+- **atrium** : Atrium
+- **attitude** : Attitude
+- **auger** : Auger
+- **austin spin** : Austin Spin
+- **austraalex** : AustraAlex
+- **automaton** : Automaton
+- **avec malloy** : Avec Malloy
+- **avec thalia** : Avec Thalia
+- **b b d** : B.S.B.D
+- **back to the womb** : Back to the Womb
+- **baja blast** : Baja Blast
+- **baka roll** : Baka Roll
+- **bakasana** : Bakasana
+- **baked singularity** : Baked Singularity
+- **baklava flow** : Baklava Flow
+- **balder bowtie** : Balder's Bowtie
+- **balleninja** : Balleninja
+- **balleninja symmetrical** : Balleninja Symmetrical
+- **ballerina** : 420 Ballerina, Ballerina (Swooping)
+- **ballerina lemoi twist** : Ballerina Lemoi Twist
+- **ballerina moon** : Ballerina Moon
+- **Ballerina variations** : Ballerina (from Goofy Throne)
+- **banana** : Bananas
+- **banana split** : Banana Split
+- **barbie bounce** : Barbie Bounce
+- **barn swallow** : Barn Swallow
+- **barrel flip** : Barrel Flips
+- **barrel ninja** : Barrel Ninja
+- **barrel pop** : Barrel Pops
+- **barrel roll** : Barrel Roll (10 Step), Barrel Rolls, Barrel Rolls (20 Step), High Barrel Roll (Butterfly), High Barrel Roll (Group Machine)
+- **bastardized dragonfly** : Bastardized Dragonfly
+- **bastards brother** : Bastards Brother
+- **bat magic** : Bat Magic
+- **bat roll** : Bat Roll
+- **bat throne** : Bat Throne Machine
+- **batarang** : Batarang
+- **beast** : Beast
+- **beautiful bow** : Beautiful Bow
+- **bejewled** : Bejewled
+- **belt buckle** : Belt Buckle
+- **bicep stand barrel roll** : Bicep Stand Barrel Roll
+- **biceprise** : BiCeprise
+- **bicepticon** : Bicepticon
+- **biglechuck** : BigLeChuck
+- **biglemoi slingshot** : Biglemoi Slingshot
+- **binding baby** : Binding Baby
+- **binding edge** : Binding Edge, Binding Edge (Split)
+- **binding flog** : Binding Flog
+- **bindweed** : Bindweed
+- **bird shoulderstand** : Bird Shoulderstand Reverse
+- **bird spotting** : Bird Spotting
+- **birthday chair** : Birthday Chair
+- **bizarro** : Bizarro
+- **black swan** : Black Swan
+- **blade runner** : Blade Runner (All), Blade Runner (Queens), Blade Runner (Star), Blade Runner: 2049
+- **blender bloom** : Blender Bloom
+- **blind boxer** : Blind Boxer
+- **blizzard wheel** : Blizzard Wheel
+- **blonde** : Blonde
+- **blue mermaid** : Blue Mermaid
+- **blueberry haze** : Blueberry Haze
+- **bluto roll** : Bluto Roll
+- **bodyrock** : Bodyrock 1
+- **bolognese summer spin** : Bolognese Summer Spin
+- **boo lemoi** : Boo-Lemoi
+- **boom bareback twist** : Boom Bareback Twist
+- **boom boom a rang** : Boom Boom a Rang
+- **boom boom a rang rang** : Boom Boom a Rang Rang
+- **boomerang** : Boomerangs, Boomerangs (H2H Ver.)
+- **boomerangs base flyer** : Boomerangs 3 Base 2 Flyer
+- **bootie scoop** : Bootie Scoop
+- **boston** : Boston Machine
+- **boston tea party** : Boston Tea Party
+- **bounce castle** : Bounce Castle
+- **bow flip** : Bow Flip
+- **bow shock** : Bow Shock
+- **bow slinger** : Bow Slinger
+- **bowcycle** : Bowcycle, Bowcycle Reverse
+- **box cutter** : Box Cutter
+- **brainstorm** : Brainstorms
+- **bread roll** : Bread Roll
+- **break dancer** : Break Dancer
+- **bridge too far** : Bridge Too Far
+- **bring it around town** : Bring It Around Town
+- **broken throne** : Broken Throne
+- **brownie** : Brownies
+- **buddha twist** : Buddha Twist
+- **bum rolls reg rev** : Bum Rolls Reg/Rev
+- **bumbebee** : Reverse Bumbebee
+- **butt kick** : Butt Kick
+- **butterfly knife piston** : Butterfly Knife Piston
+- **butterfly volcano** : Butterfly Volcano
+- **cake by the ocean** : Cake by the Ocean
+- **california roll** : California Roll
+- **camel of doom** : Camel of Doom
+- **camel spin** : Camel Spin
+- **camels toe** : Camels Toe
+- **candy cane** : Candy Cane
+- **candy rush** : Candy Rush
+- **captain silver** : Captain Silver
+- **captain yoda** : Captain Yoda
+- **carnation** : Carnation
+- **carousel** : Carousel (2 Base)
+- **carousel symm** : Carousel (1 Step) Symm
+- **cartwheel infinity** : Cartwheel Infinity
+- **cartwheel pop bed** : Cartwheel Pop Bed Machine
+- **cartwheel pop bed symm** : Cartwheel Pop Bed Machine Symm
+- **cartwheel pop throne symm** : Cartwheel Pop Throne Machine Symm
+- **cartwheelie** : Cartwheelies
+- **casserole** : Casserole
+- **cassiopeia** : Cassiopeia
+- **cat cradle** : Cat's Cradle
+- **cat squared** : Cat Squared
+- **cat tail** : Cat’s Tail (Both Sides)
+- **cat whip pop** : Cat Whip Pop Machine
+- **catch** : Catch 22
+- **catherines ab workout** : Catherines Ab Workout
+- **catherines go around** : Catherines Go Around
+- **catherines wheel** : Catherines Wheel (50/50), Catherines Wheel (Natasha Version), Catherines Wheels 2 H2H, Catherines Wheels Reverse
+- **catherines wheels bicep** : Catherines Wheels Reverse Bicep
+- **catherines wheels per** : Catherines Wheels 4 Pers
+- **catherines wheels rh2h** : Catherines Wheels 1 RH2H
+- **cats tail** : Cats Tail
+- **cha cha cha** : Cha Cha Cha
+- **chaise lounge** : Chaise Lounge
+- **chameleon** : Chameleon
+- **cheeky dreamwalk** : Cheeky Dreamwalk
+- **cheeky gig** : Cheeky Gig
+- **cheeky spin** : Cheeky Spins
+- **cheer the throne** : Cheer the Throne
+- **cheerful bridge** : Cheerful Bridge
+- **cherry flip** : Cherry Flip 1 (2B1F), Cherry Flip 2 (2B1F), Cherry Flip 3 (2B1F), Cherry Flip 4 (2B1F)
+- **chic hip** : Chic Hips
+- **chicken barbecue** : Chicken Barbecue
+- **chicken dinner** : Chicken Dinner
+- **cinnamon roll** : Cinnamon Roll
+- **classy bitch** : Classy Bitch, Classy Bitch 2
+- **clock** : Clock
+- **close call** : Close Call
+- **close shave** : Close Shave
+- **clothed plurality** : Clothed Plurality
+- **clumsy nusmearocket** : Clumsy Nusmearocket
+- **clunky nunchuck** : Clunky Nunchuck
+- **colorful dream** : Colorful Dreams
+- **compass rose** : Compass Rose
+- **compressed pickpocket** : Compressed Pickpocket
+- **connect four** : Connect Four
+- **controlled chao** : Controlled Chaos
+- **cookie jar** : Cookie Jar
+- **cookie monster** : Cookie Monster
+- **coral reef** : Coral Reef
+- **corkscrew** : Corkscrew Reverse
+- **cosmic chicken** : Cosmic Chicken
+- **couch ninja** : Couch Ninjas
+- **couch ninjas symmetrical** : Couch Ninjas Symmetrical
+- **couch surfer** : Couch Surfer
+- **couch surfing** : Couch Surfing
+- **cr me br l e** : Crème Brûlée (Reverse)
+- **crazy eight** : Crazy Eights
+- **creeper** : Creeper
+- **crepe** : Crepe, Crepe Machine
+- **croc** : 420 Croc Machine
+- **croc a doodle do** : Croc-a-Doodle-Do
+- **croc around the clock** : Croc Around the Clock (3 Person), Croc Around the Clock (4 Ways)
+- **croc ballerina** : Croc Ballerina
+- **croc complication** : Croc Complications
+- **croc marks the spot** : Croc Marks the Spot
+- **croc monsieur** : Croc Monsieur
+- **croc o dial** : Croc-O-Dial
+- **croc of shit** : Croc of Shit
+- **croc please** : Croc Please
+- **croc roll** : Croc & Roll
+- **crochet hook** : Crochet Hooks (Inside Rev Star), Crochet Hooks (Inside Star), Reverse Crochet Hook
+- **crock block** : Crock Block
+- **crock pot** : Crock Pot
+- **crocodile creek** : Crocodile Creek
+- **crocodile rock** : Crocodile Rock
+- **crocy** : Crocy 420
+- **cross step** : Cross 4 Step
+- **crotch paper scissor** : Crotch Paper Scissors, Crotch Paper Scissors 2
+- **crunchwrap supreme** : Crunchwrap Supreme
+- **cuddle** : Cuddle Machine
+- **cup of tea** : Cup of Tea
+- **cuttlefish** : Cuttlefish
+- **daddy long leg** : Daddy Long Legs
+- **dahab hamstar** : Dahab HamStars
+- **daily blossom** : Daily Blossom
+- **dalux** : DaLux
+- **dancer dream** : Dancer's Dream
+- **dancing koala frog** : Dancing Koala Frog
+- **dancing secretary** : Dancing Secretary
+- **dandelion** : Dandelion
+- **dasha kalinikina** : Dasha Kalinikina Machine
+- **day dream** : Day Dream, Day Dream 420
+- **day drinking** : Day Drinking
+- **de la mort** : De La Mort
+- **dead bug roll** : Dead Bug Roll
+- **dead mans hand** : Dead Mans Hand
+- **death star** : Death Star
+- **debbie upper** : Debbie Upper
+- **debbie whip** : Debbie Whip Machine
+- **debtron** : Debtron
+- **deciduou** : Deciduous
+- **deep sea diver** : Deep Sea Diver
+- **detox** : Detox
+- **diamond roll** : Diamond Roll
+- **dipper** : Big Dipper
+- **dirac equation** : Dirac Equation Machine
+- **dislocate** : Dislocate
+- **dizerator piston** : Dizerator Piston
+- **dizzle** : Double Dizzle
+- **dizzle piston** : Double Dizzle Piston
+- **dizzle whip** : Double Dizzle Whip
+- **dizzy doozie** : Dizzy Doozie
+- **dizzy ice cream** : Dizzy Ice Cream
+- **dom luis i bridge** : Dom Luis I Bridge
+- **dont stop the fun** : Dont Stop the Fun
+- **dopio moi** : Dopio Moi
+- **doublefly flow** : Doublefly Flow, Doublefly Flow 2, Doublefly Flow 3, Doublefly Flow 4, Doublefly Flow 5
+- **dragonfly mermaid** : Dragonfly Mermaid
+- **dragonfly within the drop** : Dragonfly Within the Drops
+- **dream** : Dream, Dream Machine
+- **dream boat** : Dream Boat
+- **dream snurrirull** : Dream + Snurrirull
+- **dream walk** : Dream Walk (Dazed and Cheeky)
+- **dream walk 2b1f** : Dream Walk 2B1F
+- **dream walk extended** : Dream Walk Extended
+- **dream walk symmetrical** : Dream Walk 2 Symmetrical
+- **dream walking warrior** : Dream Walking Warrior
+- **dreamcatcher** : Dreamcatcher
+- **dressed singularity** : Dressed Singularity
+- **drinking bird** : Drinking Bird
+- **drunk cartwheeling tarzan** : Drunk Cartwheeling Tarzan
+- **drunken nun** : Drunken Nun
+- **drunken roll** : Drunken Roll
+- **drunken secretary** : Drunken Secretary
+- **dubstep** : Dubstep
+- **durga** : Durga
+- **dusk2dawn** : Dusk2Dawn
+- **eagle roll** : Eagle Roll, Eagle Roll 2
+- **easy turn** : Easy Turn
+- **ebola viru** : Ebola Virus
+- **edward scissor feet** : Edward Scissor Feet
+- **egg drop** : Egg Drop
+- **egg roll** : Egg Roll Machine
+- **eggs over easy** : Eggs Over Easy
+- **elisabet run** : Elisabet's Run
+- **ellicopter** : Ellicopter
+- **english ivy** : English Ivy
+- **eplitica** : Eplitica
+- **espresso shot** : Espresso Shot 2
+- **eternal** : Eternal
+- **eternal symmetrical** : Eternal Symmetrical
+- **eugene** : Eugene Machine
+- **evanna hamster wheel** : Evanna's Hamster Wheel
+- **everlasting gobstopper** : Everlasting Gobstopper
+- **external goofy baby ninja star** : External Goofy Baby Ninja Star
+- **extra mile** : Extra Mile
+- **f2h spinner** : F2H Spinner
+- **fainting ballerina** : Fainting Ballerina
+- **fall back boy** : Fall Back Boy
+- **falling star** : Falling Star
+- **fandango** : Fandango
+- **fell swoop** : Fell Swoop
+- **ferris wheel** : Ferris Wheel
+- **finding nemer** : Finding Nemer
+- **fireball** : Fireball
+- **firefighter** : Firefighter
+- **firefly** : FireFly
+- **flapjack** : Flapjack
+- **flapjack symmetrical** : Flapjack Symmetrical
+- **flat attack** : Flat Attack
+- **flatspin** : Flatspins
+- **flesh eating hangle dangle** : Flesh Eating Hangle Dangle
+- **flip flop** : Flip Flop
+- **fliptastic** : Fliptastic
+- **floatsicle** : Floatsicle
+- **floaty machine** : Floaty Machine
+- **flutterby** : Flutterby
+- **flying crescent** : Flying Crescent
+- **flying fortres** : Flying Fortress
+- **folk tale** : Folk Tale
+- **foot break** : Foot Break
+- **foot job** : Foot Job
+- **foot salutation** : Foot Salutations
+- **foot switching lemoi** : Foot Switching Lemoi
+- **foot to foot twist** : Foot-To-Foot Twist
+- **footcycle** : Footcycle
+- **forma del agua** : Forma Del Agua
+- **fortune cookie** : Fortune Cookie
+- **Four step and variations** : Four Step - Without hands, Four Step in Reverse direction
+- **fox rotisserie** : Fox’s Rotisserie
+- **fox tail** : Fox’s Tail
+- **foxtale** : Foxtale Machine
+- **frankenstein** : Frankenstein
+- **fred astaire** : Fred Astaire
+- **fred astaire symmetrical** : Fred Astaire Symmetrical
+- **frisbee experience** : Frisbee Experience
+- **frog** : Double Frogs
+- **frogman** : Frogman
+- **front hip circle** : Front Hip Circle
+- **frunky mog** : Frunky Mog
+- **full cr me br l e** : Full Crème Brûlée
+- **full on cowgirl** : Full on Cowgirl
+- **funfetti** : Funfetti
+- **funny otter** : Funny Otter
+- **fustercluck** : Fustercluck
+- **futurina** : Futurina Reverse
+- **gabby tobia** : Gabby Tobias Machine
+- **galiano** : Galiano
+- **game of throne** : Game of Thrones 2 (2B3F)
+- **game of whip** : Game of Whips
+- **gargantua** : Gargantua
+- **gargantuan whirly flaire** : Gargantuan Whirly Flaire
+- **gargoyle roll** : Gargoyle Roll
+- **garter belt** : Garter Belts
+- **garter storm** : Garter Storms
+- **gear storm** : Gear Storms
+- **gears of war** : Gears of War
+- **gemini** : Gemini Machine
+- **get out of bed** : Get Out of Bed
+- **get schwifty** : Get Schwifty
+- **gift of gabi** : Gift of Gabi
+- **gimble revolution** : Gimble Revolution
+- **gizmo** : Gizmo
+- **golden ratio** : Golden Ratio
+- **gondola** : Gondola
+- **goofinity** : Goofinity
+- **goofy** : 420 Machine Goofy
+- **goofy cube** : Goofy Cube
+- **goofy loofy** : Goofy Loofy
+- **goofy penguin** : Goofy Penguin
+- **goofy run** : Goofy Run
+- **goofy star** : Goofy Stars
+- **gorilla wrench** : Gorilla Wrench
+- **graeme cracker** : Graeme Cracker
+- **gran turino 2b 1f** : Gran Turino 2B 1F
+- **gran turino knife** : Gran Turino Knife
+- **gran turino puzzle** : Gran Turino Puzzle
+- **gran turino rev garter** : Gran Turino Rev Garter
+- **grand turino** : Grand Turino, Grand Turino (Symmetrical)
+- **grasshopper** : Grasshopper
+- **great barrier reef** : Great Barrier Reef
+- **grilled cheesu** : Grilled Cheesus
+- **gris and ekaterina** : Gris and Ekaterina Machine
+- **Group flows** : Monkey Frog Conveyer belt, Reverse Straddle Throne Walk
+- **guns n rosa** : Guns N Rosas
+- **gymnast** : Gymnast
+- **gyroscope** : Gyroscope
+- **gyroscope step** : Gyroscope 1 Step, Gyroscope 2 Step
+- **half chuck** : Half Chuck
+- **half moon rising** : Half Moon Rising
+- **ham cheese** : Ham & Cheese (Infinite Cartwheels)
+- **ham cheese roll** : Ham & Cheese Roll
+- **ham cheese side of turkey** : Ham & Cheese Side of Turkey
+- **hamster ball** : Hamster Balls
+- **hamster monkey** : Hamster Monkey
+- **hamster wheel** : Hamster Wheels
+- **handcuff** : Handcuffs
+- **hands flat runner** : Hands Free Flat Runner
+- **hands to chest** : Hands to Chest
+- **handspring sunset** : Handspring Sunset
+- **hapi hour** : Hapi Hour
+- **happy dolphin** : Happy Dolphin
+- **headspin** : Headspin 2.0
+- **hedgehog** : Hedgehog
+- **hedgehog in a fog** : Hedgehog in a Fog
+- **heidi wheel** : Heidi's Wheel
+- **helicopter** : Helicopters, Helicopters 3 Person, Helicopters Reverse
+- **hermosa** : Hermosa
+- **heron step** : Heron Step
+- **highnote** : HighNote
+- **hip torture** : Hip Torture
+- **hippie dippie** : Hippie Dippie
+- **hobsatron** : Hobsatron 9000
+- **honey bee** : Honey Bee
+- **hot chocolate** : Hot Chocolate
+- **hot latke** : Hot Latke
+- **hours of le man** : 24 Hours of Le Mans
+- **house arrest** : House Arrest 1.5
+- **hovercraft** : Hovercraft
+- **hug** : Hug Machine
+- **hummingbird** : Hummingbird
+- **humpback** : Humpbacks
+- **hurricane** : Hurricane
+- **hypercute** : Hypercute
+- **hypnogogic state** : Hypnogogic State
+- **i** : I
+- **i ball** : I-Ball
+- **ice pick** : Ice Pick
+- **icing on the cake** : Icing on the Cake
+- **icing on thors cake** : Icing on Thors Cake
+- **iguana** : Iguana
+- **illusion** : Illusion
+- **immaculate conception** : Immaculate Conception
+- **independent dolphin** : Independent Dolphin
+- **indra net** : Indra's Net
+- **inestructivo** : InestructIvo
+- **infinite handshake** : Infinite Handshake
+- **infinity couch** : Infinity Couch
+- **infinity croc sh t** : Infinity Croc Sh*t
+- **infinity spin** : Infinity Spin
+- **innominate** : Innominate
+- **iron bicep** : Iron Bicep
+- **isostar** : Isostar, Isostar (Rewind Reverse)
+- **israel ver** : Israel Machine Ver.1, Israel Machine Ver.2, Israel Machine Ver.3, Israel Machine Ver.4
+- **ivo the acro bat** : Ivo the Acro-Bat
+- **ivo wheel** : Ivo's Wheel
+- **ivoman** : Ivoman
+- **jack knife** : Jack Knife
+- **jackknife** : Jackknife (Ivo's)
+- **jacob debbie yair rotem** : Jacob, Debbie, Yair, Rotem Machine, Jacob, Debbie, Yair, Rotem Machine 2
+- **jangle** : Jangle Machine
+- **jantu juggle** : Jantu Juggle
+- **jernt** : Jernt Machine
+- **jesse knife** : Jesse's Knife
+- **jon michelle** : Jon Michelle Machine
+- **jon rea** : Jon Rea Machine
+- **josh pop** : Josh Pop Machine
+- **jumper** : High Jumper
+- **kate** : Kate Machine
+- **keep austin goofy** : High Keep Austin Goofy, Keep Austin Goofy
+- **kenny rogers roaster** : Kenny Rogers Roasters
+- **killer bee** : Killer Bee
+- **king of heart** : King of Hearts
+- **kings pendulum** : Kings Pendulum
+- **knee jerk** : Knee Jerk
+- **kneecole** : Kneecole
+- **koala** : Koala (Baby)
+- **koala corpse** : Koala Corpse
+- **koala counterbalance** : Koala Counterbalance
+- **koala flop** : Koala Flop
+- **koala hug** : Koala Hug
+- **Koala hug variations** : Koala Rotisserie
+- **koala revenge** : Koala’s Revenge
+- **koala swing** : Koala Swing
+- **kok screw** : Kok Screw
+- **kostrzyn flow** : Kostrzyn Flow
+- **kracken** : Kracken
+- **kryptonite** : Kryptonite
+- **kung foo koala** : Kung Foo Koala
+- **kurtze** : Kurtze
+- **l pop e junior** : L'épopée Junior
+- **la valenciana** : La Valenciana
+- **ladiez** : Ladiez Machine
+- **lake orion** : Lake Orion
+- **larissa legacy** : Larissa's Legacy
+- **lasso** : Lasso
+- **layer cake** : Layer Cake, Layer Cake (Triple)
+- **lazy back relax** : Lazy Back Relax
+- **lazy pretzel** : Lazy Pretzel
+- **lazy throne** : Lazy Throne
+- **leaf frog** : Leaf Frog
+- **leap frog** : Leap Frog, Leap Frog 2
+- **leap of faith** : Leap of Faith
+- **leg winder** : Leg Winder
+- **levi spin** : Levi Spin
+- **libra** : Libra
+- **lickety split** : Lickety Split
+- **lickety star** : Lickety Star
+- **lifesaver** : Lifesaver
+- **lightning storm** : Lightning Storm
+- **liquid compas** : Liquid Compass
+- **liquid duck roll** : Liquid Duck Roll
+- **lisbon spin** : Lisbon Spin
+- **little croc** : Little Croc
+- **little katarina** : Little Katarina
+- **little loop** : Little Loops
+- **lizard** : Lizard
+- **locust** : Locust
+- **Logroll and frontisseries** : Logroll Pop, Ninja Lumberjack
+- **london roll** : London Roll
+- **london screw** : London Screws
+- **london spin** : London Spins, London Spins Reverse
+- **london spin evil twin** : London Spin's Evil Twin
+- **london spin shoulder stand** : London Spin Shoulder Stand
+- **london spins flyer** : London Spins 2 Flyers
+- **loop** : Loop
+- **lotus flower bomb** : Lotus Flower Bomb
+- **love bug** : Love Bug
+- **lucky lemoi** : Lucky Lemoi
+- **luigi fra** : Luigi & Fra #1, Luigi & Fra #2, Luigi & Fra #3
+- **luna moth** : Luna Moth
+- **lux** : Lux Machine
+- **lux impossible** : Lux Impossible
+- **macivo** : MacIvo
+- **maelstrom** : Maelstrom
+- **majestic throne** : Majestic Throne
+- **mandatory vacation** : Mandatory Vacations
+- **maple seed** : Maple Seed
+- **margarita mix** : Margarita Mix
+- **marionette** : Marionette
+- **mariposa** : Mariposas
+- **mark fuckerburg** : Mark Fuckerburg
+- **mash** : Mash
+- **master of puppet** : Master of Puppets
+- **maternity ward** : Maternity Ward
+- **meat hook** : Meat Hook
+- **meatier meteor** : Meatier Meteor
+- **mediterranean** : Mediterranean Machine
+- **medusa** : Medusa
+- **melting pot** : Melting Pot
+- **melting rider** : Melting Rider
+- **mermaid** : Double Mermaid
+- **mermaid spree** : Mermaid Spree
+- **merry go round** : Merry Go Rounds, Merry Go Rounds (Reverse), Merry-Go-Round Reverse
+- **metamorphosi** : Metamorphosis, Metamorphosis (Reverse)
+- **meteor** : Meteor
+- **middle somersault** : Middle Somersault
+- **midsummer spin** : Midsummer Spin 2
+- **mind bender** : Mind Bender
+- **mind fog** : Mind Fog
+- **mind twister** : Mind Twister
+- **mix** : Mix (The)
+- **mo flow** : Mo's Flow
+- **mobiu** : Mobius
+- **mobius strip** : Mobius Strip
+- **modified revolution** : Modified Revolution
+- **mohito** : Mohito
+- **mohr brown blackledge** : Mohr Brown Blackledge
+- **monk** : Monk (Front)
+- **monkey bar** : Monkey Bars 2
+- **monkey frog** : Monkey Frogs
+- **Monkey frog and variations** : Monkey Frog with Pop
+- **monkey wrench** : Monkey Wrench
+- **monkeying around with frog** : Monkeying Around with Frogs
+- **mono limb goofy training** : Mono-Limb Goofy Training
+- **mono y mono** : Mono Y Mono
+- **monolimb madnes** : Monolimb Madness
+- **moon over miami** : Moon Over Miami
+- **moon step** : Moon Step
+- **moonerang** : Moonerangs
+- **moonie** : Moonies (4 Types), Moonies (Back), Moonies (Front, FTH)
+- **moonwalk** : Moonwalk
+- **morning routine** : Morning Routine
+- **mother superior** : Mother Superior
+- **mountain walk** : Mountain Walk
+- **moving elevator** : Moving Elevator
+- **music box** : Music Box, Music Box 2
+- **musical chair** : Musical Chairs, Musical Chairs 2 & 3
+- **mystikal** : Mystikal
+- **naked** : Perfect Naked
+- **naked duplicity** : Naked Duplicity
+- **naked singularitie** : Naked Singularities
+- **naked singularities popping** : Naked Singularities Popping
+- **nataraj** : Nataraj (Hot)
+- **neckromancer** : Neckromancer
+- **needlepoint** : Needlepoint
+- **neutron starfish** : Neutron Starfish 1, Neutron Starfish 2
+- **never ending story** : Never Ending Story
+- **night walker** : Night Walker, Night Walker 2
+- **nimble gimbal** : Nimble Gimbal
+- **nimble infinity** : Nimble Infinity
+- **nimble revolution** : Nimble Revolution
+- **ninja baby** : Ninja Baby
+- **ninja bat** : Ninja Bats
+- **ninja couch** : Ninja Couch
+- **ninja peacock** : Ninja Peacock 2
+- **ninja revolution** : Ninja Revolution Machine
+- **ninja rotisserie** : Ninja Rotisserie
+- **ninja shin** : Ninja Shins
+- **ninja stand** : Ninja Stand
+- **ninja star** : Ninja Stars (Handy Ninja)
+- **Ninja star and variations** : High Ninja Star, Ninja Copter, Ninja Trio
+- **ninja turtle** : Ninja Turtle
+- **nohito** : Nohito
+- **nose dive** : Nose Dive
+- **nugget** : Nugget (Reverse)
+- **nuns habit** : Nuns Habit
+- **nurias hamster wheel** : Nurias Hamster Wheel
+- **octopus trap** : Octopus Trap
+- **office chair** : Office Chair
+- **omaha** : Omaha
+- **open foot** : Open Foot
+- **orb weaver** : Orb Weaver
+- **origami** : Origami Machine, Origami Machine 2
+- **orion** : Orion Machine
+- **osostar** : Osostar
+- **ostrich** : Ostrich
+- **outside in roll** : Outside-In Roll
+- **outside star flow** : Reverse Outside Star Flow
+- **over the hill roll** : Over the Hill Roll
+- **over the rainbow** : Over the Rainbow
+- **overturn** : Overturn
+- **p2 step** : P2 Step
+- **pancake buffet** : Pancake Buffet
+- **panchito roll** : Panchito Roll
+- **papaya garter loop** : Papaya Garter Loop
+- **papaya pad thai** : Papaya Pad Thai
+- **paratroopers roll** : Paratroopers Roll
+- **pasch e vator** : Pasch-E-Vator
+- **paschi** : Paschi Machine
+- **paschi frog** : Paschi Frog
+- **paschi spin** : Paschi Spin
+- **paschi twist** : Paschi Twist
+- **pasching** : Pasching Machine
+- **pass the salt** : Pass The Salt
+- **pat on the back** : Pat on the Back
+- **peg leg pete** : Peg Leg Pete
+- **pegasus rising** : Pegasus Rising
+- **penguin roll** : Penguin Roll
+- **peppermint stick** : Peppermint Stick
+- **phoenix song** : Phoenix Song
+- **pi pie** : Pi Pie
+- **pick pocket** : Pick Pocket (Jon Rhea Ver)
+- **pickerang** : Pickerang
+- **pickpocket pockpicket dickdocket and dockdicket** : Pickpocket, Pockpicket, Dickdocket and Dockdicket
+- **piece of cake** : Piece of Cake
+- **pier** : Pier Machine
+- **pike barrel roll** : Pike Barrel Rolls
+- **pill bug** : Pill Bug
+- **pineapple expres** : Pineapple Express
+- **pisce** : Pisces Machine
+- **pistol two step** : Pistol Two Step
+- **piston** : Piston, Pistons, Pistons, H2H
+- **pit stop** : Pit Stop
+- **pizza delivery** : Pizza Delivery
+- **pizza falaguerra** : Pizza Falaguerra
+- **pizza flipper** : Pizza Flipper, Pizza Flipper (Symmetrical)
+- **pizza pegleg** : Pizza Pegleg
+- **pizza pie** : Pizza Pie
+- **pocketdeath** : Pocketdeath
+- **point pleasant** : Point Pleasant
+- **pokerface** : Pokerface
+- **pop a squat** : Pop-A-Squat
+- **pop n roll** : Pop 'n' Roll
+- **pop rising** : Pop Rising
+- **pop tart** : Pop Tart
+- **pop the ninja bat** : Pop The Ninja Bat
+- **poparita twist** : Poparita Twist
+- **popcycle** : PopCycle
+- **popeye roll** : Popeye Roll
+- **popliteal** : Popliteal
+- **popping barrel roll** : Popping Barrel Rolls
+- **popping flow** : Popping Flow
+- **popping infinity** : Popping Infinity
+- **popping infinity star** : Popping Infinity Star
+- **popping infinity var** : Popping Infinity Var.
+- **porto spin** : Porto Spin
+- **pranqster** : Pranqster
+- **prasarita pocket** : Prasarita Pocket
+- **prasarita popsicle** : Prasarita Popsicle
+- **prasarita twist** : Prasarita Twist 3 Person
+- **press roll** : Press & Roll
+- **pretend pommel horse** : Pretend Pommel Horse
+- **pretty light** : Pretty Lights
+- **prickly bitch** : Prickly Bitch
+- **primavera** : Primavera
+- **propeller** : Propellers
+- **propelling footswitch** : Propelling Footswitch 420
+- **propelling footswitch symmetrical** : Propelling Footswitch 420 Symmetrical
+- **psych gimbal** : Psych Gimbal
+- **psych out** : Psych Out
+- **psychedelic light** : Psychedelic Lights
+- **psycho nunchuck** : Psycho Nunchucks
+- **puzzle piece** : Puzzle Piece, Puzzle Piece (Symmetrical)
+- **quadrant** : Quadrants
+- **quadruped** : Quadruped
+- **queen of heart** : Queen of Hearts
+- **queen star** : Queen Star
+- **rabbit hole** : Rabbit Hole
+- **rabbit roll** : Rabbit Roll
+- **rabolution** : Rabolutions
+- **rafiki** : Rafiki
+- **raisin cake** : Raisin Cake
+- **rama** : Rama Machine
+- **raquels bicycle** : Raquels Bicycle
+- **raquels wheel** : Raquels Wheel
+- **razor edge** : Razor’s Edge
+- **recliner** : Recliner
+- **red raven** : Red Raven
+- **reno** : Reno's Machine
+- **reno dream** : Reno's Dream
+- **reno psychedelic dream** : Reno's Psychedelic Dream
+- **reno wet dream** : Reno's Wet Dream
+- **replacement part** : Replacement Parts
+- **resurrection** : Resurrection
+- **reumanator** : Reumanator
+- **revolution split** : Revolution Split
+- **rewind** : Forward Rewind
+- **rewind bumbleweed** : Rewind Bumbleweed
+- **rider** : Low Rider
+- **riptide** : Riptide
+- **riribbit** : RiRibbit
+- **rise of the scorpion queen** : Rise of the Scorpion Queen
+- **rissa rooney** : Rissa Rooney Machine
+- **ro** : Ro
+- **robin hood** : Robin Hood
+- **rocking the throne** : Rocking the Throne
+- **roll the throne** : Roll the Throne
+- **rolled pancake** : Rolled Pancake
+- **roller coaster** : Roller Coaster
+- **rolling raven** : Rolling Raven
+- **rolling star** : Rolling Star
+- **rosetta stone** : Rosetta Stone
+- **rotisostar** : Rotisostar
+- **rotisserie** : Rotisseries (3 Step)
+- **rotisseries siamese** : Rotisseries Siamese
+- **round the world** : Round the World
+- **row boat** : Row Boat
+- **royal dolphin** : Royal Dolphin
+- **royal icing** : Royal Icing
+- **rubia cuban** : Rubia's Cuban
+- **rubicon no flyer hand** : Rubicon No Flyer Hands
+- **rubics rollercoaster** : Rubics Rollercoaster
+- **run around** : Run Around
+- **run up to hand to hand** : Run Up to Reverse Hand-to-Hand
+- **russian braid** : Russian Braid, Russian Braid 1, Russian Braid 2, Russian Braid 3
+- **russian twist** : Russian Twist
+- **sacrofice** : sACROfice
+- **sage kristine** : Sage Kristine Machine
+- **salt lake mermcycle** : Salt Lake Mermcycle
+- **sans famille** : 4 Step, Corkscrew, Legs Closed, Dragon flag parade, DreamWalk, Drunken Ballerina, Espresso Shot, Fullmoon, High Barrel Roll and Corkscrew, Kings platform, La Nave, La Nave with Pop, Little Dipper, Lorenzo's Spin, Mermaid 1, Merry Go Round, Ninja Star Progression, Propeller, Queen's Landing, Reverse 3 step, Reverse Merry Go Round, Rotor, Satellite Spin, Squirrel Roll, Star Wars, Tel Aviv, The Blender, The layover, Throne Around, Throne to Vishnu, Tic Tocks, Vishnu's couch, Whirly Gig, Wild Rumpus
+- **sariah bug** : Sariah Bug Machine
+- **satellite** : Satellite Machine
+- **sazerac** : Sazerac
+- **sazerac symmetrical** : Sazerac Symmetrical
+- **scandinavian surfer** : Scandinavian Surfer
+- **scenic route** : Scenic Route
+- **schwifty** : Schwifty
+- **scorpio** : Scorpio Machine
+- **scorpion pop rock** : Scorpion Pop Rock
+- **scythe** : Scythe
+- **seal whip tick tock** : Seal Whip Tick Tock
+- **seaweed** : Seaweed
+- **second date** : Second Date
+- **secretary roll** : Secretary Roll
+- **sewing** : Sewing Machine
+- **sewing needle** : Sewing Needle
+- **sewing starbender** : Sewing Starbender
+- **shadow out** : Shadow Out
+- **shadow roll** : Shadow Roll
+- **sham pop switch** : Sham Pop Switch
+- **shambala** : Shambala
+- **shamrock shake** : Shamrock Shake
+- **shaolin** : Shaolin
+- **shin dig** : Shin Dig
+- **shinier meteor** : Shinier Meteor
+- **shinister** : Shinister
+- **shinouette** : Shinouette
+- **ships at night** : Ships at Night
+- **shooting star** : Shooting Star
+- **shoulder meat** : Shoulder Meat
+- **shoulderang** : Shoulderang
+- **sicily** : Sicily Machine
+- **side hustle** : Side Hustle
+- **side star shuffle** : Side Star Shuffle
+- **side step carousel** : Side Step Carousel
+- **side swipe** : Side Swipe
+- **sidestep** : SideStep Reverse
+- **sidewinder** : Sidewinder
+- **sit and spin** : Sit and Spin Reverse
+- **skywalker** : Skywalker
+- **skywheel** : Skywheel
+- **slacker roll** : Slacker Rolls
+- **sleeping beauty** : Sleeping Beauty
+- **slick rick** : Slick Rick
+- **slick rick twisted tornado** : Slick Rick + Twisted Tornado
+- **slide at shoulder** : Slide 360 at Shoulder
+- **slider** : Sliders
+- **slingshot** : Perfect Slingshots, Slingshot 420
+- **slingshot lemoi** : Slingshot Lemoi
+- **slingshot storm** : Slingshot Storms
+- **slinky** : Slinky
+- **slippery slope** : Slippery Slope
+- **slot** : Slot Machine
+- **slovak harmony** : Slovak Harmony
+- **smallemoi** : Smallemoi
+- **smirnoff ice** : Smirnoff Ice
+- **smokey goose poop** : Smokey Goose Poop
+- **snooze button** : Snooze Button
+- **snowflake** : Snowflake
+- **softie** : Big Softie
+- **solar emerson** : Solar Emerson
+- **somersault** : High Somersault, Somersault
+- **sour diesel** : Sour Diesel
+- **space mountain** : Space Mountain
+- **spice** : Spice
+- **spider roll** : High Spider Roll, Spider Rolls, Spider Rolls Reverse
+- **spin the air chair** : Spin the Air Chair
+- **spin tronic** : Spin-Tronics
+- **spinning spider** : Spinning Spider
+- **spiral** : Perfect Spiral
+- **Spiral and variations** : Pierre's Flaire
+- **splat** : Splat
+- **split revolution** : Split Revolution
+- **splitterfall** : Splitterfall
+- **spring roll** : Spring Roll
+- **spring star** : Spring Star
+- **squatty hottie** : Squatty Hottie
+- **squatty potty** : Squatty Potty
+- **squirrel drop** : Squirrel Drop
+- **squirrel pool** : Squirrel Pool
+- **stag a sauru** : Stag-a-Saurus
+- **stairway to heaven** : Stairway to Heaven
+- **star abaho** : Star Abaho 1, Star Abaho 2, Star Abaho 3
+- **star bender** : Star Bender
+- **star pop circle** : Star Pop Circle
+- **star spinner** : Star Spinner
+- **star to ashtavakrasana pop** : Reverse Star to Ashtavakrasana Pops
+- **star torture** : Reverse Star Torture Machine
+- **stare contest** : Stare Contest
+- **starfish roll** : Starfish Roll
+- **starship** : Starship
+- **steeple slide** : Steeple Slide
+- **stellar screwdriver** : Stellar Screwdriver
+- **step** : 1 Step (Fireball), 2 Step (No Base Hands), 2-Step, 4 Step (No Base Hands), 4 Step (Reverse), 4, 3, 2, 1 Step
+- **step ballerina** : 1 Step Ballerinas
+- **step carousel** : 1 Step Carousels, 1 Step Carousels 2
+- **step four** : Step Four
+- **stockholm syndrome** : Stockholm Syndrome
+- **stork** : Stork
+- **storm** : Perfect Storm (Reverse on Hands 2), Perfect Storm (Reverse on Hands), Perfect Storm (Reverse), Perfect Storms, Perfect Storms (Bow Spree), Perfect Storms (Easy), Perfect Storms (F2H)
+- **stracciatella** : Stracciatella Machine
+- **straddle twist** : Straddle Twists
+- **strawberry whipped cream** : Strawberry Whipped Cream Machine
+- **strollo stemia** : Strollo's Stemia
+- **strone** : Strone
+- **stronger and stranger thing** : Stronger and Stranger Things
+- **stunt diver** : Stunt Diver
+- **sturrock** : Sturrock
+- **sudoku** : Sudoku
+- **sunset cliff loop** : Sunset Cliff Loop
+- **sunshine** : Sunshine
+- **super lizard** : Super Lizard
+- **super ninja** : Super Ninja
+- **super nova** : Super Nova
+- **sushi buffet** : Sushi Buffet
+- **swedish twirly flow** : Swedish Twirly Flow
+- **sweet gainer 2b1f** : Sweet Gainer 2B1F
+- **swim school** : Swim School
+- **swimming frog** : Swimming Frog
+- **swimming mermaid** : Swimming Mermaid (Blue), Swimming Mermaid Backwards, Swimming Mermaid Free Reverse, Swimming Mermaid Reverse
+- **swimming side star** : Swimming Side Stars
+- **swishy** : Swishy
+- **swiss watch** : Swiss Watch (Reverse)
+- **switch kick** : Switch Kick
+- **swivel pocket** : Swivel Pocket
+- **symmetrical** : 420 Machine Symmetrical, Floaty Machine Symmetrical
+- **syncopated** : Syncopated
+- **syncopated symmetrical** : Syncopated Symmetrical
+- **t rex and roll** : T-Rex and Roll
+- **t rex roll** : T Rex Roll
+- **tadpole** : Tadpole
+- **tangled shamrock lemoi** : Tangled Shamrock Lemoi
+- **tangster wheel** : Tangster Wheel
+- **tapa** : Tapas
+- **tazmanian devil** : Tazmanian Devil
+- **tea cup ride** : Tea Cup Ride
+- **tea sandwich inception** : Tea Sandwich Inception
+- **teeter totter** : Teeter Totter
+- **temple hook** : Temple Hook
+- **temple spin** : Temple Spin, Temple Spins, Temple Spins (Reverse)
+- **tempo humming bird** : Tempo Humming Birds
+- **tesseract** : Tesseract
+- **tetrahedron** : Tetrahedron
+- **tetris dream** : Tetris Dream
+- **the dream** : The Dream
+- **the fuckery** : The Fuckery
+- **the macia** : The Macia
+- **the naked bastard** : The Naked Bastard
+- **the revolution** : The Revolution
+- **the voltron** : The Voltron
+- **the wayback** : The Wayback
+- **thigh flipper sandwich** : Thigh Flipper Sandwich
+- **thigh sandwich reversal** : Thigh Sandwich Reversal
+- **think it up** : Think It Up
+- **thinker** : 4 Thinkers
+- **thinking star** : Thinking Star
+- **thomas flair** : Thomas Flair 3.0
+- **thors twister** : Thors Twister
+- **threading the tiger** : Threading the Tiger
+- **threesome** : 360 Threesome
+- **throne bat** : Throne Bat Group Machine
+- **throne flop** : Throne Flop
+- **throne in the river** : Throne in the River
+- **through the hole** : Through the Hole
+- **through the looking glas** : Through the Looking Glass
+- **ticket to ride** : Ticket to Ride
+- **tiddy stand** : Tiddy Stand
+- **tilt a whirl** : Tilt-A-Whirl
+- **time** : Time Machine
+- **time acroyoga** : Time Acroyoga Machine
+- **tinker box** : Tinker Box
+- **tiny turner** : Tiny Turner
+- **tiramisu** : Tiramisu
+- **titti spin** : Reverse Titti Spin, Titti Spin
+- **tittibhasana twist** : Tittibhasana Twist
+- **to the gill** : To the Gill
+- **toe breaker** : Toe Breaker
+- **toe touch tap** : Toe Touch Taps
+- **toferken** : Toferken
+- **toledo twist** : Toledo Twist
+- **tootsie roll** : Tootsie Roll
+- **topsy turvy** : Topsy Turvy, Topsy Turvy (2B1F), Topsy Turvy 2
+- **torturing the peacock** : Torturing the Peacock
+- **tower of london** : Tower of London
+- **trainwreck** : Trainwreck
+- **trapdoor** : Trapdoor (Reverse), Trapdoor (Rewind)
+- **tri level** : Tri Level
+- **tricepitop** : Tricepitops
+- **trinacria** : Trinacria Machine
+- **trinacria lux mash** : Trinacria Lux Machine Mash
+- **tripple trouble** : Tripple Trouble
+- **troll** : Troll
+- **tuck sit whip** : Tuck Sit Whip Reverse
+- **tuck whip** : Tuck Whips
+- **tumbleweed eater** : Tumbleweed Eater
+- **turnstyle** : TurnStyle
+- **turntable** : Turntable
+- **twirling baton** : Twirling Baton
+- **twirly birdie** : Twirly Birdie
+- **twirly thing** : Twirly Thing
+- **twist** : Twist
+- **twist pocket** : Twist Pocket
+- **twist side** : Twist & Side
+- **twisted** : Twisted
+- **twisted man child** : Twisted Man-Child
+- **twisted slacker** : Twisted Slacker
+- **twisted star child** : Twisted Star Child
+- **twisted tornado** : Twisted Tornado, Twisted Tornado (Symmetrical), Twisted Tornado (Upgraded)
+- **twisted vine** : Twisted Vines
+- **twisterino** : Twisterino
+- **twisting titan** : Twisting Titan
+- **twisty bird** : Twisty Bird
+- **twisty sacral flow** : Twisty Sacral Flow
+- **two step** : Two Step (Leggy Version)
+- **two step up** : Two Step Up
+- **unfurling fern** : Unfurling Fern
+- **unnamed** : Unnamed
+- **upchuck** : Upchuck
+- **updog singularity** : Updog Singularity
+- **uphill battle** : Uphill Battle
+- **upside brown cake** : Upside Brown Cake
+- **valkyrie** : Valkyrie
+- **vandam** : Vandam
+- **vending** : Vending Machine, Vending Machine 2
+- **via ferrata** : Via Ferrata, Via Ferrata (Dasha)
+- **vishnu carousel** : Vishnu' s Carousel
+- **vishnu dreamwalk** : Vishnu's Dreamwalk
+- **vishnu flight** : Vishnu's Flight
+- **vishnu rotisserie** : Vishnu’s Rotisserie
+- **visser** : Visser
+- **vistara** : Vistara
+- **vistara croc** : Vistara Croc
+- **void** : Void
+- **voodoo donut** : Voodoo Donut
+- **voodoo doughnut** : Voodoo Doughnut
+- **waiting room** : Waiting Room
+- **waking dream** : Waking Dream
+- **walk about** : Walk About
+- **walking** : Walking Machine
+- **walking acrobat** : Walking Acrobat, Walking Acrobat 2
+- **walking to the moon** : Walking to the Moon
+- **waltz** : Waltz, Waltz 2
+- **wandering nomad** : Wandering Nomad
+- **war of the four queen** : War of the Four Queens
+- **warrior star** : Warrior Star
+- **water mirror** : Water Mirror
+- **way** : Way (The Way)
+- **wedgie picker** : Wedgie Picker
+- **weightlessnes** : Weightlessness
+- **whale cycle** : Whale Cycle
+- **whee** : Whee
+- **wheel of fortune** : Wheel of Fortune
+- **wheel of misfortune** : Wheel of Misfortune
+- **whip 2b2f** : Whip Machine 2B2F
+- **whip its popper** : Whip-its & Poppers Machine
+- **whip moi** : Whip Moi
+- **whip prep** : Whip Prep
+- **whipidee pop** : Whipidee Pop
+- **whiplash** : Reverse Whiplash Machine, Whiplash
+- **whippen** : Whippen
+- **whipper snapper** : Whipper Snapper
+- **whipster** : High Whipster
+- **whirlpool** : Whirlpool
+- **whirlwind** : Whirlwind
+- **whirly flair** : Whirly Flair
+- **whirly flare** : Whirly Flare
+- **whirly gate** : Whirly Gate
+- **whirly starbender** : Whirly Starbender
+- **whirlygig** : Whirlygigs
+- **wildlife** : Wildlife
+- **wind mill** : High Wind Mill
+- **wind tunnel** : Wind Tunnel
+- **windy day** : Windy Day
+- **winter alja** : Winter Alja
+- **winter in springfield** : Winter in Springfield
+- **wishy washy** : Wishy Washy
+- **wombat** : Wombat
+- **world lemoi** : World Lemoi, World Lemoi 2
+- **xena tulsa popper** : Xena Tulsa Popper
+- **y knot** : Y Knot
+- **yardsale** : Yardsale
+- **zigga zagga** : Zigga Zagga
+- **zona norte** : Zona Norte
+- **zuzanna in wonderland** : Zuzanna in Wonderland
 
 ## Pops et whips (85)
-
-Mouvements lancés : la voltige quitte le contact un instant. Réservés aux niveaux avancés, toujours avec parade.
 
 | Nom | Type | De | Vers | Niveau | Source |
 |---|---|---|---|---|---|
@@ -618,15 +1516,13 @@ Mouvements lancés : la voltige quitte le contact un instant. Réservés aux ni
 
 ## Transitions (320)
 
-Passages d’une figure à une autre. Le type n’est indiqué que quand la source le dit (pop, tic-toc, pas ou pop) : les sources ne parlent pas de bascule, de glissé ou de roulé, ces types restent à renseigner à la relecture.
-
 | Nom | De | Vers | Type | Niveau | Source |
 |---|---|---|---|---|---|
 | Arabesk on Knees to Plank on Thigh |  | Plank on Thigh |  | — | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
 | Babyhandstand to L sit |  | L sit |  | ≈3 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Back Bird Tic toc |  |  | tic-toc | — | [acrodemy.eu](https://acrodemy.eu/2025/05/25/back-bird-tic-toc/) |
 | Back Bird to Cake with Candle | Back Bird | Cake with Candle |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/16/from-back-bird-to-cake-with-candle/) |
-| Back Bird to Front Bird (Step and Pop) | Back Bird | Front Bird | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/05/04/from-back-bird-to-front-bird/) |
+| Back Bird to Front Bird (Step and Pop) | Back Bird | Front Bird | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/05/04/from-back-bird-to-front-bird/) |
 | Back Bird to Handstand | Back Bird | Handstand |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/23/from-back-bird-to-handstand/) |
 | Back Bird to Inside Star with upper handgrip | Back Bird | Inside Star with upper handgrip |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/22/from-back-bird-to-inside-star-with-upper-handgrip/) |
 | Back Bird to L-Sit | Back Bird | L-Sit |  | — | [acrodemy.eu](https://acrodemy.eu/2025/08/17/from-back-bird-to-l-sit/) |
@@ -647,7 +1543,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Bird Half Spin to Hand to Hand | Bird Half Spin | Hand-to-Hand |  | ≈3 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Bird on hands to Hanging bird | Bird on hands | Hanging bird |  | — | [acrodemy.eu](https://acrodemy.eu/2025/01/08/from-bird-on-hands-to-hanging-bird/) |
 | Bird on Hands to High flying Whale | Bird on Hands | High flying Whale |  | ≈2 | [acrodemy.eu](https://acrodemy.eu/2025/04/21/from-bird-on-hands-to-high-flying-whale/) |
-| Bird to Back Bird (step and pop) | Bird | Back Bird | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/05/04/from-bird-to-back-bird/) |
+| Bird to Back Bird (step and pop) | Bird | Back Bird | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/05/04/from-bird-to-back-bird/) |
 | Bird to Bird on hands | Bird | Bird on hands |  | — | [acrodemy.eu](https://acrodemy.eu/2025/01/08/from-bird-to-bird-on-hands/) |
 | bird to Bow | bird | Bow |  | ≈2 | [acrodemy.eu](https://acrodemy.eu/2025/01/15/from-bird-to-bow/) |
 | Bird to Foot2Knee Balance | Bird | Foot2Knee Balance |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/29/from-bird-to-foot2knee-balance/) |
@@ -705,7 +1601,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Folded leaf to Straddle Bat (Prasarita twist) | Folded leaf | Straddle Bat (Prasarita twist) |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/24/from-folded-leaf-to-straddle-bat-prassarita/) |
 | Folded leaf to Straddle Bat via Table-turn | Folded leaf | Straddle Bat via Table-turn |  | ≈3 | [acrodemy.eu](https://acrodemy.eu/2025/04/10/from-folded-leaf-to-straddle-bat-via-table-turn/) |
 | Foot-2-Forearm to Reverse Straddle Throne | Foot-2-Forearm | Reverse Straddle Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/04/02/from-foot2forearm-to-reverse-straddle-throne/) |
-| Foot-2-Shin to Bird: Step and Pop | Foot-2-Shin | Bird | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/04/22/from-foot-2-shin-to-bird-step-and-pop/) |
+| Foot-2-Shin to Bird: Step and Pop | Foot-2-Shin | Bird | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/04/22/from-foot-2-shin-to-bird-step-and-pop/) |
 | Foot-2-Shin to Classic throne | Foot-2-Shin | Classic throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/01/11/from-foot-2-shin-to-classic-throne/) |
 | Foot-2-Shin to Shin-2-Foot | Foot-2-Shin | Shin-2-Foot |  | — | [acrodemy.eu](https://acrodemy.eu/2025/01/11/from-foot-2-shin-to-shin-2-foot/) |
 | Foot2Foot to Shoulderstand | Foot2Foot | Shoulderstand |  | ≈4 | [acrodemy.eu](https://acrodemy.eu/2026/09/08/from-foot2foot-to-shoulderstand/) |
@@ -821,7 +1717,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Reverse Straddle Throne on Hands to Jedibox | Reverse Straddle Throne on Hands | Jedibox |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/29/from-reverse-straddle-throne-on-hands-to-jedibox/) |
 | Reverse Straddle Throne on Hands to Pike Cross | Reverse Straddle Throne on Hands | Pike Cross |  | ≈2 | [acrodemy.eu](https://acrodemy.eu/2025/03/11/from-reverse-straddle-throne-on-hands-to-pike-cross/) |
 | Reverse Straddle Throne on Hands to Straddle Throne | Reverse Straddle Throne on Hands | Straddle Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/07/09/from-reverse-straddle-throne-on-hands-to-straddle-throne/) |
-| Reverse Straddle Throne to Back bird (step and pop) | Reverse Straddle Throne | Back bird | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/03/08/from-reverse-straddle-throne-to-back-bird-with-pop/) |
+| Reverse Straddle Throne to Back bird (step and pop) | Reverse Straddle Throne | Back bird | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/03/08/from-reverse-straddle-throne-to-back-bird-with-pop/) |
 | Reverse Straddle Throne to Biceps Stand in Hands | Reverse Straddle Throne | Biceps Stand in Hands |  | — | [acrodemy.eu](https://acrodemy.eu/2025/08/15/from-reverse-straddle-throne-to-biceps-stand-in-hands/) |
 | Reverse Straddle Throne to Handstand | Reverse Straddle Throne | Handstand |  | — | [acrodemy.eu](https://acrodemy.eu/2025/04/20/from-reverse-straddle-throne-to-handstand/) |
 | Reverse Straddle Throne to Inside Star | Reverse Straddle Throne | Inside Star |  | — | [acrodemy.eu](https://acrodemy.eu/2025/06/23/from-reverse-straddle-throne-to-inside-star/) |
@@ -844,7 +1740,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Scissor lift to shoulder balance |  | shoulder balance |  | — | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
 | Secretary to Foot to Hand |  | Foot-to-Hand |  | ≈2 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Secretary to Plank, to Reverse Shoulderstand |  | Reverse Shoulderstand |  | ≈2 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
-| Shin-2-Foot to Bird : Step and pop | Shin-2-Foot | Bird | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/04/22/from-shin-2-foot-to-bird-step-and-pop/) |
+| Shin-2-Foot to Bird : Step and pop | Shin-2-Foot | Bird | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/04/22/from-shin-2-foot-to-bird-step-and-pop/) |
 | Shin-2-Foot to Foot-2-Shin | Shin-2-Foot | Foot-2-Shin |  | — | [acrodemy.eu](https://acrodemy.eu/2025/01/11/from-shin-2-foot-to-foot-2-shin/) |
 | Shin-to-Foot to Shoulderstand with Ankle holds | Shin-to-Foot | Shoulderstand with Ankle holds |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/23/from-shin-to-foot-to-shoulderstand-with-ankle-holds/) |
 | Shin2Foot to Biceps Stand | Shin2Foot | Biceps Stand |  | — | [acrodemy.eu](https://acrodemy.eu/2025/05/20/from-shin2foot-to-biceps-stand/) |
@@ -882,7 +1778,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Star to Reverse Inside Star | Star | Reverse Inside Star |  | — | [acrodemy.eu](https://acrodemy.eu/2025/07/07/from-star-to-reverse-inside-star/) |
 | Star to Reverse One-legged Shin-2-Foot | Star | Reverse One-legged Shin-2-Foot |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/15/from-star-to-reverse-one-legged-shin-2-foot/) |
 | Star to Reverse Outside Star | Star | Reverse Outside Star |  | — | [acrodemy.eu](https://acrodemy.eu/2025/06/23/from-star-to-reverse-outside-star/) |
-| Star to Straddle bat (step and pop) | Star | Straddle bat | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/03/01/from-star-to-straddle-bat/) |
+| Star to Straddle bat (step and pop) | Star | Straddle bat | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/03/01/from-star-to-straddle-bat/) |
 | Star to Straddle Throne | Star | Straddle Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/07/02/from-star-to-straddle-throne/) |
 | Step step to reverse H2H - Standing |  | reverse H2H |  | — | [partneracrobatics.com](https://partneracrobatics.com/manual/standing/) |
 | Step up to liberty |  | liberty |  | ≈3 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
@@ -895,7 +1791,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Straddle Bat to Low Foot-to-Hand | Straddle Bat | Low Foot-to-Hand |  | — | [acrodemy.eu](https://acrodemy.eu/2025/04/19/from-straddle-bat-to-low-foot-to-hand/) |
 | Straddle bat to Reverse Bird | Straddle bat | Reverse Bird |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/10/from-straddle-bat-to-reverse-bird/) |
 | Straddle Bat to Reverse Straddle Throne | Straddle Bat | Reverse Straddle Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/05/24/from-straddle-bat-to-reverse-straddle-throne/) |
-| Straddle Bat to Star (step and pop) | Straddle Bat | Star | step or pop | — | [acrodemy.eu](https://acrodemy.eu/2025/03/12/from-straddle-bat-to-star/) |
+| Straddle Bat to Star (step and pop) | Straddle Bat | Star | pas ou pop | — | [acrodemy.eu](https://acrodemy.eu/2025/03/12/from-straddle-bat-to-star/) |
 | Straddle Throne on Hands to Classic Throne | Straddle Throne on Hands | Classic Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/23/from-straddle-throne-on-hands-to-classic-throne/) |
 | Straddle Throne on hands to Reverse Star | Straddle Throne on hands | Reverse Star |  | ≈4 | [acrodemy.eu](https://acrodemy.eu/2026/03/10/from-straddle-throne-on-hands-to-reverse-star/) |
 | Straddle Throne to Bird | Straddle Throne | Bird |  | ≈2 | [acrodemy.eu](https://acrodemy.eu/2025/01/15/from-straddle-throne-to-bird-step/) |
@@ -922,7 +1818,7 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Throne back to Handstand | Throne back | Handstand |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/01/from-throne-back-to-handstand/) |
 | Throne to Bird | Throne | Bird |  | — | [acrodemy.eu](https://acrodemy.eu/2025/01/11/from-classic-throne-to-front-plank-bird/) |
 | Throne to f2h | Throne | f2h |  | ≈2 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
-| Throne to High flying whale (step) | Throne | High flying whale | step | — | [acrodemy.eu](https://acrodemy.eu/2025/01/12/from-throne-to-high-flying-whale-step/) |
+| Throne to High flying whale (step) | Throne | High flying whale | pas | — | [acrodemy.eu](https://acrodemy.eu/2025/01/12/from-throne-to-high-flying-whale-step/) |
 | Throne to maria to standing on shins | Throne | standing on shins |  | ≈2 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Throne to Reverse Foot to Hand | Throne | Reverse Foot-to-Hand |  | ≈2 | [partneracrobatics.com](https://partneracrobatics.com/manual/l-basing/) |
 | Throne to Reverse High Foot-to-Hand | Throne | Reverse High Foot-to-Hand |  | — | [acrodemy.eu](https://acrodemy.eu/2026/08/11/from-throne-to-reverse-high-foot-to-hand/) |
@@ -942,38 +1838,3 @@ Passages d’une figure à une autre. Le type n’est indiqué que quand la sour
 | Waterfall - Transition from Reverse Straddle Throne | Reverse Straddle Throne |  |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/31/waterfall-transition-from-reverse-straddle-throne/) |
 | Whale to Table pose | Whale | Table pose |  | — | [acrodemy.eu](https://acrodemy.eu/2026/07/23/from-whale-to-table-pose/) |
 | Z-throne to Straddle Throne | Z-throne | Straddle Throne |  | — | [acrodemy.eu](https://acrodemy.eu/2025/03/26/from-z-throne-to-straddle-throne/) |
-
-## Vus mais non retenus
-
-- **Mouvements ou figures incertains** : Fullmoon, Castaway (gardé comme pop icarien), The Layover, Jolly Roll, Fireball, Chinese Waltz, Drunken Ballerina, Step up to Liberty, Ta Pam, Sophie, Cradle, Princess, Boom Boom ; statique ou dynamique, la source ne permet pas de trancher.
-- **Vus seulement dans un extrait ou une légende** : Catwalk, Plank Press, Downward Dog Camel.
-- **Hors acroyoga** : figures de cheerleading (Prep, Extension, Liberty, Cupie, Teddy sit).
-- **Introuvables** : Cobra comme figure d’acroyoga.
-
-## Sources
-
-Figures et mouvements :
-
-- [Partner Acrobatics, manuel](https://partneracrobatics.com/manual/) : base allongée, debout, trios, inversions, machines à laver, pops et whips, tranches de niveau.
-- [Acrodemy](https://acrodemy.eu/acroyoga-poses/) : machines à laver avec leurs figures, transitions, tic-tocs, pops, tranches de niveau.
-- [Acropedia (acrolove.org)](https://www.acrolove.org/acropedia/) : 1 147 machines à laver, noms et familles.
-- [Manuel VanCityAcro](https://www.slideshare.net/SlavaG1/free-acroyoga-manual) : figures de base, niveaux.
-- [YogaSlackers](https://yogaslackers.com/explore/acro/) : définitions, sécurité.
-- [Acroyoga Essentials](https://acroyoga-essentials.com) : machines à laver.
-- [Yoga International](https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/) : chandelles, Tumbleweed.
-- [Acroyoga757](https://acroyoga757.com/acro-yoga-poses/) : liste de figures.
-- [Antranik](https://antranik.org/acro-yoga/) : figures de base.
-- [International Yoga Conference](https://www.internationalyogaconference.com/acro-yoga-poses/) : niveaux (à prendre avec prudence).
-- [Wikipédia, Acroyoga](https://en.wikipedia.org/wiki/Acroyoga) : définitions, figures de base.
-
-Vocabulaire français :
-
-- [Meozen](https://meozen.com/fr/yoga/acroyoga/)
-- [Ville de Paris](https://www.paris.fr/activites/acroyoga-44136)
-- [Yoga Québec](https://yoga-quebec.ca/pratiquer/acroyoga/)
-- [Marie Acroyoga](https://marieacroyoga.fr/lacroyoga/)
-- [Université de Liège, sports](https://www.sports.uliege.be/cms/c_19842714/fr/sports-acroyoga)
-- [Fitnext](https://fitnext.com/acroyoga-envolez-vous-harmonie-corps-esprit/)
-- [Decathlon, lexique du yoga](https://conseilsport.decathlon.fr/lexique-du-yoga)
-- [Office fédéral du sport (Suisse), acrobatie à deux](https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2017/03/Acrobatie_partenaire_III_Exercices_statiques.pdf)
-- [Code de pointage FIG/FFG de gymnastique acrobatique 2025-2028](https://cd33.ffgym.fr/content/download/250903/1185147/version/1/file/FRA-ACRO-CdP-2025-2028-trad-nov-24.pdf)

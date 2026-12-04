@@ -22,6 +22,8 @@ L’appli d’acroyoga pour pratiquer et pour enseigner : la bibliothèque la pl
 | Design system | shadcn/ui officiel : React, Vite, TypeScript, Tailwind (ADR 0003) |
 | Couleur de marque | Framboise, teinte 340 (`oklch(0.5 0.139 340)`) |
 | Publication | GitHub Pages, appli installable (ADR 0006) |
+| Logo | n° 7, « Le mot » (`docs/logo/acro.svg`) |
+| Noms des figures | Nom français seulement s’il est en usage, sinon le nom anglais |
 
 ## Fonctions, par lot
 
@@ -38,7 +40,7 @@ Le détail est dans `docs/specs/` (21 specs), l’inventaire de la bibliothèque
 
 ## Logo
 
-Dix propositions dans `docs/captures/logos-acro.png` (sources dans `docs/captures/logos/`), toutes en tuile framboise et dessin blanc (règle des icônes d’une seule couleur) : 1 Contrepoids, 2 Bascule, 3 Pyramide, 4 Le contact, 5 Origami, 6 Élan, 7 Le mot, 8 Galets, 9 Lotus porté, 10 Centre de gravité. Les trois pistes précédentes (le « A » à deux, l’Oiseau, le pied à main) sont abandonnées.
+Choisi le 4 décembre 2026 parmi dix propositions (`docs/captures/logos-acro.png`) : n° 7, « Le mot » : « acro » en lettres géométriques, le o porté par le r. Source unique : `docs/logo/acro.svg`, à reprendre pour le favicon, les icônes installables et, à la publication, `perso/socle/icones/acro.svg`.
 
 ## Le prototype
 
@@ -46,9 +48,8 @@ La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 fi
 
 ## Questions de validation
 
-1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils ? Une fonction à retirer ou à ajouter ?
-2. **Logo** : lequel des dix ?
-3. **Noms français** : seuls cinq noms de figures ont un équivalent français relevé (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau). Pour les autres, on garde le nom anglais avec une traduction marquée « traduction proposée » ?
-4. **Rôles** : les sources francophones disent « porteur » et « voltigeur ». Acro garde « base », « voltige » et « parade » pour rester sans genre ?
-5. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
-6. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?
+1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils ?
+2. **Bibliothèque** : la bibliothèque proposée (inventaire complet) convient-elle ?
+3. **Rôles** : les sources francophones disent « porteur » et « voltigeur ». Acro garde « base », « voltige » et « parade » pour rester sans genre ?
+4. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
+5. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?

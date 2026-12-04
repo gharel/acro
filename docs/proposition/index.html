@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bibliothèque d’Acro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE : un outil de relecture, sobre et précis, comme l’app à venir.
+   IDEA : le catalogue d’un fonds, une fiche par entrée, chaque fiche avec sa source.
+   PICTURE : la liste elle-même, recherche et filtres en tête, ouverte dès le chargement.
+   COLOUR and TYPE : socle shadcn d’Acro, neutres et framboise teinte 340 ; Inter, quatre tailles.
+   LAYOUT : une colonne de 1100 px au plus, onglets par type, fiches en grille qui passe à une colonne sous 700 px. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0a0a0a);--carte:light-dark(#fff,#141414);--doux:light-dark(#f5f5f5,#1f1f1f);
+--bord:light-dark(#e5e5e5,#2a2a2a);--encre:light-dark(#0a0a0a,#fafafa);--pale:light-dark(#5c5c5c,#a3a3a3);
+--marque:light-dark(oklch(.5 .139 340),oklch(.8 .139 340));--sur-marque:light-dark(#fff,#0a0a0a);
+--marque-douce:light-dark(oklch(.5 .139 340 / .1),oklch(.8 .139 340 / .14))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--encre);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.page{max-width:1100px;margin:0 auto;padding:clamp(20px,4vw,40px) max(4vw,16px) 64px}
+.tete{display:flex;gap:14px;align-items:center}
+.tete svg{flex:none;width:44px;height:44px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.chapo{color:var(--pale);margin:14px 0 0;max-width:68ch}
+details{margin-top:12px;color:var(--pale)}summary{cursor:pointer;color:var(--encre);font-weight:500}
+details ul{margin:8px 0 0;padding-left:20px;max-width:72ch}
+.onglets{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0 0}
+.onglet{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--bord);background:var(--carte);color:var(--encre);cursor:pointer;display:flex;gap:8px;align-items:baseline}
+.onglet b{font-weight:600;font-variant-numeric:tabular-nums}
+.onglet[aria-pressed=true]{background:var(--marque);border-color:var(--marque);color:var(--sur-marque)}
+.outils{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+input,select{font:inherit;font-size:16px;min-height:44px;width:100%;padding:8px 12px;border-radius:8px;border:1px solid light-dark(#b5b5b5,#3a3a3a);background:var(--carte);color:var(--encre)}
+:focus-visible{outline:2px solid var(--marque);outline-offset:2px}
+.etat{color:var(--pale);margin:18px 0 10px;font-size:15px}
+.grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.carte h2{font-size:18px;line-height:1.3;margin:0;font-weight:600;letter-spacing:-.01em}
+.sous{color:var(--pale);font-size:14px;margin-top:-4px}
+.puces{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.puces li{font-size:13px;padding:3px 9px;border-radius:12px;background:var(--doux);white-space:nowrap}
+.puces .t{background:var(--marque-douce);color:var(--marque);font-weight:500}
+.carte p{margin:0;font-size:15px}
+.suite{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:14px}
+.suite span{padding:2px 8px;border:1px solid var(--bord);border-radius:12px}
+.suite i{color:var(--pale);font-style:normal}
+.liens{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:auto;padding-top:4px}
+a{color:var(--marque);text-underline-offset:2px}
+.plus{display:block;margin:20px auto 0;font:inherit;min-height:44px;padding:8px 18px;border-radius:8px;border:1px solid var(--bord);background:var(--carte);color:var(--encre);cursor:pointer}
+.vide{padding:40px 0;color:var(--pale);text-align:center}
+@media(max-width:700px){.grille{grid-template-columns:minmax(0,1fr)}.outils{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.outils #q{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.onglet,.plus{transition:background-color .15s,border-color .15s}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="tete">
+    <svg viewBox="0 0 64 64" role="img" aria-label="Logo d’Acro"><rect width="64" height="64" rx="14" fill="#953e7c"/><g transform="translate(32 34) scale(0.9) translate(-32.5 -34)" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><circle cx="13.5" cy="36" r="5.5"/><path d="M19 30.5V41.5"/><path d="M33.9 32.1A5.5 5.5 0 1 0 33.9 39.9"/><path d="M40 41.5V30.5M40 36A5.5 5.5 0 0 1 45.5 30.5"/><circle cx="51.5" cy="24.5" r="5.5"/></g></svg>
+    <h1>Bibliothèque d’Acro, proposition à valider</h1>
+  </div>
+  <p class="chapo" id="chapo">Tout ce que les sources publiques nomment : figures, machines à laver, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.</p>
+  <details>
+    <summary>Règles de la bibliothèque</summary>
+    <ul>
+      <li>Le nom français n’apparaît que s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau) ; sinon le nom anglais reste, en français aussi.</li>
+      <li>Les niveaux vont de 1 (découverte) à 5 (expert). Ils sont indicatifs : « ≈ » marque une estimation, faute d’échelle officielle.</li>
+      <li>Les descriptions sont courtes et reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.</li>
+      <li>Beaucoup de machines à laver d’Acropedia ne sont connues que par leur nom et une vidéo : elles entrent comme noms, à compléter.</li>
+    </ul>
+  </details>
+  <div class="onglets" id="onglets" role="group" aria-label="Type d’entrée"></div>
+  <div class="outils">
+    <input id="q" type="search" placeholder="Chercher un nom, en anglais ou en français" aria-label="Chercher">
+    <select id="fam" aria-label="Famille"></select>
+    <select id="niv" aria-label="Niveau"><option value="">Tous les niveaux</option><option value="1">Niveau 1</option><option value="2">Niveau 2</option><option value="3">Niveau 3</option><option value="4">Niveau 4</option><option value="5">Niveau 5</option><option value="0">Sans niveau</option></select>
+    <select id="tri" aria-label="Trier"><option value="nom">Trier par nom</option><option value="niveau">Trier par niveau</option></select>
+  </div>
+  <p class="etat" id="etat" aria-live="polite">Chargement de la bibliothèque…</p>
+  <div class="grille" id="grille"></div>
+  <button class="plus" id="plus" type="button" hidden>Afficher 60 fiches de plus</button>
+</main>
+<script>
+{
+const TYPES=[['tout','Tout'],['figure','Figures'],['machine','Machines à laver'],['transition','Transitions'],['pw','Pops et whips'],['exercice','Exercices']];
+const NOM_TYPE={figure:'Figure',machine:'Machine à laver',transition:'Transition',pop:'Pop',whip:'Whip',exercice:'Exercice'};
+const PAS=60;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plat=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const hote=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return 'source'}};
+let tout=[],type='figure',montres=PAS;
+const RANG={figure:0,exercice:1,machine:2,transition:3,pop:4,whip:5};
+try{const t=localStorage.getItem('acro-biblio-type');if(t)type=t}catch{}
+
+async function charger(){
+  for(const url of ['bibliotheque.json','../inventaire/bibliotheque.json']){
+    try{
+      const r=await fetch(url);if(!r.ok)continue;
+      const lecteur=r.body.getReader(),morceaux=[];let recu=0;
+      for(;;){const {done,value}=await lecteur.read();if(done)break;morceaux.push(value);recu+=value.length;
+        $('#etat').textContent=`Chargement de la bibliothèque… ${Math.round(recu/1024)} Ko reçus`}
+      const texte=new TextDecoder().decode(await new Blob(morceaux).arrayBuffer());
+      return JSON.parse(texte);
+    }catch(e){}
+  }
+  throw new Error('introuvable');
+}
+const deType=e=>type==='tout'||e.type===type||(type==='pw'&&(e.type==='pop'||e.type==='whip'));
+function onglets(){
+  const n=t=>t==='tout'?tout.length:tout.filter(e=>e.type===t||(t==='pw'&&(e.type==='pop'||e.type==='whip'))).length;
+  $('#onglets').innerHTML=TYPES.filter(([t])=>n(t)>0).map(([t,l])=>`<button class="onglet" type="button" data-t="${t}" aria-pressed="${t===type}">${l} <b>${n(t).toLocaleString('fr-FR')}</b></button>`).join('');
+}
+function familles(){
+  const f=[...new Set(tout.filter(deType).map(e=>e.famille).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+  const garde=$('#fam').value;
+  $('#fam').innerHTML='<option value="">Toutes les familles</option>'+f.map(x=>`<option${x===garde?' selected':''}>${esc(x)}</option>`).join('');
+  $('#fam').hidden=f.length<2;
+}
+function filtre(){
+  const q=plat($('#q').value.trim()),fam=$('#fam').value,niv=$('#niv').value;
+  let l=tout.filter(e=>deType(e)&&(!fam||e.famille===fam)&&(!niv||(niv==='0'?!e.niveau:e.niveau&&String(e.niveau.n)===niv)));
+  if(q)l=l.filter(e=>e._t.includes(q));
+  const nom=e=>e.fr||e.en;
+  const parType=(a,b)=>type==='tout'?RANG[a.type]-RANG[b.type]:0;
+  l.sort($('#tri').value==='niveau'?(a,b)=>parType(a,b)||((a.niveau?.n||9)-(b.niveau?.n||9))||nom(a).localeCompare(nom(b),'fr'):(a,b)=>parType(a,b)||nom(a).localeCompare(nom(b),'fr'));
+  return l;
+}
+function carte(e){
+  const puces=[`<li class="t">${NOM_TYPE[e.type]}</li>`];
+  if(e.famille)puces.push(`<li>${esc(e.famille)}</li>`);
+  if(e.prise)puces.push(`<li>${esc(e.prise)}</li>`);
+  if(e.niveau)puces.push(`<li>Niveau ${e.niveau.estime?'≈':''}${e.niveau.n}</li>`);
+  if(e.inversion)puces.push('<li>Inversion</li>');
+  if(e.genre)puces.push(`<li>${esc(e.genre)}</li>`);
+  if(e.pour)puces.push(`<li>Pour : ${esc(e.pour)}</li>`);
+  if(e.aDeux)puces.push('<li>À deux</li>');
+  const suite=e.suite&&e.suite.length?`<p class="suite">${e.suite.map(s=>`<span>${esc(s)}</span>`).join('<i aria-hidden="true">→</i>')}</p>`:'';
+  const desc=e.suite&&e.suite.length?'':(e.description?`<p>${esc(e.description)}</p>`:'');
+  const dose=e.dose?`<p><strong>Dosage :</strong> ${esc(e.dose)}</p>`:'';
+  const liens=(e.sources||[]).slice(0,3).map(u=>`<a href="${esc(u)}" rel="noopener">${esc(hote(u))}</a>`).join('')+(e.video?`<a href="${esc(e.video)}" rel="noopener">Vidéo</a>`:'');
+  return `<article class="carte"><h2>${esc(e.fr||e.en)}</h2>${e.fr?`<div class="sous">${esc(e.en)}</div>`:''}${e.alias&&e.alias.length?`<div class="sous">Aussi : ${esc(e.alias.join(', '))}</div>`:''}<ul class="puces">${puces.join('')}</ul>${desc}${suite}${dose}<div class="liens">${liens}</div></article>`;
+}
+function rendre(){
+  const l=filtre();
+  $('#etat').textContent=l.length?`${l.length.toLocaleString('fr-FR')} fiche${l.length>1?'s':''}${l.length>montres?`, ${montres} affichées`:''}`:'';
+  $('#grille').innerHTML=l.length?l.slice(0,montres).map(carte).join(''):'<p class="vide">Aucune fiche ne correspond. Essayez un autre nom ou retirez un filtre.</p>';
+  $('#plus').hidden=l.length<=montres;
+}
+function relancer(){montres=PAS;rendre()}
+$('#onglets').addEventListener('click',ev=>{const b=ev.target.closest('.onglet');if(!b)return;type=b.dataset.t;try{localStorage.setItem('acro-biblio-type',type)}catch{}
+  $('#fam').value='';onglets();familles();relancer()});
+$('#q').addEventListener('input',relancer);
+for(const id of ['#fam','#niv','#tri'])$(id).addEventListener('change',relancer);
+$('#plus').addEventListener('click',()=>{montres+=PAS;rendre()});
+charger().then(d=>{
+  tout=d.map(e=>({...e,_t:plat([e.en,e.fr,...(e.alias||[]),e.famille,e.description,...(e.suite||[]),e.de,e.vers].join(' '))}));
+  if(!TYPES.some(([t])=>t===type))type='tout';
+  const n=tout.length.toLocaleString('fr-FR');
+  $('#chapo').textContent=`${n} entrées relevées dans les sources publiques : figures, machines à laver, transitions, pops, whips et exercices de préparation. Chaque fiche renvoie à sa source.`;
+  onglets();familles();rendre();
+}).catch(()=>{$('#etat').textContent='La bibliothèque n’a pas pu être chargée. Rechargez la page.'});
+}
+</script>
+</body>
+</html>

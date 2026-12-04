@@ -6,7 +6,7 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340). Les 21 specs sont **en brouillon, à valider** : aucun code de l’appli avant ce feu vert. La maquette `maquette/` (HTML sans framework) est la référence de comportement du prototype v0.
+**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 21 specs sont **en brouillon, à valider** : aucun code de l’appli avant ce feu vert. La maquette `maquette/` (HTML sans framework) est la référence de comportement du prototype v0.
 
 ## Le produit
 
@@ -46,7 +46,7 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 ### Contenu de la bibliothèque
 
 - **Aucune figure inventée** : une figure n’entre que si une source publique la nomme ; l’adresse va dans `sources`.
-- **Noms français** : seulement ceux en usage dans une école ou une source francophone citée ; sinon garder le nom anglais et proposer une traduction marquée `frStatut: "traduction proposée"`.
+- **Noms français** : seulement ceux en usage dans une source francophone citée (`fr` et `frSource`) ; sinon le nom anglais reste affiché en français aussi, sans traduction. Les textes (descriptions, consignes) sont toujours dans les deux langues.
 - **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`) ; jamais de conseil médical.
 - **Rôles sans genre** : base, voltige, parade (« à deux » pour les figures au sol).
 - Chaque figure à inversion, pop ou whip affiche son avertissement ; chaque figure de niveau 3 ou plus a une consigne de parade (test automatique).

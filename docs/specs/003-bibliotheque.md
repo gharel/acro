@@ -24,7 +24,7 @@ L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`.
 | Champ | Contenu |
 |---|---|
 | `id` | kebab-case anglais, stable (clé de stockage et d’adresse) |
-| `noms` | `{ fr, en }`, `aliases` (variantes dans les deux langues), `frStatut` : « en usage » (source francophone) ou « traduction proposée » |
+| `noms` | `en`, `fr` seulement s’il est en usage (avec `frSource`), `aliases` (variantes dans les deux langues) |
 | `famille`, `prise`, `orientation` | listes fermées (ci-dessus ; face à la base, dos, de côté, tête en bas) |
 | `inversion`, `niveau` | oui ou non ; 1 Découverte, 2 Bases solides, 3 Intermédiaire, 4 Avancé, 5 Expert |
 | `roles` | base, voltige, parade, deuxième base, deuxième voltige (à trois) |
@@ -43,7 +43,7 @@ L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`.
 ## Règles de contenu
 
 - **Aucune invention** : une figure n’entre que si une source publique la nomme ; ses consignes restent prudentes tant qu’elle n’est pas relue.
-- **Noms français** : ceux en usage dans les écoles francophones sourcées ; sinon le nom anglais est gardé et une traduction descriptive est proposée, marquée « traduction proposée ».
+- **Noms français** : seulement ceux en usage dans une source francophone citée ; sinon le nom anglais est gardé, en français aussi, sans traduction (validé le 4 décembre 2026). Les descriptions et consignes, elles, sont toujours dans les deux langues.
 - **Niveaux** : indicatifs, il n’existe pas d’échelle officielle ; c’est dit dans l’appli.
 - **Relecture** : chaque fiche affiche son état ; une page « Contribuer » explique comment proposer une correction (ticket GitHub prérempli).
 

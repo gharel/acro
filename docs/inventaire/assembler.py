@@ -1,0 +1,233 @@
+# Assemble la bibliothèque proposée à partir des relevés de ce dossier.
+#   python docs/inventaire/assembler.py
+# Lit : postures-statiques.json, postures-complements.json, descriptions-fr.json,
+#       dynamique.json, acropedia.json, exercices.json, lexique.json
+# Écrit : bibliotheque.json (une entrée par ligne) et ../BIBLIOTHEQUE.md
+import json, re, os, collections, unicodedata
+from urllib.parse import urlparse
+
+ICI = os.path.dirname(os.path.abspath(__file__))
+DOCS = os.path.dirname(ICI)
+
+def lire(nom, defaut=None):
+    p = os.path.join(ICI, nom)
+    if not os.path.exists(p):
+        return defaut
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+S = lire('postures-statiques.json', [])
+C = lire('postures-complements.json', {'aliases': [], 'additions': [], 'skipped': []})
+DFR = lire('descriptions-fr.json', {})
+D = lire('dynamique.json', [])
+A = lire('acropedia.json', [])
+E = lire('exercices.json', [])
+L = lire('lexique.json', [])
+
+NBSP, FINE = '\u00a0', '\u202f'
+FAMILLES = {
+    'floor-partner': 'À deux au sol', 'l-basing': 'Base allongée', 'therapeutic': 'Vol thérapeutique',
+    'seated-base': 'Base assise ou à genoux', 'standing': 'Base debout', 'trio-group': 'À trois et plus',
+}
+ORDRE_FAMILLES = list(FAMILLES.values())
+PRISES = {
+    'mixed': 'mixte', 'foot-to-hip': 'pieds-hanches', 'hand-to-shoulder': 'mains-épaules',
+    'foot-to-shoulder': 'pieds-épaules', 'hand-to-hand': 'mains-mains', 'foot-to-hand': 'pieds-mains',
+    'foot-to-back': 'pieds-dos', 'hand-to-hip': 'mains-hanches', 'hand-to-knee': 'mains-genoux',
+    'foot-to-thigh': 'pieds-cuisses', 'back-to-back': 'dos à dos', 'hand-to-body': 'mains-corps',
+    'foot-to-foot': 'pieds-pieds', 'foot-to-shin': 'pieds-tibias', 'hand-to-ankle': 'mains-chevilles',
+    'hand-to-foot': 'mains-pieds', 'foot-to-knee': 'pieds-genoux', 'hand-to-shin': 'mains-tibias',
+    'hand-to-arm': 'mains-bras', 'hand-to-back': 'mains-dos', 'hand-to-leg': 'mains-jambes',
+    'foot-to-forearm': 'pieds-avant-bras', 'hand-to-elbow': 'mains-coudes', 'seat-to-shoulder': 'assise-épaules',
+    'hand-to-thigh': 'mains-cuisses', 'arm-to-back': 'bras-dos',
+}
+CAT_EXERCICES = {
+    'wrists': 'Poignets', 'shoulders': 'Épaules', 'hips': 'Hanches', 'spine': 'Colonne', 'core': 'Gainage',
+    'legs-base': 'Jambes de la base', 'flyer-prep': 'Préparation de la voltige', 'balance-inversion': 'Équilibres et inversions',
+    'flexibility': 'Souplesse', 'bailing-falling': 'Chutes et sorties de secours', 'spotting': 'Parade',
+    'partner-warmup': 'Échauffement à deux', 'trust-games': 'Jeux de confiance',
+}
+POUR = {'base': 'base', 'flyer': 'voltige', 'both': 'base et voltige', 'spotter': 'parade'}
+# Noms français en usage (lexique.json, sources francophones).
+FR_FIGURES = {'Front Bird': 'Oiseau', 'Throne': 'Trône', 'Folded Leaf': 'Feuille pliée', 'Whale': 'Baleine',
+              'Paschimo': 'Goutte d’eau'}
+
+def cle(s):
+    s = unicodedata.normalize('NFKD', s.lower())
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^a-z0-9]', '', s.replace('2', 'to').replace('&', 'and'))
+
+def ident(t, en):
+    return t + '-' + re.sub(r'[^a-z0-9]+', '-', unicodedata.normalize('NFKD', en.lower()).encode('ascii', 'ignore').decode()).strip('-')
+
+def typo(s):
+    if not s:
+        return s
+    s = s.replace("'", '’')
+    s = re.sub(r'\s+:(?=\s|$)', NBSP + ':', s)
+    s = re.sub(r'\s+([;!?])', FINE + r'\1', s)
+    s = s.replace('« ', '«' + FINE).replace(' »', FINE + '»')
+    return s
+
+def niveau(n, source):
+    return {'n': n, 'estime': not source} if n else None
+
+entrees = []
+
+# Figures statiques : relevé principal, puis compléments trouvés dans les enchaînements.
+alias_en_plus = collections.defaultdict(list)
+for a in C.get('aliases', []):
+    alias_en_plus[a['existing']].append(a['name'])
+for p in S + C.get('additions', []):
+    d_fr = DFR.get(p['en']) or p.get('descriptionFr')
+    entrees.append({
+        'id': ident('fig', p['en']), 'type': 'figure', 'en': p['en'], 'fr': FR_FIGURES.get(p['en']),
+        'alias': sorted(set(p.get('aliases', []) + alias_en_plus.get(p['en'], [])), key=str.lower),
+        'famille': FAMILLES.get(p['category'], p['category']), 'prise': PRISES.get(p.get('contact'), None),
+        'niveau': niveau(p.get('level'), p.get('levelSource') == 'source'), 'inversion': bool(p.get('inverted')),
+        'description': typo(d_fr) if d_fr else None, 'descriptionEn': p.get('description'),
+        'prerequis': p.get('prerequisites', []),
+        'sources': [p['source']] + [u for u in p.get('alsoIn', []) if u != p['source']],
+        'complement': p in C.get('additions', []),
+    })
+
+def vers_fr(e):
+    de, a = e.get('from'), e.get('to')
+    if de and a:
+        return f'De {de} vers {a}.'
+    return None
+
+# Mouvements relevés (Acrodemy, Partner Acrobatics, Acropedia).
+connus = set()
+for e in D:
+    t = {'washing-machine': 'machine', 'transition': 'transition', 'pop': 'pop', 'whip': 'whip'}[e['category']]
+    if t == 'machine':
+        connus.add(cle(e['en']))
+        connus.update(cle(x) for x in e.get('aliases') or [])
+    suite = e.get('poses') or []
+    if t == 'machine':
+        desc = ('Suite' + NBSP + ': ' + ' → '.join(suite) + '.') if suite else 'Nommée dans la source, sans suite de figures écrite.'
+    else:
+        desc = vers_fr(e) or 'Nommé dans la source, sans description écrite.'
+    genre = {'pop': 'pop', 'whip': 'whip', 'tic-toc': 'tic-toc', 'step or pop': 'pas ou pop', 'icarian': 'icarien', 'step': 'pas'}
+    entrees.append({
+        'id': ident(t, e['en']), 'type': t, 'en': e['en'], 'fr': None,
+        'alias': e.get('aliases') or [], 'famille': e.get('family') if t == 'machine' else None,
+        'niveau': niveau(e.get('level'), e['en'] == 'Tumbleweed'), 'inversion': False,
+        'suite': suite, 'de': e.get('from'), 'vers': e.get('to'),
+        'genre': genre.get(e.get('transitionType')), 'description': typo(desc),
+        'sources': [e['source']] + [u for u in e.get('alsoIn') or [] if u != e['source']],
+        'video': e.get('video'),
+    })
+
+# Machines à laver d’Acropedia absentes du relevé : nom, famille, vidéo.
+for a in A:
+    if cle(a['name']) in connus or any(cle(x) in connus for x in a.get('aliases', [])):
+        continue
+    connus.add(cle(a['name']))
+    fam = a.get('family') or None
+    entrees.append({
+        'id': ident('machine', a['name']), 'type': 'machine', 'en': a['name'], 'fr': None,
+        'alias': a.get('aliases', []), 'famille': fam, 'niveau': None, 'inversion': False, 'suite': [],
+        'description': typo('Nommée par Acropedia' + (f' (famille « {fam} »)' if fam else '') + ', avec une vidéo, sans suite de figures écrite.'),
+        'sources': ['https://www.acrolove.org/acropedia/'],
+        'video': (a.get('media') or [{}])[0].get('url'),
+    })
+
+# Exercices de préparation.
+for x in E:
+    entrees.append({
+        'id': ident('ex', x['en']), 'type': 'exercice', 'en': x['en'], 'fr': x.get('fr'),
+        'alias': x.get('aliases', []), 'famille': CAT_EXERCICES.get(x.get('category'), x.get('category')),
+        'pour': POUR.get(x.get('forWho')), 'aDeux': bool(x.get('partner')), 'niveau': None, 'inversion': False,
+        'description': typo(x.get('descriptionFr')), 'dose': x.get('dose'), 'precautions': x.get('precautions'),
+        'sources': [x['source']] + [u for u in x.get('alsoIn', []) if u != x['source']],
+    })
+
+# Identifiants uniques.
+vus = collections.Counter()
+for e in entrees:
+    vus[e['id']] += 1
+    if vus[e['id']] > 1:
+        e['id'] += f'-{vus[e["id"]]}'
+
+with open(os.path.join(ICI, 'bibliotheque.json'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write('[\n' + ',\n'.join(json.dumps(e, ensure_ascii=False, separators=(',', ':')) for e in entrees) + '\n]\n')
+
+# ---------- BIBLIOTHEQUE.md ----------
+par_type = collections.Counter(e['type'] for e in entrees)
+fig = [e for e in entrees if e['type'] == 'figure']
+par_fam = collections.Counter(e['famille'] for e in fig)
+
+def cel(x):
+    return str(x or '').replace('|', '\\|').replace('\n', ' ').strip()
+
+def lien(u):
+    return f'[{urlparse(u).netloc.removeprefix("www.")}]({u})'
+
+def niv(e):
+    n = e.get('niveau')
+    return '—' if not n else (f'≈{n["n"]}' if n['estime'] else str(n['n']))
+
+o = ['# Bibliothèque proposée', '',
+     'Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sources publiques nomment : figures, machines à laver, transitions, pops et whips, exercices de préparation. Aucune entrée n’est inventée ; chacune renvoie à sa source. Les données complètes (descriptions en français et en anglais, toutes les sources) sont dans `docs/inventaire/bibliotheque.json`, assemblé par `docs/inventaire/assembler.py`.', '',
+     '## En chiffres', '', '| Ensemble | Entrées |', '|---|---|']
+for fam in ORDRE_FAMILLES:
+    o.append(f'| Figures : {fam[0].lower() + fam[1:]} | {par_fam[fam]} |')
+o += [f'| **Figures, total** | **{par_type["figure"]}** |',
+      f'| Machines à laver | {par_type["machine"]} |', f'| Transitions | {par_type["transition"]} |',
+      f'| Pops | {par_type["pop"]} |', f'| Whips | {par_type["whip"]} |',
+      f'| Exercices de préparation | {par_type["exercice"]} |',
+      f'| **Total** | **{len(entrees)}** |', '',
+      '## Règles', '',
+      '- **Noms** : le nom français seulement s’il est en usage dans une source francophone (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau…), sinon le nom anglais, en français aussi (validé le 4 décembre 2026). Les descriptions sont en français et en anglais.',
+      '- **Niveaux** : indicatifs, il n’existe pas d’échelle officielle. « ≈ » marque une estimation, « — » l’absence de niveau dans les sources.',
+      '- **Descriptions** : courtes et neutres, reprises des sources. Les consignes par rôle, la parade et les erreurs fréquentes seront rédigées à la saisie, puis relues.',
+      '- **Machines à laver d’Acropedia** : beaucoup ne sont connues que par leur nom et une vidéo ; elles entrent comme noms seuls, à compléter.', '']
+o += ['## Noms en usage dans les sources francophones', '', '| Anglais | Français | Autres formes |', '|---|---|---|']
+for t in L:
+    if (t.get('frStatus') or '').startswith('attested-french'):
+        o.append(f'| {cel(t["en"])} | {cel(t["fr"])} | {cel(", ".join(t["frAlternatives"]))} |')
+o.append('')
+for fam in ORDRE_FAMILLES:
+    lot = sorted((e for e in fig if e['famille'] == fam), key=lambda e: ((e['niveau'] or {}).get('n', 9), e['en'].lower()))
+    o += [f'## {fam} ({len(lot)})', '', '| Nom | Alias | Prise | Niveau | Inversion | Source |', '|---|---|---|---|---|---|']
+    for e in lot:
+        nom = f'{e["fr"]} ({e["en"]})' if e['fr'] else e['en']
+        o.append('| ' + ' | '.join([cel(nom), cel(', '.join(e['alias'])), cel(e['prise'] or '—'), niv(e),
+                                    'oui' if e['inversion'] else '', lien(e['sources'][0])]) + ' |')
+    o.append('')
+mach = [e for e in entrees if e['type'] == 'machine']
+avec = sorted((e for e in mach if e['suite']), key=lambda e: e['en'].lower())
+o += [f'## Machines à laver ({len(mach)})', '', f'### Avec leur suite de figures ({len(avec)})', '',
+      '| Nom | Niveau | Suite | Source |', '|---|---|---|---|']
+for e in avec:
+    o.append(f'| {cel(e["en"])} | {niv(e)} | {cel(" → ".join(e["suite"]))} | {lien(e["sources"][0])} |')
+seules = [e for e in mach if not e['suite']]
+o += ['', f'### Connues par leur nom ({len(seules)}), par famille', '']
+fams = collections.defaultdict(list)
+for e in seules:
+    fams[e['famille'] or 'sans famille'].append(e['en'])
+for fam in sorted(fams, key=str.lower):
+    o.append(f'- **{cel(fam)}** : ' + ', '.join(cel(n) for n in sorted(fams[fam], key=str.lower)))
+o.append('')
+pw = sorted((e for e in entrees if e['type'] in ('pop', 'whip')), key=lambda e: (e['type'], e['en'].lower()))
+o += [f'## Pops et whips ({len(pw)})', '', '| Nom | Type | De | Vers | Niveau | Source |', '|---|---|---|---|---|---|']
+for e in pw:
+    o.append(f'| {cel(e["en"])} | {e["type"]} | {cel(e.get("de"))} | {cel(e.get("vers"))} | {niv(e)} | {lien(e["sources"][0])} |')
+tr = sorted((e for e in entrees if e['type'] == 'transition'), key=lambda e: e['en'].lower())
+o += ['', f'## Transitions ({len(tr)})', '', '| Nom | De | Vers | Type | Niveau | Source |', '|---|---|---|---|---|---|']
+for e in tr:
+    o.append(f'| {cel(e["en"])} | {cel(e.get("de"))} | {cel(e.get("vers"))} | {cel(e.get("genre"))} | {niv(e)} | {lien(e["sources"][0])} |')
+ex = [e for e in entrees if e['type'] == 'exercice']
+if ex:
+    o += ['', f'## Exercices de préparation ({len(ex)})', '', '| Nom | Catégorie | Pour | À deux | Source |', '|---|---|---|---|---|']
+    for e in sorted(ex, key=lambda e: (e['famille'] or '', e['en'].lower())):
+        nom = f'{e["fr"]} ({e["en"]})' if e['fr'] else e['en']
+        o.append(f'| {cel(nom)} | {cel(e["famille"])} | {cel(e.get("pour"))} | {"oui" if e.get("aDeux") else ""} | {lien(e["sources"][0])} |')
+o.append('')
+texte = '\n'.join(o)
+texte = re.sub(r' :(?=\s)', NBSP + ':', texte).replace(' ;', FINE + ';').replace('« ', '«' + FINE).replace(' »', FINE + '»')
+with open(os.path.join(DOCS, 'BIBLIOTHEQUE.md'), 'w', encoding='utf-8', newline='\n') as f:
+    f.write(texte)
+print(dict(par_type), 'total', len(entrees))
