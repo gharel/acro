@@ -1,6 +1,6 @@
 # ADR 0001 : une maquette statique, sans étape de construction
 
-Date : 4 décembre 2026. Statut : accepté pour la maquette  remplacé par l’ADR 0003 pour l’application.
+Date : 4 décembre 2026. Statut : accepté pour la maquette ; remplacé par l’ADR 0003 pour l’application.
 
 ## Contexte
 

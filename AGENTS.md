@@ -36,7 +36,7 @@ docs/              PLAN.md, BENCHMARK.md, BIBLIOTHEQUE.md, adr/, specs/, capture
 | `npm run typecheck` | Vérification TypeScript |
 | `npm run lint` | ESLint, aucun avertissement accepté |
 | `npm test` | Vitest (logique, données, composants) |
-| `npm run test:e2e` | Playwright et axe-core (320, 390, 1440 px  clair et sombre  FR et EN) |
+| `npm run test:e2e` | Playwright et axe-core (320, 390, 1440 px ; clair et sombre ; FR et EN) |
 | `npm run build` | Construction pour GitHub Pages (`base: '/acro/'`) |
 
 Maquette : `cd maquette && npm test` (tests node des données du prototype).
@@ -45,25 +45,25 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 
 ### Contenu de la bibliothèque
 
-- **Aucune figure inventée** : une figure n’entre que si une source publique la nomme  l’adresse va dans `sources`.
-- **Noms français** : seulement ceux en usage dans une source francophone citée (`fr` et `frSource`)  sinon le nom anglais reste affiché en français aussi, sans traduction. Les textes (descriptions, consignes) sont toujours dans les deux langues.
-- **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`)  jamais de conseil médical.
+- **Aucune figure inventée** : une figure n’entre que si une source publique la nomme ; l’adresse va dans `sources`.
+- **Noms français** : seulement ceux en usage dans une source francophone citée (`fr` et `frSource`) ; sinon le nom anglais reste affiché en français aussi, sans traduction. Les textes (descriptions, consignes) sont toujours dans les deux langues.
+- **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`) ; jamais de conseil médical.
 - **Rôles sans genre** : base, voltige, parade (« à deux » pour les figures au sol).
-- Chaque figure à inversion, pop ou whip affiche son avertissement  chaque figure de niveau 3 ou plus a une consigne de parade (test automatique).
+- Chaque figure à inversion, pop ou whip affiche son avertissement ; chaque figure de niveau 3 ou plus a une consigne de parade (test automatique).
 
 ### Design
 
 - Socle perso : jetons neutres oklch, Inter auto-hébergée, une seule teinte de marque (framboise : `oklch(0.5 0.139 340)`, sombre `oklch(0.8 0.139 340)`), icônes Lucide d’une seule couleur, aucun emoji.
 - Pas de charte « gh. » dans l’appli.
-- Rayons : 8 px contrôles, 14 px cartes, **12 px pastilles (jamais 999px)**  contrôles de 36 px, 44 px au doigt.
+- Rayons : 8 px contrôles, 14 px cartes, **12 px pastilles (jamais 999px)** ; contrôles de 36 px, 44 px au doigt.
 - Onglets en bas sur téléphone, barre latérale dès 900 px.
 - Thème commun `skazy-outils:theme` à trois états (système, clair, sombre), `<meta name="darkreader-lock">`.
-- Typographie française : espaces insécables avant `:   ?` et dans « », apostrophe typographique.
+- Typographie française : espaces insécables avant `: ; ! ?` et dans « », apostrophe typographique.
 - Ne jamais citer le nom d’une appli prise comme modèle visuel, ni dans le code, ni dans les commits.
 
 ### Données et confidentialité
 
-- Tout reste sur l’appareil (IndexedDB par Dexie)  aucune télémétrie, aucun service externe.
+- Tout reste sur l’appareil (IndexedDB par Dexie) ; aucune télémétrie, aucun service externe.
 - Un lien ou un QR de partage ne contient jamais de données d’élèves ni de douleurs (test automatique).
 
 ### Qualité
@@ -71,9 +71,9 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 - WCAG 2.2 AA, axe-core sans violation, navigation au clavier complète, `prefers-reduced-motion` respecté.
 - Tester à 320 px avec des données remplies.
 - TypeScript strict, tests avant le code pour la logique (`lib/`, `db/`, `data/`).
-- Une spec validée avant chaque fonction  un ADR pour chaque choix structurant.
+- Une spec validée avant chaque fonction ; un ADR pour chaque choix structurant.
 
 ### Git
 
 - Messages de commit en français, Conventional Commits (`feat:`, `fix:`, `docs:`…).
-- Actions GitHub épinglées par SHA  Pages publié par Actions depuis `main`.
+- Actions GitHub épinglées par SHA ; Pages publié par Actions depuis `main`.

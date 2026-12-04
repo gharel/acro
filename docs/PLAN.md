@@ -37,7 +37,7 @@ Le détail est dans `docs/specs/` (21 specs), l’inventaire de la bibliothèque
 
 ## L’idée « Duo »
 
-À un jam, la première minute se passe à se demander : « Tu sais faire l’Étoile  En base ou en voltige  » Avec Duo, deux téléphones comparent leurs progressions par QR code, sans serveur : figures prêtes tout de suite (l’un base, l’autre vole), figures à apprendre ensemble, enchaînement proposé à leur niveau commun. Aucune appli relevée ne croise deux progressions (spec 014).
+À un jam, la première minute se passe à se demander : « Tu sais faire l’Étoile ? En base ou en voltige ? » Avec Duo, deux téléphones comparent leurs progressions par QR code, sans serveur : figures prêtes tout de suite (l’un base, l’autre vole), figures à apprendre ensemble, enchaînement proposé à leur niveau commun. Aucune appli relevée ne croise deux progressions (spec 014).
 
 ## Logo
 
@@ -45,11 +45,11 @@ Choisi le 4 décembre 2026 parmi dix propositions (`docs/captures/logos-acro.png
 
 ## Le prototype
 
-La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 figures, fiche par rôle, atelier guidé par les transitions, tirage, lecteur à voix haute, progression. Elle sert de référence de comportement  son code de schémas et de tirage sera porté en TypeScript.
+La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 figures, fiche par rôle, atelier guidé par les transitions, tirage, lecteur à voix haute, progression. Elle sert de référence de comportement ; son code de schémas et de tirage sera porté en TypeScript.
 
 ## Questions de validation
 
-1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils 
-2. **Bibliothèque** : la bibliothèque proposée (inventaire complet) convient-elle 
-3. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») 
-4. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves 
+1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils ?
+2. **Bibliothèque** : la bibliothèque proposée (inventaire complet) convient-elle ?
+3. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
+4. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?

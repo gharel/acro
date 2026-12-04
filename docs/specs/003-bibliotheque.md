@@ -11,7 +11,7 @@ Les applis existantes s’arrêtent à quelques dizaines de figures, sans les tr
 L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`. Familles :
 
 1. **À deux au sol** : postures de partenaire et premiers appuis.
-2. **Base allongée** (L-basing), par prise : pied-hanche, pied-épaule, main-épaule, main-main, pied-main, main-pied, prises mixtes  versions libres (sans les mains), à une main, à une jambe.
+2. **Base allongée** (L-basing), par prise : pied-hanche, pied-épaule, main-épaule, main-main, pied-main, main-pied, prises mixtes ; versions libres (sans les mains), à une main, à une jambe.
 3. **Vol thérapeutique** : figures de détente et d’étirement portées.
 4. **Base assise ou à genoux**.
 5. **Base debout** : sur les cuisses, sur les épaules, deux étages, main à main et pied à main debout.
@@ -25,8 +25,8 @@ L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`.
 |---|---|
 | `id` | kebab-case anglais, stable (clé de stockage et d’adresse) |
 | `noms` | `en`, `fr` seulement s’il est en usage (avec `frSource`), `aliases` (variantes dans les deux langues) |
-| `famille`, `prise`, `orientation` | listes fermées (ci-dessus  face à la base, dos, de côté, tête en bas) |
-| `inversion`, `niveau` | oui ou non  1 Découverte, 2 Bases solides, 3 Intermédiaire, 4 Avancé, 5 Expert |
+| `famille`, `prise`, `orientation` | listes fermées (ci-dessus ; face à la base, dos, de côté, tête en bas) |
+| `inversion`, `niveau` | oui ou non ; 1 Découverte, 2 Bases solides, 3 Intermédiaire, 4 Avancé, 5 Expert |
 | `roles` | base, voltige, parade, deuxième base, deuxième voltige (à trois) |
 | `resume`, `contacts`, `entree`, `sortie` | textes `{ fr, en }` |
 | `consignes` | par rôle, `{ fr, en }` |
@@ -42,10 +42,10 @@ L’inventaire détaillé, famille par famille, est dans `docs/BIBLIOTHEQUE.md`.
 
 ## Règles de contenu
 
-- **Aucune invention** : une figure n’entre que si une source publique la nomme  ses consignes restent prudentes tant qu’elle n’est pas relue.
-- **Noms français** : seulement ceux en usage dans une source francophone citée  sinon le nom anglais est gardé, en français aussi, sans traduction (validé le 4 décembre 2026). Les descriptions et consignes, elles, sont toujours dans les deux langues.
-- **Niveaux** : indicatifs, il n’existe pas d’échelle officielle  c’est dit dans l’appli.
-- **Relecture** : chaque fiche affiche son état  une page « Contribuer » explique comment proposer une correction (ticket GitHub prérempli).
+- **Aucune invention** : une figure n’entre que si une source publique la nomme ; ses consignes restent prudentes tant qu’elle n’est pas relue.
+- **Noms français** : seulement ceux en usage dans une source francophone citée ; sinon le nom anglais est gardé, en français aussi, sans traduction (validé le 4 décembre 2026). Les descriptions et consignes, elles, sont toujours dans les deux langues.
+- **Niveaux** : indicatifs, il n’existe pas d’échelle officielle ; c’est dit dans l’appli.
+- **Relecture** : chaque fiche affiche son état ; une page « Contribuer » explique comment proposer une correction (ticket GitHub prérempli).
 
 ## Figures personnelles
 
@@ -53,4 +53,4 @@ L’utilisateur peut créer ses propres figures (même modèle, schéma par l’
 
 ## Vérification
 
-Tests : identifiants uniques  tous les champs `{ fr, en }` remplis  prérequis et variantes connus et jamais d’un niveau plus haut  au moins une source par figure  schémas sans valeur invalide.
+Tests : identifiants uniques ; tous les champs `{ fr, en }` remplis ; prérequis et variantes connus et jamais d’un niveau plus haut ; au moins une source par figure ; schémas sans valeur invalide.

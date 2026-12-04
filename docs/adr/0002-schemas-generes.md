@@ -4,7 +4,7 @@ Date : 4 décembre 2026. Statut : proposé.
 
 ## Contexte
 
-Une bibliothèque de plusieurs centaines de figures a besoin d’images. Photos et vidéos pèsent lourd, demandent le réseau et posent la question des droits  il n’existe pas d’illustrations fournies pour ce projet.
+Une bibliothèque de plusieurs centaines de figures a besoin d’images. Photos et vidéos pèsent lourd, demandent le réseau et posent la question des droits ; il n’existe pas d’illustrations fournies pour ce projet.
 
 ## Décision
 
@@ -14,7 +14,7 @@ Parce que la saisie d’angles à la main ne tient pas sur des centaines de figu
 
 ## Conséquences
 
-- Aucune image à télécharger  les schémas suivent le thème et restent nets à toute taille.
+- Aucune image à télécharger ; les schémas suivent le thème et restent nets à toute taille.
 - Ce sont des schémas, pas des illustrations : ils montrent les appuis, pas le détail des prises.
 - Une figure sans schéma relu affiche « schéma à venir » plutôt qu’un dessin faux.
 - Des dessins fournis pourront remplacer les schémas figure par figure, dans un style unique.

@@ -6,10 +6,10 @@ Relevé du 4 décembre 2026, à partir des fiches des magasins d’applications 
 
 | Application | Plateforme | Ce qu’elle propose | Limites relevées |
 |---|---|---|---|
-| Acroyoga Guide | iOS, payante (4,99 $) | Plus de 50 postures avec photos et vidéos, recherche par nom | Vidéos seulement en ligne  pas d’enchaînements ni de suivi |
-| Acro Yoga Flow (J. Faubel) | iOS, achats intégrés | Six langues, bibliothèque de mouvements, création d’enchaînements, suivi des progrès, « mouvement du jour », séries d’entraînement, carte des partenaires, groupes, évènements | Compte et réseau  iOS seulement |
+| Acroyoga Guide | iOS, payante (4,99 $) | Plus de 50 postures avec photos et vidéos, recherche par nom | Vidéos seulement en ligne ; pas d’enchaînements ni de suivi |
+| Acro Yoga Flow (J. Faubel) | iOS, achats intégrés | Six langues, bibliothèque de mouvements, création d’enchaînements, suivi des progrès, « mouvement du jour », séries d’entraînement, carte des partenaires, groupes, évènements | Compte et réseau ; iOS seulement |
 | My Acro App | iOS | Carnet de figures | Peu d’informations publiques |
-| AcroLinq | iOS d’abord, en prélancement | Des centaines de figures classées par discipline, famille et niveau  suivi « à apprendre »  trouver des gens qui travaillent la même figure  fil des jams, stages et festivals | Pas encore sortie  compte et serveur |
+| AcroLinq | iOS d’abord, en prélancement | Des centaines de figures classées par discipline, famille et niveau ; suivi « à apprendre » ; trouver des gens qui travaillent la même figure ; fil des jams, stages et festivals | Pas encore sortie ; compte et serveur |
 | AcroWorld | iOS | Annuaire de professeurs, évènements, cours et festivals, billetterie | Pas de bibliothèque de figures |
 | Acrobacy | iOS | Carnet d’entraînement pour le cirque, le pole et l’aérien | Pas propre à l’acroyoga |
 | AcroBody | Web et mobile (2020) | Apprendre l’acrobatie et l’acroyoga avec un partenaire | Peu d’informations publiques récentes |
@@ -27,13 +27,13 @@ Relevé du 4 décembre 2026, à partir des fiches des magasins d’applications 
 | Flow (Yoga Sequence Builder) | Composer une séquence par glisser-déposer, suggestion de la posture suivante |
 | Yolgi | Durée par posture et lecture guidée avec minuteur |
 | FlowBuilder.yoga | Lecture guidée avec annonce du nom des postures |
-| Sundial (projet libre) | Modèle de données posture et transition  le projet note que tout tient aux transitions |
+| Sundial (projet libre) | Modèle de données posture et transition ; le projet note que tout tient aux transitions |
 
 ## Ce qui manque
 
 1. **Le web.** Tout est sur iOS. Rien ne s’ouvre d’un lien sur Android ou sur un ordinateur, rien ne marche sans compte.
 2. **Les transitions comme structure.** Les bibliothèques listent des figures isolées. Aucune ne propose, après une figure, seulement celles où l’on peut aller.
-3. **Les rôles.** On suit sa progression comme si l’on était seul  or on peut être à l’aise en base et débutant en voltige sur la même figure.
+3. **Les rôles.** On suit sa progression comme si l’on était seul ; or on peut être à l’aise en base et débutant en voltige sur la même figure.
 4. **La sécurité.** La parade, les mots convenus et le consentement sont absents des fiches. Les sources de pratiquants en font pourtant le premier sujet.
 5. **Le duo.** AcroLinq veut mettre en relation des inconnus par un serveur. Rien n’aide deux personnes qui se rencontrent à un jam à savoir, sur place, ce qu’elles peuvent faire ensemble (voir l’idée « Duo » dans `PLAN.md`).
 6. **Le français.** Aucune bibliothèque relevée ne source les noms français des figures ni ne dit lesquels sont en usage dans les écoles francophones.
