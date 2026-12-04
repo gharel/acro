@@ -38,11 +38,7 @@ Le détail est dans `docs/specs/` (21 specs), l’inventaire de la bibliothèque
 
 ## Logo
 
-Trois pistes dans `docs/captures/logos-acro.png`, toutes en tuile framboise et dessin blanc (règle des icônes d’une seule couleur) :
-
-- **A, le « A » à deux** (recommandée) : deux personnes penchées l’une vers l’autre, bras joints au sommet : la lettre A et le contrepoids ; reste lisible à 16 px.
-- **B, l’Oiseau** : base allongée, voltige à l’horizontale, la première figure qu’on apprend.
-- **C, le pied à main** : la voltige debout dans les mains de la base, tout à l’aplomb.
+Dix propositions dans `docs/captures/logos-acro.png` (sources dans `docs/captures/logos/`), toutes en tuile framboise et dessin blanc (règle des icônes d’une seule couleur) : 1 Contrepoids, 2 Bascule, 3 Pyramide, 4 Le contact, 5 Origami, 6 Élan, 7 Le mot, 8 Galets, 9 Lotus porté, 10 Centre de gravité. Les trois pistes précédentes (le « A » à deux, l’Oiseau, le pied à main) sont abandonnées.
 
 ## Le prototype
 
@@ -51,7 +47,8 @@ La maquette `maquette/` (v0, HTML sans framework) a validé les parcours : 16 fi
 ## Questions de validation
 
 1. **Specs** : les 21 specs et leur découpage en lots conviennent-ils ? Une fonction à retirer ou à ajouter ?
-2. **Logo** : A, B ou C ?
-3. **Bibliothèque** : on accepte qu’une figure sans nom français en usage garde son nom anglais, avec une traduction marquée « traduction proposée » ?
-4. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
-5. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?
+2. **Logo** : lequel des dix ?
+3. **Noms français** : seuls cinq noms de figures ont un équivalent français relevé (Oiseau, Trône, Feuille pliée, Baleine, Goutte d’eau). Pour les autres, on garde le nom anglais avec une traduction marquée « traduction proposée » ?
+4. **Rôles** : les sources francophones disent « porteur » et « voltigeur ». Acro garde « base », « voltige » et « parade » pour rester sans genre ?
+5. **Relecture** : qui relit les fiches (un enseignant de votre entourage, ou on reste sur des consignes prudentes marquées « à relire ») ?
+6. **Espace enseignant** : verrouillage par code local et export chiffré, ça suffit pour les données d’élèves ?

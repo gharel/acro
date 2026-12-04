@@ -1,0 +1,489 @@
+[
+ {
+  "en": "base",
+  "fr": "porteur",
+  "frAlternatives": [
+   "porteuse",
+   "porteur.euse",
+   "la base",
+   "base"
+  ],
+  "definition": "Partenaire qui a le plus de points de contact avec le sol et qui soutient le voltigeur.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://www.paris.fr/activites/acroyoga-44136",
+   "https://yoga-quebec.ca/pratiquer/acroyoga/",
+   "https://marieacroyoga.fr/lacroyoga/",
+   "https://whichlaura.substack.com/p/vers-une-pratique-inclusive-demystifier",
+   "https://fitnext.com/acroyoga-envolez-vous-harmonie-corps-esprit/",
+   "https://www.helloasso.com/associations/acroyoga-nantes-recoit/evenements/intitiations-nantes-terrain-de-jeu-x-acroyoga-nantes-recoit"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Terme dominant en France, au Québec et dans l'acrosport : porteur (hérité de l'acrosport scolaire et de la gymnastique acrobatique, voir code FIG/FFG et fiche suisse OFSPO). L'anglais « base » est conservé en parallèle (« la base (le porteur) », « le porteur (la base) »). Laura (Substack) préfère « base », « flyer », « parade » pour communiquer avec des non-francophones.",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "flyer",
+  "fr": "voltigeur",
+  "frAlternatives": [
+   "voltigeuse",
+   "voltigeur.euse",
+   "flyer",
+   "flyeur.euse"
+  ],
+  "definition": "Partenaire soulevé du sol par le porteur, qui réalise les postures et les mouvements en hauteur.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://www.paris.fr/activites/acroyoga-44136",
+   "https://yoga-quebec.ca/pratiquer/acroyoga/",
+   "https://marieacroyoga.fr/lacroyoga/",
+   "https://whichlaura.substack.com/p/vers-une-pratique-inclusive-demystifier",
+   "https://fitnext.com/acroyoga-envolez-vous-harmonie-corps-esprit/",
+   "https://www.helloasso.com/associations/acroyoga-nantes-recoit/evenements/intitiations-nantes-terrain-de-jeu-x-acroyoga-nantes-recoit"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "« Voltigeur » est le terme français partagé avec l'acrosport (FFG : porteur masculin / voltigeuse féminine). « Flyer » reste très courant tel quel (Marie Acroyoga : « le flyer ou voltigeur » ; Nantes : « flyeur.euse »).",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "spotter",
+  "fr": "pareur",
+  "frAlternatives": [
+   "parade",
+   "spotteur",
+   "spot",
+   "gardien",
+   "barreur"
+  ],
+  "definition": "Personne qui veille à la sécurité du duo, peut ajuster les partenaires et rattraper ou accompagner une chute.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://yoga-quebec.ca/pratiquer/acroyoga/",
+   "https://fitnext.com/acroyoga-envolez-vous-harmonie-corps-esprit/",
+   "https://marieacroyoga.fr/lacroyoga/",
+   "https://www.helloasso.com/associations/acroyoga-nantes-recoit/evenements/intitiations-nantes-terrain-de-jeu-x-acroyoga-nantes-recoit",
+   "https://whichlaura.substack.com/p/vers-une-pratique-inclusive-demystifier",
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Pas de consensus : « pareur » (Meozen, Yoga Québec « spotter ou pareur », Fitnext « barreur ou pareur »), « la parade » comme rôle (Nantes : « Un.e parade », Laura : « spot ou parade »), « spotteur » (Marie Acroyoga), « gardien » (PagesJaunes), ou simplement « spotter ». Dans l'acrosport scolaire, « pareur » existe aussi (le porteur est souvent le premier pareur).",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "spotting",
+  "fr": "parade",
+  "frAlternatives": [
+   "parer"
+  ],
+  "definition": "Action de se placer et d'intervenir pour éviter l'accident ou accompagner la chute en douceur.",
+  "frSource": [
+   "https://whichlaura.substack.com/p/vers-une-pratique-inclusive-demystifier",
+   "https://eps.enseigne.ac-lyon.fr/spip/IMG/pdf/1_-_Document_Eric_BERTHILLER.pdf",
+   "https://www.helloasso.com/associations/acroyoga-nantes-recoit/evenements/intitiations-nantes-terrain-de-jeu-x-acroyoga-nantes-recoit"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Substantif « la parade » et verbe « parer » (Laura). Le document de l'académie de Lyon (acrosport) définit « la parade » comme l'action d'empêcher un événement fâcheux de se produire, dont le but est d'éviter l'accident.",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "L-basing",
+  "fr": "L-basing",
+  "frAlternatives": [],
+  "definition": "Style où le porteur est allongé sur le dos et soutient le voltigeur avec ses jambes (et ses bras tendus).",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Terme anglais conservé dans toutes les pages françaises trouvées ; aucun équivalent français relevé.",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "standing",
+  "fr": "standing",
+  "frAlternatives": [
+   "porteur debout (description)"
+  ],
+  "definition": "Style où le porteur est debout et soutient le voltigeur surtout avec les mains et les épaules.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Terme anglais conservé (Meozen : « le Standing »). Marie Acroyoga ne le mentionne pas.",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "belly basing",
+  "fr": "belly basing",
+  "frAlternatives": [],
+  "definition": "Variante où le porteur est allongé sur le ventre.",
+  "frSource": [
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://partneracrobatics.com/manual/trios/",
+  "note": "Terme anglais conservé (Marie Acroyoga). Source anglaise : titre « Handstand on feet and H2H - Belly basing » dans le manuel Partner Acrobatics.",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "stacking bones",
+  "fr": "bone stacking",
+  "frAlternatives": [
+   "alignement des os (glose Meozen)"
+  ],
+  "definition": "Principe selon lequel les os, plutôt que les muscles, portent le poids du voltigeur (bras et jambes du porteur tendus).",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Meozen garde « bone stacking » en anglais et le glose par « alignement des os ». La formule « empilement des os » n'a été trouvée dans aucune source. Attention : « empilement » en acrosport désigne autre chose (figure où l'on empile les partenaires, voir fiche OFSPO et académie de Lyon).",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "washing machine",
+  "fr": "washing machine",
+  "frAlternatives": [],
+  "definition": "Enchaînement de poses qui revient à sa pose de départ et peut donc se répéter en boucle.",
+  "frSource": [
+   "https://www.helloasso.com/associations/la-saint-claude/evenements/acroyoga-washing-machine-janvier-2027"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Aucun équivalent français (« machine à laver ») trouvé dans les sources françaises ; le terme anglais est utilisé tel quel dans les annonces de stages (« Washing Machines »). Page HelloAsso non ouverte directement (accès refusé) : intitulé relevé via un extrait de moteur de recherche.",
+  "frStatus": "english-kept-unverified-page"
+ },
+ {
+  "en": "transition",
+  "fr": "transition",
+  "frAlternatives": [
+   "changement de position (code FIG de gymnastique acrobatique)"
+  ],
+  "definition": "Mouvement qui relie deux poses statiques sans revenir au sol.",
+  "frSource": [
+   "https://www.sports.uliege.be/cms/c_19842714/fr/sports-acroyoga",
+   "https://cd33.ffgym.fr/content/download/250903/1185147/version/1/file/FRA-ACRO-CdP-2025-2028-trad-nov-24.pdf"
+  ],
+  "enSource": "https://yogaslackers.com/?p=16545",
+  "note": "ULiège (Belgique) écrit « des portés et des transitions ». Le code de pointage FIG traduit par la FFG définit « changement de position » comme un mouvement entre des éléments statiques ou liant un élément statique à un autre (usage de compétition, pas d'acroyoga).",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "pop",
+  "fr": "pop",
+  "frAlternatives": [],
+  "definition": "Transition explosive où le voltigeur et le porteur rompent tout ou partie de leurs points de contact en même temps.",
+  "frSource": [],
+  "enSource": "https://yogaslackers.com/?p=16545",
+  "note": "Aucune page française ouverte ne le traduit ni ne l'utilise de façon vérifiable ; en acrosport on parle de lancer / rattraper et d'envol (voir « throw and catch »). À conserver en anglais faute de mieux.",
+  "frStatus": "english-kept-unverified"
+ },
+ {
+  "en": "whip",
+  "fr": "whip",
+  "frAlternatives": [],
+  "definition": "Transition dynamique où le voltigeur glisse, souvent rapidement, autour du principal point d'appui du porteur.",
+  "frSource": [],
+  "enSource": "https://yogaslackers.com/?p=16545",
+  "note": "Même situation que « pop » : aucun usage français vérifié ni traduction trouvée.",
+  "frStatus": "english-kept-unverified"
+ },
+ {
+  "en": "throw and catch",
+  "fr": "lancer / rattraper",
+  "frAlternatives": [
+   "envol",
+   "rattrape (code FIG)"
+  ],
+  "definition": "Le voltigeur est lancé puis réceptionné par le ou les porteurs.",
+  "frSource": [
+   "https://eps.enseigne.ac-lyon.fr/spip/IMG/pdf/1_-_Document_Eric_BERTHILLER.pdf",
+   "https://cd33.ffgym.fr/content/download/250903/1185147/version/1/file/FRA-ACRO-CdP-2025-2028-trad-nov-24.pdf"
+  ],
+  "enSource": "https://yogaslackers.com/?p=16545",
+  "note": "Vocabulaire d'acrosport / gymnastique acrobatique, pas d'acroyoga : le document de l'académie de Lyon liste « Lancer - Rattraper » comme famille de figures ; le code FIG/FFG définit « Envol » et « Rattrape de partenaire(s) à partenaire(s) ».",
+  "frStatus": "acrosport-only"
+ },
+ {
+  "en": "lift",
+  "fr": "porté",
+  "frAlternatives": [
+   "portés"
+  ],
+  "definition": "Élévation du voltigeur par le porteur.",
+  "frSource": [
+   "https://www.sports.uliege.be/cms/c_19842714/fr/sports-acroyoga"
+  ],
+  "enSource": "https://yogaslackers.com/?p=16545",
+  "note": "ULiège : « l'acro-yoga solaire (...) avec des portés et des transitions ».",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "hand-to-hand (H2H)",
+  "fr": "hand-to-hand",
+  "frAlternatives": [
+   "H2H"
+  ],
+  "definition": "Position où le voltigeur est soutenu sur les mains du porteur (souvent en équilibre inversé).",
+  "frSource": [],
+  "enSource": "https://partneracrobatics.com/manual/l-basing/",
+  "note": "Aucun équivalent français relevé en acroyoga (« main à main » non confirmé). Le terme anglais figure dans les titres du manuel Partner Acrobatics.",
+  "frStatus": "english-kept-unverified"
+ },
+ {
+  "en": "foot-to-hand (F2H)",
+  "fr": "pied à main",
+  "frAlternatives": [
+   "F2H"
+  ],
+  "definition": "Position où le voltigeur place ses pieds sur les mains du porteur.",
+  "frSource": [
+   "https://toutlefrancais.com/vocabulaire-lacrosport/"
+  ],
+  "enSource": "https://partneracrobatics.com/manual/l-basing/",
+  "note": "Attesté seulement dans le lexique d'acrosport de Tout le français (« Pied à main : position où le voltigeur place ses pieds sur les mains du porteur ») ; non retrouvé dans une page d'acroyoga française.",
+  "frStatus": "acrosport-only"
+ },
+ {
+  "en": "inversion",
+  "fr": "inversions",
+  "frAlternatives": [],
+  "definition": "Postures inversées (tête en bas) pratiquées à deux ; servent à construire la confiance entre partenaires.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://conseilsport.decathlon.fr/lexique-du-yoga"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Meozen : étape de séance « Inversions ». Decathlon (yoga seul) : « la chandelle et l'équilibre sur la tête ou les mains » comme exemples d'inversions.",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "counterbalance",
+  "fr": "compensation (des masses)",
+  "frAlternatives": [],
+  "definition": "Équilibre obtenu en opposant les masses des partenaires (chacun se penche en sens contraire).",
+  "frSource": [
+   "https://eps.enseigne.ac-lyon.fr/spip/IMG/pdf/1_-_Document_Eric_BERTHILLER.pdf"
+  ],
+  "enSource": "https://partneracrobatics.com/manual/standing/",
+  "note": "Vocabulaire d'acrosport (Berthiller, académie de Lyon : « Empilement / Compensation des masses / Franchissement »). Aucun équivalent trouvé dans une source d'acroyoga ; le terme anglais « Counter Balance » apparaît dans le manuel Partner Acrobatics (« Back of Calves Counter Balance »).",
+  "frStatus": "acrosport-only"
+ },
+ {
+  "en": "therapeutic flying",
+  "fr": "vol thérapeutique",
+  "frAlternatives": [
+   "acroyoga lunaire thérapeutique"
+  ],
+  "definition": "Pratique où le voltigeur se détend pendant que le porteur le guide entre des postures (étirement, décompression, massage).",
+  "frSource": [
+   "https://www.helloasso.com/associations/acroyoga-nouvelle-caledonie",
+   "https://www.helloasso.com/associations/slash-art/evenements/acroyoga-paris-janvier-fevrier-mars-avril-mai-2026"
+  ],
+  "enSource": "https://mindbodygreen.com/articles/guide-to-acroyoga",
+  "note": "Formule « vol thérapeutique » relevée dans la présentation d'une association néo-calédonienne (« massage thaï et vol thérapeutique ») et « acroyoga lunaire thérapeutique » dans l'annonce d'un atelier parisien Slash/Art, via extraits de recherche (pages HelloAsso non ouvertes, accès refusé).",
+  "frStatus": "attested-french-unverified-page"
+ },
+ {
+  "en": "solar practice",
+  "fr": "acroyoga solaire",
+  "frAlternatives": [
+   "acro-yoga solaire"
+  ],
+  "definition": "Versant dynamique et acrobatique de l'acroyoga, avec portés et transitions.",
+  "frSource": [
+   "https://www.sports.uliege.be/cms/c_19842714/fr/sports-acroyoga",
+   "https://www.helloasso.com/associations/slash-art/evenements/acroyoga-paris-janvier-fevrier-mars-avril-mai-2026"
+  ],
+  "enSource": "https://mindbodygreen.com/articles/guide-to-acroyoga",
+  "note": "Texte ULiège (Belgique) : « Nous pratiquons principalement l'acro-yoga solaire, plus dynamique et acrobatique, avec des portés et des transitions. » Annonce parisienne Slash/Art : « acroyoga solaire acrobatique ».",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "lunar practice",
+  "fr": "acroyoga lunaire",
+  "frAlternatives": [
+   "partie lunaire (de la séance)"
+  ],
+  "definition": "Versant doux de l'acroyoga, fondé sur des mouvements lents et des étirements (thérapeutique).",
+  "frSource": [
+   "https://www.sports.uliege.be/cms/c_19842714/fr/sports-acroyoga",
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga",
+   "https://www.helloasso.com/associations/slash-art/evenements/acroyoga-paris-janvier-fevrier-mars-avril-mai-2026"
+  ],
+  "enSource": "https://mindbodygreen.com/articles/guide-to-acroyoga",
+  "note": "Texte ULiège : « L'acroyoga lunaire, axé sur des mouvements doux et des étirements ». PagesJaunes : « La partie lunaire de la séance comprend des figures statiques comme le hamac ou la baleine basse ».",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "jam",
+  "fr": "jam",
+  "frAlternatives": [
+   "session de pratique libre"
+  ],
+  "definition": "Séance de pratique libre.",
+  "frSource": [
+   "https://whichlaura.substack.com/p/vers-une-pratique-inclusive-demystifier"
+  ],
+  "enSource": null,
+  "note": "Laura (Substack) garde « jams » et le glose « sessions de pratique libre ».",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "static pose",
+  "fr": "posture",
+  "frAlternatives": [
+   "figure statique"
+  ],
+  "definition": "Position tenue par les partenaires (par opposition aux transitions).",
+  "frSource": [
+   "https://www.paris.fr/activites/acroyoga-44136",
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga"
+  ],
+  "enSource": "https://yogaslackers.com/?p=16545",
+  "note": "Paris.fr : « des postures et mouvements » ; PagesJaunes : « figures statiques ».",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "acroyoga",
+  "fr": "acroyoga",
+  "frAlternatives": [
+   "acro-yoga",
+   "acro yoga",
+   "yoga acrobatique"
+  ],
+  "definition": "Discipline qui combine yoga, acrobaties et parfois massage, pratiquée à deux ou plus.",
+  "frSource": [
+   "https://conseilsport.decathlon.fr/lexique-du-yoga",
+   "https://www.sports.uliege.be/cms/c_19842714/fr/sports-acroyoga",
+   "https://www.paris.fr/activites/acroyoga-44136"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Decathlon : « Discipline mélangeant yoga et acrobaties, et qui se pratique avec un ou plusieurs partenaires. » « Yoga acrobatique » apparaît dans le titre des cours de la Ville de Paris.",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "front bird",
+  "fr": "oiseau",
+  "frAlternatives": [
+   "bird",
+   "front plank",
+   "planche avant"
+  ],
+  "definition": "Posture fondamentale où le voltigeur, à plat ventre, est en équilibre sur les pieds du porteur, bras étendus comme des ailes.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga",
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Meozen : « oiseau (Front Bird) » ; PagesJaunes : « l'oiseau ». Marie Acroyoga garde « bird ou front plank » en anglais. PagesJaunes cite « la planche avant » séparément de l'oiseau (relation exacte non précisée).",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "throne",
+  "fr": "trône",
+  "frAlternatives": [],
+  "definition": "Posture où le voltigeur est assis sur les pieds du porteur.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Meozen : « trône (Throne) » ; PagesJaunes : « le trône ».",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "folded leaf",
+  "fr": "feuille pliée",
+  "frAlternatives": [],
+  "definition": "Posture thérapeutique où le voltigeur est inversé et soutenu par les jambes du porteur.",
+  "frSource": [
+   "https://meozen.com/fr/yoga/acroyoga/",
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Meozen : « feuille pliée (Folded Leaf) » ; PagesJaunes : « la feuille pliée ».",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "whale",
+  "fr": "baleine",
+  "frAlternatives": [
+   "baleine basse (low whale)",
+   "whale"
+  ],
+  "definition": "Figure statique citée parmi les postures les plus courantes (partie lunaire de la séance pour la baleine basse).",
+  "frSource": [
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga",
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "PagesJaunes : « la baleine » et « la baleine basse » ; Marie Acroyoga garde « posture de la baleine ou whale ». Aucune définition française de la posture trouvée.",
+  "frStatus": "attested-french"
+ },
+ {
+  "en": "straddle bat",
+  "fr": "chauve-souris",
+  "frAlternatives": [],
+  "definition": "Figure citée parmi celles adaptées aux plus jeunes (aucune description donnée).",
+  "frSource": [
+   "https://yoga.pagesjaunes.fr/astuce/voir/305243/acro-yoga"
+  ],
+  "enSource": "https://partneracrobatics.com/manual/l-basing/",
+  "note": "ATTENTION, correspondance non confirmée : PagesJaunes cite « la chauve-souris » sans la décrire ni donner l'équivalent anglais, et un autre guide français (extrait de recherche, non ouvert) décrit une posture suspendue tête en bas, qui n'est pas le « straddle bat ». À valider avant usage.",
+  "frStatus": "mapping-unconfirmed"
+ },
+ {
+  "en": "star",
+  "fr": "star",
+  "frAlternatives": [
+   "étoile (non confirmé)"
+  ],
+  "definition": "Voltigeur en équilibre sur les pieds du porteur, épaules appuyées sur ses pieds (shoulderstand on feet).",
+  "frSource": [
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Marie Acroyoga garde « posture de la star ». « Étoile » n'est attesté que sous la forme « l'étoile inversée » (blog Gagnez Tous, source grand public, sans correspondance anglaise donnée) : correspondance non confirmée.",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "reverse star",
+  "fr": "reverse star",
+  "frAlternatives": [
+   "étoile inversée (faible confiance)"
+  ],
+  "definition": "Variante inversée de la star.",
+  "frSource": [
+   "https://marieacroyoga.fr/lacroyoga/",
+   "https://www.gagneztous.com/acroyoga-debutant/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Marie Acroyoga : « posture de la reverse star ». Gagnez Tous : « L'Étoile Inversée » (figure esthétique, force et précision), sans équivalent anglais donné.",
+  "frStatus": "low-confidence"
+ },
+ {
+  "en": "shoulderstand",
+  "fr": "shoulder stand",
+  "frAlternatives": [],
+  "definition": "Voltigeur en appui sur les épaules, jambes verticales.",
+  "frSource": [
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Marie Acroyoga : « posture du (free) shoulder stand ». « Chandelle » existe en yoga solo (Decathlon la cite parmi les inversions) et en acrosport, mais n'est attesté dans aucune page d'acroyoga : non retenu.",
+  "frStatus": "english-kept"
+ },
+ {
+  "en": "floating paschi",
+  "fr": "goutte d'eau",
+  "frAlternatives": [
+   "floating paschi"
+  ],
+  "definition": "Posture nommée « goutte d'eau ou floating paschi » (Marie Acroyoga).",
+  "frSource": [
+   "https://marieacroyoga.fr/lacroyoga/"
+  ],
+  "enSource": "https://en.wikipedia.org/wiki/Acroyoga",
+  "note": "Seule source française trouvée pour ce nom.",
+  "frStatus": "attested-french"
+ }
+]

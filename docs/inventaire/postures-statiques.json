@@ -1,0 +1,3584 @@
+[
+ {
+  "en": "Front Bird",
+  "aliases": [
+   "Bird",
+   "Front Plank"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Base lies in L-basing with feet on the flyer's hip bones and hands connected with the flyer, who leans forward in a straight plank-like line.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/",
+   "https://en.wikipedia.org/wiki/Acroyoga",
+   "https://www.internationalyogaconference.com/acro-yoga-poses/",
+   "https://www.huffpost.com/entry/acroyoga-poses_b_7204176",
+   "https://beyogi.com/above-and-beyond-acroyoga-sequence/"
+  ]
+ },
+ {
+  "en": "Free Bird",
+  "aliases": [
+   "Bird (no hands)"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Front Bird with the hands released one at a time so the flyer balances on the base's feet alone.",
+  "prerequisites": [
+   "Front Bird"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://acrodemy.eu/acroyoga-poses/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Bow on Feet",
+  "aliases": [
+   "Bow",
+   "Bird's Nest on Feet"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "From Free Bird the flyer reaches back to hold their own feet while the base's feet keep supporting the hips; the base catches the flyer's hands in some versions.",
+  "prerequisites": [
+   "Free Bird"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Bird on Hands",
+  "aliases": [
+   "Bird in Hands",
+   "Baby Bird"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Bird where the base supports the flyer's hips with their hands instead of their feet.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Bow on Hands",
+  "aliases": [
+   "Bird's Nest on Hands"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Bow (Bird's Nest) held with the flyer supported on the base's hands.",
+  "prerequisites": [
+   "Bird on Hands"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/"
+ },
+ {
+  "en": "Reverse Bird",
+  "aliases": [
+   "Reverse Bird on Feet"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Bird with the flyer's upper body turned toward the ground and the head on the side opposite to the base's head.",
+  "prerequisites": [
+   "Front Bird"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Reverse Bird's Nest",
+  "aliases": [
+   "Reverse Bow on Feet",
+   "Bow pose on Reverse Bird"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Reverse Bird with the flyer taking a bow shape while the base balances.",
+  "prerequisites": [
+   "Reverse Bird"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/bird-flyer/",
+  "alsoIn": [
+   "https://acrodemy.eu/acroyoga-poses/"
+  ]
+ },
+ {
+  "en": "Hanging Bird",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Bird variation in which the flyer hangs from the base's legs and holds the base near the feet (source describes it only briefly).",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/hanging-bird-shoulderstand/"
+  ]
+ },
+ {
+  "en": "Bird on One Foot",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Bird balanced on one of the base's feet (named in a Wikipedia photo caption).",
+  "prerequisites": [],
+  "source": "https://en.wikipedia.org/wiki/Acroyoga"
+ },
+ {
+  "en": "Bird Plank",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Bird variation in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Bird 3-Point Contact",
+  "aliases": [
+   "Bird 3pt Contact"
+  ],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Bird variation in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Crocodile",
+  "aliases": [
+   "Croc"
+  ],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "source",
+  "description": "From Bird the flyer shifts onto one leg with the other extended, the flyer's elbow hooked around the base's calf.",
+  "prerequisites": [
+   "Front Bird"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://acrodemy.eu/acroyoga-poses/"
+  ]
+ },
+ {
+  "en": "Back Bird",
+  "aliases": [
+   "Back Fly",
+   "Back Flying",
+   "Backfly"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "source",
+  "description": "Flyer faces upward in a supported backbend with the base's feet under the lower back and hips; the flyer holds the base's ankles.",
+  "prerequisites": [
+   "Front Bird"
+  ],
+  "source": "https://beyogi.com/above-and-beyond-acroyoga-sequence/",
+  "alsoIn": [
+   "https://www.internationalyogaconference.com/acro-yoga-poses/",
+   "https://antranik.org/acro-yoga/",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://partneracrobatics.com/l-basing/l-base-basics/backbends/",
+   "https://en.wikipedia.org/wiki/Acroyoga"
+  ]
+ },
+ {
+  "en": "Back Bird Dancer",
+  "aliases": [
+   "Backfly Dancer",
+   "Nataraj pose",
+   "Inverted Dancer"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Back Bird variation in which the flyer takes a dancer shape (Wikipedia caption: inverted dancer).",
+  "prerequisites": [
+   "Back Bird"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://en.wikipedia.org/wiki/Acroyoga"
+  ]
+ },
+ {
+  "en": "One-Legged Back Bird",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Back Bird with the flyer perpendicular to the base and the upper body over the base's free leg.",
+  "prerequisites": [
+   "Back Bird"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Reverse Back Bird",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Rarely held; mostly used as a transition between poses.",
+  "prerequisites": [
+   "Back Bird"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Orion",
+  "aliases": [
+   "Orion pose"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-body",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Balance pose from reverse back bird on the base's hands in which the flyer holds one leg.",
+  "prerequisites": [
+   "Reverse Back Bird"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Side Orion",
+  "aliases": [
+   "Side Orion pose"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-body",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Like Orion but with the flyer rotated.",
+  "prerequisites": [
+   "Orion"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Side Back Fly",
+  "aliases": [
+   "Side Backfly"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-back",
+  "orientation": "side",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Back Fly variation in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Back Plank",
+  "aliases": [
+   "Folded Leaf Back Plank"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer leans back with the base's feet under the flyer's bottom and hands connected (V-grip).",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/back-plank/"
+  ]
+ },
+ {
+  "en": "Back Plank on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Back Plank supported on the base's hands.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/back-plank/"
+ },
+ {
+  "en": "Hanging Back Plank",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Back Plank variation listed on the manual page (video only).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/back-plank/"
+ },
+ {
+  "en": "Reverse Back Plank",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Back Plank turned the other way round; listed as 'Reverse Back Plank on Feet / in Hands'.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/back-plank/"
+ },
+ {
+  "en": "Throne",
+  "aliases": [
+   "Chair",
+   "Easy Throne Chair"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Flyer sits upright on the base's feet at the hip crease while the base holds the flyer's hands or ankles with straight legs.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://www.internationalyogaconference.com/acro-yoga-poses/",
+   "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://antranik.org/acro-yoga/"
+  ]
+ },
+ {
+  "en": "Reverse Throne",
+  "aliases": [
+   "Back Throne"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Throne with the flyer sitting on the base's feet facing away from the base.",
+  "prerequisites": [
+   "Throne"
+  ],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://acrodemy.eu/acroyoga-poses/",
+   "https://partneracrobatics.com/l-basing/rev-star-to-throne/"
+  ]
+ },
+ {
+  "en": "Straddle Throne",
+  "aliases": [
+   "Straddle Throne on Feet"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Throne variation in which the flyer sits in a wide-legged position over the base's feet; hip-opening.",
+  "prerequisites": [
+   "Throne"
+  ],
+  "source": "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/secretary-and-throne/",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://yogaslackers.com/explore/acro/",
+   "https://antranik.org/acro-yoga/"
+  ]
+ },
+ {
+  "en": "Straddle Throne on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer faces the base and locks the legs around the base's hands from the front.",
+  "prerequisites": [
+   "Straddle Throne"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Extended Straddle Throne on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Rarely taken from the ground, mostly used in transitions.",
+  "prerequisites": [
+   "Straddle Throne on Hands"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Reverse Straddle Throne",
+  "aliases": [
+   "Reverse Straddle Throne on Hands",
+   "Reverse Straddle Throne/Secretary (Partner Acrobatics naming)"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Flyer faces the base's feet in a wide-legged seat; described as easy to learn and common in beginner sequences.",
+  "prerequisites": [
+   "Throne"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/secretary-and-throne/"
+  ]
+ },
+ {
+  "en": "Secretary",
+  "aliases": [
+   "Thinker"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer sits cross-legged on the base's feet with elbows on knees.",
+  "prerequisites": [
+   "Throne"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Mermaid on Legs",
+  "aliases": [
+   "Mermaid",
+   "Straddle Throne Mermaid Pigeon"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Decorative pose for flexible flyers, from a locked throne with one leg unlocked.",
+  "prerequisites": [
+   "Straddle Throne"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "King Pigeon",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Pose on both the base's feet and hands.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Straddle Mono Pigeon",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; throne-family pose in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Straddle Throne Warrior",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; throne-family pose in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Straddle Mono Throne Thinker",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; throne-family pose in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Vishnu's Couch",
+  "aliases": [
+   "Vishnus",
+   "Couch Vishnus"
+  ],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "side",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Side-lying flyer supported by the base; listed with Side Star and Side Plank under 'Side Positions'.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/side-positions/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Boat",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Koala",
+  "aliases": [
+   "Koala Hug"
+  ],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://acrodemy.eu/acroyoga-poses/"
+  ]
+ },
+ {
+  "en": "Gate Balance",
+  "aliases": [
+   "Gate on Hands"
+  ],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Counterbalance-type pose; YogaSlackers names a 'Gate on Hands' in a photo caption.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://yogaslackers.com/explore/acro/"
+  ]
+ },
+ {
+  "en": "Butterfly Knife",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Dragonfly Dead Bug",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Stair Stepper",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Camel in Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-body",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Camel (backbend) variation supported on the base's hands.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Camel Low",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Low camel (backbend), with a backbend variant, listed in the L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Camel on Shoulders",
+  "aliases": [
+   "Gazing Inversion"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Camel with the flyer's shoulders on the base's hands (gazing inversion); rarely seen in sequences.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Double Splits",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "From Bird the flyer opens into a V-split; middle-splits warm-up recommended.",
+  "prerequisites": [
+   "Front Bird"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Sunset",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Backbend-style shape with wide legs, the base's hands on the flyer's legs.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Infinity",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Plow-style shape with the flyer on the base's feet, hands pulling in opposite directions.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Prasarita Twist",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "side",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Wide-leg twist; the manual lists it with hands on shoulders or with a hand-to-hand grip.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/acro-l-base-transition-basics/"
+  ]
+ },
+ {
+  "en": "Wheel",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer backbend (wheel) over the base, listed with Reverse Wheel under L-basing backbends.",
+  "prerequisites": [
+   "Back Bird"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/backbends/"
+ },
+ {
+  "en": "Reverse Wheel",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse version of the flyer wheel backbend, listed with Wheel.",
+  "prerequisites": [
+   "Wheel"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/backbends/"
+ },
+ {
+  "en": "Folded Leaf",
+  "aliases": [
+   "Hanging Leaf",
+   "Folded Leaf Bird"
+  ],
+  "category": "therapeutic",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Flyer folds forward over the base's vertical legs with the base's feet at the hip creases and arms and head hanging relaxed, leaving the base's hands free (Wikipedia: for a back massage).",
+  "prerequisites": [],
+  "source": "https://www.internationalyogaconference.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://en.wikipedia.org/wiki/Acroyoga",
+   "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+   "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/",
+   "https://antranik.org/acro-yoga/",
+   "https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/"
+  ]
+ },
+ {
+  "en": "Straddle Bat",
+  "aliases": [
+   "Straddlebat"
+  ],
+  "category": "therapeutic",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Folded position over the base's feet with the flyer's legs in straddle; the base's legs can rotate the flyer to face the base (Back Fly to Straddle Bat).",
+  "prerequisites": [
+   "Folded Leaf"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/straddle-bat-folded-leaf/",
+  "alsoIn": [
+   "https://antranik.org/acro-yoga/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Paschimo",
+  "aliases": [
+   "Floating Paschi",
+   "Pashi Float",
+   "Paschimo (Seated Forward Bend)"
+  ],
+  "category": "therapeutic",
+  "contact": "hand-to-foot",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "From Folded Leaf the flyer brings the legs together and holds the ankles while folded over the base's legs (seated forward bend shape).",
+  "prerequisites": [
+   "Folded Leaf"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://en.wikipedia.org/wiki/Acroyoga",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://antranik.org/acro-yoga/"
+  ]
+ },
+ {
+  "en": "Resting Bat",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer folds with hands reaching through the base's legs to the ankles while the base's hands support the flyer's back.",
+  "prerequisites": [
+   "Paschimo"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Bat",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "From Resting Bat the flyer rolls into a tucked round-backed shape holding the ankles, the base's hands on the flyer's back.",
+  "prerequisites": [
+   "Resting Bat"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://antranik.org/acro-yoga/"
+  ]
+ },
+ {
+  "en": "Bat Box",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "foot-to-back",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Both legs extend from Bat into an uneven box shape with the base's hands and feet on the flyer's back; labelled an advanced variation.",
+  "prerequisites": [
+   "Bat"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Whale",
+  "aliases": [
+   "Back Whale"
+  ],
+  "category": "therapeutic",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer leans back over the base's shoulders in a backbend, the base's feet on the flyer's upper back and the base holding the flyer's ankles.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://en.wikipedia.org/wiki/Acroyoga",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://acrodemy.eu/acroyoga-poses/"
+  ]
+ },
+ {
+  "en": "High Flying Whale",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Base lifts and gently arches the flyer into a supported backbend with the base's feet on the upper back and shoulder blades; the flyer stays passive.",
+  "prerequisites": [],
+  "source": "https://www.internationalyogaconference.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/backbends/",
+   "https://antranik.org/acro-yoga/"
+  ]
+ },
+ {
+  "en": "Whale Bow",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "mixed",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Whale support combined with a bow-shaped flyer.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Backbow",
+  "aliases": [
+   "Back Bow"
+  ],
+  "category": "therapeutic",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; restorative pose shown in a YogaSlackers photo caption.",
+  "prerequisites": [],
+  "source": "https://yogaslackers.com/explore/acro/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Hangle Dangle",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; named in Wikipedia photo captions and in the Partner Acrobatics L-basing basics.",
+  "prerequisites": [],
+  "source": "https://en.wikipedia.org/wiki/Acroyoga",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/hangle-dangle/"
+  ]
+ },
+ {
+  "en": "Super Yogi",
+  "aliases": [],
+  "category": "therapeutic",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; shown on Wikipedia as an example of therapeutic flying.",
+  "prerequisites": [],
+  "source": "https://en.wikipedia.org/wiki/Acroyoga"
+ },
+ {
+  "en": "Pashi Float on Feet",
+  "aliases": [
+   "Pashi Float Feet",
+   "Pashi Float Wide"
+  ],
+  "category": "therapeutic",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Paschi/Pashi Float variations 'Feet' and 'Wide' in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Side Plank",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "mixed",
+  "orientation": "side",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer leans over the base in a side-lying plank shape with the legs open, the inner thigh on one foot and the armpit on the other foot of the base; palms connected.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/side-positions/"
+  ]
+ },
+ {
+  "en": "Straddle (Star entry)",
+  "aliases": [
+   "Straddle"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer rolls the hips over the shoulders and extends the legs wide; the entry position used before Star.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Star",
+  "aliases": [
+   "Shoulderstand on Feet"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Flyer in a straddle with the shoulders on the base's feet and elbows pulled in; hands held in a V-grip.",
+  "prerequisites": [
+   "Straddle (Star entry)"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://www.internationalyogaconference.com/acro-yoga-poses/",
+   "https://antranik.org/acro-yoga/",
+   "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/"
+  ]
+ },
+ {
+  "en": "Side Star",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hip",
+  "orientation": "side",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer tilts from Star to a side position with the base supporting the outside leg on one foot; the anchor hand sits above the knee.",
+  "prerequisites": [
+   "Side Plank"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/side-positions/",
+   "https://acrodemy.eu/acroyoga-poses/",
+   "https://antranik.org/acro-yoga/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Reverse Star",
+  "aliases": [
+   "Reverse Shoulderstand on Feet"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Star with the flyer facing away from the base (shoulders on the base's feet).",
+  "prerequisites": [
+   "Star"
+  ],
+  "source": "https://www.internationalyogaconference.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulder-stand-feet-reverse-star/",
+   "https://acrodemy.eu/acroyoga-poses/",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://yogaslackers.com/explore/acro/"
+  ]
+ },
+ {
+  "en": "Free Star",
+  "aliases": [
+   "Star Free"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Star held without hands connected.",
+  "prerequisites": [
+   "Star"
+  ],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/"
+  ]
+ },
+ {
+  "en": "Star Free Tuck",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Star variation in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Star Scorpion",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Star variation in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Forearm Star",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; Star variation in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Slacker Star",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; shown in a YogaSlackers photo caption.",
+  "prerequisites": [],
+  "source": "https://yogaslackers.com/explore/acro/"
+ },
+ {
+  "en": "Star with Arms at 90 Degrees",
+  "aliases": [
+   "Star Arm 90 Degrees"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Star with the flyer's arms held at 90 degrees (manual lists it under Shoulderstands on Feet).",
+  "prerequisites": [
+   "Star"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/"
+ },
+ {
+  "en": "Star with Hands on Calves",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Star with the flyer's hands holding the base's calves.",
+  "prerequisites": [
+   "Star"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/"
+ },
+ {
+  "en": "Free Penguin Star",
+  "aliases": [
+   "Free-Penguin (on feet)"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Star with no hands and the arms along the sides of the body.",
+  "prerequisites": [
+   "Free Star"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands-on-feet/"
+ },
+ {
+  "en": "Free Reverse Star",
+  "aliases": [
+   "Star Reverse Free"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Reverse Star with no hands on the flyer; labelled advanced, needing exceptional balance and trust.",
+  "prerequisites": [
+   "Reverse Star"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Goofy Reverse Star",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse Star with the base's foot crossed over.",
+  "prerequisites": [
+   "Reverse Star"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Reverse Star Variation (one leg out)",
+  "aliases": [
+   "Mono Limb Reverse Star"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse Star in which the base moves one leg out from under the flyer's shoulder.",
+  "prerequisites": [
+   "Reverse Star"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulder-stand-feet-reverse-star/"
+  ]
+ },
+ {
+  "en": "Reverse Outside Star",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Rarely used; the flyer faces outward with the back toward the base.",
+  "prerequisites": [
+   "Reverse Star"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Shoulderstand on Hands",
+  "aliases": [
+   "Supported Shoulderstand",
+   "Shoulderstand (Supported)",
+   "Regular Shoulderstand"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Flyer in a shoulderstand with the shoulders on the base's hands and the base's legs bent, feet on the floor; includes the Supported Shoulderstand variant.",
+  "prerequisites": [],
+  "source": "https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/",
+   "https://acroyoga757.com/acro-yoga-poses/",
+   "https://antranik.org/acro-yoga/"
+  ]
+ },
+ {
+  "en": "Free Shoulderstand",
+  "aliases": [
+   "Shoulderstand Free"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Shoulderstand without the base holding the flyer's hands or arms.",
+  "prerequisites": [
+   "Shoulderstand on Hands"
+  ],
+  "source": "https://yogainternational.com/class/acroyoga-tutorial-shoulderstand-variations/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Free Penguin Shoulderstand",
+  "aliases": [
+   "Free Penguin"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Free shoulderstand with the arms along the sides of the body.",
+  "prerequisites": [
+   "Free Shoulderstand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/"
+ },
+ {
+  "en": "Mono Limb Shoulderstand",
+  "aliases": [
+   "Mono Limb (One Arm)"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Shoulderstand with a single arm.",
+  "prerequisites": [
+   "Free Shoulderstand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/"
+ },
+ {
+  "en": "Shoulderstand Holding the Ankles",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Shoulderstand in which the flyer holds the base's ankles.",
+  "prerequisites": [
+   "Shoulderstand on Hands"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/"
+ },
+ {
+  "en": "Shoulderstand on Thighs (Reverse Table)",
+  "aliases": [
+   "Reverse Table"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Shoulderstand with the flyer's support on the base's thighs; listed as 'Reverse Table'.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/shoulderstands/"
+ },
+ {
+  "en": "Candlestick",
+  "aliases": [
+   "Candle Stick",
+   "Shoulderstand Candlestick"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Flyer moves from Bird to an upright angle with straight legs; the base's hands are on the flyer's traps or shoulders and the flyer's hands on the base's legs or feet.",
+  "prerequisites": [
+   "Front Bird"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://antranik.org/acro-yoga/",
+   "https://beyogi.com/above-and-beyond-acroyoga-sequence/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Needle",
+  "aliases": [
+   "Shoulderstand Needle",
+   "Needel"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Shoulderstand with leg variations (Partner Acrobatics 'Needel with leg variations'; Acroyoga757 'Shoulderstand Needle').",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/needel-with-leg-variations/"
+  ]
+ },
+ {
+  "en": "Shoulderstand Lotus",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; shoulderstand variation in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Shoulderstand Supported Scorpion",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; shoulderstand variation in the Acroyoga757 list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Reverse Shoulderstand on Hands",
+  "aliases": [
+   "Shoulderstand Supported Reverse"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse shoulderstand with the flyer facing away; manual lists it holding ankles, free, bicep stand and free penguin variants.",
+  "prerequisites": [
+   "Shoulderstand on Hands"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Free Reverse Shoulderstand",
+  "aliases": [
+   "Shoulderstand Free Reverse"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse shoulderstand without hands held.",
+  "prerequisites": [
+   "Reverse Shoulderstand on Hands"
+  ],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/"
+  ]
+ },
+ {
+  "en": "Bicep Stand on Hands",
+  "aliases": [
+   "Bicep Stand"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer's shoulders/upper arms supported on the base's hands in a bicep stand.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/reverse-shoulderstand-hands/"
+  ]
+ },
+ {
+  "en": "Bicep Stand on Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; bicep stand supported on the base's feet.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Shoulderstand on Prone Base's Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Shoulderstand on the base's feet with the base lying prone.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Standing on Shins",
+  "aliases": [
+   "Shin Mount 2",
+   "Foot to Shin",
+   "Foot to Shins"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-shin",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer stands with the feet on the base's shins (ball of the big toe at the top of the shin) while the base's knees are bent; hands in a reverse hand-to-hand grip.",
+  "prerequisites": [
+   "Shin Mount 1"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/standing-on-shins/",
+   "https://www.huffpost.com/entry/acroyoga-poses_b_7204176",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Shin Mount 1",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shin",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "First shin mount: the flyer mounts the base's shins with the base's knees bent and crab hands.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Foot to Hand",
+  "aliases": [
+   "F2H",
+   "Low Foot to Hand",
+   "Foot to Hand Low"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer stands on the base's hands (base gripping the flyer's feet with the heel of the hand on the arch) while holding the base's feet to step up.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Extended Foot to Hand",
+  "aliases": [
+   "F2H Extended",
+   "Long Arms Foot to Hand",
+   "Foot to Hand Extended"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Foot to Hand with the base's arms extended high (long arms).",
+  "prerequisites": [
+   "Foot to Hand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Reverse Foot to Hand",
+  "aliases": [
+   "Reverse F2H"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Foot to Hand with the flyer facing away from the base.",
+  "prerequisites": [
+   "Foot to Hand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/foot-to-hand/"
+ },
+ {
+  "en": "Mono Foot to Hand",
+  "aliases": [
+   "Mono F2H"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Foot to Hand on a single one of the base's hands (named in the manual).",
+  "prerequisites": [
+   "Foot to Hand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/mono-f2h-l-basing/"
+ },
+ {
+  "en": "Foot to Foot",
+  "aliases": [
+   "F2F"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-foot",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer stands upright on the base's extended feet.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Reverse Foot to Foot",
+  "aliases": [
+   "Reverse F2F"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-foot",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Foot to Foot with the flyer facing away.",
+  "prerequisites": [
+   "Foot to Foot"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/reverse-f2f/"
+ },
+ {
+  "en": "Foot to Forearms",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-forearm",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Foot to Knee",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-knee",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Accessible pose where the base keeps the feet on the ground and the flyer's feet rest on the base's knees; beginner-friendly.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Shins in Hands",
+  "aliases": [
+   "Shin to Hands"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-shin",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Shin to Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-shin",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; pose in the Acroyoga757 L-base list.",
+  "prerequisites": [],
+  "source": "https://acroyoga757.com/acro-yoga-poses/"
+ },
+ {
+  "en": "Hand to Hand",
+  "aliases": [
+   "H2H",
+   "Hand to Hand Extended"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Flyer holds a handstand supported only on the base's hands with extended arms.",
+  "prerequisites": [],
+  "source": "https://www.internationalyogaconference.com/acro-yoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/",
+   "https://acrodemy.eu/acroyoga-poses/",
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Low Hand to Hand",
+  "aliases": [
+   "Low Long Arms Hand to Hand",
+   "Low H2H"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Hand-to-hand with lower support (base's arms low).",
+  "prerequisites": [
+   "Hand to Hand"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/"
+  ]
+ },
+ {
+  "en": "Reverse Hand to Hand",
+  "aliases": [
+   "Reverse H2H",
+   "Hand To Hand Reverse Extended"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Hand-to-hand with the flyer facing away from the base.",
+  "prerequisites": [
+   "Hand to Hand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/hand-to-hand-2/",
+  "alsoIn": [
+   "https://acroyoga757.com/acro-yoga-poses/"
+  ]
+ },
+ {
+  "en": "Uneven Hand to Hand",
+  "aliases": [
+   "Uneven H2H"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Hand-to-hand with uneven arms (named in the manual).",
+  "prerequisites": [
+   "Hand to Hand"
+  ],
+  "source": "https://partneracrobatics.com/l-basing/l-base-intermediate-advanced/uneven-h2h/"
+ },
+ {
+  "en": "Tuck Sit on Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Arm balance: flyer tuck sit supported on the base's feet.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "Tuck Sit on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Arm balance: flyer tuck sit supported on the base's hands.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "L Sit on Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer holds an L sit supported on the base's feet.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "L Sit on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer holds an L sit supported on the base's hands.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "Reverse Tuck Sit on Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Reverse (facing-away) tuck sit on the base's feet.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "Reverse Tuck Sit on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Reverse tuck sit on the base's hands.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "Reverse L Sit on Feet",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse L sit on the base's feet.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "Reverse L Sit on Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse L sit on the base's hands.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/arm-balancestuck-sits-l-sits/"
+ },
+ {
+  "en": "Kneeling on Feet",
+  "aliases": [
+   "Prayer",
+   "Maria"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-knee",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer kneels on the base's feet (manual page 'Prayer/Maria/Kneeling Positions').",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/"
+ },
+ {
+  "en": "Kneeling in Hands",
+  "aliases": [
+   "Maria in Hands"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-knee",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer kneels on the base's hands.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/maria-in-hands/"
+  ]
+ },
+ {
+  "en": "Reverse Kneeling in Hands",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-knee",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Kneeling in hands with the flyer facing away.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/prayermariakneeling-positions/"
+ },
+ {
+  "en": "Flyer Handstand on Feet",
+  "aliases": [
+   "Handstand on Feet"
+  ],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's feet; also done with the base belly-basing.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-feet/",
+  "alsoIn": [
+   "https://partneracrobatics.com/inversions/handstand-on-feet-and-h2h-l-basing/"
+  ]
+ },
+ {
+  "en": "Handstand on Feet Reverse",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "foot-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse version of the handstand on the base's feet.",
+  "prerequisites": [
+   "Flyer Handstand on Feet"
+  ],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-feet-reverse/"
+ },
+ {
+  "en": "Handstand on Shins",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-shin",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's shins.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-shins/"
+ },
+ {
+  "en": "Handstand on Ankles",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-ankle",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's ankles.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-ankles/"
+ },
+ {
+  "en": "Handstand on Knees",
+  "aliases": [
+   "Handstand on Knees (Base Sitting)"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-knee",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's knees.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/l-base-basics/handstands-different-body-parts-l-basing/",
+  "alsoIn": [
+   "https://partneracrobatics.com/inversions/handstands-on-body/handstand-knees-base-sitting/"
+  ]
+ },
+ {
+  "en": "Handstand on Elbows",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-elbow",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's elbows.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/l-basing/handstand-on-ellbows/"
+ },
+ {
+  "en": "Handstand on Biceps",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-arm",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's biceps.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-biceps/"
+ },
+ {
+  "en": "Handstand on Table",
+  "aliases": [
+   "Lifted Handstand on Table Top"
+  ],
+  "category": "l-basing",
+  "contact": "hand-to-knee",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand on the base in a tabletop position (named 'Handstand on Table' / 'Lifted Handstand on Table Top'; video only).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-on-table/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/lifted-handstand-table-top/"
+  ]
+ },
+ {
+  "en": "Handstand on Triceps (Face Up)",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-arm",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's triceps, the base face up.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstands-triceps-face/"
+ },
+ {
+  "en": "Happy Baby Handstand",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-foot",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the base's feet in a happy-baby shape.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/happy-baby-handstand/"
+ },
+ {
+  "en": "Bird to Handstand on Palms",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer goes from Bird into a handstand on the base's palms.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/bird-handstand-palms/"
+ },
+ {
+  "en": "Hollow-Back Handstand",
+  "aliases": [],
+  "category": "l-basing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand on the base's shoulders in a hollow-back shape; the base needs open shoulders.",
+  "prerequisites": [
+   "Handstand basics"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Thigh Stand",
+  "aliases": [
+   "Thighstand",
+   "Facing-In Thigh Stand",
+   "Facing-Out Thigh Stand"
+  ],
+  "category": "standing",
+  "contact": "foot-to-thigh",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Base kneels on one leg or lunges with the front knee bent and the flyer stands on the base's thighs; the manual shows it facing in and facing out.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/",
+  "alsoIn": [
+   "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts",
+   "https://partneracrobatics.com/standing-acrobatics/standing-basics/step-thigh-stand/"
+  ]
+ },
+ {
+  "en": "Reverse Thigh Stand",
+  "aliases": [],
+  "category": "standing",
+  "contact": "foot-to-thigh",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Counterbalance-type thigh stand where the flyer faces away and holds the base's wrists (LoveToKnow classification).",
+  "prerequisites": [],
+  "source": "https://yoga.lovetoknow.com/types-yoga/simple-acrobatic-yoga-poses-beginners"
+ },
+ {
+  "en": "Thigh Stand Flag",
+  "aliases": [
+   "Flag"
+  ],
+  "category": "standing",
+  "contact": "foot-to-thigh",
+  "orientation": "side",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Thigh stand with the flyer's free leg extended like a flag ('Flag legs together', 'Flag on one leg' on the manual page).",
+  "prerequisites": [
+   "Thigh Stand"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/thighstands/",
+  "alsoIn": [
+   "https://partneracrobatics.com/standing-acrobatics/standing-basics/flag/"
+  ]
+ },
+ {
+  "en": "Flag on Back (Standing)",
+  "aliases": [],
+  "category": "standing",
+  "contact": "foot-to-thigh",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flag variation named in the manual's standing section.",
+  "prerequisites": [
+   "Thigh Stand Flag"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/flag-on-back-standing/"
+ },
+ {
+  "en": "Shoulder Sit",
+  "aliases": [
+   "Sitting on Shoulders"
+  ],
+  "category": "standing",
+  "contact": "seat-to-shoulder",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Flyer sits on the base's shoulders with the feet wrapped around the base's waist (cheerleading description).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/sitting-on-shoulders/",
+  "alsoIn": [
+   "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts"
+  ]
+ },
+ {
+  "en": "Bird on Shoulders",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-shoulder",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Bird shape with the flyer lying on the standing base's shoulders (named in the manual).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/bird-on-shoulders/"
+ },
+ {
+  "en": "Two High",
+  "aliases": [
+   "2 High",
+   "Shoulder Stand (standing)",
+   "Shoulderstand (standing)"
+  ],
+  "category": "standing",
+  "contact": "foot-to-shoulder",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer stands on the standing base's shoulders; manual variants are hands on calves, arms out, arms down and 'Christmas Tree'.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/",
+  "alsoIn": [
+   "https://en.wikipedia.org/wiki/List_of_cheerleading_stunts",
+   "https://partneracrobatics.com/warm-ups/squats-two-high/"
+  ]
+ },
+ {
+  "en": "Two High Christmas Tree",
+  "aliases": [],
+  "category": "standing",
+  "contact": "foot-to-shoulder",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Two High variation named 'Christmas Tree' in the manual.",
+  "prerequisites": [
+   "Two High"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/two-high/"
+ },
+ {
+  "en": "Reverse Two High",
+  "aliases": [
+   "Reverse 2 High"
+  ],
+  "category": "standing",
+  "contact": "foot-to-shoulder",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Two High with the flyer facing the other way (named in 'Reverse 2 High to Reverse Hand 2 Hand').",
+  "prerequisites": [
+   "Two High"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/reverse-2-high-reverse-hand-2-hand/"
+ },
+ {
+  "en": "Standing Shoulderstand",
+  "aliases": [
+   "Shoulderstand on Thigh (standing)"
+  ],
+  "category": "standing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Shoulderstand with the base standing (Partner Acrobatics post; ACD lists 'Shoulderstand on Thigh' where the base lowers the hips so the thighs are almost horizontal).",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/"
+  ]
+ },
+ {
+  "en": "Camel (Standing)",
+  "aliases": [
+   "Camel"
+  ],
+  "category": "standing",
+  "contact": "hand-to-body",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Camel (backbend) pose in the standing basics of the manual; also shown with one leg.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/camel/",
+  "alsoIn": [
+   "https://partneracrobatics.com/standing-acrobatics/standing-basics/camel-variation-one-leg/"
+  ]
+ },
+ {
+  "en": "Camel One Leg (Standing)",
+  "aliases": [
+   "Camel Variation One Leg"
+  ],
+  "category": "standing",
+  "contact": "hand-to-body",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Camel variation on one leg.",
+  "prerequisites": [
+   "Camel (Standing)"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/camel-variation-one-leg/"
+ },
+ {
+  "en": "High Side Star",
+  "aliases": [
+   "Standing Side Star"
+  ],
+  "category": "standing",
+  "contact": "hand-to-hip",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Side Star with the base standing.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/high-side-star-2/",
+  "alsoIn": [
+   "https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/bird-side-star-standing/"
+  ]
+ },
+ {
+  "en": "High Bird",
+  "aliases": [
+   "High Bird Hands on Shoulders"
+  ],
+  "category": "standing",
+  "contact": "hand-to-shoulder",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Bird with the flyer lifted high by a standing base, hands on the base's shoulders in the manual's 'High bird hands on shoulders'.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/high-bird-hands-on-shoulders/"
+ },
+ {
+  "en": "Standing Foot to Hand",
+  "aliases": [
+   "Standing F2H"
+  ],
+  "category": "standing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer stands on the standing base's hands; the manual lists long-arm and reverse variants.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/"
+ },
+ {
+  "en": "Standing Long-Arm Foot to Hand",
+  "aliases": [
+   "Long Arm Foot to Hand"
+  ],
+  "category": "standing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Standing foot to hand with the base's arms fully extended.",
+  "prerequisites": [
+   "Standing Foot to Hand"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-basics/foot-to-hand-standing/"
+ },
+ {
+  "en": "Standing Reverse Foot to Hand",
+  "aliases": [
+   "Reverse F2H (Standing)"
+  ],
+  "category": "standing",
+  "contact": "foot-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Standing foot to hand with the flyer facing away.",
+  "prerequisites": [
+   "Standing Foot to Hand"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/reverse-f2h-standing/"
+ },
+ {
+  "en": "Standing Mono Foot to Hand",
+  "aliases": [
+   "Mono F2H (Standing)"
+  ],
+  "category": "standing",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Standing foot to hand on one hand.",
+  "prerequisites": [
+   "Standing Foot to Hand"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/mono-f2h-standing/"
+ },
+ {
+  "en": "Standing Hand to Hand",
+  "aliases": [
+   "Standing H2H"
+  ],
+  "category": "standing",
+  "contact": "hand-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Handstand on the standing base's hands (Partner Acrobatics 'Standing H2H' section).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/manual/standing/",
+  "alsoIn": [
+   "https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/walk-reverse-h2h/"
+  ]
+ },
+ {
+  "en": "Standing Reverse Hand to Hand",
+  "aliases": [
+   "Reverse H2H (Standing)"
+  ],
+  "category": "standing",
+  "contact": "hand-to-hand",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse hand to hand with a standing base.",
+  "prerequisites": [
+   "Standing Hand to Hand"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/jump-to-reverse-h2h-standing/"
+ },
+ {
+  "en": "Inlocate",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-shoulder",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Pose named 'Inlocate' in the manual's standing intermediate/advanced section.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/inlocate/"
+ },
+ {
+  "en": "Reverse Inlocate",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-shoulder",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Reverse version of Inlocate.",
+  "prerequisites": [
+   "Inlocate"
+  ],
+  "source": "https://partneracrobatics.com/standing-acrobatics/standing-intermediate-advanced/reverse-inlocate/"
+ },
+ {
+  "en": "High Bridge",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Bridge (backbend) held high by the standing base; also listed in the trios section.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/high-bridge/",
+  "alsoIn": [
+   "https://partneracrobatics.com/trios/stacking/"
+  ]
+ },
+ {
+  "en": "Back of Calves Counterbalance",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Counterbalance pose named 'Back of Calves Counter Balance' in the standing 'down to up' section.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/down-to-up/back-calves-counter-balance/"
+ },
+ {
+  "en": "Handstand on Shoulders",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the standing base's shoulders.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/handstand-on-shoulders/"
+ },
+ {
+  "en": "Handstand on Thighs",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-thigh",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand on the base's thighs (entered by cartwheel in the manual).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/cartwheel-to-handstand-on-thighs/"
+ },
+ {
+  "en": "Standing Bird on Hands",
+  "aliases": [
+   "Standing Back Bird on Hand"
+  ],
+  "category": "standing",
+  "contact": "hand-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Bird variation supported on a standing base's hands; mentioned only briefly.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Standing Back Flying",
+  "aliases": [],
+  "category": "standing",
+  "contact": "hand-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Back flying with a standing base (named 'Back flying to h2h' in the manual).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/back-flying-h2h/"
+ },
+ {
+  "en": "Shoulderstand on Sitting Base",
+  "aliases": [],
+  "category": "seated-base",
+  "contact": "hand-to-shoulder",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Shoulderstand with the base sitting (Partner Acrobatics inversion basics).",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/inversion-basics/shoulderstand-sitting-base/"
+ },
+ {
+  "en": "Handstand on Knees (Base Sitting)",
+  "aliases": [],
+  "category": "seated-base",
+  "contact": "hand-to-knee",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer handstand with the hands on the knees of a sitting base.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/handstand-knees-base-sitting/",
+  "alsoIn": [
+   "https://partneracrobatics.com/l-basing/l-base-basics/handstands-different-body-parts-l-basing/"
+  ]
+ },
+ {
+  "en": "Thighstand to Handstand on Knees",
+  "aliases": [],
+  "category": "seated-base",
+  "contact": "hand-to-knee",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Flyer goes from a thigh stand to a handstand on the base's knees.",
+  "prerequisites": [
+   "Thigh Stand"
+  ],
+  "source": "https://partneracrobatics.com/inversions/handstands-on-body/thighstand-handstand-knees/"
+ },
+ {
+  "en": "Back-to-Back Breathing",
+  "aliases": [
+   "Partner Breathing"
+  ],
+  "category": "floor-partner",
+  "contact": "back-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "estimate",
+  "description": "Partners sit back to back and alternate breathing (placed under 'start here' beginner poses).",
+  "prerequisites": [],
+  "source": "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Seated Forward and Backbend",
+  "aliases": [
+   "Backbend/Forward Fold"
+  ],
+  "category": "floor-partner",
+  "contact": "back-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "estimate",
+  "description": "One partner sits in a forward fold while the other leans back against them.",
+  "prerequisites": [],
+  "source": "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Double Plank",
+  "aliases": [
+   "Stacked Planks",
+   "Plank on Plank",
+   "Partner Plank Hold"
+  ],
+  "category": "floor-partner",
+  "contact": "hand-to-ankle",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "One partner holds a plank; the second grabs the first partner's ankles and places the feet toward the shoulders (levels conflict: beginner, intermediate, advanced across sources).",
+  "prerequisites": [],
+  "source": "https://dailyburn.com/life/fitness/beginner-acroyoga-poses/",
+  "alsoIn": [
+   "https://myyogateacher.com/articles/partner-yoga-poses",
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Down Dog L-Shape",
+  "aliases": [
+   "Down Dog L Shape"
+  ],
+  "category": "floor-partner",
+  "contact": "foot-to-hip",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Flyer's feet press gently on the hips of a base in downward dog.",
+  "prerequisites": [],
+  "source": "https://dailyburn.com/life/fitness/beginner-acroyoga-poses/"
+ },
+ {
+  "en": "Double Downward Dog",
+  "aliases": [
+   "Double Down Dog"
+  ],
+  "category": "floor-partner",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Both partners in downward dog, the second with the feet on the first partner's lower back and hips.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses",
+   "https://vinyasayogaacademy.com/blog/acroyoga-explained-meaning-benefits-techniques-popular-partner-poses/"
+  ]
+ },
+ {
+  "en": "Airplane",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Flyer holds a supported plank while the base keeps the shoulders on the mat and bends the knees to lift.",
+  "prerequisites": [],
+  "source": "https://dailyburn.com/life/fitness/beginner-acroyoga-poses/"
+ },
+ {
+  "en": "Fish on a Rock",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "back-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Flyer rests with the lower back against the base's lower back.",
+  "prerequisites": [],
+  "source": "https://dailyburn.com/life/fitness/beginner-acroyoga-poses/"
+ },
+ {
+  "en": "Partner Boat",
+  "aliases": [
+   "Double Navasana",
+   "Boat Pose (partner)",
+   "Buddy Boat"
+  ],
+  "category": "floor-partner",
+  "contact": "foot-to-foot",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Partners sit facing, hold hands or wrists with soles together and lift into boat pose.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Back-to-Back Chair",
+  "aliases": [
+   "Partner Chair",
+   "Double Chair",
+   "Back-to-Back Chair Pose"
+  ],
+  "category": "floor-partner",
+  "contact": "back-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Partners press their backs together and squat into chair pose.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Partner Forward Fold",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "foot-to-foot",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Seated facing with soles touching, partners hold wrists or forearms while one folds forward and the other leans back.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses",
+   "https://dailyburn.com/life/fitness/beginner-acroyoga-poses/"
+  ]
+ },
+ {
+  "en": "Partner Seated Twist",
+  "aliases": [
+   "Seated Twist"
+  ],
+  "category": "floor-partner",
+  "contact": "back-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Partners sit back to back and twist, spines lightly touching.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Double Child's Pose",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "back-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Second partner reclines so their back rests on the first partner's back in child's pose.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "Double Cat-Cow",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "n/a",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Partners face each other on hands and knees and move through cat-cow with no physical contact described.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "Partner Warrior III",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Partners face each other holding forearms or hands in a warrior III shape.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "Side-by-Side Tree",
+  "aliases": [
+   "Twin Tree"
+  ],
+  "category": "floor-partner",
+  "contact": "arm-to-back",
+  "orientation": "side",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "source",
+  "description": "Inner arms around each other's backs, outer foot against ankle, calf or inner thigh of the standing leg.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses",
+  "alsoIn": [
+   "https://www.purewow.com/wellness/couples-yoga-poses"
+  ]
+ },
+ {
+  "en": "Temple",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Partners stand facing each other, meet hands overhead and fold forward so elbows, forearms and hands rest together.",
+  "prerequisites": [],
+  "source": "https://www.purewow.com/wellness/couples-yoga-poses"
+ },
+ {
+  "en": "Standing Back-to-Back Forward Fold",
+  "aliases": [
+   "Standing Forward Fold (partner)",
+   "Partner Forward Folds (back to back, elbows hooked)"
+  ],
+  "category": "floor-partner",
+  "contact": "hand-to-leg",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Stand back to back and reach behind to hold the front of the partner's shins.",
+  "prerequisites": [],
+  "source": "https://www.purewow.com/wellness/couples-yoga-poses",
+  "alsoIn": [
+   "https://dailyburn.com/life/fitness/beginner-acroyoga-poses/"
+  ]
+ },
+ {
+  "en": "Partner Savasana",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "hand-to-hand",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 1,
+  "levelSource": "source",
+  "description": "Partners lie on their backs holding hands.",
+  "prerequisites": [],
+  "source": "https://www.purewow.com/wellness/couples-yoga-poses"
+ },
+ {
+  "en": "Double Wheel",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "hand-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Partners lie with heads toward each other and connect hands once both are stable in wheel.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "Partner Handstand (guided)",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "hand-to-ankle",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "source",
+  "description": "One partner guides the ankles of the other who kicks from downward dog.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "Flying Bow",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Flyer holds the base's hands or lower legs with the base's feet near the flyer's hips; spotter close (labelled advanced).",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "Flying Pigeon",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "source",
+  "description": "Advanced flying pose with the spotter supporting hips and shoulders; the page gives no other contact points.",
+  "prerequisites": [],
+  "source": "https://myyogateacher.com/articles/partner-yoga-poses"
+ },
+ {
+  "en": "The Thinkers",
+  "aliases": [],
+  "category": "floor-partner",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Flyer sits or crouches on the base's back hugging the knees to the chest.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Four Palms",
+  "aliases": [
+   "4 Palms"
+  ],
+  "category": "floor-partner",
+  "contact": "hand-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Shape with hands and feet in contact, the flyer's legs pressed into the base's back and shoulders over the hands.",
+  "prerequisites": [],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "The Spear",
+  "aliases": [
+   "Spear"
+  ],
+  "category": "floor-partner",
+  "contact": "hand-to-leg",
+  "orientation": "inverted",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Backbend with head support and straight legs; position 1 requires strong headstand practice, position 2 has the flyer on a partner's calves.",
+  "prerequisites": [
+   "Headstand (strong practice)"
+  ],
+  "source": "https://www.slideshare.net/SlavaG1/free-acroyoga-manual"
+ },
+ {
+  "en": "Jedi Crawl",
+  "aliases": [
+   "Jedi Crawls"
+  ],
+  "category": "floor-partner",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Named in the source without a written description; shown in a YogaSlackers photo caption.",
+  "prerequisites": [],
+  "source": "https://yogaslackers.com/explore/acro/"
+ },
+ {
+  "en": "Two Bases One Flyer Thigh Stand",
+  "aliases": [
+   "2 Bases 1 Flyer Thighstand"
+  ],
+  "category": "trio-group",
+  "contact": "foot-to-thigh",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/2-bases-1-flyer-thighstand/"
+ },
+ {
+  "en": "Two High in Throne",
+  "aliases": [
+   "2high with throne"
+  ],
+  "category": "trio-group",
+  "contact": "foot-to-shoulder",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/two-high-throne/",
+  "alsoIn": [
+   "https://partneracrobatics.com/trios/stacking/2-high-throne/"
+  ]
+ },
+ {
+  "en": "Throne with Shoulderstand",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/throne-with-shoulderstand/"
+ },
+ {
+  "en": "Bird Sandwich",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/bird-sandwich/"
+ },
+ {
+  "en": "Bird and Shoulderstand on Thighs of Bird",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/bird-shoulderstand-thighs-bird/"
+ },
+ {
+  "en": "Book Holder Stacks",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/book-holder-stacks/",
+  "alsoIn": [
+   "https://partneracrobatics.com/trios/stacking/book-holder-princess-tigh-stand/",
+   "https://partneracrobatics.com/trios/stacking/book-holder-tigh-stand-bird/",
+   "https://partneracrobatics.com/trios/stacking/book-holder-tuck-sit-thigh-stand/"
+  ]
+ },
+ {
+  "en": "Cathedral",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/cathedral/"
+ },
+ {
+  "en": "Double Base Handstand on Thigh Stand",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/double-base-handstand-thigh-stand/"
+ },
+ {
+  "en": "Double Bird",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/double-bird/"
+ },
+ {
+  "en": "Double Shoulderstands - Hands and Feet",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/double-shoulderstands-hands-feet/"
+ },
+ {
+  "en": "Double Shoulderstands - Thighs and Hands",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/double-shoulderstands-thighs-hands/"
+ },
+ {
+  "en": "Down Dog Back Bends",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/dog-back-bends/"
+ },
+ {
+  "en": "Down Dog Trio Pyramid",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/dog-trio-pyramid/"
+ },
+ {
+  "en": "Foot to Hand and Foot to Foot (trio)",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-hand",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/foot-hand-foot-foot/"
+ },
+ {
+  "en": "Knee Breaker",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/knee-breaker/"
+ },
+ {
+  "en": "Plank Stack",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/plank-stack/"
+ },
+ {
+  "en": "Shoulder Stand Holding Wrists, L Base (trio)",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/shoulder-stand-holding-wrists-l-base/"
+ },
+ {
+  "en": "Stacking Reverse Tables",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/stacking-reverse-tables/"
+ },
+ {
+  "en": "Three-Headed Dragon",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/three-headed-dragon/"
+ },
+ {
+  "en": "Star on Stacked Bases",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-shoulder",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/star-on-stacked-bases/"
+ },
+ {
+  "en": "Handstand on Feet (trio standing)",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/handstand-on-feet-trio-standing/"
+ },
+ {
+  "en": "Downdog on Extended Arms (trio standing)",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/downdog-trio-standing/"
+ },
+ {
+  "en": "Bridge on Extended Arms (trio standing)",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 3,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/bridge-trio-standing/"
+ },
+ {
+  "en": "Double shoulder stand (standing)",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "mixed",
+  "orientation": "facing base",
+  "inverted": true,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/standing-acrobatics/double-shoulder-stand-h2h/"
+ },
+ {
+  "en": "Trio Two-Person Thigh Stand",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-thigh",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 2,
+  "levelSource": "estimate",
+  "description": "Trio pose named in the Partner Acrobatics manual (Trios section); video only on the page.",
+  "prerequisites": [],
+  "source": "https://partneracrobatics.com/trios/stacking/trio-basics-two-person-thighstand/"
+ },
+ {
+  "en": "Double Throne",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-hip",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "One flyer on the base's hands and another on the base's feet; needs a stable straddle throne on hands and feet.",
+  "prerequisites": [
+   "Straddle Throne on Hands"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Two Bases One Flyer Shoulderstand on Hands",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "hand-to-shoulder",
+  "orientation": "facing base",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Two bases on the ground support a standing flyer on their hands.",
+  "prerequisites": [],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Double Side Star",
+  "aliases": [
+   "Double SideStar"
+  ],
+  "category": "trio-group",
+  "contact": "foot-to-hip",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Base uses one leg to support one flyer on each side (listed under 'More than two').",
+  "prerequisites": [
+   "Side Star"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Double Side Star with Bird",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-hip",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Base supports two flyers, one on each foot (Side Star plus Bird).",
+  "prerequisites": [
+   "Side Star",
+   "Front Bird"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "The W",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-hip",
+  "orientation": "side",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Three-person pose in which one flyer holds a Star while another balances.",
+  "prerequisites": [
+   "Star"
+  ],
+  "source": "https://acrodemy.eu/acroyoga-poses/"
+ },
+ {
+  "en": "Three-Person Back Bird Balance",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-back",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Three-person back bird balance (Wikipedia photo caption).",
+  "prerequisites": [],
+  "source": "https://en.wikipedia.org/wiki/Acroyoga"
+ },
+ {
+  "en": "Three-Person Foot-to-Foot Downward Dog with Foot-Hang Flyer",
+  "aliases": [],
+  "category": "trio-group",
+  "contact": "foot-to-foot",
+  "orientation": "facing away",
+  "inverted": false,
+  "level": 4,
+  "levelSource": "estimate",
+  "description": "Non L-basing trio pose shown in a Wikipedia photo caption.",
+  "prerequisites": [],
+  "source": "https://en.wikipedia.org/wiki/Acroyoga"
+ }
+]
