@@ -4,7 +4,7 @@ Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 1 (chaîne et f
 
 **Choix du 5 décembre 2026** : les deux méthodes combinées. Le **code** trace les pictogrammes et les schémas (exacts, légers, animables, imprimables) ; l’**IA locale** (InvokeAI et FLUX.3 Klein, sur ce PC) redessine chaque pose en style **éditorial** (style 7 de la planche : aplats doux, grain d’impression). Ces illustrations restent en **image matricielle WebP** (768 px pour une figure, 1024 px pour une page, 15 à 175 ko) : la vectorisation abîmait le grain qui fait le style.
 
-Relecture : chaque image est regardée une par une ; une pose fausse (appui mal placé, membre en trop, forme qui n’est pas celle nommée) est refusée et régénérée avec une autre graine, ou laissée au seul pictogramme. Les images acceptées sont publiées par `docs/illustrations/publier.py`, qui écrit `public/illustrations/relues.json` (graine, style, date de relecture). En v0.1.0 : 23 illustrations relues (11 figures, 8 formes du corps et 4 pages) ; *Shoulder sit* refusée trois fois (on croit voir quatre bras), laissée au pictogramme.
+Relecture : chaque image est regardée une par une ; une pose fausse (appui mal placé, membre en trop, forme qui n’est pas celle nommée) est refusée et régénérée avec une autre graine, ou laissée au seul pictogramme. Les images acceptées sont publiées par `docs/illustrations/publier.py`, qui écrit `public/illustrations/relues.json` (graine, style, date de relecture). En v0.1.0 : 24 illustrations relues (11 figures, 8 formes du corps et 5 pages) ; *Shoulder sit* refusée trois fois (on croit voir quatre bras), laissée au pictogramme.
 
 ## Pourquoi
 

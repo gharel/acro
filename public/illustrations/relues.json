@@ -125,6 +125,12 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "page-lunaire": {
+    "fichier": "page-lunaire.webp",
+    "graine": 21,
+    "style": "editorial",
+    "relue": "2026-12-05"
+  },
   "page-massage": {
     "fichier": "page-massage.webp",
     "graine": 21,
