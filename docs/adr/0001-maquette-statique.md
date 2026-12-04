@@ -1,10 +1,10 @@
-# ADR 0001 : une maquette statique, sans étape de construction
+# ADR 0001 : une maquette statique, sans étape de construction
 
-Date : 4 décembre 2026. Statut : accepté pour la maquette ; remplacé par l’ADR 0003 pour l’application.
+Date : 4 décembre 2026. Statut : accepté pour la maquette  remplacé par l’ADR 0003 pour l’application.
 
 ## Contexte
 
-La première version (alors nommée « Envol ») devait montrer vite l’idée : une bibliothèque de 16 figures, des enchaînements, un lecteur et un suivi par rôle.
+La première version (alors nommée « Envol ») devait montrer vite l’idée : une bibliothèque de 16 figures, des enchaînements, un lecteur et un suivi par rôle.
 
 ## Décision
 

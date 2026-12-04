@@ -1,29 +1,29 @@
 # Specs
 
-Une fonctionnalité = une spec courte, validée avant les tests et le code. Nommer le fichier `NNN-nom.md` (001, 002…). Statut : brouillon, validée, codée.
+Une fonctionnalité = une spec courte, validée avant les tests et le code. Nommer le fichier `NNN-nom.md` (001, 002…). Statut : brouillon, validée, codée.
 
 ## Index et lots
 
 Les lots fixent l’ordre de développement. Chaque lot se termine par une version publiée et vérifiée.
 
-### Lot 1 : socle, bibliothèque et pratique (v0.1)
+### Lot 1 : socle, bibliothèque et pratique (v0.1)
 
 | Spec | Sujet |
 |---|---|
 | [001](001-coque-design-langues.md) | Coque, design system shadcn, langues, installation |
 | [002](002-donnees-confidentialite.md) | Données locales, sauvegarde, confidentialité |
-| [003](003-bibliotheque.md) | Bibliothèque exhaustive : modèle et couverture (premières familles) |
+| [003](003-bibliotheque.md) | Bibliothèque exhaustive : modèle et couverture (premières familles) |
 | [004](004-recherche-filtres.md) | Recherche, filtres, palette de commandes |
 | [005](005-fiche-figure.md) | Fiche d’une figure |
 | [006](006-schemas-editeur.md) | Schémas (rendu, éditeur interne) |
 | [007](007-transitions-machines.md) | Transitions, machines à laver, pops, carte des figures |
-| [010](010-enchainements.md) | Enchaînements : atelier, tirage, partage |
+| [010](010-enchainements.md) | Enchaînements : atelier, tirage, partage |
 | [011](011-lecteur-seance.md) | Lecteur de séance |
 | [012](012-progression.md) | Progression par rôle, arbre de compétences |
 | [016](016-securite-pratique.md) | Sécurité de la pratique |
 | [021](021-qualite-publication.md) | Qualité, accessibilité, tests, publication |
 
-### Lot 2 : apprendre et pratiquer à plusieurs (v0.2)
+### Lot 2 : apprendre et pratiquer à plusieurs (v0.2)
 
 | Spec | Sujet |
 |---|---|
@@ -34,25 +34,25 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 | [015](015-medias-personnels.md) | Médias personnels |
 | [006](006-schemas-editeur.md) | Animation des transitions, éditeur de figures personnelles |
 
-### Lot 3 : enseigner (v0.3)
+### Lot 3 : enseigner (v0.3)
 
 | Spec | Sujet |
 |---|---|
-| [017](017-espace-enseignant.md) | Espace enseignant : élèves, groupes, présences, évaluations |
+| [017](017-espace-enseignant.md) | Espace enseignant : élèves, groupes, présences, évaluations |
 | [018](018-plans-de-cours.md) | Plans de cours et cycles |
 | [019](019-mode-classe.md) | Mode classe, vue présentateur, rotations |
 | [020](020-fiches-imprimables.md) | Fiches pédagogiques et documents imprimables |
 
-### Lot 4 : bibliothèque complète (v1.0)
+### Lot 4 : bibliothèque complète (v1.0)
 
 Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, relecture par un enseignant, version 1.0.
 
 ## Modèle
 
 ```markdown
-# NNN : titre
+# NNN : titre
 
-Statut : brouillon | validée | codée. Date. Lot.
+Statut : brouillon | validée | codée. Date. Lot.
 
 ## Pourquoi
 Le problème vu par la personne qui pratique ou qui enseigne, en deux ou trois phrases.
