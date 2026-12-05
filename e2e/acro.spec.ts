@@ -350,7 +350,7 @@ test('quiz : une série de 10 questions se joue au clavier jusqu’au score', as
     await page.getByRole('button', { name: 'Valider' }).click();
     await page.getByRole('button', { name: i === 10 ? 'Voir le score' : 'Question suivante' }).click();
   }
-  await expect(page.getByText(/bonnes réponses sur 10/)).toBeVisible();
+  await expect(page.getByText(/bonnes? réponses? sur 10/)).toBeVisible();
 });
 
 test('cartes : une carte sue est enregistrée avec sa prochaine date', async ({ page }) => {
@@ -445,6 +445,12 @@ test('figures personnelles : création reliée, fiche, bibliothèque, lien sans 
 
   // La bibliothèque les retrouve avec le filtre « Mes figures » (la figure de remplir() comprise).
   await page.goto('./#/bibliotheque?mes=1');
+  // Sur téléphone, les filtres sont repliés derrière « Filtres » ; le nombre de filtres actifs y est affiché.
+  const filtres = page.getByRole('button', { name: /^Filtres/ });
+  if ((page.viewportSize()?.width ?? 1440) < 640) {
+    await expect(filtres).toContainText('1');
+    await filtres.click();
+  }
   await expect(page.getByRole('button', { name: 'Mes figures (3)' })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('heading', { name: 'Étoile du parc' })).toHaveCount(2);
 

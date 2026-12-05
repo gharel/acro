@@ -47,7 +47,7 @@ function Accueil() {
     <li key={c.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5">
       <Link to={`/enseigner/cours/${c.id}`} className="min-w-0 flex-1 basis-48 underline-offset-4 hover:underline">
         <span className="block font-medium break-words">{c.titre}</span>
-        <span className="block text-sm text-muted-foreground">{[`${date(c.date)}, ${heure(c.date)}`, nomGroupe(c.groupe), t('blocsN', { n: c.blocs.length })].filter(Boolean).join(' · ')}</span>
+        <span className="block text-sm text-muted-foreground">{[`${date(c.date)}, ${heure(c.date)}`, nomGroupe(c.groupe), t('nBlocs', { n: c.blocs.length })].filter(Boolean).join(' · ')}</span>
       </Link>
       <Button asChild variant="outline" size="sm">
         <Link to={`/classe/${c.id}`}>
@@ -117,7 +117,7 @@ function Accueil() {
                   <span className="text-sm text-muted-foreground">
                     {[g.jour !== undefined ? jourSemaine(g.jour, langue) : '', g.heure, g.lieu, g.niveau ? t('niveauN', { n: g.niveau }) : ''].filter(Boolean).join(' · ') || t('nonPrecise')}
                   </span>
-                  <span className="text-sm">{t('elevesN', { n: eleves.filter((e) => e.groupe === g.id).length })}</span>
+                  <span className="text-sm">{t('nEleves', { n: eleves.filter((e) => e.groupe === g.id).length })}</span>
                 </Link>
               </li>
             ))}
@@ -148,7 +148,7 @@ function Accueil() {
                 <li key={c.id}>
                   <Link to={`/enseigner/cycle/${c.id}`} className="flex flex-col px-3 py-2.5 hover:bg-accent">
                     <span className="font-medium break-words">{c.nom}</span>
-                    <span className="text-sm text-muted-foreground">{[t('coursN', { n: n.length }), nomGroupe(c.groupe)].filter(Boolean).join(' · ')}</span>
+                    <span className="text-sm text-muted-foreground">{[t('nCours', { n: n.length }), nomGroupe(c.groupe)].filter(Boolean).join(' · ')}</span>
                   </Link>
                 </li>
               );

@@ -4,8 +4,9 @@ import type { Entree } from '@/data';
 import type { Cle } from '@/i18n/fr';
 import { cn } from '@/lib/utils';
 
-/** Pastilles d’une entrée : type, figure personnelle, famille, niveau, inversion, pratique, statut de saisie. */
-export function Etiquettes({ e, sansType = false, className }: { e: Entree; sansType?: boolean; className?: string }) {
+/** Pastilles d’une entrée : type, figure personnelle, famille, niveau, inversion, pratique, statut de saisie.
+ *  `essentiel` : figure personnelle, niveau et inversion seulement (listes courtes). */
+export function Etiquettes({ e, sansType = false, essentiel = false, className }: { e: Entree; sansType?: boolean; essentiel?: boolean; className?: string }) {
   const { t, famille, prise } = useI18n();
   return (
     <ul className={cn('flex flex-wrap gap-1.5', className)}>
@@ -19,12 +20,12 @@ export function Etiquettes({ e, sansType = false, className }: { e: Entree; sans
           <Badge className="bg-primary-soft text-foreground">{t('figurePersonnelle')}</Badge>
         </li>
       )}
-      {e.famille && e.type !== 'role' && e.type !== 'forme' && e.type !== 'notion' && (
+      {!essentiel && e.famille && e.type !== 'role' && e.type !== 'forme' && e.type !== 'notion' && (
         <li>
           <Badge variant="outline">{famille(e.famille)}</Badge>
         </li>
       )}
-      {e.prise && (
+      {!essentiel && e.prise && (
         <li>
           <Badge variant="outline">{prise(e.prise)}</Badge>
         </li>
@@ -41,7 +42,7 @@ export function Etiquettes({ e, sansType = false, className }: { e: Entree; sans
           <Badge className="bg-warning-soft text-[color-mix(in_oklch,var(--warning)_55%,var(--foreground))]">{t('inversion')}</Badge>
         </li>
       )}
-      {e.pratique && e.type !== 'pratique' && (
+      {!essentiel && e.pratique && e.type !== 'pratique' && (
         <li>
           <Badge variant="outline" className="gap-1.5">
             <span aria-hidden="true" className={cn('size-2 rounded-[2px]', e.pratique === 'solaire' ? 'bg-solaire' : 'bg-lunaire')} />
@@ -49,7 +50,7 @@ export function Etiquettes({ e, sansType = false, className }: { e: Entree; sans
           </Badge>
         </li>
       )}
-      {e.statut === 'nom' && (
+      {!essentiel && e.statut === 'nom' && (
         <li>
           <Badge variant="outline" className="text-muted-foreground">
             {t('nomSeul')}

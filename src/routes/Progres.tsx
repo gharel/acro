@@ -28,7 +28,15 @@ export default function Progres() {
   const [objectif, setObjectif] = useState<string>('');
 
   const suivis = useMemo(() => (progres ?? []).filter((p) => p.statut !== 'decouvrir'), [progres]);
-  const tableau = useMemo(() => STATUTS.filter((s) => s !== 'decouvrir').map((s) => ({ s, base: suivis.filter((p) => p.statut === s && p.role === 'base').length, voltige: suivis.filter((p) => p.statut === s && p.role === 'voltige').length })), [suivis]);
+  const tableau = useMemo(
+    () =>
+      STATUTS.filter((s) => s !== 'decouvrir').map((s) => ({
+        s,
+        base: suivis.filter((p) => p.statut === s && p.role === 'base').length,
+        voltige: suivis.filter((p) => p.statut === s && p.role === 'voltige').length,
+      })),
+    [suivis],
+  );
   const parFamille = useMemo(() => {
     const m = new Map<string, number>();
     for (const id of new Set(suivis.filter((p) => ACQUIS.has(p.statut)).map((p) => p.figure))) {
@@ -104,7 +112,7 @@ export default function Progres() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {ouvertes.map((f) => (
               <li key={f.id}>
-                <CarteEntree e={f} vue="liste" />
+                <CarteEntree e={f} vue="liste" compacte />
               </li>
             ))}
           </ul>
@@ -140,7 +148,7 @@ export default function Progres() {
                     const x = entree(p);
                     return (
                       <li key={p}>
-                        <Link to={`/fiche/${p}`} className="inline-flex min-h-9 items-center rounded-md border px-3 text-sm hover:bg-accent">
+                        <Link to={`/fiche/${p}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md border px-3 text-sm hover:bg-accent">
                           {x ? nom(x) : p}
                         </Link>
                       </li>

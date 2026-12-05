@@ -173,7 +173,7 @@ export function ComparaisonDuo({ moi, autre, surnom }: { moi: ProgresDuo[]; autr
               const e = entree(k);
               return (
                 <li key={k}>
-                  <Link to={`/fiche/${k}`} className="inline-flex min-h-9 items-center rounded-[12px] border px-3 text-sm hover:border-input hover:bg-accent">
+                  <Link to={`/fiche/${k}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-[12px] border px-3 text-sm hover:border-input hover:bg-accent">
                     {e ? nom(e) : k}
                   </Link>
                 </li>

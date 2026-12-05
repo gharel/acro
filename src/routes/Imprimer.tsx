@@ -359,7 +359,7 @@ function DocCycle() {
   if (!cy) return <Introuvable2 />;
   return (
     <>
-      <Entete titre={cy.nom} sous={[t('coursN', { n: cours.length }), groupe?.nom, cours.length ? `${date(cours[0].date)} – ${date(cours[cours.length - 1].date)}` : ''].filter(Boolean).join(' · ')} />
+      <Entete titre={cy.nom} sous={[t('nCours', { n: cours.length }), groupe?.nom, cours.length ? `${date(cours[0].date)} – ${date(cours[cours.length - 1].date)}` : ''].filter(Boolean).join(' · ')} />
       <ol className="flex flex-col">
         {cours.map((c, i) => (
           <li key={c.id} className="sans-coupure flex gap-3 border-b py-2">

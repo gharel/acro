@@ -9,7 +9,7 @@ export function BandeauIllustration({ cle }: { cle: string }) {
     <img
       src={`${import.meta.env.BASE_URL}illustrations/${img.fichier}`}
       alt=""
-      className="mb-6 aspect-[2/1] w-full rounded-xl border object-cover sm:aspect-[3/1]"
+      className="mb-6 aspect-[2/1] w-full rounded-xl border object-cover sm:max-w-2xl"
       width={768}
       height={384}
     />

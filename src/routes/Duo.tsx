@@ -62,6 +62,24 @@ export default function Duo() {
     <>
       <EnTete titre={t('duoTitre')} intro={t('duoIntro')} />
       <Section titre={t('monCode')}>
+        <div className="mb-6 flex max-w-md flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="surnom-duo">{t('monSurnom')}</Label>
+            <Input
+              id="surnom-duo"
+              value={surnomAffiche}
+              maxLength={40}
+              autoComplete="off"
+              onChange={(e) => setSurnom(e.target.value)}
+              onBlur={() => surnom !== null && reglerUn('surnomDuo', surnom.trim())}
+            />
+            <p className="text-sm text-muted-foreground">{t('monSurnomAide')}</p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Switch id="duo-en-cours" checked={r.duoEnCours} onCheckedChange={(v) => reglerUn('duoEnCours', v)} />
+            <Label htmlFor="duo-en-cours">{t('partagerEnCours')}</Label>
+          </div>
+        </div>
         <div className="grid gap-6 md:grid-cols-[auto_1fr] md:items-start">
           <div className="flex flex-col items-center gap-2">
             {qr ? (
@@ -72,22 +90,6 @@ export default function Duo() {
             <p className="text-sm text-muted-foreground">{t('figuresPartagees', { n: nombre })}</p>
           </div>
           <div className="flex flex-col gap-4">
-            <div className="flex flex-col gap-1.5">
-              <Label htmlFor="surnom-duo">{t('monSurnom')}</Label>
-              <Input
-                id="surnom-duo"
-                value={surnomAffiche}
-                maxLength={40}
-                autoComplete="off"
-                onChange={(e) => setSurnom(e.target.value)}
-                onBlur={() => surnom !== null && reglerUn('surnomDuo', surnom.trim())}
-              />
-              <p className="text-sm text-muted-foreground">{t('monSurnomAide')}</p>
-            </div>
-            <div className="flex items-center gap-3">
-              <Switch id="duo-en-cours" checked={r.duoEnCours} onCheckedChange={(v) => reglerUn('duoEnCours', v)} />
-              <Label htmlFor="duo-en-cours">{t('partagerEnCours')}</Label>
-            </div>
             <Input readOnly value={url} onFocus={(e) => e.target.select()} aria-label={t('lienDuo')} className="text-muted-foreground" />
             <div className="flex flex-wrap gap-2">
               <Button onClick={copier}>
@@ -120,7 +122,7 @@ export default function Duo() {
           <Label htmlFor="lien-recu" className="sr-only">
             {t('lienRecu')}
           </Label>
-          <Input id="lien-recu" value={recu} onChange={(e) => setRecu(e.target.value)} placeholder={t('lienRecu')} className="min-w-0 flex-1" />
+          <Input id="lien-recu" value={recu} onChange={(e) => setRecu(e.target.value)} placeholder={t('lienRecu')} className="min-w-0 sm:flex-1" />
           <Button type="submit" variant="outline" disabled={!recu.trim()}>
             {t('ouvrir')}
           </Button>

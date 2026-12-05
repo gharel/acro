@@ -18,17 +18,27 @@ export function Avertissements({ e }: { e: Entree }) {
   const { t } = useI18n();
   const l = avertissementsDe(e);
   if (!l.length) return null;
+  const classe = 'border-[color-mix(in_oklab,var(--warning)_40%,transparent)] bg-warning-soft';
+  if (l.length === 1) {
+    const I = l[0] === 'alerteMassage' ? HandHeart : l[0] === 'alerteNiveau3' ? ShieldAlert : TriangleAlert;
+    return (
+      <Alert className={classe}>
+        <I aria-hidden="true" />
+        <AlertDescription className="text-foreground">{t(l[0])}</AlertDescription>
+      </Alert>
+    );
+  }
+  // Plusieurs signaux : un seul encadré, une ligne par signal.
   return (
-    <div className="flex flex-col gap-2">
-      {l.map((c) => {
-        const I = c === 'alerteMassage' ? HandHeart : c === 'alerteNiveau3' ? ShieldAlert : TriangleAlert;
-        return (
-          <Alert key={c} className="border-[color-mix(in_oklab,var(--warning)_40%,transparent)] bg-warning-soft">
-            <I aria-hidden="true" />
-            <AlertDescription className="text-foreground">{t(c)}</AlertDescription>
-          </Alert>
-        );
-      })}
-    </div>
+    <Alert className={classe}>
+      <TriangleAlert aria-hidden="true" />
+      <AlertDescription className="text-foreground">
+        <ul className="flex list-disc flex-col gap-1 pl-4">
+          {l.map((c) => (
+            <li key={c}>{t(c)}</li>
+          ))}
+        </ul>
+      </AlertDescription>
+    </Alert>
   );
 }

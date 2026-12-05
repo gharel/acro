@@ -53,20 +53,22 @@ export default function MesMedias() {
   return (
     <>
       <EnTete titre={t('mesMediasTitre')} intro={t('mesMediasIntro')} />
-      <div className="mb-6 grid gap-3 sm:grid-cols-2">
-        <div className="rounded-xl border bg-card p-4">
-          <p className="text-sm text-muted-foreground">{t('mediasTotal', { n: medias.length })}</p>
-          <p className="chiffres text-2xl font-semibold">{tailleLisible(total, langue)}</p>
-        </div>
-        {stockage && stockage.quota > 0 && (
+      {medias.length > 0 && (
+        <div className="mb-6 grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl border bg-card p-4">
-            <p className="text-sm text-muted-foreground">{t('stockageNavigateur')}</p>
-            <p className="chiffres text-2xl font-semibold">
-              {tailleLisible(stockage.usage, langue)} / {tailleLisible(stockage.quota, langue)}
-            </p>
+            <p className="text-sm text-muted-foreground">{t('mediasTotal', { n: medias.length })}</p>
+            <p className="chiffres text-2xl font-semibold">{tailleLisible(total, langue)}</p>
           </div>
-        )}
-      </div>
+          {stockage && stockage.quota > 0 && (
+            <div className="rounded-xl border bg-card p-4">
+              <p className="text-sm text-muted-foreground">{t('stockageNavigateur')}</p>
+              <p className="chiffres text-2xl font-semibold">
+                {tailleLisible(stockage.usage, langue)} / {tailleLisible(stockage.quota, langue)}
+              </p>
+            </div>
+          )}
+        </div>
+      )}
       {stockage && presqueSature(stockage.usage, stockage.quota) && (
         <p role="status" className="mb-6 flex gap-2 rounded-lg border border-warning bg-warning-soft p-3 text-sm">
           <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />

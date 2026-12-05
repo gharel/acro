@@ -123,8 +123,8 @@ export default function Donnees() {
           <dd className="text-sm">
             {persistant === null ? t('stockageInconnu') : persistant ? t('stockageAccorde') : t('stockageRefuse')}
             {persistant === false && (
-              <Button variant="link" className="h-auto p-0 pl-1" onClick={async () => setPersistant(await demanderStockagePersistant())}>
-                {t('stockagePersistant')}
+              <Button variant="link" className="cible h-auto p-0 pl-1 whitespace-normal" onClick={async () => setPersistant(await demanderStockagePersistant())}>
+                {t('demanderGarderDonnees')}
               </Button>
             )}
           </dd>

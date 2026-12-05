@@ -30,6 +30,8 @@ export default function Accueil() {
     [],
   );
   const enCours = useLiveQuery(() => db.progression.where('statut').equals('en-cours').toArray(), []);
+  // Quelqu’un qui pratique déjà : ses raccourcis passent avant l’illustration et la carte des débutants.
+  const nbProgres = useLiveQuery(() => db.progression.count(), []);
   // Prochain cours (spec 018), en mode enseignant : jusqu’à deux heures après son début.
   const prochainCours = useLiveQuery(
     () =>
@@ -52,12 +54,14 @@ export default function Accueil() {
   const exos = useMemo(() => (tout ? echauffement(tout, graineDuJour()) : []), [tout]);
   const figuresEnCours = [...new Set((enCours ?? []).map((p) => p.figure))].slice(0, 6);
   const note = r.pret && r.accueilFait ? noteAMontrer(__VERSION__, r.quoiDeNeufVu) : null;
+  const habitue = !!derniere || (nbProgres ?? 0) > 0 || (r.modeEnseignant && !!prochainCours);
+  const carteDebutant = (!r.niveau || r.niveau === 'decouvre') && !r.securiteVue && !nbProgres;
   const dateHeure = (d: number) => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).format(d);
 
   return (
     <>
       <EnTete titre={t('accueilTitre')} intro={t('accueilIntro')} />
-      <BandeauIllustration cle="page-accueil" />
+      {!habitue && <BandeauIllustration cle="page-accueil" />}
 
       {note && (
         <section className="relative mb-8 rounded-xl border bg-card p-4 pr-12 shadow-sm" aria-labelledby="quoi-de-neuf">
@@ -76,12 +80,15 @@ export default function Accueil() {
         </section>
       )}
 
-      {(!r.niveau || r.niveau === 'decouvre') && (
-        <div className="mb-8 flex flex-col gap-3 rounded-xl border bg-primary-soft p-4 sm:flex-row sm:items-center">
+      {carteDebutant && (
+        <div className="relative mb-8 flex flex-col gap-3 rounded-xl border bg-primary-soft p-4 pr-12 sm:flex-row sm:items-center">
           <ShieldCheck className="size-6 shrink-0 text-primary" aria-hidden="true" />
           <p className="flex-1">{t('avantDeVolerCarte')}</p>
-          <Button asChild>
+          <Button asChild className="self-start sm:self-auto">
             <Link to="/apprendre/securite">{t('lireAvantDeVoler')}</Link>
+          </Button>
+          <Button variant="ghost" size="icon-sm" className="absolute top-2 right-2" onClick={() => reglerUn('securiteVue', true)} aria-label={t('fermerCarteDebutant')}>
+            <X aria-hidden="true" />
           </Button>
         </div>
       )}
@@ -120,6 +127,8 @@ export default function Accueil() {
         </Section>
       )}
 
+      {habitue && <BandeauIllustration cle="page-accueil" />}
+
       <div className="grid gap-x-6 lg:grid-cols-2">
         <Section titre={t('figureDuJour')}>{figureDuJour ? <CarteEntree e={figureDuJour} /> : <div className="h-40 rounded-xl border bg-muted/40" />}</Section>
         <Section titre={t('echauffementCourt')}>
@@ -130,7 +139,7 @@ export default function Accueil() {
                 return (
                   <li key={x.cle}>
                     {e ? (
-                      <Link to={`/fiche/${e.id}`} className="underline-offset-2 hover:underline">
+                      <Link to={`/fiche/${e.id}`} className="cible underline-offset-2 hover:underline">
                         {nom(e)}
                       </Link>
                     ) : (

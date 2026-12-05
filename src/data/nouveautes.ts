@@ -9,6 +9,23 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.4.0',
+    fonctions: [
+      {
+        fr: 'Bibliothèque plus directe sur téléphone : les types défilent sur une ligne, les filtres se replient, les figures arrivent en premier.',
+        en: 'A more direct library on phones: types scroll on one line, filters fold away, figures come first.',
+      },
+      {
+        fr: 'Fiches plus claires : action principale d’abord, illustration et schéma en bascule, une transition montre ses deux positions.',
+        en: 'Clearer pages: main action first, illustration and diagram side by side or toggled, a transition shows both its positions.',
+      },
+      {
+        fr: 'Accueil et Pratiquer : vos raccourcis passent en tête ; tirage au sort, atelier et carte plus faciles au doigt.',
+        en: 'Home and Practice: your shortcuts come first; random draw, workshop and map easier by touch.',
+      },
+    ],
+  },
+  {
     version: '0.3.0',
     fonctions: [
       {

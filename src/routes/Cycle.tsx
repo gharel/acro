@@ -86,7 +86,7 @@ function Vue() {
     <>
       <EnTete
         titre={cy.nom}
-        intro={[t('coursN', { n: cours.length }), groupe?.nom, cours.length ? `${date(cours[0].date)} – ${date(cours[cours.length - 1].date)}` : ''].filter(Boolean).join(' · ')}
+        intro={[t('nCours', { n: cours.length }), groupe?.nom, cours.length ? `${date(cours[0].date)} – ${date(cours[cours.length - 1].date)}` : ''].filter(Boolean).join(' · ')}
         avant={
           <Button asChild variant="ghost" size="sm" className="self-start">
             <Link to="/enseigner">
@@ -153,7 +153,7 @@ function Vue() {
                   <span className="chiffres w-6 shrink-0 text-muted-foreground">{i + 1}</span>
                   <span className="flex min-w-0 flex-col">
                     <span className="font-medium break-words">{c.titre}</span>
-                    <span className="text-sm text-muted-foreground">{[date(c.date), t('blocsN', { n: c.blocs.length }), c.objectif].filter(Boolean).join(' · ')}</span>
+                    <span className="text-sm text-muted-foreground">{[date(c.date), t('nBlocs', { n: c.blocs.length }), c.objectif].filter(Boolean).join(' · ')}</span>
                   </span>
                 </Link>
               </li>

@@ -196,6 +196,14 @@
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+  /* Lien seul sur sa ligne ou dans une liste : cible de 44 px au doigt (WCAG 2.5.8, règle du projet). */
+  @media (pointer: coarse) {
+    .cible {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+  }
   .chiffres {
     font-variant-numeric: tabular-nums;
   }

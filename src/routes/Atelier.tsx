@@ -7,11 +7,12 @@ import { arrayMove, SortableContext, sortableKeyboardCoordinates, useSortable, v
 import { CSS } from '@dnd-kit/utilities';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router';
 import QRCode from 'qrcode';
-import { ArrowDown, ArrowUp, CircleCheck, GripVertical, Play, Share2, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
+import { ArrowDown, ArrowUp, CircleCheck, EllipsisVertical, GripVertical, Play, Share2, Trash2, TriangleAlert, Wand2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Chargement } from '@/components/Chargement';
@@ -44,7 +45,7 @@ function EtapeTriable({ id, libelle, children }: { id: string; libelle: string; 
       {...attributes}
       {...listeners}
       aria-label={t('deplacerEtape', { nom: libelle })}
-      className="-ml-1 grid size-9 shrink-0 cursor-grab touch-none place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:cursor-grabbing"
+      className="-ml-1 grid size-9 shrink-0 cursor-grab pointer-coarse:size-11 touch-none place-items-center rounded-md text-muted-foreground hover:bg-accent hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none active:cursor-grabbing"
     >
       <GripVertical className="size-4" aria-hidden="true" />
     </button>
@@ -220,10 +221,6 @@ export default function Atelier() {
         actions={
           etapes.length > 0 && (
             <div className="flex flex-wrap gap-2">
-              <Button variant="outline" size="sm" onClick={partager}>
-                <Share2 aria-hidden="true" />
-                {t('partager')}
-              </Button>
               {id && (
                 <Button size="sm" asChild>
                   <Link to={`/lecteur/${id}`}>
@@ -232,6 +229,10 @@ export default function Atelier() {
                   </Link>
                 </Button>
               )}
+              <Button variant="outline" size="sm" onClick={partager}>
+                <Share2 aria-hidden="true" />
+                {t('partager')}
+              </Button>
             </div>
           )
         }
@@ -276,10 +277,10 @@ export default function Atelier() {
                                 </Button>
                               </div>
                             )}
-                            <div className="flex flex-wrap items-center gap-2 rounded-xl border bg-card p-3">
+                            <div className="flex items-center gap-1.5 rounded-xl border bg-card p-2 sm:gap-2 sm:p-3">
                               {poignee}
-                              <span className="chiffres w-6 text-right text-sm text-muted-foreground">{i + 1}</span>
-                              <div className="min-w-0 flex-1">
+                              <span className="chiffres w-5 shrink-0 text-right text-sm text-muted-foreground">{i + 1}</span>
+                              <div className="min-w-0 flex-1 hyphens-auto">
                                 {fiche ? (
                                   <Link to={`/fiche/${fiche}`} className="font-medium break-words underline-offset-2 hover:underline">
                                     {lib}
@@ -288,7 +289,7 @@ export default function Atelier() {
                                   <span className="font-medium break-words">{lib}</span>
                                 )}
                               </div>
-                              <Label className="flex items-center gap-1.5 text-sm font-normal">
+                              <Label className="flex shrink-0 items-center gap-1 text-sm font-normal">
                                 <span className="sr-only">
                                   {t('dureeSecondes')} · {lib}
                                 </span>
@@ -310,21 +311,32 @@ export default function Atelier() {
                                       ),
                                     )
                                   }
-                                  className="w-20"
+                                  className="w-16 px-2 sm:w-20"
                                 />
                                 <span aria-hidden="true">s</span>
                               </Label>
-                              <div className="flex gap-1">
-                                <Button size="icon-sm" variant="ghost" disabled={i === 0} onClick={() => deplacer(i, -1)} aria-label={`${t('monter')} · ${lib}`}>
-                                  <ArrowUp aria-hidden="true" />
-                                </Button>
-                                <Button size="icon-sm" variant="ghost" disabled={i === etapes.length - 1} onClick={() => deplacer(i, 1)} aria-label={`${t('descendre')} · ${lib}`}>
-                                  <ArrowDown aria-hidden="true" />
-                                </Button>
-                                <Button size="icon-sm" variant="ghost" onClick={() => enregistrer(etapes.filter((_, j) => j !== i))} aria-label={`${t('retirer')} · ${lib}`}>
-                                  <Trash2 aria-hidden="true" />
-                                </Button>
-                              </div>
+                              <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                  <Button size="icon-sm" variant="ghost" className="shrink-0" aria-label={t('actionsEtape', { nom: lib })}>
+                                    <EllipsisVertical aria-hidden="true" />
+                                  </Button>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent align="end">
+                                  <DropdownMenuItem disabled={i === 0} onSelect={() => deplacer(i, -1)}>
+                                    <ArrowUp aria-hidden="true" />
+                                    {t('monter')}
+                                  </DropdownMenuItem>
+                                  <DropdownMenuItem disabled={i === etapes.length - 1} onSelect={() => deplacer(i, 1)}>
+                                    <ArrowDown aria-hidden="true" />
+                                    {t('descendre')}
+                                  </DropdownMenuItem>
+                                  <DropdownMenuSeparator />
+                                  <DropdownMenuItem variant="destructive" onSelect={() => enregistrer(etapes.filter((_, j) => j !== i))}>
+                                    <Trash2 aria-hidden="true" />
+                                    {t('retirer')}
+                                  </DropdownMenuItem>
+                                </DropdownMenuContent>
+                              </DropdownMenu>
                             </div>
                           </>
                         )}
@@ -361,7 +373,7 @@ export default function Atelier() {
               <ul className="flex flex-wrap gap-2">
                 {[...new Map(suivants.map((p) => [p.vers, p])).values()].map((p) => (
                   <li key={p.vers}>
-                    <Button variant="outline" size="sm" className="h-auto min-h-9 py-1.5 whitespace-normal" onClick={() => ajouter(p.vers)}>
+                    <Button variant="outline" size="sm" className="h-auto min-h-9 pointer-coarse:min-h-11 py-1.5 whitespace-normal" onClick={() => ajouter(p.vers)}>
                       {libelleEtape(p.vers, nom, graphe)}
                       <Badge variant="secondary">{t(`passage_${p.type}` as Cle)}</Badge>
                     </Button>

@@ -89,7 +89,7 @@ function Groupe() {
           return (
             <li key={x.valeur} className="flex justify-between gap-2">
               <span className="min-w-0 break-words">{e ? nom(e) : x.valeur}</span>
-              <span className="chiffres text-muted-foreground">{t('elevesN', { n: x.nombre })}</span>
+              <span className="chiffres text-muted-foreground">{t('nEleves', { n: x.nombre })}</span>
             </li>
           );
         })}
@@ -118,9 +118,6 @@ function Groupe() {
             <Button variant="outline" onClick={() => setEdition(true)}>
               <Pencil aria-hidden="true" />
               {t('modifier')}
-            </Button>
-            <Button variant="ghost" onClick={supprimer} aria-label={t('supprimerGroupe', { nom: g.nom })}>
-              <Trash2 aria-hidden="true" />
             </Button>
           </>
         }
@@ -202,6 +199,13 @@ function Groupe() {
           </div>
         </div>
       </Section>
+
+      <div className="mt-8 border-t pt-6">
+        <Button variant="outline" onClick={supprimer} className="h-auto min-h-9 py-1.5 whitespace-normal pointer-coarse:min-h-11">
+          <Trash2 aria-hidden="true" />
+          {t('supprimerGroupe', { nom: g.nom })}
+        </Button>
+      </div>
 
       {edition && <FormGroupe groupe={g} ouvert fermer={() => setEdition(false)} />}
       {nouveau && <NouveauCours ouvert groupeInitial={g.id} fermer={() => setNouveau(false)} />}

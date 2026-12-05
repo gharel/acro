@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Dices, Play, Save } from 'lucide-react';
+import { ChevronDown, Dices, Play, Save } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -45,7 +45,11 @@ export default function Tirage() {
   }, [graphe, figures, graine, niveauMax, longueur, sansInversion, acquisesSeules, sansFiche, acquises]);
 
   const enregistrer = async (puisLancer: boolean) => {
-    const id = await creer(t('tirageNom', { n: graine }), etapes.map((cle) => ({ cle, duree: 20 })), graine);
+    const id = await creer(
+      t('tirageNom', { n: graine }),
+      etapes.map((cle) => ({ cle, duree: 20 })),
+      graine,
+    );
     toast(t('enregistre'));
     aller(puisLancer ? `/lecteur/${id}` : `/atelier/${id}`);
   };
@@ -53,54 +57,6 @@ export default function Tirage() {
   return (
     <>
       <EnTete titre={t('tirageTitre')} intro={t('tirageIntro')} />
-      <div className="mb-6 grid gap-4 rounded-xl border p-4 sm:grid-cols-2">
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="niveau-max">{t('niveauMax')}</Label>
-          <Select value={niveauMax} onValueChange={setNiveauMax}>
-            <SelectTrigger id="niveau-max" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {[1, 2, 3, 4, 5].map((n) => (
-                <SelectItem key={n} value={String(n)}>
-                  {t('niveauN', { n })}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <div className="flex flex-col gap-1.5">
-          <Label htmlFor="longueur">{t('longueur')}</Label>
-          <Select value={longueur} onValueChange={setLongueur}>
-            <SelectTrigger id="longueur" className="w-full">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              {[3, 4, 5, 6, 8, 10, 12].map((n) => (
-                <SelectItem key={n} value={String(n)}>
-                  {t('nEtapes', { n })}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
-        <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3">
-          {t('sansInversion')}
-          <Switch checked={sansInversion} onCheckedChange={setSansInversion} />
-        </Label>
-        <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3">
-          {t('figuresAcquisesSeulement')}
-          <Switch checked={acquisesSeules} onCheckedChange={setAcquisesSeules} />
-        </Label>
-        <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3 sm:col-span-2">
-          <span className="flex flex-col py-2">
-            {t('inclureSansFiche')}
-            <span className="text-sm font-normal text-muted-foreground">{t('inclureSansFicheTexte')}</span>
-          </span>
-          <Switch checked={sansFiche} onCheckedChange={setSansFiche} disabled={acquisesSeules} />
-        </Label>
-      </div>
-
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <Button onClick={() => setGraine(nouvelleGraine())}>
           <Dices aria-hidden="true" />
@@ -117,9 +73,9 @@ export default function Tirage() {
         <>
           <ol className="mb-6 flex flex-col divide-y rounded-xl border" aria-live="polite">
             {etapes.map((k, i) => (
-              <li key={i} className="flex items-center gap-3 px-3 py-2.5">
+              <li key={i} className="flex items-center gap-3 px-3 py-2.5 pointer-coarse:py-0">
                 <span className="chiffres w-6 text-right text-sm text-muted-foreground">{i + 1}</span>
-                <NomPosition k={k} graphe={graphe} className="font-medium" />
+                <NomPosition k={k} graphe={graphe} className="cible font-medium" />
               </li>
             ))}
           </ol>
@@ -135,6 +91,63 @@ export default function Tirage() {
           </div>
         </>
       )}
+
+      <details className="group mt-8 rounded-xl border bg-card px-4">
+        <summary className="flex min-h-12 cursor-pointer list-none flex-wrap items-center gap-x-2 font-medium marker:hidden">
+          {t('reglagesTirage')}
+          <span className="text-sm font-normal text-muted-foreground">
+            · {t('niveauN', { n: Number(niveauMax) })} · {t('nEtapes', { n: Number(longueur) })}
+          </span>
+          <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <div className="grid gap-4 pb-4 sm:grid-cols-2">
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="niveau-max">{t('niveauMax')}</Label>
+            <Select value={niveauMax} onValueChange={setNiveauMax}>
+              <SelectTrigger id="niveau-max" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <SelectItem key={n} value={String(n)}>
+                    {t('niveauN', { n })}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <div className="flex flex-col gap-1.5">
+            <Label htmlFor="longueur">{t('longueur')}</Label>
+            <Select value={longueur} onValueChange={setLongueur}>
+              <SelectTrigger id="longueur" className="w-full">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {[3, 4, 5, 6, 8, 10, 12].map((n) => (
+                  <SelectItem key={n} value={String(n)}>
+                    {t('nEtapes', { n })}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+          <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3">
+            {t('sansInversion')}
+            <Switch checked={sansInversion} onCheckedChange={setSansInversion} />
+          </Label>
+          <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3">
+            {t('figuresAcquisesSeulement')}
+            <Switch checked={acquisesSeules} onCheckedChange={setAcquisesSeules} />
+          </Label>
+          <Label className="flex min-h-11 items-center justify-between gap-3 rounded-md border px-3 sm:col-span-2">
+            <span className="flex flex-col py-2">
+              {t('inclureSansFiche')}
+              <span className="text-sm font-normal text-muted-foreground">{t('inclureSansFicheTexte')}</span>
+            </span>
+            <Switch checked={sansFiche} onCheckedChange={setSansFiche} disabled={acquisesSeules} />
+          </Label>
+        </div>
+      </details>
     </>
   );
 }

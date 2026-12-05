@@ -82,9 +82,6 @@ function Vue() {
               <Pencil aria-hidden="true" />
               {t('modifier')}
             </Button>
-            <Button variant="ghost" onClick={effacer} aria-label={t('effacerEleve', { nom: e.nom })}>
-              <Trash2 aria-hidden="true" />
-            </Button>
           </>
         }
       />
@@ -137,7 +134,7 @@ function Vue() {
           <ul className="flex flex-wrap gap-2">
             {prochaines.map((f) => (
               <li key={f.id}>
-                <Link to={`/fiche/${f.id}`} className="inline-flex min-h-9 items-center rounded-[12px] border px-3 text-sm hover:border-input hover:bg-accent">
+                <Link to={`/fiche/${f.id}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-[12px] border px-3 text-sm hover:border-input hover:bg-accent">
                   {nom(f)}
                 </Link>
               </li>
@@ -170,6 +167,13 @@ function Vue() {
           {e.contact && <p className="mt-2 text-sm text-muted-foreground">{t('contactCourt', { contact: e.contact })}</p>}
         </Section>
       )}
+      <div className="mt-8 border-t pt-6">
+        <Button variant="outline" onClick={effacer} className="h-auto min-h-9 py-1.5 whitespace-normal pointer-coarse:min-h-11">
+          <Trash2 aria-hidden="true" />
+          {t('effacerEleve', { nom: e.nom })}
+        </Button>
+      </div>
+
       {edition && <FormEleve eleve={e} groupes={groupes} fermer={() => setEdition(false)} />}
     </>
   );

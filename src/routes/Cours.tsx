@@ -287,7 +287,7 @@ function Plan() {
                     <ul className="flex flex-wrap gap-2">
                       {b.etapes.map((et, k) => (
                         <li key={`${et.cle}-${k}`} className="inline-flex items-center gap-1 rounded-[12px] border bg-background py-0.5 pr-0.5 pl-3 text-sm">
-                          <Link to={`/fiche/${et.cle}`} className="underline-offset-4 hover:underline">
+                          <Link to={`/fiche/${et.cle}`} className="cible underline-offset-4 hover:underline">
                             {libelleEtape(et.cle)}
                           </Link>
                           <Button
@@ -420,7 +420,7 @@ function Evaluer({ cours: c }: { cours: TCours }) {
           {figuresDuCours.length > 0 && (
             <ToggleGroup type="single" variant="outline" value={choisie ?? ''} onValueChange={(v) => v && setFigure(v)} className="flex-wrap justify-start" aria-label={t('figuresDuCours')}>
               {figuresDuCours.map((k) => (
-                <ToggleGroupItem key={k} value={k} className="h-auto min-h-9 py-1 whitespace-normal">
+                <ToggleGroupItem key={k} value={k} className="h-auto min-h-9 pointer-coarse:min-h-11 py-1 whitespace-normal">
                   {nom(entree(k)!)}
                 </ToggleGroupItem>
               ))}

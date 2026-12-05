@@ -34,9 +34,7 @@ export default function Lexique() {
 
   const liste = useMemo(() => {
     const qp = plat(q);
-    return (termes ?? []).filter(
-      (x) => (!theme || x.theme === theme) && (!qp || [x.en, x.fr, ...x.variantes, x.definition.fr, x.definition.en].some((v) => plat(v).includes(qp))),
-    );
+    return (termes ?? []).filter((x) => (!theme || x.theme === theme) && (!qp || [x.en, x.fr, ...x.variantes, x.definition.fr, x.definition.en].some((v) => plat(v).includes(qp))));
   }, [termes, q, theme]);
 
   if (!termes) return <Chargement />;
@@ -52,7 +50,7 @@ export default function Lexique() {
           <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
           <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('chercherTerme')} aria-label={t('chercherTerme')} className="pl-9" />
         </div>
-        <ToggleGroup type="single" variant="outline" size="sm" value={theme} onValueChange={setTheme} aria-label={t('themeLexique')} className="flex-wrap justify-start">
+        <ToggleGroup type="single" variant="outline" size="sm" spacing={1.5} value={theme} onValueChange={setTheme} aria-label={t('themeLexique')} className="w-full flex-wrap justify-start">
           {THEMES.map((th) => (
             <ToggleGroupItem key={th} value={th} className="px-3">
               {t(`theme_${th}` as Cle)}
@@ -109,7 +107,7 @@ export default function Lexique() {
                 </Button>
               )}
               <details className="text-sm">
-                <summary className="flex min-h-9 cursor-pointer items-center px-2 text-muted-foreground">{t('sourcesN', { n: x.sources.length })}</summary>
+                <summary className="flex min-h-9 pointer-coarse:min-h-11 cursor-pointer items-center px-2 text-muted-foreground">{t('sourcesN', { n: x.sources.length })}</summary>
                 <ul className="mt-1 flex flex-col gap-1 pl-2">
                   {x.sources.map((s) => (
                     <li key={s}>

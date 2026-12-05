@@ -1,5 +1,20 @@
 # Journal des versions
 
+## 0.4.0 : 5 décembre 2026
+
+Revue de l’interface, écran par écran, testée à 320 px avec des données remplies.
+
+- **Bibliothèque** : sur téléphone, les types défilent sur une ligne, les filtres se replient derrière « Filtres » (avec le nombre de filtres actifs) et une seule recherche reste à l’écran ; « Tout » montre les figures d’abord, les bases à la fin.
+- **Fiche** : l’action principale (« Commencer un enchaînement ici », « Jouer en boucle ») passe en tête, puis Favori, Partager et Carte ; trois autres noms puis « + N autres » ; illustration et schéma en bascule sur téléphone ; un seul encadré pour plusieurs avertissements ; une transition montre sa position de départ et d’arrivée ; « Supprimer cette figure » en bas de page.
+- **Accueil** : « Prochain cours » et « Reprendre » d’abord pour qui pratique déjà ; la carte « Avant de voler » disparaît une fois lue ou fermée ; l’illustration n’est plus recadrée sur grand écran.
+- **Pratiquer** : « Mes enchaînements » en tête, trois départs en tuiles (nouvel enchaînement, tirage, carte).
+- **Tirage au sort** : le résultat d’abord, les réglages repliés dessous.
+- **Atelier** : une étape tient sur une ligne, monter, descendre et retirer passent dans un menu ; « Lancer dans le lecteur » avant « Partager ».
+- **Réglages** : interrupteurs à droite de leur libellé ; **Duo** : le surnom avant le QR code ; **Médias** : plus de tuiles vides ; **Données** : « Demander à garder les données » ; **Aide** : chevron sur les questions ; **Journal** : l’export CSV rejoint les statistiques.
+- **Progrès** : cartes des prochaines étapes allégées ; **groupe et élève** : la suppression quitte la rangée d’actions, en bas de page avec son nom ; **carte** plus haute sur téléphone, avec le nom des positions les plus reliées vues de loin ; **lexique** : thèmes en pastilles séparées.
+- Partout : cibles de 44 px au doigt (interrupteurs, onglets, liens en liste, menus), pluriels justes en français et en anglais, libellés sur deux lignes lisibles, onglets du bas lisibles à 320 px.
+- Qualité : 92 tests unitaires (dont les pluriels), parcours Playwright à 320, 390 et 1440 px, axe-core sans violation.
+
 ## 0.3.0 : 5 décembre 2026
 
 - **Figures personnelles** (spec 003) : créez vos propres figures (noms français et anglais, autres noms, famille, prise, niveau, inversion, description, consignes par rôle, sources) et reliez-les à la bibliothèque (prérequis, d’où venir, où aller ensuite). Elles ont leur fiche, apparaissent dans la bibliothèque avec le filtre « Mes figures », sur la carte près de leurs voisines, dans l’atelier et le lecteur, partent avec la sauvegarde et se partagent par lien : le lien ne porte que la figure, sans identifiant, date ni donnée personnelle.

@@ -20,10 +20,12 @@ interface Lien {
   icone: typeof BookOpen;
   sous?: { vers: string; cle: Cle }[];
   actifSi?: string[];
+  /** Libellé des onglets du bas sous 360 px, quand le nom complet ne tient pas. */
+  court?: Cle;
 }
 
 export const NAVIGATION: Lien[] = [
-  { vers: '/bibliotheque', cle: 'navBibliotheque', icone: BookOpen, actifSi: ['/bibliotheque', '/fiche', '/mes-figures', '/figure-partagee'] },
+  { vers: '/bibliotheque', cle: 'navBibliotheque', court: 'navBibliothequeCourt', icone: BookOpen, actifSi: ['/bibliotheque', '/fiche', '/mes-figures', '/figure-partagee'] },
   {
     vers: '/pratiquer',
     cle: 'navPratiquer',
@@ -116,11 +118,20 @@ export function Coque() {
       </a>
       <header className="sticky top-0 z-30 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
         <div className="mx-auto flex h-14 items-center gap-2 px-3 sm:px-4">
-          <Link to="/" className="flex shrink-0 items-center gap-2 rounded-md font-semibold" aria-label={`${t('appNom')}, ${t('navAccueil')}`}>
+          <Link
+            to="/"
+            className="flex shrink-0 items-center justify-center gap-2 rounded-md font-semibold pointer-coarse:min-h-11 pointer-coarse:min-w-11"
+            aria-label={`${t('appNom')}, ${t('navAccueil')}`}
+          >
             <Logo className="size-7" />
             <span className="text-base max-[359px]:sr-only">{t('appNom')}</span>
           </Link>
-          <Button variant="outline" className="ml-2 h-9 min-w-0 flex-1 justify-start gap-2 text-muted-foreground sm:max-w-80" onClick={() => setPalette(true)} aria-keyshortcuts="Control+K">
+          <Button
+            variant="outline"
+            className={cn('ml-2 h-9 min-w-0 flex-1 justify-start gap-2 text-muted-foreground sm:max-w-80', pathname === '/bibliotheque' && 'max-sm:invisible')}
+            onClick={() => setPalette(true)}
+            aria-keyshortcuts="Control+K"
+          >
             <Search aria-hidden="true" />
             <span className="truncate sm:hidden">{t('rechercher')}</span>
             <span className="truncate max-sm:hidden">{t('rechercherRaccourci')}</span>
@@ -192,10 +203,16 @@ export function Coque() {
                 <NavLink
                   to={l.vers}
                   aria-current={actif ? 'page' : undefined}
-                  className={cn('flex h-16 flex-col items-center justify-center gap-1 text-xs font-medium text-muted-foreground', actif && 'text-foreground')}
+                  className={cn('flex h-16 flex-col items-center justify-center gap-1 text-[11px] leading-tight font-medium text-muted-foreground min-[360px]:text-xs', actif && 'text-foreground')}
                 >
                   <l.icone className={cn('size-5', actif && 'text-primary')} aria-hidden="true" />
-                  <span className="max-w-full truncate px-0.5">{t(l.cle)}</span>
+                  {/* Sous 360 px, le libellé court évite « Biblioth… » ; le nom complet reste celui du lien. */}
+                  <span className={cn('max-w-full px-0.5 text-center', l.court && 'max-[359px]:sr-only')}>{t(l.cle)}</span>
+                  {l.court && (
+                    <span className="max-w-full px-0.5 text-center min-[360px]:hidden" aria-hidden="true">
+                      {t(l.court)}
+                    </span>
+                  )}
                 </NavLink>
               </li>
             );

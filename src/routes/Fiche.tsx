@@ -2,13 +2,14 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
+import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { Avertissements } from '@/components/Avertissements';
 import { MediasLies } from '@/components/Medias';
 import { Chargement } from '@/components/Chargement';
@@ -72,11 +73,11 @@ function ListePassages({ titre, passages, cote, graphe }: { titre: string; passa
           // Un lien personnel porte le nom de la figure qui le crée, déjà affiché d’un côté du passage.
           const ref = p.type === 'perso' ? undefined : entreeDe(p.ref);
           return (
-            <li key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5">
-              <NomPosition k={cote === 'vers' ? p.vers : p.de} graphe={graphe} className="font-medium" />
+            <li key={i} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5 pointer-coarse:py-0">
+              <NomPosition k={cote === 'vers' ? p.vers : p.de} graphe={graphe} className="cible font-medium" />
               <Badge variant="outline">{t(`passage_${p.type}` as Cle)}</Badge>
               {ref && (
-                <Link to={`/fiche/${ref.id}`} className="text-sm text-muted-foreground underline-offset-2 hover:underline">
+                <Link to={`/fiche/${ref.id}`} className="cible text-sm text-muted-foreground underline-offset-2 hover:underline">
                   {nom(ref)}
                 </Link>
               )}
@@ -103,10 +104,14 @@ export default function Fiche() {
   // Figure personnelle telle qu’enregistrée : sert au lien de partage et à la suppression.
   const figurePerso = useLiveQuery(async () => (estPerso(id) ? ((await db.figuresPerso.get(id)) ?? null) : null), [id]);
   const [texteNote, setTexteNote] = useState<string | null>(null);
+  const [tousAlias, setTousAlias] = useState(false);
+  // Sur téléphone, l’illustration et le schéma partagent la même place : on bascule de l’un à l’autre.
+  const [visuel, setVisuel] = useState<'illustration' | 'schema'>('illustration');
   const toucher = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     setTexteNote(null);
+    setTousAlias(false);
     window.scrollTo(0, 0);
   }, [id]);
 
@@ -139,6 +144,12 @@ export default function Fiche() {
   const sortants = graphe && estPosition ? graphe.depuis(e.id).filter((p) => p.type !== 'suite') : [];
   const entrants = graphe && estPosition ? graphe.vers(e.id).filter((p) => p.type !== 'suite') : [];
   const machines = graphe && estPosition ? [...new Set([...graphe.depuis(e.id), ...graphe.vers(e.id)].filter((p) => p.type === 'suite').map((p) => p.ref))] : [];
+  // Une transition, un pop ou un whip se montre par ses deux positions, de l’une à l’autre.
+  const trajet = graphe && !e.picto && !e.illustration ? graphe.passages.find((p) => p.ref === e.id && p.type !== 'suite') : undefined;
+  const figDe = trajet ? graphe?.noeuds.get(trajet.de)?.fig : undefined;
+  const figVers = trajet ? graphe?.noeuds.get(trajet.vers)?.fig : undefined;
+  const deuxVisuels = !!(e.picto && e.illustration);
+  const alias = tousAlias ? e.alias : e.alias.slice(0, 3);
   const statutDe = (r: Role) => progres?.find((p) => p.role === r)?.statut ?? 'decouvrir';
   const lienCorrection = `${DEPOT}/issues/new?${new URLSearchParams({
     title: `Correction : ${e.en} (${e.id})`,
@@ -220,7 +231,12 @@ export default function Fiche() {
             {autre && <span className="block text-base text-foreground/80">{autre}</span>}
             {e.alias.length > 0 && (
               <span className="mt-1 block text-sm">
-                {t('aussiAppelee')} : {e.alias.slice(0, 8).join(', ')}
+                {t('aussiAppelee')} : {alias.join(', ')}
+                {e.alias.length > 3 && (
+                  <button type="button" className="lien cible ml-1.5" aria-expanded={tousAlias} onClick={() => setTousAlias((v) => !v)}>
+                    {tousAlias ? t('moinsDeNoms') : t('autresNomsN', { n: e.alias.length - 3 })}
+                  </button>
+                )}
               </span>
             )}
           </>
@@ -229,45 +245,45 @@ export default function Fiche() {
 
       <div className="mb-6 flex flex-col gap-3">
         <Etiquettes e={e} />
+        {((estPosition && sortants.length > 0) || (e.suiteCles && e.suiteCles.length > 1)) && (
+          <div className="flex flex-wrap gap-2">
+            {estPosition && sortants.length > 0 && (
+              <Button asChild>
+                <Link to={`/atelier?depart=${encodeURIComponent(e.id)}`}>
+                  <Play aria-hidden="true" />
+                  {t('commencerIci')}
+                </Link>
+              </Button>
+            )}
+            {e.suiteCles && e.suiteCles.length > 1 && (
+              <Button asChild>
+                <Link to={`/lecteur/m:${e.id}`}>
+                  <Repeat aria-hidden="true" />
+                  {t('jouerEnBoucle')}
+                </Link>
+              </Button>
+            )}
+          </div>
+        )}
         <div className="flex flex-wrap gap-2">
           <Button variant={favori ? 'secondary' : 'outline'} size="sm" onClick={basculerFavori} aria-pressed={!!favori}>
             <Heart className={cn(favori && 'fill-current text-primary')} aria-hidden="true" />
-            {favori ? t('retirerFavori') : t('ajouterFavori')}
+            {t('favori')}
           </Button>
           <Button variant="outline" size="sm" onClick={partager}>
             <Share2 aria-hidden="true" />
             {t('partager')}
           </Button>
           {figurePerso && (
-            <>
-              <Button variant="outline" size="sm" asChild>
-                <Link to={`/mes-figures/${figurePerso.id}`}>
-                  <Pencil aria-hidden="true" />
-                  {t('modifier')}
-                </Link>
-              </Button>
-              <Button variant="outline" size="sm" onClick={supprimer}>
-                <Trash2 aria-hidden="true" />
-                {t('supprimer')}
-              </Button>
-            </>
-          )}
-          {estPosition && sortants.length > 0 && (
             <Button variant="outline" size="sm" asChild>
-              <Link to={`/atelier?depart=${encodeURIComponent(e.id)}`}>
-                <Play aria-hidden="true" />
-                {t('commencerIci')}
+              <Link to={`/mes-figures/${figurePerso.id}`}>
+                <Pencil aria-hidden="true" />
+                {t('modifier')}
               </Link>
             </Button>
           )}
           {e.suiteCles && e.suiteCles.length > 1 && (
             <>
-              <Button size="sm" asChild>
-                <Link to={`/lecteur/m:${e.id}`}>
-                  <Repeat aria-hidden="true" />
-                  {t('jouerEnBoucle')}
-                </Link>
-              </Button>
               <Button
                 variant="outline"
                 size="sm"
@@ -287,9 +303,9 @@ export default function Fiche() {
           )}
           {estPosition && graphe?.noeuds.get(e.id)?.x !== undefined && (
             <Button variant="outline" size="sm" asChild>
-              <Link to={`/carte?n=${encodeURIComponent(e.id)}`}>
+              <Link to={`/carte?n=${encodeURIComponent(e.id)}`} aria-label={t('voirCarte')}>
                 <Network aria-hidden="true" />
-                {t('voirCarte')}
+                {t('carte')}
               </Link>
             </Button>
           )}
@@ -297,10 +313,28 @@ export default function Fiche() {
         <Avertissements e={e} />
       </div>
 
+      {deuxVisuels && (
+        <ToggleGroup
+          type="single"
+          variant="outline"
+          size="sm"
+          value={visuel}
+          onValueChange={(v) => v && setVisuel(v as 'illustration' | 'schema')}
+          className="mb-3 sm:hidden"
+          aria-label={t('affichage')}
+        >
+          <ToggleGroupItem value="illustration" className="px-3">
+            {t('illustration')}
+          </ToggleGroupItem>
+          <ToggleGroupItem value="schema" className="px-3">
+            {t('schema')}
+          </ToggleGroupItem>
+        </ToggleGroup>
+      )}
       {(e.picto || e.illustration) && (
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {e.illustration && (
-            <figure className="overflow-hidden rounded-xl border bg-card">
+            <figure className={cn('overflow-hidden rounded-xl border bg-card', deuxVisuels && visuel !== 'illustration' && 'max-sm:hidden')}>
               <img
                 src={`${import.meta.env.BASE_URL}illustrations/${e.illustration}`}
                 alt={t('illustrationTexte', { nom: n })}
@@ -312,7 +346,7 @@ export default function Fiche() {
             </figure>
           )}
           {e.picto && (
-            <figure className="flex flex-col gap-3 rounded-xl border bg-card p-4">
+            <figure className={cn('flex flex-col gap-3 rounded-xl border bg-card p-4', deuxVisuels && visuel !== 'schema' && 'max-sm:hidden')}>
               <Picto id={e.id} nom={t('schemaTexte', { nom: n })} style="deux" miroir={miroir} className="mx-auto w-full max-w-80" />
               <figcaption className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 {e.type === 'figure' ? (
@@ -337,6 +371,23 @@ export default function Fiche() {
             </figure>
           )}
         </div>
+      )}
+
+      {trajet && figDe && figVers && (
+        <figure className="mb-8 flex items-center justify-center gap-2 rounded-xl border bg-card p-4 sm:gap-6">
+          {[figDe, figVers].map((fig, i) => {
+            const x = entreeDe(fig);
+            return (
+              <div key={fig} className="contents">
+                {i === 1 && <ArrowRight className="size-6 shrink-0 text-muted-foreground" aria-label={t('puis')} />}
+                <Link to={`/fiche/${fig}`} className="flex w-2/5 max-w-48 flex-col items-center gap-2 rounded-lg p-1 text-center text-sm font-medium hover:bg-accent">
+                  {x?.picto ? <Picto id={fig} nom="" style="deux" className="w-full" /> : <span className="aspect-square w-full rounded-lg bg-muted" aria-hidden="true" />}
+                  {x ? nom(x) : fig}
+                </Link>
+              </div>
+            );
+          })}
+        </figure>
       )}
 
       <Section titre={t('description')}>
@@ -418,11 +469,11 @@ export default function Fiche() {
               return (
                 <li key={i}>
                   {fid ? (
-                    <Link to={`/fiche/${fid}`} className="inline-flex min-h-9 items-center rounded-md border px-3 text-sm hover:bg-accent">
+                    <Link to={`/fiche/${fid}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md border px-3 text-sm hover:bg-accent">
                       {fig ? nom(fig) : f}
                     </Link>
                   ) : (
-                    <span className="inline-flex min-h-9 items-center rounded-md border border-dashed px-3 text-sm text-muted-foreground">{f}</span>
+                    <span className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md border border-dashed px-3 text-sm text-muted-foreground">{f}</span>
                   )}
                 </li>
               );
@@ -458,7 +509,7 @@ export default function Fiche() {
               const x = entreeDe(p);
               return (
                 <li key={p}>
-                  <Link to={`/fiche/${p}`} className="inline-flex min-h-9 items-center rounded-md border px-3 text-sm hover:bg-accent">
+                  <Link to={`/fiche/${p}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md border px-3 text-sm hover:bg-accent">
                     {x ? nom(x) : p}
                   </Link>
                 </li>
@@ -477,7 +528,7 @@ export default function Fiche() {
               const x = entreeDe(m);
               return (
                 <li key={m}>
-                  <Link to={`/fiche/${m}`} className="inline-flex min-h-9 items-center rounded-md border px-3 text-sm hover:bg-accent">
+                  <Link to={`/fiche/${m}`} className="inline-flex min-h-9 pointer-coarse:min-h-11 items-center rounded-md border px-3 text-sm hover:bg-accent">
                     {x ? nom(x) : m}
                   </Link>
                 </li>
@@ -546,7 +597,7 @@ export default function Fiche() {
           <ul className="flex flex-col gap-1.5">
             {e.sources.map((u) => (
               <li key={u} className="min-w-0">
-                <a href={u} rel="noopener noreferrer" target="_blank" className="lien inline-flex max-w-full items-center gap-1 break-all">
+                <a href={u} rel="noopener noreferrer" target="_blank" className="lien cible inline-flex max-w-full items-center gap-1 break-all">
                   {new URL(u).hostname.replace(/^www\./, '')}
                   <span className="truncate text-muted-foreground no-underline">{decodeURIComponent(new URL(u).pathname).slice(0, 60)}</span>
                   <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
@@ -555,7 +606,7 @@ export default function Fiche() {
             ))}
             {e.video && (
               <li>
-                <a href={e.video} rel="noopener noreferrer" target="_blank" className="lien inline-flex items-center gap-1">
+                <a href={e.video} rel="noopener noreferrer" target="_blank" className="lien cible inline-flex items-center gap-1">
                   {t('video')}
                   <ExternalLink className="size-3.5" aria-hidden="true" />
                 </a>
@@ -567,7 +618,7 @@ export default function Fiche() {
               href={lienCorrection}
               rel="noopener noreferrer"
               target="_blank"
-              className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-2 hover:underline"
+              className="cible mt-4 inline-flex items-center gap-1.5 text-sm text-muted-foreground underline-offset-2 hover:underline"
               lang={langue}
             >
               <Flag className="size-4" aria-hidden="true" />
@@ -575,6 +626,15 @@ export default function Fiche() {
             </a>
           )}
         </Section>
+      )}
+
+      {figurePerso && (
+        <div className="mt-8 border-t pt-6">
+          <Button variant="outline" onClick={supprimer}>
+            <Trash2 aria-hidden="true" />
+            {t('supprimerFigure')}
+          </Button>
+        </div>
       )}
     </article>
   );

@@ -42,11 +42,14 @@ function CarteInterne({ depart }: { depart: string | null }) {
   const pointeurs = useRef(new Map<number, { x: number; y: number }>());
   const bouge = useRef(0);
   // Largeur affichée de la carte : points et textes de taille fixe à l’écran, quel que soit le zoom.
-  const [px, setPx] = useState(360);
+  const [taille, setTaille] = useState({ px: 360, k: 1 });
+  const px = taille.px;
+  // Rapport hauteur sur largeur du cadre : 4/3 sur téléphone, 1 au-delà ; la vue suit pour ne rien rogner.
+  const k = taille.k;
   const refSvg = useCallback((el: SVGSVGElement | null) => {
     svg.current = el;
     if (!el) return;
-    const ro = new ResizeObserver(() => setPx(el.clientWidth || 360));
+    const ro = new ResizeObserver(() => setTaille({ px: el.clientWidth || 360, k: el.clientWidth ? el.clientHeight / el.clientWidth : 1 }));
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -63,6 +66,16 @@ function CarteInterne({ depart }: { depart: string | null }) {
   const places = useMemo(() => noeuds.filter((n) => n.x !== undefined && n.y !== undefined), [noeuds]);
   const tries = useMemo(() => [...noeuds].sort((a, b) => libelle(a.k).localeCompare(libelle(b.k), 'fr')), [noeuds, nom]); // eslint-disable-line react-hooks/exhaustive-deps
   const chemin = useMemo(() => (graphe && de !== AUCUN && vers !== AUCUN ? graphe.chemin(de, vers, permis) : null), [graphe, de, vers, niveauMax]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Les positions les plus reliées gardent leur nom quand la carte est vue de loin.
+  const principaux = useMemo(() => {
+    if (!graphe) return [];
+    const degre = new Map<string, number>();
+    for (const p of graphe.passages) for (const x of [p.de, p.vers]) degre.set(x, (degre.get(x) ?? 0) + 1);
+    return places
+      .filter((n) => n.fig)
+      .sort((a, b) => (degre.get(b.k) ?? 0) - (degre.get(a.k) ?? 0))
+      .slice(0, 40);
+  }, [graphe, places]);
   const surChemin = useMemo(() => {
     const s = new Set<string>();
     chemin?.forEach((k, i) => i > 0 && s.add(`${chemin[i - 1]}>${k}`));
@@ -71,12 +84,12 @@ function CarteInterne({ depart }: { depart: string | null }) {
 
   if (!graphe || !tout) return <Chargement />;
   const n0 = depart ? graphe.noeuds.get(depart) : undefined;
-  const initiale: Vue = n0?.x !== undefined && n0.y !== undefined ? { x: n0.x - 90, y: n0.y - 90, w: 180 } : DEPART;
+  const initiale: Vue = n0?.x !== undefined && n0.y !== undefined ? { x: n0.x - 90, y: n0.y - 90 * k, w: 180 } : { ...DEPART, y: DEPART.y - (DEPART.w * (k - 1)) / 2 };
   const vue = vueReglee ?? initiale;
 
   // Zoom et déplacement : souris, molette, doigts (un pour déplacer, deux pour zoomer) et boutons.
   const echelle = () => vue.w / (svg.current?.clientWidth || 1);
-  const zoomer = (facteur: number, cx = vue.x + vue.w / 2, cy = vue.y + vue.w / 2) =>
+  const zoomer = (facteur: number, cx = vue.x + vue.w / 2, cy = vue.y + (vue.w * k) / 2) =>
     setVue((p) => {
       const v = p ?? initiale;
       const w = Math.min(1400, Math.max(120, v.w * facteur));
@@ -133,6 +146,21 @@ function CarteInterne({ depart }: { depart: string | null }) {
   const etiquettes = u < 0.7;
   // Rayon d’un point en pixels : 6 de près, jusqu’à 3 quand la carte entière tient sur un téléphone.
   const rayon = Math.min(6, Math.max(3, 6 / Math.sqrt(u))) * u;
+  // De loin, au plus huit noms parmi les positions les plus reliées, sans qu’ils se chevauchent.
+  const nomsDeLoin = new Set<string>();
+  if (!etiquettes) {
+    const boites: number[][] = [];
+    for (const n of principaux) {
+      if (nomsDeLoin.size >= 8) break;
+      if (!permis(n.k)) continue;
+      const l = (libelle(n.k).length * 7 + 12) * u;
+      const bas = (n.y ?? 0) - rayon - 2 * u;
+      const b = [(n.x ?? 0) - l / 2, bas - 18 * u, (n.x ?? 0) + l / 2, bas];
+      if (boites.some(([g, h, d, s]) => b[0] < d && b[2] > g && b[1] < s && b[3] > h)) continue;
+      boites.push(b);
+      nomsDeLoin.add(n.k);
+    }
+  }
   const choisi = choix ? graphe.noeuds.get(choix) : undefined;
   const ficheChoisie = choisi?.fig ? entree(choisi.fig) : undefined;
 
@@ -162,7 +190,7 @@ function CarteInterne({ depart }: { depart: string | null }) {
           <Button variant="outline" size="icon" onClick={() => zoomer(1.4)} aria-label={t('zoomMoins')}>
             <Minus aria-hidden="true" />
           </Button>
-          <Button variant="outline" size="icon" onClick={() => setVue(DEPART)} aria-label={t('recentrer')}>
+          <Button variant="outline" size="icon" onClick={() => setVue({ ...DEPART, y: DEPART.y - (DEPART.w * (k - 1)) / 2 })} aria-label={t('recentrer')}>
             <Locate aria-hidden="true" />
           </Button>
         </div>
@@ -171,8 +199,8 @@ function CarteInterne({ depart }: { depart: string | null }) {
       <div className="relative overflow-hidden rounded-xl border bg-card">
         <svg
           ref={refSvg}
-          viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.w}`}
-          className="block aspect-square max-h-[70dvh] w-full cursor-grab touch-none select-none active:cursor-grabbing"
+          viewBox={`${vue.x} ${vue.y} ${vue.w} ${vue.w * k}`}
+          className="block aspect-[3/4] max-h-[70dvh] w-full sm:aspect-square cursor-grab touch-none select-none active:cursor-grabbing"
           role="img"
           aria-label={t('carteTexte', { n: graphe.noeuds.size, m: graphe.passages.length })}
           onPointerDown={bas}
@@ -223,7 +251,7 @@ function CarteInterne({ depart }: { depart: string | null }) {
           <g className="pointer-events-none" textAnchor="middle" fontSize={12 * u} fill="var(--foreground)" paintOrder="stroke" stroke="var(--card)" strokeWidth={3 * u} strokeLinejoin="round">
             {[...places]
               .map((n) => ({ n, actif: n.k === choix || !!chemin?.includes(n.k) }))
-              .filter(({ actif }) => etiquettes || actif)
+              .filter(({ n, actif }) => etiquettes || actif || nomsDeLoin.has(n.k))
               .sort((a, b) => Number(a.actif) - Number(b.actif))
               .map(({ n, actif }) => (
                 <text key={n.k} x={n.x} y={(n.y ?? 0) - rayon * (actif ? 1.5 : 1) - 4 * u} fontWeight={actif ? 600 : undefined} opacity={permis(n.k) ? 1 : 0.35}>

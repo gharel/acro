@@ -8,10 +8,11 @@ import { Button } from '@/components/ui/button';
 import { EnTete, Section } from '@/components/EnTete';
 import { useI18n } from '@/i18n';
 import { useGroupes } from '@/data';
-import { db } from '@/db/db';
+import { db, type Enchainement } from '@/db/db';
 import { creer } from '@/lib/enchainements';
 import { TYPES_SEANCE } from '@/lib/seances';
 import type { Cle } from '@/i18n/fr';
+import { cn } from '@/lib/utils';
 
 const ICONES = { solaire: Sun, lunaire: Moon, mixte: SunMoon } as const;
 const TEXTES: Record<string, Cle> = { solaire: 'seanceSolaireTexte', lunaire: 'seanceLunaireTexte', mixte: 'seanceMixteTexte' };
@@ -37,34 +38,37 @@ export default function Pratiquer() {
     if (e) aller(`/atelier/${await creer(t('copieDe', { nom: e.nom }), e.etapes)}`);
   };
 
+  const sectionMes = <SectionMes liste={liste ?? []} supprimer={supprimer} dupliquer={dupliquer} />;
+
   return (
     <>
-      <EnTete
-        titre={t('pratiquerTitre')}
-        intro={t('pratiquerIntro')}
-        actions={
-          <>
-            <Button asChild variant="outline">
-              <Link to="/carte">
-                <Network aria-hidden="true" />
-                {t('carteTitre')}
-              </Link>
-            </Button>
-            <Button asChild variant="outline">
-              <Link to="/tirage">
-                <Dices aria-hidden="true" />
-                {t('tirerAuSort')}
-              </Link>
-            </Button>
-            <Button asChild>
-              <Link to="/atelier">
-                <Plus aria-hidden="true" />
-                {t('nouvelEnchainement')}
-              </Link>
-            </Button>
-          </>
-        }
-      />
+      <EnTete titre={t('pratiquerTitre')} intro={t('pratiquerIntro')} />
+
+      {/* Trois départs, en tuiles égales : créer, laisser le hasard choisir, explorer la carte. */}
+      <ul className="mb-8 grid grid-cols-3 gap-2 sm:gap-3">
+        {(
+          [
+            ['/atelier', Plus, 'nouvelEnchainement', true],
+            ['/tirage', Dices, 'tirerAuSort', false],
+            ['/carte', Network, 'carteTitre', false],
+          ] as const
+        ).map(([vers, I, cle, principal]) => (
+          <li key={vers}>
+            <Link
+              to={vers}
+              className={cn(
+                'flex h-full min-h-20 flex-col items-center justify-center gap-2 rounded-xl border p-2 text-center text-[13px] leading-tight font-medium hyphens-auto shadow-sm min-[360px]:p-3 min-[360px]:text-sm sm:flex-row sm:justify-start sm:text-left',
+                principal ? 'border-primary bg-primary text-primary-foreground hover:bg-primary/90' : 'bg-card hover:border-input hover:bg-accent',
+              )}
+            >
+              <I className="size-5 shrink-0" aria-hidden="true" />
+              {t(cle)}
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      {liste && liste.length > 0 && sectionMes}
 
       <Section titre={t('seancesTypes')}>
         <ul className="grid gap-3 sm:grid-cols-3">
@@ -142,42 +146,49 @@ export default function Pratiquer() {
         </ul>
       </Section>
 
-      <Section titre={t('mesEnchainements')}>
-        {liste && liste.length === 0 && <p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground">{t('aucunEnchainement')}</p>}
-        <ul className="flex flex-col gap-2">
-          {(liste ?? []).map((e) => (
-            <li key={e.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3 shadow-sm">
-              <div className="min-w-0 flex-1 basis-48">
-                <Link to={`/atelier/${e.id}`} className="font-semibold break-words underline-offset-2 hover:underline">
-                  {e.nom}
-                </Link>
-                <p className="text-sm text-muted-foreground">
-                  {e.etapes.length === 1 ? t('uneEtape') : t('nEtapes', { n: e.etapes.length })} · {e.joue ? t('joueNFois', { n: e.joue }) : t('jamaisJoue')}
-                </p>
-              </div>
-              <div className="flex gap-1">
-                <Button asChild size="sm">
-                  <Link to={`/lecteur/${e.id}`}>
-                    <Play aria-hidden="true" />
-                    {t('lancer')}
-                  </Link>
-                </Button>
-                <Button asChild size="icon-sm" variant="ghost" aria-label={`${t('modifier')} ${e.nom}`}>
-                  <Link to={`/atelier/${e.id}`}>
-                    <Pencil aria-hidden="true" />
-                  </Link>
-                </Button>
-                <Button size="icon-sm" variant="ghost" aria-label={`${t('dupliquer')} ${e.nom}`} onClick={() => dupliquer(e.id)}>
-                  <Copy aria-hidden="true" />
-                </Button>
-                <Button size="icon-sm" variant="ghost" aria-label={`${t('supprimer')} ${e.nom}`} onClick={() => supprimer(e.id)}>
-                  <Trash2 aria-hidden="true" />
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </Section>
+      {liste && liste.length === 0 && sectionMes}
     </>
+  );
+}
+
+function SectionMes({ liste, supprimer, dupliquer }: { liste: Enchainement[]; supprimer: (id: string) => void; dupliquer: (id: string) => void }) {
+  const { t } = useI18n();
+  return (
+    <Section titre={t('mesEnchainements')}>
+      {liste.length === 0 && <p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground">{t('aucunEnchainement')}</p>}
+      <ul className="flex flex-col gap-2">
+        {liste.map((e) => (
+          <li key={e.id} className="flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3 shadow-sm">
+            <div className="min-w-0 flex-1 basis-48">
+              <Link to={`/atelier/${e.id}`} className="font-semibold break-words underline-offset-2 hover:underline">
+                {e.nom}
+              </Link>
+              <p className="text-sm text-muted-foreground">
+                {t('nEtapes', { n: e.etapes.length })} · {e.joue ? t('joueNFois', { n: e.joue }) : t('jamaisJoue')}
+              </p>
+            </div>
+            <div className="flex gap-1">
+              <Button asChild size="sm">
+                <Link to={`/lecteur/${e.id}`}>
+                  <Play aria-hidden="true" />
+                  {t('lancer')}
+                </Link>
+              </Button>
+              <Button asChild size="icon-sm" variant="ghost" aria-label={`${t('modifier')} ${e.nom}`}>
+                <Link to={`/atelier/${e.id}`}>
+                  <Pencil aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button size="icon-sm" variant="ghost" aria-label={`${t('dupliquer')} ${e.nom}`} onClick={() => dupliquer(e.id)}>
+                <Copy aria-hidden="true" />
+              </Button>
+              <Button size="icon-sm" variant="ghost" aria-label={`${t('supprimer')} ${e.nom}`} onClick={() => supprimer(e.id)}>
+                <Trash2 aria-hidden="true" />
+              </Button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }

@@ -25,8 +25,9 @@ export function IconeType({ type, className }: { type: TypeEntree; className?: s
   return <I className={className} aria-hidden="true" />;
 }
 
-/** Carte d’une entrée dans une liste (spec 004) : schéma, deux noms, pastilles, début de description. */
-export function CarteEntree({ e, vue = 'grille', onOuvrir }: { e: Entree; vue?: 'grille' | 'liste'; onOuvrir?: () => void }) {
+/** Carte d’une entrée dans une liste (spec 004) : schéma, deux noms, pastilles, début de description.
+ *  `compacte` : listes courtes de figures, sans type ni icône de remplacement, pastilles essentielles. */
+export function CarteEntree({ e, vue = 'grille', compacte = false, onOuvrir }: { e: Entree; vue?: 'grille' | 'liste'; compacte?: boolean; onOuvrir?: () => void }) {
   const { nom, autreNom, b } = useI18n();
   const n = nom(e);
   const autre = autreNom(e);
@@ -39,7 +40,7 @@ export function CarteEntree({ e, vue = 'grille', onOuvrir }: { e: Entree; vue?: 
         vue === 'grille' ? 'flex-col p-4' : 'items-center p-3',
       )}
     >
-      <div className={cn('flex shrink-0 items-start gap-3', vue === 'grille' ? 'w-full' : '')}>
+      <div className={cn('flex shrink-0 items-start gap-3', vue === 'grille' ? 'w-full' : '', compacte && !e.picto && 'hidden')}>
         {e.picto ? (
           <Picto id={e.id} nom="" className={vue === 'grille' ? 'size-16' : 'size-11'} />
         ) : (
@@ -61,7 +62,7 @@ export function CarteEntree({ e, vue = 'grille', onOuvrir }: { e: Entree; vue?: 
             {autre && <p className="text-sm break-words text-muted-foreground">{autre}</p>}
           </div>
         )}
-        <Etiquettes e={e} />
+        <Etiquettes e={e} sansType={compacte} essentiel={compacte} />
         {vue === 'grille' && <p className="line-clamp-3 text-sm text-muted-foreground">{b(e.description)}</p>}
       </div>
     </Link>

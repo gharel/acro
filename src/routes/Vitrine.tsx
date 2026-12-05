@@ -147,12 +147,12 @@ export default function Vitrine() {
 
       <footer className="border-t">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-6 text-sm text-muted-foreground">
-          <a href={DEPOT} target="_blank" rel="noopener noreferrer" className="lien inline-flex items-center gap-1">
+          <a href={DEPOT} target="_blank" rel="noopener noreferrer" className="lien cible inline-flex items-center gap-1">
             {t('codeSource')}
             <ExternalLink className="size-3.5" aria-hidden="true" />
           </a>
           {r.vitrineVue && (
-            <Link to="/" className="lien">
+            <Link to="/" className="lien cible">
               {t('retourAppli')}
             </Link>
           )}

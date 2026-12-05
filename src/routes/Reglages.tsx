@@ -14,10 +14,11 @@ import { empreinte } from '@/lib/chiffrement';
 import { changerTheme, useTheme, type Theme } from '@/lib/theme';
 import { dire } from '@/lib/voix';
 import type { Cle } from '@/i18n/fr';
+import { cn } from '@/lib/utils';
 
-function Ligne({ id, titre, aide, children }: { id: string; titre: string; aide?: string; children: ReactNode }) {
+function Ligne({ id, titre, aide, enLigne, children }: { id: string; titre: string; aide?: string; enLigne?: boolean; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+    <div className={cn('flex gap-2 px-4 py-4', enLigne ? 'items-center justify-between gap-4' : 'flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6')}>
       <div className="min-w-0">
         <Label htmlFor={id} className="text-base">
           {titre}
@@ -89,7 +90,7 @@ export default function Reglages() {
             </SelectContent>
           </Select>
         </Ligne>
-        <Ligne id="voix" titre={t('voixLecteur')}>
+        <Ligne id="voix" titre={t('voixLecteur')} enLigne>
           <Switch id="voix" checked={r.voix} onCheckedChange={(v) => reglerUn('voix', v)} />
         </Ligne>
         <Ligne id="vitesse" titre={t('vitesseVoix')}>
@@ -115,13 +116,13 @@ export default function Reglages() {
             </Select>
           </div>
         </Ligne>
-        <Ligne id="rappel" titre={t('rappelSauvegarde')}>
+        <Ligne id="rappel" titre={t('rappelSauvegarde')} enLigne>
           <Switch id="rappel" checked={r.rappelSauvegarde} onCheckedChange={(v) => reglerUn('rappelSauvegarde', v)} />
         </Ligne>
-        <Ligne id="contributeur" titre={t('modeContributeur')}>
+        <Ligne id="contributeur" titre={t('modeContributeur')} enLigne>
           <Switch id="contributeur" checked={r.contributeur} onCheckedChange={(v) => reglerUn('contributeur', v)} />
         </Ligne>
-        <Ligne id="enseignant" titre={t('modeEnseignant')} aide={t('modeEnseignantAide')}>
+        <Ligne id="enseignant" titre={t('modeEnseignant')} aide={t('modeEnseignantAide')} enLigne>
           <Switch id="enseignant" checked={r.modeEnseignant} onCheckedChange={(v) => reglerUn('modeEnseignant', v)} />
         </Ligne>
         {r.modeEnseignant && <CodeEnseignant defini={!!r.codeEnseignant} attendu={r.codeEnseignant} />}

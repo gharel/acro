@@ -29,6 +29,8 @@ export interface Reglages {
   quoiDeNeufVu: string | null;
   /** Vitrine vue au premier passage (spec 025) : l’accueil n’y renvoie plus. */
   vitrineVue: boolean;
+  /** « Avant de voler » lu ou carte fermée : l’accueil ne la propose plus. */
+  securiteVue: boolean;
   /** Jours où des cartes ont été révisées (AAAA-MM-JJ), pour la série de jours (spec 008). */
   joursRevision: string[];
   minuteurs: Routine[];
@@ -78,6 +80,7 @@ export const DEFAUTS: Reglages = {
   modeEnseignant: false,
   quoiDeNeufVu: null,
   vitrineVue: false,
+  securiteVue: false,
   joursRevision: [],
   minuteurs: [],
   surnomDuo: '',

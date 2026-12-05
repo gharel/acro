@@ -208,18 +208,10 @@ export default function Journal() {
         titre={t('journalTitre')}
         intro={t('journalIntro')}
         actions={
-          <>
-            <Button onClick={() => ouvrir()}>
-              <Plus aria-hidden="true" />
-              {t('noterSeance')}
-            </Button>
-            {seances.length > 0 && (
-              <Button variant="outline" onClick={exporter}>
-                <Download aria-hidden="true" />
-                {t('exporterCsv')}
-              </Button>
-            )}
-          </>
+          <Button onClick={() => ouvrir()}>
+            <Plus aria-hidden="true" />
+            {t('noterSeance')}
+          </Button>
         }
       />
 
@@ -295,7 +287,15 @@ export default function Journal() {
       </Section>
 
       {seances.length > 0 && (
-        <Section titre={t('statistiques')}>
+        <Section
+          titre={t('statistiques')}
+          actions={
+            <Button variant="outline" size="sm" onClick={exporter}>
+              <Download aria-hidden="true" />
+              {t('exporterCsv')}
+            </Button>
+          }
+        >
           <div className="grid gap-4 sm:grid-cols-2">
             <figure className="rounded-xl border bg-card p-4 sm:col-span-2">
               <figcaption className="mb-3 font-medium">{t('tempsParMois')}</figcaption>
@@ -317,7 +317,7 @@ export default function Journal() {
                 ))}
               </div>
               <details className="mt-2 text-sm">
-                <summary className="flex min-h-9 cursor-pointer items-center text-muted-foreground">{t('voirTableau')}</summary>
+                <summary className="flex min-h-9 pointer-coarse:min-h-11 cursor-pointer items-center text-muted-foreground">{t('voirTableau')}</summary>
                 <table className="mt-1 w-full text-left">
                   <thead>
                     <tr>

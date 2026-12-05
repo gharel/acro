@@ -74,11 +74,16 @@ export function creerI18n(langue: Langue): I18n {
   const dico = DICOS[langue];
   const nf = new Intl.NumberFormat(langue === 'fr' ? 'fr-FR' : 'en-GB');
   const df = new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const pr = new Intl.PluralRules(langue === 'fr' ? 'fr-FR' : 'en-GB');
   return {
     langue,
     t: (cle, vars) => {
       let s = dico[cle] ?? fr[cle] ?? cle;
-      if (vars) for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, typeof v === 'number' ? nf.format(v) : v);
+      if (vars) {
+        // Accord : « {n|séance|séances} » prend le singulier ou le pluriel selon n (0 et 1 au singulier en français).
+        s = s.replace(/\{(\w+)\|([^|{}]*)\|([^|{}]*)\}/g, (m, k: string, un: string, autre: string) => (typeof vars[k] === 'number' ? (pr.select(vars[k] as number) === 'one' ? un : autre) : m));
+        for (const [k, v] of Object.entries(vars)) s = s.replaceAll(`{${k}}`, typeof v === 'number' ? nf.format(v) : v);
+      }
       return s;
     },
     b: (v) => (v ? (langue === 'fr' ? v.fr : v.en) || v.fr || v.en : ''),
