@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Trash2, Unlink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Sparkles, Trash2, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -365,6 +365,10 @@ export default function Fiche() {
                 width={768}
                 height={768}
               />
+              <figcaption className="flex items-center gap-1.5 border-t px-3 py-2 text-xs text-muted-foreground">
+                <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
+                {t('illustrationIA')}
+              </figcaption>
             </figure>
           )}
           {e.picto && (

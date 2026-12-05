@@ -1330,6 +1330,7 @@ export const fr = {
   afficherSeulement: 'Afficher seulement',
   voirResultatsN: 'Voir les résultats ({n})',
   lienPerso: 'Projets perso de Guillaume Harel',
+  illustrationIA: 'Illustration générée par une IA locale, relue avant publication. Le schéma fait foi pour les appuis.',
 };
 
 export type Cle = keyof typeof fr;

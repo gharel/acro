@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.6.1 : 6 décembre 2026
+
+- Chaque fiche illustrée indique que l’illustration est générée par une IA locale, relue avant publication.
+
 ## 0.6.0 : 6 décembre 2026
 
 - **Accueil plus chaleureux** : une accroche avec l’illustration entière (elle était recadrée et coupait les têtes), la figure du jour illustrée, des raccourcis en tuiles. Les illustrations des autres pages ne sont plus recadrées non plus.
