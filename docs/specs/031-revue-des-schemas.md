@@ -1,6 +1,6 @@
 # 031 : revue des schémas et des poses
 
-Statut : **brouillon** du 6 décembre 2026, à valider. Prochaine étape (lot 5).
+Statut : **codée en partie** (6 décembre 2026) : les 29 poses sont corrigées dans `poses.json`, les 25 illustrations tirées des anciennes poses sont retirées (pictogramme en attendant leur régénération) et la description de *Two Bases One Flyer Shoulderstand on Hands* est corrigée d’après sa source (chandelle sur deux bases allongées). Restent : régénérer et relire les 25 illustrations, les tests de contact et de poses en double, les limites générales du rendu, la relecture des consignes par rôle de ces figures. *Partner Warrior III* reste petit : la figure est très longue pour un cadre carré.
 
 ## Pourquoi
 
