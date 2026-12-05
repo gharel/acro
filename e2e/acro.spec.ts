@@ -623,6 +623,46 @@ test('cours : un modèle complet, réorganiser les cours à venir, supprimer ave
   await expect(lignes).toHaveCount(avant);
 });
 
+test('séance improvisée : chercher en anglais, retirer, réordonner, terminer la séance', async ({ page, context }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.evaluate(() => sessionStorage.removeItem('acro:improvise'));
+  await page.goto('./#/classe');
+  const projection = await context.newPage();
+  await projection.goto('./#/projection');
+  const champ = page.getByLabel(/Ajouter une figure/);
+  // « bird » trouve Oiseau en tête ; « throne » trouve Trône ; « star » trouve Étoile.
+  for (const [q, nom] of [
+    ['bird', 'Oiseau'],
+    ['throne', 'Trône'],
+    ['star', /Étoile|Star/],
+  ] as const) {
+    await champ.fill(q);
+    await page.locator('#projeter-figure ~ ul button').first().click();
+    await expect(projection.getByRole('heading', { level: 1 })).toHaveText(nom);
+  }
+  const deroule = page.getByRole('region', { name: /Figures à projeter/ }).locator('ol > li');
+  await expect(deroule).toHaveCount(3);
+  await page.getByRole('button', { name: 'Retirer Trône' }).click();
+  await expect(deroule).toHaveCount(2);
+  // Reprojeter une figure de la liste d’un geste.
+  await page.getByRole('button', { name: 'Projeter Oiseau' }).click();
+  await expect(projection.getByRole('heading', { level: 1 })).toHaveText('Oiseau');
+  // Réordonner au clavier par la poignée.
+  const poignee = page.getByRole('button', { name: 'Déplacer Oiseau' });
+  // Toute la liste visible : le capteur clavier vise la ligne suivante à l’écran.
+  await poignee.evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await poignee.focus();
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(300);
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Space');
+  await expect(deroule.first()).not.toContainText('Oiseau');
+  await page.getByRole('button', { name: 'Terminer la séance' }).first().click();
+  await expect(projection.getByRole('heading', { level: 1 })).toHaveText('Séance terminée');
+  await expect(page).toHaveURL(/#\/enseigner$/);
+});
+
 const COMBINAISONS: Combinaison[] = [
   { langue: 'fr', theme: 'light' },
   { langue: 'en', theme: 'dark' },

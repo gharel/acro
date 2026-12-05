@@ -23,7 +23,7 @@ import { useGraphe, useGroupes } from '@/data';
 import { db, type Etape } from '@/db/db';
 import { creer, ficheEtape, libelleEtape } from '@/lib/enchainements';
 import { encoder } from '@/lib/partage';
-import { plat } from '@/lib/texte';
+import { plat, rang } from '@/lib/texte';
 import type { Cle } from '@/i18n/fr';
 import { cn } from '@/lib/utils';
 
@@ -124,22 +124,24 @@ export default function Atelier() {
     const qp = plat(q);
     if (!graphe || !tout || qp.length < 2) return [];
     const vus = new Set<string>();
-    const r: { cle: string; libelle: string; type: string }[] = [];
+    // Même recherche que la bibliothèque (français et anglais, fautes de frappe), classée par pertinence.
+    const r: { cle: string; libelle: string; type: string; rang: number }[] = [];
     for (const n of graphe.noeuds.values()) {
       const lib = libelleEtape(n.k, nom, graphe);
-      if (plat(lib).includes(qp) || plat(n.nom).includes(qp)) {
-        r.push({
-          cle: n.k,
-          libelle: lib,
-          type: n.fig ? 'type_figure' : 'passage_transition',
-        });
+      const fiche = n.fig ? tout.find((e) => e.id === n.fig) : undefined;
+      const x = fiche ? rang(fiche._c, qp) : plat(lib).includes(qp) || plat(n.nom).includes(qp) ? 4 : null;
+      if (x !== null) {
+        r.push({ cle: n.k, libelle: lib, type: n.fig ? 'type_figure' : 'passage_transition', rang: x });
         vus.add(n.k);
+        if (n.fig) vus.add(n.fig);
       }
     }
     for (const e of tout) {
       if (vus.has(e.id) || !['figure', 'exercice', 'massage', 'machine', 'forme'].includes(e.type)) continue;
-      if (e._c.noms.some((x) => x.includes(qp)) || e._c.alias.some((x) => x.includes(qp))) r.push({ cle: e.id, libelle: nom(e), type: `type_${e.type}` });
+      const x = rang(e._c, qp);
+      if (x !== null) r.push({ cle: e.id, libelle: nom(e), type: `type_${e.type}`, rang: x });
     }
+    r.sort((a, c) => a.rang - c.rang || a.libelle.localeCompare(c.libelle, 'fr'));
     return r.slice(0, 20);
   }, [q, graphe, tout, nom]);
 

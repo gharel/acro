@@ -9,6 +9,23 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.6.2',
+    fonctions: [
+      {
+        fr: 'Recherche en français et en anglais partout : « bird » trouve Oiseau, « throne » trouve Trône.',
+        en: 'Search in French and English everywhere: “oiseau” finds Bird, “trône” finds Throne.',
+      },
+      {
+        fr: 'Mode classe : déroulé visible, figures à retirer ou réordonner, bouton « Terminer la séance ».',
+        en: 'Class mode: visible running order, poses you can remove or reorder, an “End the session” button.',
+      },
+      {
+        fr: 'Modèles de cours réécrits, avec des consignes détaillées.',
+        en: 'Class templates rewritten with detailed instructions.',
+      },
+    ],
+  },
+  {
     version: '0.6.0',
     fonctions: [
       {

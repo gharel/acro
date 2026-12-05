@@ -88,6 +88,16 @@ export function VueProjetee({ etat, className }: { etat: EtatClasse | null; clas
       </div>
     );
   }
+  if (etat.fini) {
+    return (
+      <div className={cn('grid flex-1 place-items-center p-8 text-center', className)}>
+        <div className="flex flex-col items-center gap-4">
+          <h1 className="text-4xl font-semibold sm:text-6xl">{t('seanceTerminee')}</h1>
+          <p className="max-w-[36ch] text-2xl text-muted-foreground sm:text-3xl">{t('seanceTermineeTexte')}</p>
+        </div>
+      </div>
+    );
+  }
   const f = etat.figure ? entree(etat.figure) : undefined;
   const reste = resteMinuteur(etat, horloge);
   const fr = f ? f.fr || f.en : null;

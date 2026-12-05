@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { distance, plat, rang, type Cherchable } from './texte';
+import { distance, plat, rang, variantes, type Cherchable } from './texte';
 
 const etoile: Cherchable = { noms: [plat('Star'), plat('Étoile')], alias: [], texte: plat('Inversion en grand écart') };
 const trone: Cherchable = { noms: [plat('Throne')], alias: [plat('Trône')], texte: '' };
@@ -27,7 +27,7 @@ describe('rang', () => {
   it('classe le nom exact avant le début de nom, l’alias et la faute de frappe', () => {
     expect(rang(etoile, 'star')).toBe(0);
     expect(rang(etoile, 'sta')).toBe(1);
-    expect(rang(trone, 'trone')).toBe(3);
+    expect(rang(trone, 'trone')).toBe(0);
     expect(rang(etoile, 'etoille')).toBe(6);
   });
   it('cherche aussi dans le texte', () => {
@@ -35,5 +35,26 @@ describe('rang', () => {
   });
   it('ne renvoie rien pour une requête sans rapport', () => {
     expect(rang(etoile, 'washing')).toBeNull();
+  });
+});
+
+describe('recherche bilingue', () => {
+  const oiseau: Cherchable = { noms: [plat('Front Bird'), plat('Oiseau')], alias: [plat('Bird'), plat('Front Plank')], texte: '' };
+  const birdOnHands: Cherchable = { noms: [plat('Bird on Hands')], alias: [], texte: '' };
+  const backBird: Cherchable = { noms: [plat('Back Bird')], alias: [], texte: '' };
+  it('« bird » met Oiseau en tête : alias exact, rang 0', () => {
+    expect(rang(oiseau, 'bird')).toBe(0);
+    expect(rang(birdOnHands, 'bird')).toBe(1);
+    expect(rang(backBird, 'bird')).toBe(2);
+  });
+  it('un mot français trouve le nom anglais, et l’inverse', () => {
+    expect(rang(birdOnHands, 'oiseau')).toBe(1);
+    expect(rang(birdOnHands, plat('oiseau sur les mains'))).not.toBeNull();
+    expect(rang({ noms: [plat('Trône')], alias: [], texte: '' }, 'throne')).toBe(0);
+    expect(rang({ noms: [plat('Reverse Star')], alias: [], texte: '' }, plat('étoile inversée'))).not.toBeNull();
+  });
+  it('traduit les expressions de plusieurs mots avant les mots seuls', () => {
+    expect(variantes(plat('chauve-souris'))).toContain('bat');
+    expect(variantes('handstand')).toContain('poirier');
   });
 });

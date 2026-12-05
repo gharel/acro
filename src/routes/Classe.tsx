@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ChevronLeft, ChevronRight, ExternalLink, Maximize, Minimize, Pause, Play, Shield, ShieldAlert, Shuffle, X } from 'lucide-react';
+import { CircleCheck, ChevronLeft, ChevronRight, ExternalLink, Maximize, Minimize, Pause, Play, Shield, ShieldAlert, Shuffle, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Chargement } from '@/components/Chargement';
 import { avertissementsDe } from '@/components/Avertissements';
 import { useEcranAllume, useHorloge, usePleinEcran, useResoudre, VueProjetee } from '@/components/Classe';
 import { ChoixEntree, cleBloc, VerrouEnseignant } from '@/components/Enseignant';
 import { Picto } from '@/components/Picto';
+import { DerouleClasse } from '@/components/DerouleClasse';
+import { nouvelId } from '@/lib/enchainements';
 import { useI18n } from '@/i18n';
 import { entree, TOUS_GROUPES, useGroupes } from '@/data';
 import { db, type Cours } from '@/db/db';
@@ -43,11 +45,21 @@ interface Minuteur {
 }
 
 function Presentateur({ cours }: { cours: Cours | null }) {
-  const { t, nom, bl } = useI18n();
+  const { t, nom, autreNom, bl } = useI18n();
   const allerA = useNavigate();
   const r = useReglages();
   const [i, setI] = useState(0);
-  const [improvisees, setImprovisees] = useState<string[]>([]);
+  // Séance improvisée : la liste survit à un rechargement de l’onglet (rien ne quitte l’appareil).
+  const [improvisees, setImprovisees] = useState<{ id: string; cle: string }[]>(() => {
+    try {
+      return JSON.parse(sessionStorage.getItem('acro:improvise') ?? '[]');
+    } catch {
+      return [];
+    }
+  });
+  useEffect(() => {
+    sessionStorage.setItem('acro:improvise', JSON.stringify(improvisees));
+  }, [improvisees]);
   const [securite, setSecurite] = useState(false);
   const [ecranUnique, setEcranUnique] = useState(false);
   const [minuteur, setMinuteur] = useState<Minuteur | null>(null);
@@ -69,7 +81,8 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   const k = Math.min(i, Math.max(0, n - 1));
   const p = pas[k];
   const bloc = cours && p ? cours.blocs[p.bloc] : undefined;
-  const figureDe = (x: (typeof pas)[number] | undefined) => resoudre(!x ? undefined : cours ? (x.etape !== null ? cours.blocs[x.bloc].etapes[x.etape]?.cle : undefined) : improvisees[x.etape ?? 0]);
+  const figureDe = (x: (typeof pas)[number] | undefined) =>
+    resoudre(!x ? undefined : cours ? (x.etape !== null ? cours.blocs[x.bloc].etapes[x.etape]?.cle : undefined) : improvisees[x.etape ?? 0]?.cle);
   const figure = figureDe(p);
   const f = figure ? entree(figure) : undefined;
   const suivantPas = pas[k + 1];
@@ -101,6 +114,37 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   };
 
   const aller = (d: -1 | 1) => setI(Math.max(0, Math.min(n - 1, k + d)));
+  const ajouter = (cle: string) => {
+    setImprovisees((l) => [...l, { id: nouvelId(), cle }]);
+    setI(improvisees.length);
+  };
+  const deplacer = (de: number, vers: number) => {
+    if (vers < 0 || vers >= improvisees.length) return;
+    const l = [...improvisees];
+    const [x] = l.splice(de, 1);
+    l.splice(vers, 0, x);
+    setImprovisees(l);
+    // La figure à l’écran reste à l’écran, où qu’elle aille dans la liste.
+    if (k === de) setI(vers);
+    else if (de < k && vers >= k) setI(k - 1);
+    else if (de > k && vers <= k) setI(k + 1);
+  };
+  const retirer = (j: number) => {
+    setImprovisees((l) => l.filter((_, x) => x !== j));
+    if (j < k || (j === k && k === improvisees.length - 1)) setI(Math.max(0, k - 1));
+  };
+  const lignes = cours
+    ? pas.map((x, j) => {
+        const cle = figureDe(x);
+        const e = cle ? entree(cle) : undefined;
+        const b = cours.blocs[x.bloc];
+        return { id: String(j), libelle: e ? nom(e) : b.titre, detail: e ? b.titre : t(cleBloc(b.type)) };
+      })
+    : improvisees.map((x) => {
+        const cle = resoudre(x.cle);
+        const e = cle ? entree(cle) : undefined;
+        return { id: x.id, libelle: e ? nom(e) : x.cle, detail: e ? autreNom(e) || undefined : undefined };
+      });
   const basculer = () => {
     const b = basculerMinuteur(m, maintenant());
     setMinuteur({
@@ -119,7 +163,10 @@ function Presentateur({ cours }: { cours: Cours | null }) {
     basculer,
     securite: () => setSecurite((s) => !s),
   });
+  // Séance terminée : plus aucun état envoyé, la vue projetée garde l’écran de fin.
+  const termine = useRef(false);
   useEffect(() => {
+    if (termine.current) return;
     dernier.current = etat;
     actions.current = {
       aller,
@@ -165,7 +212,8 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   // Clavier et télécommande (flèches, Page précédente et suivante, espace, S).
   useEffect(() => {
     const touche = (e: KeyboardEvent) => {
-      if ((e.target as HTMLElement)?.closest('input, textarea, select, [role="combobox"], [role="dialog"]')) return;
+      // Ni dans un champ, ni sur une poignée de glisser-déposer (ses flèches déplacent la figure, pas l’étape).
+      if (e.defaultPrevented || (e.target as HTMLElement)?.closest('input, textarea, select, [role="combobox"], [role="dialog"], [aria-roledescription]')) return;
       if (e.key === 'ArrowRight' || e.key === 'PageDown') actions.current.aller(1);
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') actions.current.aller(-1);
       else if (e.key === ' ') actions.current.basculer();
@@ -211,6 +259,15 @@ function Presentateur({ cours }: { cours: Cours | null }) {
     allerA('/jam');
   };
   const retour = cours ? `/enseigner/cours/${cours.id}` : '/enseigner';
+  const terminer = () => {
+    termine.current = true;
+    dernier.current = { ...etat, fini: true, securite: false };
+    canal.current?.postMessage({ type: 'etat', etat: dernier.current } satisfies MessageClasse);
+    if (plein.actif) plein.basculer();
+    if (!cours) setImprovisees([]);
+    allerA(retour);
+  };
+  const dernier_ = n > 0 && k >= n - 1;
   const vigilances = (presents ?? []).filter((e) => e.vigilance);
 
   const commandes = (discret: boolean) => (
@@ -223,10 +280,17 @@ function Presentateur({ cours }: { cours: Cours | null }) {
         {m.fin ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
         {!discret && <span className="max-sm:sr-only">{m.fin ? t('pause') : t('demarrer')}</span>}
       </Button>
-      <Button size={discret ? 'icon' : 'lg'} onClick={() => aller(1)} disabled={k >= n - 1} aria-label={t('suivant')}>
-        {!discret && <span className="max-sm:sr-only">{t('suivant')}</span>}
-        <ChevronRight aria-hidden="true" />
-      </Button>
+      {dernier_ ? (
+        <Button size={discret ? 'icon' : 'lg'} onClick={terminer} aria-label={t('terminerSeance')}>
+          <CircleCheck aria-hidden="true" />
+          {!discret && <span className="max-sm:sr-only">{t('terminerSeance')}</span>}
+        </Button>
+      ) : (
+        <Button size={discret ? 'icon' : 'lg'} onClick={() => aller(1)} disabled={k >= n - 1} aria-label={t('suivant')}>
+          {!discret && <span className="max-sm:sr-only">{t('suivant')}</span>}
+          <ChevronRight aria-hidden="true" />
+        </Button>
+      )}
       <Button variant={securite ? 'default' : 'outline'} size={discret ? 'icon' : 'lg'} aria-pressed={securite} onClick={() => setSecurite((s) => !s)} aria-label={t('rappelSecurite')}>
         {securite ? <ShieldAlert aria-hidden="true" /> : <Shield aria-hidden="true" />}
         {!discret && <span className="max-sm:sr-only">{t('rappelSecurite')}</span>}
@@ -274,21 +338,6 @@ function Presentateur({ cours }: { cours: Cours | null }) {
 
       <div className="mx-auto grid w-full max-w-6xl flex-1 gap-4 p-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <div className="flex min-w-0 flex-col gap-4">
-          {!cours && (
-            <section className="rounded-xl border bg-card p-4" aria-labelledby="improviser">
-              <h2 id="improviser" className="mb-2 text-base font-semibold">
-                {t('seanceImprovisee')}
-              </h2>
-              <ChoixEntree
-                id="projeter-figure"
-                libelle={t('projeterFigure')}
-                choisir={(e) => {
-                  setImprovisees((l) => [...l, e.id]);
-                  setI(improvisees.length);
-                }}
-              />
-            </section>
-          )}
           <section className="flex flex-col gap-3 rounded-xl border bg-card p-4" aria-labelledby="en-cours" aria-live="polite">
             <p className="text-sm text-muted-foreground">
               {n ? t('etapeSur', { i: k + 1, n }) : ''} {bloc ? `· ${t(cleBloc(bloc.type))}` : ''}
@@ -309,6 +358,27 @@ function Presentateur({ cours }: { cours: Cours | null }) {
             )}
             {commandes(false)}
             {libelleSuivant && <p>{t('ensuite', { nom: libelleSuivant })}</p>}
+          </section>
+
+          <section className="flex flex-col gap-3 rounded-xl border bg-card p-4" aria-labelledby="deroule">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="deroule" className="text-base font-semibold">
+                {cours ? t('derouleSeance') : t('figuresAProjeterN', { n: improvisees.length })}
+              </h2>
+              {n > 0 && (
+                <Button variant="outline" size="sm" onClick={terminer}>
+                  <CircleCheck aria-hidden="true" />
+                  {t('terminerSeance')}
+                </Button>
+              )}
+            </div>
+            {!cours && (
+              <>
+                <ChoixEntree id="projeter-figure" libelle={t('ajouterFigureProjeter')} choisir={(e) => ajouter(e.id)} />
+                {improvisees.length === 0 && <p className="text-sm text-muted-foreground">{t('improviseVide')}</p>}
+              </>
+            )}
+            {lignes.length > 0 && <DerouleClasse lignes={lignes} courante={k} projeter={setI} modifiable={!cours} deplacer={deplacer} retirer={retirer} />}
           </section>
         </div>
 

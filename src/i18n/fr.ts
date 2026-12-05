@@ -1240,7 +1240,8 @@ export const fr = {
   aimantation: 'Aimantation',
   membresLies: 'Membres jumeaux liés',
   zoneDessin: 'Zone de dessin. Articulation choisie : {nom}',
-  editeurAide: 'Touchez ou cliquez près d’une articulation et faites-la glisser : les longueurs des membres restent justes, un pied ou une main s’aimante sur l’autre personne. Au clavier : choisissez l’articulation, puis déplacez-la avec les flèches (Maj : par 5) ; Ctrl+Z annule.',
+  editeurAide:
+    'Touchez ou cliquez près d’une articulation et faites-la glisser : les longueurs des membres restent justes, un pied ou une main s’aimante sur l’autre personne. Au clavier : choisissez l’articulation, puis déplacez-la avec les flèches (Maj : par 5) ; Ctrl+Z annule.',
   articulationEn: '{nom} : {x}, {y}',
   apercu: 'Aperçu',
   recadrer: 'Recadrer',
@@ -1285,23 +1286,31 @@ export const fr = {
   modele_parent_enfant: 'Parent et enfant · 1 h',
   modelesComplets: 'Modèles complets',
   modelesStructure: 'Structures à remplir',
-  mTourParole: 'Tour de parole',
-  mTourParoleConsigne: 'Comment chacun se sent aujourd’hui ? Et si vous étiez un animal, un cocktail… Puis la valeur du mois.',
-  mEchauffementConsigne: 'Articulations, gainage et mise en confiance, avec un jeu en option (miroir, statues, chat perché à deux).',
+  mTourParole: 'Tour de parole d’ouverture',
+  mTourParoleConsigne:
+    'En cercle, chacun dit en une phrase comment il arrive aujourd’hui (énergie, fatigue, envies). Pour délier la parole, proposez une image : « Si tu étais un animal, un cocktail, une météo… ». Terminez en présentant la valeur du mois (confiance, écoute, bienveillance…) et la manière dont elle guidera la séance.',
+  mEchauffementConsigne:
+    'Mobilisation articulaire de la tête aux pieds, en insistant sur les poignets et les épaules, puis gainage et premiers contacts à deux pour installer la confiance. En option, un jeu court pour rire et se rapprocher : miroir, statues, chat perché à deux.',
   mCinqFigures: 'Cinq figures',
-  mCinqFiguresConsigne: 'Pour chaque figure : démonstration, consignes par rôle, puis chacun passe base, voltige et parade.',
+  mCinqFiguresConsigne:
+    'Pour chaque figure : démonstration en nommant les rôles, points clés pour la base, la voltige et la parade, puis pratique par trois en tournant les rôles. Vérifiez les appuis avant chaque montée et proposez une variante plus simple ou plus difficile selon le groupe.',
   mEnchainementFinal: 'Enchaînement final',
-  mEnchainementConsigne: 'Les cinq figures à la suite, sans poser si possible, la parade toujours en place.',
+  mEnchainementConsigne:
+    'Les cinq figures à la suite en un petit flow, reliées par des transitions simples. On cherche la fluidité, sans redescendre si possible, la parade toujours en place ; chaque trio passe au moins une fois dans chaque rôle.',
   mMassage: 'Massage',
-  mMassageConsigne: 'Dix minutes de massage, en échangeant les rôles.',
-  mMotFin: 'Mot de la fin',
-  mMotFinConsigne: 'Un mot chacun pour dire comment on repart, puis les remerciements.',
-  mPresentation: 'Présentation de l’acroyoga',
-  mPresentationConsigne: 'L’acroyoga en deux mots, puis les rôles : la base au sol, la voltige en l’air, la parade qui veille.',
-  mEchauffementLudique: 'Échauffement ludique',
-  mEchauffementLudiqueConsigne: 'Cinq minutes de jeu pour se mettre en mouvement : miroir, animaux, statues.',
+  mMassageConsigne:
+    'Retour au calme par le massage : l’un reçoit, l’autre masse (pieds, jambes, dos), puis on échange. Respiration lente, pressions douces ; on demande toujours si la pression convient.',
+  mMotFin: 'Tour de parole de clôture',
+  mMotFinConsigne: 'En cercle, chacun dit un mot pour résumer ce qu’il emporte de la séance. On termine en remerciant ses partenaires, puis tout le groupe.',
+  mPresentation: 'Accueil et présentation',
+  mPresentationConsigne:
+    'Présentez l’acroyoga simplement : un jeu à deux qui mêle confiance, équilibre et entraide. Puis les trois rôles : la base reste au sol et porte, la voltige est en l’air, la parade veille et sécurise. Le plus souvent, le parent est la base et l’enfant la voltige ; convenez ensemble d’un mot pour tout arrêter.',
+  mEchauffementLudique: 'Échauffement en jeu',
+  mEchauffementLudiqueConsigne:
+    'Cinq minutes de jeu pour se mettre en mouvement et en confiance : le miroir (l’enfant imite le parent, puis l’inverse), les animaux (marcher comme un ours, un crabe, une grenouille), les statues musicales.',
   mFiguresBase: 'Figures de base',
-  mFiguresBaseConsigne: 'Cinq figures simples, chacune avec une variante plus facile ou plus difficile selon l’âge.',
+  mFiguresBaseConsigne:
+    'Cinq figures simples, montrées pas à pas. Pour chacune, une variante plus facile (rester près du sol) et une plus difficile pour les plus à l’aise. Parent en base, enfant en voltige, puis on échange quand c’est possible ; un adulte pare toujours.',
   navCours: 'Cours',
   coursListeIntro: 'Tous vos cours, à venir et passés. Glissez un cours à venir pour changer l’ordre : il prend le créneau où vous le posez.',
   aVenirN: 'À venir ({n})',
@@ -1317,7 +1326,8 @@ export const fr = {
   quitterPleinEcran: 'Quitter le plein écran',
   projectionConnectee: 'Vue projetée ouverte',
   projectionAttendue: 'Vue projetée pas encore ouverte',
-  projectionAide: 'Sur un ordinateur relié au vidéoprojecteur, ouvrez la vue projetée, glissez sa fenêtre sur le second écran, puis « Plein écran ». Sur téléphone ou tablette, utilisez « Projeter sur cet écran » avec la recopie d’écran.',
+  projectionAide:
+    'Sur un ordinateur relié au vidéoprojecteur, ouvrez la vue projetée, glissez sa fenêtre sur le second écran, puis « Plein écran ». Sur téléphone ou tablette, utilisez « Projeter sur cet écran » avec la recopie d’écran.',
   ajouterFavoriNom: '{nom} : ajouter aux favoris',
   retirerFavoriNom: '{nom} : retirer des favoris',
   retirerFiltreNom: 'Retirer le filtre {nom}',
@@ -1331,6 +1341,17 @@ export const fr = {
   voirResultatsN: 'Voir les résultats ({n})',
   lienPerso: 'Projets perso de Guillaume Harel',
   illustrationIA: 'Illustration générée par une IA locale, relue avant publication. Le schéma fait foi pour les appuis.',
+  projeterNom: 'Projeter {nom}',
+  alEcran: 'À l’écran',
+  monterNom: 'Monter {nom}',
+  descendreNom: 'Descendre {nom}',
+  deplacerNom: 'Déplacer {nom}',
+  terminerSeance: 'Terminer la séance',
+  seanceTermineeTexte: 'Merci à toutes et à tous !',
+  derouleSeance: 'Déroulé de la séance',
+  figuresAProjeterN: 'Figures à projeter ({n})',
+  ajouterFigureProjeter: 'Ajouter une figure (en français ou en anglais)',
+  improviseVide: 'Ajoutez les figures au fil de la séance : chacune s’affiche à l’écran dès qu’elle est ajoutée. Touchez une figure de la liste pour la reprojeter, glissez-la pour changer l’ordre.',
 };
 
 export type Cle = keyof typeof fr;

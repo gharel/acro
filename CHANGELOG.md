@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.6.2 : 6 décembre 2026
+
+- **Recherche en français et en anglais, partout** (bibliothèque, recherche, Atelier, mode classe, plans de cours) : « bird » trouve Oiseau en tête, « throne » trouve Trône, « oiseau sur les mains » trouve Bird on Hands, « étoile inversée » trouve Reverse Star. Un nom ou un alias exact passe en premier, et les mots se cherchent dans n’importe quel ordre.
+- **Mode classe plus clair** : le déroulé de la séance s’affiche sous l’étape en cours, chaque étape se projette d’un geste. En séance improvisée, chaque figure se retire, se réordonne (poignée à glisser, clavier ou flèches) et la liste survit à un rechargement de l’onglet.
+- **Terminer la séance** : un bouton à la fin du déroulé, et à la dernière étape à la place de « Suivant » ; la vue projetée affiche « Séance terminée » et un remerciement, puis on revient au cours.
+- **Modèles de cours réécrits** : titres et consignes détaillés (tour de parole d’ouverture et valeur du mois, échauffement avec jeu en option, cinq figures avec les points clés par rôle, enchaînement final, massage, tour de parole de clôture ; pour parent et enfant, présentation des rôles, échauffement en jeu, figures de base avec variantes).
+- Les massages et les positions s’affichent par leur nom dans les plans de cours.
+
 ## 0.6.1 : 6 décembre 2026
 
 - Chaque fiche illustrée indique que l’illustration est générée par une IA locale, relue avant publication.

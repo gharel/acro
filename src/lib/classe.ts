@@ -18,6 +18,8 @@ export interface EtatClasse {
   securite: boolean;
   /** Ligne des rôles ou du tour de rotation. */
   tour?: string;
+  /** Séance terminée : la vue projetée affiche la fin et les remerciements. */
+  fini?: boolean;
 }
 
 /** « present » : la vue projetée signale qu’elle est ouverte, toutes les quelques secondes. */
