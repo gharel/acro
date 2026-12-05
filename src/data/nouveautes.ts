@@ -9,6 +9,19 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.6.3',
+    fonctions: [
+      {
+        fr: '29 schémas corrigés après une revue complète des poses, dont Baleine.',
+        en: '29 diagrams fixed after a full review of the poses, Whale included.',
+      },
+      {
+        fr: '28 illustrations redessinées à partir des poses corrigées.',
+        en: '28 illustrations redrawn from the corrected poses.',
+      },
+    ],
+  },
+  {
     version: '0.6.2',
     fonctions: [
       {

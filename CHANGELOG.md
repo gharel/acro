@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.6.3 : 6 décembre 2026
+
+- **29 schémas corrigés** après la revue de toutes les poses (spec 031) : 11 faux refaits (Baleine, High Flying Whale, Bat, Resting Bat et Paschimo, qui partageaient le même dessin, Airplane, Seated Forward and Backbend, Double Wheel, deux chandelles, Titibasana on Hands) et 18 approximatifs corrigés (appuis, position des bras de la base, Thigh Stand en fente, lisibilité).
+- **28 illustrations régénérées** depuis les poses corrigées et relues une à une, dont 4 figures qui n’en avaient pas (Baleine, Double Wheel, Seated Forward and Backbend, Standing Back-to-Back Forward Fold) ; Resting Bat garde son pictogramme.
+- Two Bases One Flyer Shoulderstand on Hands : description corrigée d’après sa source (chandelle sur deux bases allongées).
+
 ## 0.6.2 : 6 décembre 2026
 
 - **Recherche en français et en anglais, partout** (bibliothèque, recherche, Atelier, mode classe, plans de cours) : « bird » trouve Oiseau en tête, « throne » trouve Trône, « oiseau sur les mains » trouve Bird on Hands, « étoile inversée » trouve Reverse Star. Un nom ou un alias exact passe en premier, et les mots se cherchent dans n’importe quel ordre.
