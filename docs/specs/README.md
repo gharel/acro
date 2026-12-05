@@ -59,6 +59,13 @@ Les lots fixent l’ordre de développement. Chaque lot se termine par une versi
 
 Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, pictogrammes et illustrations (specs 022, 023 et 030), relecture par un enseignant, version 1.0.
 
+### Lot 5 : prochaine étape (brouillons du 6 décembre 2026)
+
+| Spec | Sujet |
+|---|---|
+| [031](031-revue-des-schemas.md) | Revue des schémas : 29 poses à refaire ou corriger, contrôle des contacts |
+| [032](032-voix-naturelle.md) | Voix de lecture naturelle : choix de la voix, noms dans leur langue, voix enregistrées |
+
 ## Modèle
 
 ```markdown
