@@ -10,13 +10,14 @@ import type { Cle } from '@/i18n/fr';
 /** Recherche d’une figure, d’un mouvement ou d’un exercice ; « exclure » écarte des identifiants (la figure elle-même, par exemple). */
 export function ChoixEntree({ id, libelle, choisir, types, exclure }: { id: string; libelle: string; choisir: (e: EntreeIndexee) => void; types?: string[]; exclure?: string[] }) {
   const { t, nom } = useI18n();
-  const tout = useGroupes(['figures', 'mouvements', 'exercices']);
+  const tout = useGroupes(['figures', 'mouvements', 'exercices', 'bases']);
   const [q, setQ] = useState('');
   const resultats = useMemo(() => {
     const qp = plat(q);
     if (!tout || qp.length < 2) return [];
     return tout
-      .filter((e) => (!types || types.includes(e.type)) && !exclure?.includes(e.id))
+      // Massages compris ; rôles, formes et notions seulement si on les demande.
+      .filter((e) => (types ? types.includes(e.type) : !['role', 'forme', 'notion', 'pratique'].includes(e.type)) && !exclure?.includes(e.id))
       .map((e) => ({ e, r: rang(e._c, qp) }))
       .filter((x) => x.r !== null)
       .sort((a, b) => a.r! - b.r! || nom(a.e).localeCompare(nom(b.e), 'fr'))

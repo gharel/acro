@@ -52,6 +52,7 @@ const GroupeEns = lazy(() => import('@/routes/GroupeEns'));
 const Eleves = lazy(() => import('@/routes/Eleves'));
 const Eleve = lazy(() => import('@/routes/Eleve'));
 const Cours = lazy(() => import('@/routes/Cours'));
+const ListeCours = lazy(() => import('@/routes/ListeCours'));
 const Cycle = lazy(() => import('@/routes/Cycle'));
 const Classe = lazy(() => import('@/routes/Classe'));
 const Projection = lazy(() => import('@/routes/Projection'));
@@ -92,6 +93,7 @@ const routeur = createHashRouter([
       { path: '/enseigner/groupe/:id', element: s(<GroupeEns />) },
       { path: '/enseigner/eleves', element: s(<Eleves />) },
       { path: '/enseigner/eleve/:id', element: s(<Eleve />) },
+      { path: '/enseigner/cours', element: s(<ListeCours />) },
       { path: '/enseigner/cours/:id', element: s(<Cours />) },
       { path: '/enseigner/cycle/:id', element: s(<Cycle />) },
       { path: '/carte', element: s(<Carte />) },

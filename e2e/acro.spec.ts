@@ -64,6 +64,7 @@ const ECRANS = [
   '/medias',
   '/medias/comparer',
   '/enseigner',
+  '/enseigner/cours',
   '/enseigner/groupe/g-e2e',
   '/enseigner/eleves',
   '/enseigner/eleve/el-e2e',
@@ -293,7 +294,7 @@ test('premier lancement : vitrine, puis bienvenue accessible, puis accueil', asy
   expect(r.violations.map((v) => v.id)).toEqual([]);
   await dialogue.getByRole('button', { name: 'Passer' }).click();
   await expect(dialogue).toBeHidden();
-  await expect(page.locator('h1')).toHaveText('Acro');
+  await expect(page.locator('h1')).toHaveText('Apprendre, pratiquer et enseigner l’acroyoga');
 });
 
 test('recherche tolérante : une faute de frappe et l’anglais trouvent la figure', async ({ page }) => {
@@ -449,13 +450,12 @@ test('figures personnelles : création reliée, fiche, bibliothèque, lien sans 
 
   // La bibliothèque les retrouve avec le filtre « Mes figures » (la figure de remplir() comprise).
   await page.goto('./#/bibliotheque?mes=1');
-  // Sur téléphone, les filtres sont repliés derrière « Filtres » ; le nombre de filtres actifs y est affiché.
+  // Les filtres sont repliés derrière « Filtres », qui affiche leur nombre ; chaque filtre actif reste visible en pastille.
   const filtres = page.getByRole('button', { name: /^Filtres/ });
-  if ((page.viewportSize()?.width ?? 1440) < 640) {
-    await expect(filtres).toContainText('1');
-    await filtres.click();
-  }
-  await expect(page.getByRole('button', { name: 'Mes figures (3)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Retirer le filtre Mes figures (3)' })).toBeVisible();
+  await expect(filtres).toContainText('1');
+  await filtres.click();
+  await expect(page.getByRole('button', { name: 'Mes figures (3)', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('heading', { name: 'Étoile du parc' })).toHaveCount(2);
 
   // Suppression avec retour possible.
@@ -564,6 +564,63 @@ test('mode classe : la vue projetée suit le présentateur et reprend son état 
   await expect(rouverte.getByRole('heading', { level: 1 })).toHaveText(/Star|Étoile/);
   // Aucune donnée d’élève sur l’écran projeté.
   await expect(rouverte.locator('body')).not.toContainText(/Camille|Épaule/);
+});
+
+test('cours : un modèle complet, réorganiser les cours à venir, supprimer avec annulation', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/enseigner/cours');
+  await page.getByRole('button', { name: 'Nouveau cours' }).first().click();
+  await page.getByLabel('Titre').fill('Essai débutant');
+  await expect(page.getByLabel('Durée (min)')).toHaveValue('120');
+  await page.getByRole('button', { name: 'Créer' }).click();
+  await expect(page.getByRole('heading', { name: 'Essai débutant', level: 1 })).toBeVisible();
+  await expect(page.locator('body')).toContainText('la valeur du mois');
+  // Les massages du modèle sont nommés, jamais montrés par leur identifiant.
+  await expect(page.locator('body')).not.toContainText('massage-folded-leaf');
+  // Deux autres cours à venir, pour avoir de quoi réorganiser.
+  await page.evaluate(async () => {
+    const base = await new Promise<IDBDatabase>((ok) => {
+      const r = indexedDB.open('acro');
+      r.onsuccess = () => ok(r.result);
+    });
+    const tx = base.transaction('cours', 'readwrite');
+    for (const [id, j] of [
+      ['c-a', 20],
+      ['c-b', 27],
+    ] as const)
+      tx.objectStore('cours').put({ id, titre: `Cours ${id}`, date: Date.now() + j * 86_400_000, blocs: [] });
+    await new Promise((ok) => (tx.oncomplete = ok));
+    base.close();
+  });
+  await page.goto('./#/enseigner/cours');
+  await page.reload();
+  const lignes = page.locator('main ol > li');
+  // Le titre seul : la date change, puisque le cours prend le créneau où on le pose.
+  const titre = (i: number) => lignes.nth(i).locator('a span').first();
+  // Les deux derniers cours (dates distinctes), au clavier par la poignée (les flèches n’apparaissent qu’à partir de 640 px).
+  const n = await lignes.count();
+  const premier = (await titre(n - 2).textContent()) ?? '';
+  await page
+    .getByRole('button', { name: /^Déplacer / })
+    .nth(n - 2)
+    .focus();
+  await expect(lignes).toHaveCount(4);
+  await page.keyboard.press('Space');
+  await page.waitForTimeout(200);
+  await page.keyboard.press('ArrowDown');
+  await page.waitForTimeout(400);
+  await page.keyboard.press('Space');
+  await expect(titre(n - 1)).toHaveText(premier);
+  const avant = await lignes.count();
+  await page
+    .getByRole('button', { name: /^Supprimer / })
+    .first()
+    .click();
+  const annuler = page.getByRole('region', { name: /Notifications/ }).getByRole('button', { name: 'Annuler' });
+  await expect(annuler).toBeVisible();
+  await expect(lignes).toHaveCount(avant - 1);
+  await annuler.click();
+  await expect(lignes).toHaveCount(avant);
 });
 
 const COMBINAISONS: Combinaison[] = [

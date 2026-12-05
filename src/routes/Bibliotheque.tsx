@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Bookmark, ChevronDown, LayoutGrid, List, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowDownUp, Bookmark, LayoutGrid, List, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +20,7 @@ import { db } from '@/db/db';
 import { reglerUn, useReglages } from '@/db/reglages';
 import { plat, rang } from '@/lib/texte';
 import { estPerso } from '@/lib/figuresPerso';
-import { cn } from '@/lib/utils';
+import { maintenant } from '@/lib/utils';
 import type { Cle } from '@/i18n/fr';
 
 export type Onglet = 'tout' | 'figure' | 'machine' | 'transition' | 'pw' | 'exercice' | 'bases' | 'massage';
@@ -37,7 +37,19 @@ const ONGLETS: { v: Onglet; cle: Cle }[] = [
 const BASES: TypeEntree[] = ['role', 'forme', 'notion', 'pratique'];
 export const dansOnglet = (e: { type: TypeEntree }, o: Onglet) => o === 'tout' || e.type === o || (o === 'pw' && (e.type === 'pop' || e.type === 'whip')) || (o === 'bases' && BASES.includes(e.type));
 // Dans « Tout », les figures d’abord, puis ce qui s’enchaîne, les exercices et enfin les bases (rôles, formes, notions).
-const RANG_TYPE: Record<TypeEntree, number> = { figure: 0, machine: 1, transition: 2, pop: 3, whip: 4, exercice: 5, massage: 6, pratique: 7, role: 8, forme: 9, notion: 10 };
+const RANG_TYPE: Record<TypeEntree, number> = {
+  figure: 0,
+  machine: 1,
+  transition: 2,
+  pop: 3,
+  whip: 4,
+  exercice: 5,
+  massage: 6,
+  pratique: 7,
+  role: 8,
+  forme: 9,
+  notion: 10,
+};
 const PAS = 48;
 
 /** Parties du corps de la recherche par appuis (spec 004), d’après la prise « base-voltige » des fiches. */
@@ -124,7 +136,7 @@ export default function Bibliotheque() {
   }, [progres]);
   const [nomFiltres, setNomFiltres] = useState<string | null>(null);
   const [montres, setMontres] = useState(PAS);
-  // Sur téléphone, les filtres sont repliés pour que les résultats arrivent tout de suite.
+  // Filtres repliés : les résultats arrivent tout de suite ; les filtres actifs restent visibles en pastilles.
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const finListe = useRef<HTMLDivElement>(null);
 
@@ -154,14 +166,55 @@ export default function Bibliotheque() {
 
   const cleParams = params.toString();
   const liste = useMemo(() => (tout ? filtrer(tout, f, favoris, nom, perso) : []), [tout, cleParams, favoris, nom, perso]); // eslint-disable-line react-hooks/exhaustive-deps
-  const familles = useMemo(
-    () => (tout ? [...new Set(tout.filter((e) => dansOnglet(e, f.onglet) && e.famille).map((e) => e.famille!))].sort((a, b) => famille(a).localeCompare(famille(b), 'fr')) : []),
-    [tout, f.onglet, famille],
-  );
   const nbPerso = useMemo(() => (tout ? tout.filter((e) => estPerso(e.id)).length : 0), [tout]);
   const comptes = useMemo(() => Object.fromEntries(ONGLETS.map((o) => [o.v, tout ? tout.filter((e) => dansOnglet(e, o.v)).length : 0])), [tout]);
   const nbFiltres = [f.famille, f.niveau, f.pratique, f.sansInversion, f.favoris, f.mes, f.schema, f.decrites, f.appuiBase, f.appuiVoltige, f.statut].filter(Boolean).length;
   const filtresActifs = nbFiltres > 0;
+  const libelleStatut: Record<string, Cle> = {
+    aucun: 'statutNonSuivie',
+    'en-cours': 'statut_en-cours',
+    acquise: 'statut_acquise',
+  };
+  const puces: { cle: string; libelle: string }[] = [
+    f.famille && {
+      cle: 'fam',
+      libelle: t('filtreFamilleNom', { nom: famille(f.famille) }),
+    },
+    f.niveau && {
+      cle: 'niv',
+      libelle: f.niveau === '0' ? t('sansNiveau') : t('niveauN', { n: Number(f.niveau) }),
+    },
+    f.pratique && {
+      cle: 'pra',
+      libelle: t(f.pratique === 'lunaire' ? 'lunaire' : 'solaire'),
+    },
+    f.statut && {
+      cle: 'st',
+      libelle: t(libelleStatut[f.statut] ?? 'statutTous'),
+    },
+    f.favoris && { cle: 'fav', libelle: t('favorisSeulement') },
+    f.sansInversion && { cle: 'inv', libelle: t('sansInversion') },
+    f.schema && { cle: 'sch', libelle: t('avecSchema') },
+    f.decrites && { cle: 'dec', libelle: t('decritesSeulement') },
+    f.mes && { cle: 'mes', libelle: t('mesFiguresN', { n: nbPerso }) },
+    f.appuiBase && {
+      cle: 'ab',
+      libelle: `${t('appuiBase')} · ${t(clePartie(f.appuiBase))}`,
+    },
+    f.appuiVoltige && {
+      cle: 'av',
+      libelle: `${t('appuiVoltige')} · ${t(clePartie(f.appuiVoltige))}`,
+    },
+  ].filter((x): x is { cle: string; libelle: string } => !!x);
+  const basculerFavori = async (id: string) => {
+    if (favoris.has(id)) {
+      await db.favoris.delete(id);
+      toast(t('favoriRetire'));
+    } else {
+      await db.favoris.put({ id, date: maintenant() });
+      toast(t('favoriAjoute'));
+    }
+  };
   const effacerFiltres = () => setParams(f.q ? { q: f.q, ...(f.onglet !== 'tout' ? { t: f.onglet } : {}) } : f.onglet !== 'tout' ? { t: f.onglet } : {}, { replace: true });
   const enregistrerFiltres = async () => {
     const nomF = nomFiltres?.trim();
@@ -218,171 +271,174 @@ export default function Bibliotheque() {
           )}
         </div>
 
-        <div role="group" aria-label={t('typesEntrees')} className="-mx-3 flex gap-1.5 overflow-x-auto px-3 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-          {ONGLETS.map((o) => (
-            <Button
-              key={o.v}
-              size="sm"
-              className="shrink-0"
-              variant={f.onglet === o.v ? 'default' : 'outline'}
-              aria-pressed={f.onglet === o.v}
-              onClick={() => regler('t', o.v === 'tout' ? null : o.v)}
-            >
-              {t(o.cle)}
-              <span className="chiffres text-xs opacity-80">{nombre(comptes[o.v] ?? 0)}</span>
-            </Button>
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-1.5 sm:hidden">
-          <Button variant="outline" size="sm" aria-expanded={filtresOuverts} aria-controls="panneau-filtres" onClick={() => setFiltresOuverts((o) => !o)}>
+        {/* Type d’entrée en sélecteur (une ligne à toutes les largeurs), filtres repliés à côté. */}
+        <div className="flex gap-2">
+          <Select value={f.onglet} onValueChange={(v) => regler('t', v === 'tout' ? null : v)}>
+            <SelectTrigger className="min-w-0 flex-1 sm:max-w-72 sm:flex-none sm:basis-72" aria-label={t('typesEntrees')}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {ONGLETS.map((o) => (
+                <SelectItem key={o.v} value={o.v}>
+                  <span className="flex w-full items-center gap-2">
+                    {t(o.cle)}
+                    <span className="chiffres ml-auto text-xs text-muted-foreground">{nombre(comptes[o.v] ?? 0)}</span>
+                  </span>
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Button variant={filtresOuverts ? 'secondary' : 'outline'} aria-expanded={filtresOuverts} aria-controls="panneau-filtres" onClick={() => setFiltresOuverts((o) => !o)}>
             <SlidersHorizontal aria-hidden="true" />
             {t('filtres')}
             {nbFiltres > 0 && <span className="chiffres rounded-[12px] bg-primary px-1.5 text-xs text-primary-foreground">{nbFiltres}</span>}
           </Button>
-          {filtresActifs && (
-            <Button variant="ghost" size="sm" onClick={effacerFiltres}>
-              {t('effacerFiltres')}
-            </Button>
-          )}
         </div>
 
-        <div id="panneau-filtres" className={cn('flex flex-col gap-3', !filtresOuverts && 'max-sm:hidden')}>
-          <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap">
-            {familles.length > 1 && (
-              <Select value={f.famille || 'tout'} onValueChange={(v) => regler('fam', v === 'tout' ? null : v)}>
-                <SelectTrigger className="w-full sm:w-56" aria-label={t('filtreFamille')}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="max-h-80">
-                  <SelectItem value="tout">{t('toutesFamilles')}</SelectItem>
-                  {familles.map((x) => (
-                    <SelectItem key={x} value={x}>
-                      {famille(x)}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            )}
-            <Select value={f.niveau || 'tout'} onValueChange={(v) => regler('niv', v === 'tout' ? null : v)}>
-              <SelectTrigger className="w-full sm:w-44" aria-label={t('filtreNiveau')}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="tout">{t('tousNiveaux')}</SelectItem>
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <SelectItem key={n} value={String(n)}>
-                    {t('niveauN', { n })}
-                  </SelectItem>
-                ))}
-                <SelectItem value="0">{t('sansNiveau')}</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={f.pratique || 'tout'} onValueChange={(v) => regler('pra', v === 'tout' ? null : v)}>
-              <SelectTrigger className="w-full sm:w-44" aria-label={t('filtrePratique')}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="tout">{t('toutesPratiques')}</SelectItem>
-                <SelectItem value="solaire">{t('solaire')}</SelectItem>
-                <SelectItem value="lunaire">{t('lunaire')}</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={f.tri} onValueChange={(v) => regler('tri', v === 'nom' ? null : v)}>
-              <SelectTrigger className="w-full sm:w-40" aria-label={t('tri')}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="nom">{t('triNom')}</SelectItem>
-                <SelectItem value="niveau">{t('triNiveau')}</SelectItem>
-                <SelectItem value="famille">{t('triFamille')}</SelectItem>
-              </SelectContent>
-            </Select>
-            <Select value={f.statut || 'tout'} onValueChange={(v) => regler('st', v === 'tout' ? null : v)}>
-              <SelectTrigger className="w-full sm:w-48" aria-label={t('filtreStatut')}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="tout">{t('statutTous')}</SelectItem>
-                <SelectItem value="aucun">{t('statutNonSuivie')}</SelectItem>
-                <SelectItem value="en-cours">{t('statut_en-cours')}</SelectItem>
-                <SelectItem value="acquise">{t('statut_acquise')}</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-
-          <details className="group rounded-xl border bg-card px-4" open={!!(f.appuiBase || f.appuiVoltige)}>
-            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium marker:hidden">
-              {t('appuis')}
-              {(f.appuiBase || f.appuiVoltige) && (
-                <span className="text-muted-foreground">
-                  · {f.appuiBase ? t(clePartie(f.appuiBase)) : t('partout')} → {f.appuiVoltige ? t(clePartie(f.appuiVoltige)) : t('partout')}
-                </span>
-              )}
-              <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-            </summary>
-            <div className="flex flex-col gap-3 pb-4">
+        {filtresOuverts && (
+          <div id="panneau-filtres" className="flex flex-col gap-4 rounded-xl border bg-card p-4 shadow-sm">
+            <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 lg:grid-cols-3">
               {(
                 [
-                  ['ab', 'appuiBase', PARTIES_BASE, f.appuiBase],
-                  ['av', 'appuiVoltige', PARTIES_VOLTIGE, f.appuiVoltige],
+                  ['niv', f.niveau, 'filtreNiveau', [['tout', t('tousNiveaux')], ...[1, 2, 3, 4, 5].map((n) => [String(n), t('niveauN', { n })]), ['0', t('sansNiveau')]]],
+                  [
+                    'pra',
+                    f.pratique,
+                    'filtrePratique',
+                    [
+                      ['tout', t('toutesPratiques')],
+                      ['solaire', t('solaire')],
+                      ['lunaire', t('lunaire')],
+                    ],
+                  ],
+                  [
+                    'st',
+                    f.statut,
+                    'filtreStatut',
+                    [
+                      ['tout', t('statutTous')],
+                      ['aucun', t('statutNonSuivie')],
+                      ['en-cours', t('statut_en-cours')],
+                      ['acquise', t('statut_acquise')],
+                    ],
+                  ],
                 ] as const
-              ).map(([cle, libelle, parties, valeur]) => (
+              ).map(([cle, valeur, libelle, options]) => (
                 <div key={cle} className="flex flex-col gap-1.5">
-                  <p className="text-sm text-muted-foreground" id={`l-${cle}`}>
+                  <Label htmlFor={`filtre-${cle}`} className="text-sm text-muted-foreground">
                     {t(libelle)}
-                  </p>
-                  <ToggleGroup
-                    type="single"
-                    variant="outline"
-                    size="sm"
-                    value={valeur || ''}
-                    onValueChange={(v) => regler(cle, v || null)}
-                    aria-labelledby={`l-${cle}`}
-                    className="flex-wrap justify-start"
-                  >
-                    {parties.map((p) => (
-                      <ToggleGroupItem key={p} value={p} className="px-3">
-                        {t(clePartie(p))}
-                      </ToggleGroupItem>
-                    ))}
-                  </ToggleGroup>
+                  </Label>
+                  <Select value={valeur || 'tout'} onValueChange={(v) => regler(cle, v === 'tout' ? null : v)}>
+                    <SelectTrigger id={`filtre-${cle}`} className="w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {options.map(([v, l]) => (
+                        <SelectItem key={v} value={v}>
+                          {l}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 </div>
               ))}
             </div>
-          </details>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+            <fieldset className="flex flex-col gap-1.5">
+              <legend className="mb-1.5 text-sm text-muted-foreground">{t('afficherSeulement')}</legend>
+              <div className="flex flex-wrap gap-1.5">
+                {(
+                  [
+                    ['fav', '1', f.favoris, 'favorisSeulement'],
+                    ['inv', '0', f.sansInversion, 'sansInversion'],
+                    ['sch', '1', f.schema, 'avecSchema'],
+                    ['dec', '1', f.decrites, 'decritesSeulement'],
+                  ] as const
+                ).map(([cle, v, actif, libelle]) => (
+                  <Toggle key={cle} variant="outline" size="sm" pressed={actif} onPressedChange={(p) => regler(cle, p ? v : null)}>
+                    {t(libelle)}
+                  </Toggle>
+                ))}
+                {(nbPerso > 0 || f.mes) && (
+                  <Toggle variant="outline" size="sm" pressed={!!f.mes} onPressedChange={(p) => regler('mes', p ? '1' : null)}>
+                    {t('mesFiguresN', { n: nbPerso })}
+                  </Toggle>
+                )}
+              </div>
+            </fieldset>
+
             {(
               [
-                ['inv', '0', f.sansInversion, 'sansInversion'],
-                ['fav', '1', f.favoris, 'favorisSeulement'],
-                ['sch', '1', f.schema, 'avecSchema'],
-                ['dec', '1', f.decrites, 'decritesSeulement'],
+                ['ab', 'appuiBase', PARTIES_BASE, f.appuiBase],
+                ['av', 'appuiVoltige', PARTIES_VOLTIGE, f.appuiVoltige],
               ] as const
-            ).map(([cle, v, actif, libelle]) => (
-              <Toggle key={cle} variant="outline" size="sm" pressed={actif} onPressedChange={(p) => regler(cle, p ? v : null)}>
-                {t(libelle)}
-              </Toggle>
+            ).map(([cle, libelle, parties, valeur]) => (
+              <div key={cle} className="flex flex-col gap-1.5">
+                <p className="text-sm text-muted-foreground" id={`l-${cle}`}>
+                  {t(libelle)}
+                </p>
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  size="sm"
+                  value={valeur || ''}
+                  onValueChange={(v) => regler(cle, v || null)}
+                  aria-labelledby={`l-${cle}`}
+                  className="flex-wrap justify-start"
+                >
+                  {parties.map((p) => (
+                    <ToggleGroupItem key={p} value={p} className="px-3">
+                      {t(clePartie(p))}
+                    </ToggleGroupItem>
+                  ))}
+                </ToggleGroup>
+              </div>
             ))}
-            {(nbPerso > 0 || f.mes) && (
-              <Toggle variant="outline" size="sm" pressed={!!f.mes} onPressedChange={(p) => regler('mes', p ? '1' : null)}>
-                {t('mesFiguresN', { n: nbPerso })}
-              </Toggle>
-            )}
-            {filtresActifs && (
-              <Button variant="outline" size="sm" onClick={() => setNomFiltres('')}>
-                <Bookmark aria-hidden="true" />
-                {t('enregistrerFiltres')}
+
+            <div className="flex flex-wrap gap-2 border-t pt-3">
+              <Button size="sm" onClick={() => setFiltresOuverts(false)}>
+                {t('voirResultatsN', { n: liste.length })}
               </Button>
-            )}
-            {filtresActifs && (
-              <Button variant="ghost" size="sm" className="max-sm:hidden" onClick={effacerFiltres}>
-                {t('effacerFiltres')}
-              </Button>
-            )}
+              {filtresActifs && (
+                <Button variant="outline" size="sm" onClick={() => setNomFiltres('')}>
+                  <Bookmark aria-hidden="true" />
+                  {t('enregistrerFiltres')}
+                </Button>
+              )}
+              {filtresActifs && (
+                <Button variant="ghost" size="sm" onClick={effacerFiltres}>
+                  {t('effacerFiltres')}
+                </Button>
+              )}
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Filtres actifs : une pastille par filtre, retirable d’un geste. */}
+        {puces.length > 0 && (
+          <ul className="flex flex-wrap items-center gap-1.5" aria-label={t('filtres')}>
+            {puces.map((p) => (
+              <li key={p.cle}>
+                <button
+                  type="button"
+                  onClick={() => regler(p.cle, null)}
+                  aria-label={t('retirerFiltreNom', { nom: p.libelle })}
+                  className="inline-flex min-h-8 items-center gap-1 rounded-[12px] border border-primary/30 bg-primary-soft py-1 pr-2 pl-3 text-sm text-foreground hover:border-primary/60 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none pointer-coarse:min-h-11"
+                >
+                  {p.libelle}
+                  <X className="size-3.5 text-muted-foreground" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+            {puces.length > 1 && (
+              <li>
+                <Button variant="ghost" size="sm" onClick={effacerFiltres}>
+                  {t('effacerFiltres')}
+                </Button>
+              </li>
+            )}
+          </ul>
+        )}
       </div>
 
       {r.filtres.length > 0 && (
@@ -442,17 +498,30 @@ export default function Bibliotheque() {
       ) : (
         <>
           <div className="mb-3 flex items-center justify-between gap-2">
-            <p id="etat" role="status" className="text-sm text-muted-foreground">
+            <p id="etat" role="status" className="min-w-0 text-sm text-muted-foreground">
               {t('nResultats', { n: liste.length })}
             </p>
-            <ToggleGroup type="single" variant="outline" size="sm" value={r.vue} onValueChange={(v) => v && reglerUn('vue', v as 'grille' | 'liste')} aria-label={t('affichage')}>
-              <ToggleGroupItem value="grille" aria-label={t('vueGrille')}>
-                <LayoutGrid aria-hidden="true" />
-              </ToggleGroupItem>
-              <ToggleGroupItem value="liste" aria-label={t('vueListe')}>
-                <List aria-hidden="true" />
-              </ToggleGroupItem>
-            </ToggleGroup>
+            <div className="flex items-center gap-2">
+              <Select value={f.tri} onValueChange={(v) => regler('tri', v === 'nom' ? null : v)}>
+                <SelectTrigger size="sm" className="w-auto gap-1.5" aria-label={t('tri')}>
+                  <ArrowDownUp className="size-4 text-muted-foreground" aria-hidden="true" />
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align="end">
+                  <SelectItem value="nom">{t('triNom')}</SelectItem>
+                  <SelectItem value="niveau">{t('triNiveau')}</SelectItem>
+                  <SelectItem value="famille">{t('triFamille')}</SelectItem>
+                </SelectContent>
+              </Select>
+              <ToggleGroup type="single" variant="outline" size="sm" value={r.vue} onValueChange={(v) => v && reglerUn('vue', v as 'grille' | 'liste')} aria-label={t('affichage')}>
+                <ToggleGroupItem value="grille" aria-label={t('vueGrille')}>
+                  <LayoutGrid aria-hidden="true" />
+                </ToggleGroupItem>
+                <ToggleGroupItem value="liste" aria-label={t('vueListe')}>
+                  <List aria-hidden="true" />
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </div>
           </div>
           {liste.length === 0 ? (
             <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">{t('aucunResultat')}</p>
@@ -460,7 +529,7 @@ export default function Bibliotheque() {
             <ul className={r.vue === 'grille' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-2'}>
               {liste.slice(0, montres).map((e) => (
                 <li key={e.id} className="flex min-w-0 flex-col">
-                  <CarteEntree e={e} vue={r.vue} />
+                  <CarteEntree e={e} vue={r.vue} favori={favoris.has(e.id)} onFavori={() => basculerFavori(e.id)} />
                 </li>
               ))}
             </ul>
@@ -468,7 +537,9 @@ export default function Bibliotheque() {
           {liste.length > montres && (
             <div ref={finListe} className="mt-4 flex justify-center">
               <Button variant="outline" onClick={() => setMontres((m) => m + PAS)}>
-                {t('afficherPlus', { n: Math.min(PAS, liste.length - montres) })}
+                {t('afficherPlus', {
+                  n: Math.min(PAS, liste.length - montres),
+                })}
               </Button>
             </div>
           )}

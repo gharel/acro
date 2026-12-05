@@ -1,5 +1,15 @@
 # Journal des versions
 
+## 0.6.0 : 6 décembre 2026
+
+- **Accueil plus chaleureux** : une accroche avec l’illustration entière (elle était recadrée et coupait les têtes), la figure du jour illustrée, des raccourcis en tuiles. Les illustrations des autres pages ne sont plus recadrées non plus.
+- **Bibliothèque plus simple à filtrer** : le type d’entrée devient un sélecteur avec les nombres ; les filtres se replient derrière un bouton et chaque filtre actif reste visible en pastille retirable ; le tri (nom, niveau, famille) rejoint le choix grille ou liste ; un cœur sur chaque carte pour les favoris ; les cartes montrent l’illustration quand elle existe.
+- **Familles dans la fiche** : la longue liste des familles quitte les filtres ; chaque fiche propose les figures proches de la même famille et un lien vers toute la famille.
+- **Mode classe** : les massages et les positions s’affichent enfin dans la vue projetée ; la vue projetée montre l’illustration, passe en plein écran (bouton, F ou double-clic) et cache le pointeur ; l’écran reste allumé ; le présentateur voit si la vue projetée est ouverte ; « Projeter sur cet écran » passe en plein écran ; sur téléphone, seul ce mode est proposé.
+- **Cours** : une page « Cours » dans le menu, à venir et passés ; les cours à venir se réorganisent en glissant (le cours prend le créneau où on le pose) ; chaque cours se supprime directement, avec « Annuler ».
+- **Quatre modèles de cours remplis** : débutant, intermédiaire et avancé (2 h : tour de parole et valeur du mois, échauffement avec jeu en option, cinq figures, enchaînement final, massage, mot de la fin) et parent et enfant (1 h : présentation de l’acroyoga et des rôles, échauffement ludique, cinq figures de base avec variantes, mot de la fin).
+- **Lien vers les projets perso** dans la barre du haut.
+
 ## 0.5.2 : 5 décembre 2026
 
 - **Illustrations** : 93 nouvelles figures illustrées, relues une à une (104 en tout) ; les autres gardent leur pictogramme.

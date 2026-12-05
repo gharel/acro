@@ -1,9 +1,9 @@
 // Mode classe (spec 019) : vue projetée, partagée par la fenêtre de projection et l’écran unique du présentateur.
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { SchemaAnime } from '@/components/Animation';
 import { useI18n } from '@/i18n';
-import { entree, useGraphe } from '@/data';
+import { entree, useGraphe, useIllustrations } from '@/data';
 import { mmss, resteMinuteur, type EtatClasse } from '@/lib/classe';
 import { cn, maintenant } from '@/lib/utils';
 
@@ -18,13 +18,60 @@ export function useHorloge(actif: boolean) {
   return h;
 }
 
+/** Plein écran de la page entière : la vue projetée et l’écran unique du présentateur. */
+export function usePleinEcran() {
+  const [actif, setActif] = useState(() => typeof document !== 'undefined' && !!document.fullscreenElement);
+  useEffect(() => {
+    const maj = () => setActif(!!document.fullscreenElement);
+    document.addEventListener('fullscreenchange', maj);
+    return () => document.removeEventListener('fullscreenchange', maj);
+  }, []);
+  const possible = typeof document !== 'undefined' && !!document.documentElement.requestFullscreen;
+  const basculer = useCallback(() => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => undefined);
+    else document.documentElement.requestFullscreen?.().catch(() => undefined);
+  }, []);
+  return { actif, possible, basculer };
+}
+
+/** Garde l’écran allumé pendant la projection, et le reprend quand la page revient au premier plan. */
+export function useEcranAllume(actif: boolean) {
+  useEffect(() => {
+    if (!actif || !('wakeLock' in navigator)) return;
+    let verrou: WakeLockSentinel | null = null;
+    const prendre = async () => {
+      try {
+        if (document.visibilityState === 'visible') verrou = await navigator.wakeLock.request('screen');
+      } catch {
+        /* refusé : l’écran suivra ses réglages */
+      }
+    };
+    prendre();
+    document.addEventListener('visibilitychange', prendre);
+    return () => {
+      document.removeEventListener('visibilitychange', prendre);
+      verrou?.release().catch(() => undefined);
+    };
+  }, [actif]);
+}
+
+/** Identifiant d’entrée d’une étape : une entrée de la bibliothèque, ou la figure d’une position du graphe (« p:… »). */
+export function useResoudre() {
+  const graphe = useGraphe();
+  return (cle?: string) => (!cle ? undefined : entree(cle) ? cle : (graphe?.noeuds.get(cle)?.fig ?? undefined));
+}
+
 /** Ce que voit la salle : figure en grand, noms FR et EN, minuteur, consigne courte ; contraste fort, lisible de loin. */
 export function VueProjetee({ etat, className }: { etat: EtatClasse | null; className?: string }) {
   const { t } = useI18n();
   const horloge = useHorloge(!!etat?.fin);
   const graphe = useGraphe();
+  const illus = useIllustrations();
   // Figure projetée juste avant : le schéma passe de l’une à l’autre quand le présentateur avance.
-  const [avant, setAvant] = useState<{ courante?: string; precedente?: string }>({});
+  const [avant, setAvant] = useState<{
+    courante?: string;
+    precedente?: string;
+  }>({});
   const vu = useRef<string | undefined>(undefined);
   useEffect(() => {
     if (etat?.figure === vu.current) return;
@@ -62,9 +109,33 @@ export function VueProjetee({ etat, className }: { etat: EtatClasse | null; clas
         {f ? (
           <>
             {trajetDe && trajetVers ? (
-              <SchemaAnime key={f.id} id={trajetVers} depuis={trajetDe} boucle nom={t('animationTexte', { nom: fr ?? f.en, de: graphe!.noeuds.get(trajet!.de)?.nom ?? '', vers: graphe!.noeuds.get(trajet!.vers)?.nom ?? '' })} className="mx-auto w-full max-w-[min(70vh,36rem)]" />
+              <SchemaAnime
+                key={f.id}
+                id={trajetVers}
+                depuis={trajetDe}
+                boucle
+                nom={t('animationTexte', {
+                  nom: fr ?? f.en,
+                  de: graphe!.noeuds.get(trajet!.de)?.nom ?? '',
+                  vers: graphe!.noeuds.get(trajet!.vers)?.nom ?? '',
+                })}
+                className="mx-auto w-full max-w-[min(70vh,36rem)]"
+              />
+            ) : illus?.[f.id] ? (
+              <img
+                key={f.id}
+                src={`${import.meta.env.BASE_URL}illustrations/${illus[f.id].fichier}`}
+                alt={t('schemaTexte', { nom: fr ?? f.en })}
+                className="mx-auto max-h-[70vh] w-full max-w-[min(70vh,36rem)] rounded-2xl object-contain"
+              />
             ) : f.picto ? (
-              <SchemaAnime key={f.id} id={f.id} depuis={avant.courante === f.id ? avant.precedente : undefined} nom={t('schemaTexte', { nom: fr ?? f.en })} className="mx-auto w-full max-w-[min(70vh,36rem)]" />
+              <SchemaAnime
+                key={f.id}
+                id={f.id}
+                depuis={avant.courante === f.id ? avant.precedente : undefined}
+                nom={t('schemaTexte', { nom: fr ?? f.en })}
+                className="mx-auto w-full max-w-[min(70vh,36rem)]"
+              />
             ) : (
               <div aria-hidden="true" />
             )}

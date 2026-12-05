@@ -16,6 +16,7 @@ import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
 import { Etiquettes } from '@/components/Etiquettes';
 import { Picto } from '@/components/Picto';
+import { CarteEntree } from '@/components/CarteEntree';
 import { AnimationTransition } from '@/components/Animation';
 import { useI18n } from '@/i18n';
 import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
@@ -93,7 +94,7 @@ function ListePassages({ titre, passages, cote, graphe }: { titre: string; passa
 
 export default function Fiche() {
   const { id = '' } = useParams();
-  const { t, b, bl, nom, autreNom, langue } = useI18n();
+  const { t, b, bl, nom, autreNom, langue, famille } = useI18n();
   const aller = useNavigate();
   const e = useCharge(() => chargerEntree(id), [id]);
   const graphe = useGraphe();
@@ -117,6 +118,22 @@ export default function Fiche() {
     setTousAlias(false);
     window.scrollTo(0, 0);
   }, [id]);
+
+  const { memeFamille, tailleFamille } = useMemo(() => {
+    if (!e?.famille || !voisins || ['role', 'forme', 'notion'].includes(e.type)) return { memeFamille: [], tailleFamille: 0 };
+    const l = voisins.filter((x) => x.famille === e.famille && x.id !== e.id);
+    const n = e.niveau?.n ?? 3;
+    const proches = [...l]
+      .sort(
+        (a, c) =>
+          Number(c.statut === 'decrite') - Number(a.statut === 'decrite') ||
+          Number(!!c.picto) - Number(!!a.picto) ||
+          Math.abs((a.niveau?.n ?? 9) - n) - Math.abs((c.niveau?.n ?? 9) - n) ||
+          a.id.localeCompare(c.id),
+      )
+      .slice(0, 6);
+    return { memeFamille: proches, tailleFamille: l.length + 1 };
+  }, [e, voisins]);
 
   // Précédente et suivante dans la dernière liste filtrée de la bibliothèque.
   const [prec, suiv] = useMemo(() => {
@@ -546,6 +563,29 @@ export default function Fiche() {
                 </li>
               );
             })}
+          </ul>
+        </Section>
+      )}
+
+      {/* Même famille : la liste des familles n’est plus dans les filtres de la bibliothèque, on y arrive d’ici. */}
+      {memeFamille.length > 0 && e.famille && (
+        <Section
+          titre={`${t('memeFamille')} · ${famille(e.famille)}`}
+          actions={
+            <Button asChild variant="outline" size="sm">
+              <Link to={`/bibliotheque?fam=${encodeURIComponent(e.famille)}`}>
+                {t('voirFamilleN', { n: tailleFamille })}
+                <ArrowRight aria-hidden="true" />
+              </Link>
+            </Button>
+          }
+        >
+          <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {memeFamille.map((x) => (
+              <li key={x.id} className="flex min-w-0 flex-col">
+                <CarteEntree e={x} vue="liste" compacte />
+              </li>
+            ))}
           </ul>
         </Section>
       )}

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { CalendarPlus, ChevronDown, ClipboardList, MonitorPlay, Plus, Printer, Repeat, ShieldCheck, Users } from 'lucide-react';
+import { CalendarDays, CalendarPlus, ChevronDown, ClipboardList, MonitorPlay, Plus, Printer, Repeat, ShieldCheck, Trash2, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,6 +14,7 @@ import { db } from '@/db/db';
 import { nouvelId } from '@/lib/enchainements';
 import { debutJour } from '@/lib/repetition';
 import { maintenant } from '@/lib/utils';
+import { supprimerCours } from './ListeCours';
 
 export default function Enseigner() {
   return (
@@ -43,19 +44,34 @@ function Accueil() {
     .filter((c) => c.date < aujourdhui)
     .slice(-5)
     .reverse();
-  const heure = (d: number) => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', { hour: '2-digit', minute: '2-digit' }).format(d);
+  const heure = (d: number) =>
+    new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', {
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(d);
   const ligneCours = (c: (typeof cours)[number]) => (
     <li key={c.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5">
       <Link to={`/enseigner/cours/${c.id}`} className="min-w-0 flex-1 basis-48 underline-offset-4 hover:underline">
         <span className="block font-medium break-words">{c.titre}</span>
         <span className="block text-sm text-muted-foreground">{[`${date(c.date)}, ${heure(c.date)}`, nomGroupe(c.groupe), t('nBlocs', { n: c.blocs.length })].filter(Boolean).join(' · ')}</span>
       </Link>
-      <Button asChild variant="outline" size="sm">
-        <Link to={`/classe/${c.id}`}>
-          <MonitorPlay aria-hidden="true" />
-          {t('derouler')}
-        </Link>
-      </Button>
+      <div className="flex shrink-0 items-center gap-1">
+        <Button asChild variant="outline" size="sm">
+          <Link to={`/classe/${c.id}`}>
+            <MonitorPlay aria-hidden="true" />
+            {t('derouler')}
+          </Link>
+        </Button>
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          className="text-muted-foreground hover:text-destructive"
+          onClick={() => supprimerCours(c, t('coursSupprime'), t('annuler'))}
+          aria-label={t('supprimerCoursNom', { nom: c.titre })}
+        >
+          <Trash2 aria-hidden="true" />
+        </Button>
+      </div>
     </li>
   );
   const creerCycle = async () => {
@@ -130,7 +146,13 @@ function Accueil() {
         )}
       </Section>
 
-      <ul className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4" aria-label={t('raccourcis')}>
+      <ul className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" aria-label={t('raccourcis')}>
+        <li>
+          <Link to="/enseigner/cours" className={tuile}>
+            <CalendarDays className="size-5 text-primary" aria-hidden="true" />
+            {t('navCours')} ({cours.length})
+          </Link>
+        </li>
         <li>
           <Link to="/enseigner/eleves" className={tuile}>
             <Users className="size-5 text-primary" aria-hidden="true" />
@@ -183,7 +205,14 @@ function Accueil() {
                       {[g.jour !== undefined ? jourSemaine(g.jour, langue) : '', g.heure, g.lieu, g.niveau ? t('niveauN', { n: g.niveau }) : ''].filter(Boolean).join(' · ') || t('nonPrecise')}
                     </span>
                     <span className="text-sm">
-                      {[t('nEleves', { n: eleves.filter((e) => e.groupe === g.id).length }), suivant ? t('prochainLe', { date: date(suivant.date) }) : ''].filter(Boolean).join(' · ')}
+                      {[
+                        t('nEleves', {
+                          n: eleves.filter((e) => e.groupe === g.id).length,
+                        }),
+                        suivant ? t('prochainLe', { date: date(suivant.date) }) : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' · ')}
                     </span>
                   </Link>
                 </li>

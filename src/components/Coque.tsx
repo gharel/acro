@@ -12,6 +12,7 @@ import { PremierLancement } from './PremierLancement';
 import { BandeauPwa, BoutonInstaller } from './Pwa';
 import { RappelSauvegarde } from './RappelSauvegarde';
 import { Logo } from './Logo';
+import { LienPerso } from './LienPerso';
 import type { Cle } from '@/i18n/fr';
 
 interface Lien {
@@ -82,6 +83,7 @@ export const ENSEIGNER: Lien = {
   icone: Presentation,
   actifSi: ['/enseigner', '/classe'],
   sous: [
+    { vers: '/enseigner/cours', cle: 'navCours' },
     { vers: '/enseigner/eleves', cle: 'eleves' },
     { vers: '/classe', cle: 'modeClasse' },
   ],
@@ -147,6 +149,7 @@ export function Coque() {
               <Languages aria-hidden="true" />
             </Button>
             <BoutonTheme />
+            <LienPerso />
           </div>
         </div>
       </header>

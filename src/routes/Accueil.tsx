@@ -1,14 +1,14 @@
 // Accueil (specs 001 et 025) : reprendre, figure du jour, échauffement court, raccourcis, avant de voler.
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { BookOpen, Dices, MonitorPlay, NotebookPen, Play, Plus, Presentation, ShieldCheck, Sparkles, X } from 'lucide-react';
+import { ArrowRight, BookOpen, Dices, MonitorPlay, NotebookPen, Play, Plus, Presentation, ShieldCheck, Sparkles, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CarteEntree } from '@/components/CarteEntree';
-import { EnTete, Section } from '@/components/EnTete';
-import { BandeauIllustration } from '@/components/Bandeau';
+import { Section } from '@/components/EnTete';
+import { Etiquettes } from '@/components/Etiquettes';
 import { useI18n } from '@/i18n';
-import { entree as entreeDe, useGroupes } from '@/data';
+import { entree as entreeDe, useGroupes, useIllustrations } from '@/data';
 import { db } from '@/db/db';
 import { reglerUn, useReglages } from '@/db/reglages';
 import { noteAMontrer } from '@/data/nouveautes';
@@ -17,7 +17,11 @@ import { echauffement } from '@/lib/seances';
 import { maintenant } from '@/lib/utils';
 
 export default function Accueil() {
-  const { t, nom, langue } = useI18n();
+  const { t, nom, autreNom, b, langue } = useI18n();
+  const illus = useIllustrations();
+  useEffect(() => {
+    document.title = t('appNom');
+  }, [t]);
   const r = useReglages();
   const tout = useGroupes(['figures', 'exercices', 'bases']);
   const derniere = useLiveQuery(
@@ -47,10 +51,10 @@ export default function Accueil() {
     if (!tout) return null;
     const max = r.niveau === 'decouvre' || !r.niveau ? 2 : r.niveau === 'pratique' ? 3 : 4;
     const l = tout.filter((e) => e.type === 'figure' && e.statut === 'decrite' && (e.niveau?.n ?? 9) <= max).sort((a, b) => Number(!!b.picto) - Number(!!a.picto) || a.id.localeCompare(b.id));
-    const avecPicto = l.filter((e) => e.picto);
-    const choix = avecPicto.length && generateur(graineDuJour())() < 0.5 ? avecPicto : l;
+    const illustrees = illus ? l.filter((e) => illus[e.id]) : [];
+    const choix = illustrees.length ? illustrees : l;
     return choix[Math.floor(generateur(graineDuJour() + 1)() * choix.length)] ?? null;
-  }, [tout, r.niveau]);
+  }, [tout, r.niveau, illus]);
   const exos = useMemo(() => (tout ? echauffement(tout, graineDuJour()) : []), [tout]);
   const figuresEnCours = [...new Set((enCours ?? []).map((p) => p.figure))].slice(0, 6);
   const note = r.pret && r.accueilFait ? noteAMontrer(__VERSION__, r.quoiDeNeufVu) : null;
@@ -60,8 +64,41 @@ export default function Accueil() {
 
   return (
     <>
-      <EnTete titre={t('accueilTitre')} intro={t('accueilIntro')} />
-      {!habitue && <BandeauIllustration cle="page-accueil" />}
+      {/* Accroche : l’illustration entière à côté du texte (elle était recadrée et coupait les têtes). */}
+      <section className="relative mb-8 overflow-hidden rounded-2xl border bg-gradient-to-br from-primary-soft via-card to-card shadow-sm" aria-labelledby="accroche">
+        <div className="flex items-center gap-4 p-5 sm:gap-8 sm:p-8">
+          <div className="flex min-w-0 flex-1 flex-col gap-3">
+            <p className="text-sm font-semibold tracking-wide text-primary uppercase">{t('appNom')}</p>
+            <h1 id="accroche" className="text-2xl leading-tight break-words sm:text-4xl">
+              {t('accueilAccroche')}
+            </h1>
+            {!habitue && <p className="max-w-[52ch] text-muted-foreground">{t('accueilAccrocheTexte')}</p>}
+            <div className="mt-1 flex flex-wrap gap-2">
+              <Button asChild>
+                <Link to="/bibliotheque?t=figure">
+                  <BookOpen aria-hidden="true" />
+                  {t('explorerFigures')}
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="bg-card/70">
+                <Link to="/pratiquer">
+                  <Play aria-hidden="true" />
+                  {t('navPratiquer')}
+                </Link>
+              </Button>
+            </div>
+          </div>
+          {illus?.['page-accueil'] && (
+            <img
+              src={`${import.meta.env.BASE_URL}illustrations/${illus['page-accueil'].fichier}`}
+              alt=""
+              width={224}
+              height={224}
+              className="aspect-square w-24 shrink-0 rounded-2xl border bg-[#f6efe3] object-cover shadow-sm max-[359px]:hidden sm:w-44 lg:w-56"
+            />
+          )}
+        </div>
+      </section>
 
       {note && (
         <section className="relative mb-8 rounded-xl border bg-card p-4 pr-12 shadow-sm" aria-labelledby="quoi-de-neuf">
@@ -127,10 +164,39 @@ export default function Accueil() {
         </Section>
       )}
 
-      {habitue && <BandeauIllustration cle="page-accueil" />}
-
       <div className="grid gap-x-6 lg:grid-cols-2">
-        <Section titre={t('figureDuJour')}>{figureDuJour ? <CarteEntree e={figureDuJour} /> : <div className="h-40 rounded-xl border bg-muted/40" />}</Section>
+        <Section titre={t('figureDuJour')}>
+          {figureDuJour && illus?.[figureDuJour.id] ? (
+            <Link
+              to={`/fiche/${figureDuJour.id}`}
+              className="group flex gap-4 overflow-hidden rounded-xl border bg-card p-3 shadow-sm transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-md"
+            >
+              <img
+                src={`${import.meta.env.BASE_URL}illustrations/${illus[figureDuJour.id].fichier}`}
+                alt=""
+                width={144}
+                height={144}
+                className="aspect-square w-28 shrink-0 rounded-lg bg-[#f6efe3] object-cover sm:w-36"
+              />
+              <div className="flex min-w-0 flex-1 flex-col gap-2 py-1">
+                <div>
+                  <h3 className="text-lg leading-snug font-semibold break-words group-hover:underline">{nom(figureDuJour)}</h3>
+                  {autreNom(figureDuJour) && <p className="text-sm break-words text-muted-foreground">{autreNom(figureDuJour)}</p>}
+                </div>
+                <Etiquettes e={figureDuJour} sansType essentiel />
+                <p className="line-clamp-2 text-sm text-muted-foreground max-sm:hidden">{b(figureDuJour.description)}</p>
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-medium text-primary">
+                  {t('voirFiche')}
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </span>
+              </div>
+            </Link>
+          ) : figureDuJour ? (
+            <CarteEntree e={figureDuJour} />
+          ) : (
+            <div className="h-40 rounded-xl border bg-muted/40" />
+          )}
+        </Section>
         <Section titre={t('echauffementCourt')}>
           <div className="flex flex-col gap-3 rounded-xl border bg-card p-4">
             <ol className="flex list-decimal flex-col gap-1 pl-5">
@@ -175,32 +241,28 @@ export default function Accueil() {
       )}
 
       <Section titre={t('raccourcis')}>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild variant="outline">
-            <Link to="/bibliotheque">
-              <BookOpen aria-hidden="true" />
-              {t('ouvrirBibliotheque')}
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/atelier">
-              <Plus aria-hidden="true" />
-              {t('nouvelEnchainement')}
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/tirage">
-              <Dices aria-hidden="true" />
-              {t('tirerAuSort')}
-            </Link>
-          </Button>
-          <Button asChild variant="outline">
-            <Link to="/journal?ajouter=1">
-              <NotebookPen aria-hidden="true" />
-              {t('noterSeanceCourt')}
-            </Link>
-          </Button>
-        </div>
+        <ul className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
+          {(
+            [
+              ['/bibliotheque', BookOpen, 'ouvrirBibliotheque'],
+              ['/atelier', Plus, 'nouvelEnchainement'],
+              ['/tirage', Dices, 'tirerAuSort'],
+              ['/journal?ajouter=1', NotebookPen, 'noterSeanceCourt'],
+            ] as const
+          ).map(([vers, Icone, cle]) => (
+            <li key={vers}>
+              <Link
+                to={vers}
+                className="flex h-full min-h-14 items-center gap-3 rounded-xl border bg-card p-3 text-sm font-medium shadow-sm transition-[border-color,box-shadow] hover:border-primary/40 hover:shadow-md"
+              >
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+                  <Icone className="size-4" aria-hidden="true" />
+                </span>
+                <span className="min-w-0 break-words">{t(cle)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
     </>
   );

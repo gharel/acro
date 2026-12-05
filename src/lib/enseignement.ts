@@ -7,7 +7,11 @@ import { champCsv } from './journal';
 export function tauxPresence(presences: Presence[], eleve?: string): { presents: number; total: number; taux: number | null } {
   const l = eleve ? presences.filter((p) => p.eleve === eleve) : presences;
   const presents = l.filter((p) => p.present).length;
-  return { presents, total: l.length, taux: l.length ? presents / l.length : null };
+  return {
+    presents,
+    total: l.length,
+    taux: l.length ? presents / l.length : null,
+  };
 }
 
 export interface EntreeControle {
@@ -39,11 +43,86 @@ export function controlesCours(cours: Pick<Cours, 'blocs' | 'duree'>, entree: (i
       vus.add(et.cle);
     }
   const securite = entrees.some((e) => e.inversion || e.type === 'pop' || e.type === 'whip');
-  return { somme, ecart: cours.duree ? somme - cours.duree : 0, auDessus, prerequis, securite };
+  return {
+    somme,
+    ecart: cours.duree ? somme - cours.duree : 0,
+    auDessus,
+    prerequis,
+    securite,
+  };
 }
 
-/** Modèles de cours : une structure de blocs et de durées, à remplir de figures par l’enseignant. */
-export const MODELES_COURS: Record<'decouverte' | 'inversion' | 'therapeutique' | 'jam-guidee', { type: TypeBloc; duree: number }[]> = {
+/** Bloc d’un modèle : type, durée, et pour les modèles complets un titre, une consigne et des étapes déjà choisies. */
+export interface BlocModele {
+  type: TypeBloc;
+  duree: number;
+  /** Clés de traduction du titre et de la consigne (le texte est écrit dans la langue de l’appli à la création). */
+  titre?: string;
+  consigne?: string;
+  etapes?: string[];
+}
+
+const MASSAGE = ['massage-folded-leaf', 'massage-back-leaf'];
+/** Cours de deux heures par niveau : même trame, cinq figures adaptées puis un enchaînement final. */
+const coursDeuxHeures = (figures: string[]): BlocModele[] => [
+  {
+    type: 'accueil',
+    duree: 5,
+    titre: 'mTourParole',
+    consigne: 'mTourParoleConsigne',
+  },
+  { type: 'echauffement', duree: 10, consigne: 'mEchauffementConsigne' },
+  {
+    type: 'figure',
+    duree: 70,
+    titre: 'mCinqFigures',
+    consigne: 'mCinqFiguresConsigne',
+    etapes: figures,
+  },
+  {
+    type: 'flow',
+    duree: 20,
+    titre: 'mEnchainementFinal',
+    consigne: 'mEnchainementConsigne',
+    etapes: figures,
+  },
+  {
+    type: 'therapeutique',
+    duree: 10,
+    titre: 'mMassage',
+    consigne: 'mMassageConsigne',
+    etapes: MASSAGE,
+  },
+  { type: 'bilan', duree: 5, titre: 'mMotFin', consigne: 'mMotFinConsigne' },
+];
+
+/** Modèles de cours : une structure de blocs et de durées ; les quatre premiers arrivent remplis, à ajuster. */
+export const MODELES_COURS = {
+  debutant: coursDeuxHeures(['fig-front-bird', 'fig-throne', 'fig-folded-leaf', 'fig-straddle-throne', 'fig-thigh-stand']),
+  intermediaire: coursDeuxHeures(['fig-free-bird', 'fig-bat', 'fig-bird-on-hands', 'fig-reverse-bird', 'fig-star']),
+  avance: coursDeuxHeures(['fig-free-star', 'fig-foot-to-hand', 'fig-reverse-star', 'fig-hand-to-hand', 'fig-two-high']),
+  'parent-enfant': [
+    {
+      type: 'accueil',
+      duree: 10,
+      titre: 'mPresentation',
+      consigne: 'mPresentationConsigne',
+    },
+    {
+      type: 'jeu',
+      duree: 5,
+      titre: 'mEchauffementLudique',
+      consigne: 'mEchauffementLudiqueConsigne',
+    },
+    {
+      type: 'figure',
+      duree: 40,
+      titre: 'mFiguresBase',
+      consigne: 'mFiguresBaseConsigne',
+      etapes: ['fig-front-bird', 'fig-throne', 'fig-folded-leaf', 'fig-airplane', 'fig-back-to-back-breathing'],
+    },
+    { type: 'bilan', duree: 5, titre: 'mMotFin', consigne: 'mMotFinConsigne' },
+  ],
   decouverte: [
     { type: 'accueil', duree: 5 },
     { type: 'echauffement', duree: 15 },
@@ -76,16 +155,49 @@ export const MODELES_COURS: Record<'decouverte' | 'inversion' | 'therapeutique' 
     { type: 'retour-calme', duree: 10 },
     { type: 'bilan', duree: 10 },
   ],
-};
+} satisfies Record<string, BlocModele[]>;
+export type ModeleCours = keyof typeof MODELES_COURS;
+export const MODELES: ModeleCours[] = Object.keys(MODELES_COURS) as ModeleCours[];
 
-export const blocsDuModele = (m: keyof typeof MODELES_COURS, titre: (t: TypeBloc) => string): BlocCours[] => MODELES_COURS[m].map((b) => ({ ...b, titre: titre(b.type), etapes: [] }));
+/** Durée totale d’un modèle, en minutes. */
+export const dureeModele = (m: ModeleCours) => (MODELES_COURS[m] as BlocModele[]).reduce((s, b) => s + b.duree, 0);
+
+/** Blocs d’un nouveau cours d’après un modèle ; `texte` traduit les titres et consignes des modèles complets. */
+export const blocsDuModele = (m: ModeleCours, titre: (t: TypeBloc) => string, texte: (cle: string) => string = (c) => c): BlocCours[] =>
+  (MODELES_COURS[m] as BlocModele[]).map((b) => ({
+    type: b.type,
+    duree: b.duree,
+    titre: b.titre ? texte(b.titre) : titre(b.type),
+    ...(b.consigne ? { consigne: texte(b.consigne) } : {}),
+    etapes: (b.etapes ?? []).map((cle) => ({ cle, duree: 0 })),
+  }));
+
+/**
+ * Réorganise des cours : l’ordre change, les créneaux restent. Le cours déplacé prend la date du créneau où il arrive,
+ * les autres glissent d’un créneau. Rend les nouvelles dates par identifiant.
+ */
+export function reordonner(cours: Pick<Cours, 'id' | 'date'>[], de: number, vers: number): { id: string; date: number }[] {
+  const tries = [...cours].sort((a, b) => a.date - b.date);
+  const creneaux = tries.map((c) => c.date);
+  const l = [...tries];
+  const [x] = l.splice(de, 1);
+  l.splice(vers, 0, x);
+  return l.map((c, i) => ({ id: c.id, date: creneaux[i] }));
+}
 
 /** Duplique les cours d’un cycle, dates décalées de « jours » ; ce qui a été fait et les notes d’après repartent à zéro. */
 export function dupliquerCycle(cours: Cours[], jours: number, cycle: string, nouvelId: () => string): Cours[] {
   return cours.map((c) => {
     const d = new Date(c.date);
     d.setDate(d.getDate() + jours);
-    return { ...c, id: nouvelId(), date: d.getTime(), cycle, apres: undefined, blocs: c.blocs.map((b) => ({ ...b, fait: undefined })) };
+    return {
+      ...c,
+      id: nouvelId(),
+      date: d.getTime(),
+      cycle,
+      apres: undefined,
+      blocs: c.blocs.map((b) => ({ ...b, fait: undefined })),
+    };
   });
 }
 
@@ -138,7 +250,15 @@ export function lireCsv(texte: string): string[][] {
 }
 
 /** Élèves lus depuis un CSV au format du modèle ; les groupes inconnus sont créés à part par l’appelant. */
-export function elevesDepuisCsv(texte: string): { nom: string; nomComplet?: string; groupe?: string; roles?: RoleEleve[]; niveau?: number; contact?: string; notes?: string }[] {
+export function elevesDepuisCsv(texte: string): {
+  nom: string;
+  nomComplet?: string;
+  groupe?: string;
+  roles?: RoleEleve[];
+  niveau?: number;
+  contact?: string;
+  notes?: string;
+}[] {
   const [entetes, ...lignes] = lireCsv(texte);
   if (!entetes) return [];
   const col = (n: (typeof ENTETES_CSV_ELEVES)[number]) => entetes.findIndex((h) => h.trim().toLowerCase() === n);
@@ -167,7 +287,15 @@ export function elevesDepuisCsv(texte: string): { nom: string; nomComplet?: stri
 /** Plan de cours en Markdown (spec 020). */
 export function coursEnMarkdown(
   c: Cours,
-  libelles: { etape: (cle: string) => string; bloc: (t: TypeBloc) => string; minutes: (n: number) => string; date: string; objectif: string; consigne: string; materiel: string },
+  libelles: {
+    etape: (cle: string) => string;
+    bloc: (t: TypeBloc) => string;
+    minutes: (n: number) => string;
+    date: string;
+    objectif: string;
+    consigne: string;
+    materiel: string;
+  },
 ): string {
   const l = [`# ${c.titre}`, '', c.date ? libelles.date : '', c.objectif ? `**${libelles.objectif}** ${c.objectif}` : ''].filter((x, i) => i < 2 || x);
   for (const b of c.blocs) {

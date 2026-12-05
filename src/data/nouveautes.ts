@@ -9,6 +9,23 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.6.0',
+    fonctions: [
+      {
+        fr: 'Bibliothèque : type en sélecteur, filtres repliés en pastilles, tri à côté de l’affichage, cœur des favoris sur chaque carte.',
+        en: 'Library: type picker, folded filters shown as chips, sorting next to the view switch, favourite heart on each card.',
+      },
+      {
+        fr: 'Cours : une page pour les réorganiser ou les supprimer, et quatre modèles prêts (débutant, intermédiaire, avancé, parent et enfant).',
+        en: 'Classes: a page to reorder or delete them, and four ready-made templates (beginner, intermediate, advanced, parent and child).',
+      },
+      {
+        fr: 'Mode classe plus fiable : plein écran, illustrations, massages projetés.',
+        en: 'More reliable class mode: full screen, illustrations, projected massages.',
+      },
+    ],
+  },
+  {
     version: '0.5.2',
     fonctions: [
       {

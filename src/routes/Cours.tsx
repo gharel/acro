@@ -48,7 +48,8 @@ function Plan() {
   const { t, date, nom } = useI18n();
   const aller = useNavigate();
   const r = useReglages();
-  const tout = useGroupes(['figures', 'mouvements', 'exercices']);
+  // Les bases comprennent les massages, qu’un bloc de cours peut contenir.
+  const tout = useGroupes(['figures', 'mouvements', 'exercices', 'bases']);
   const c = useLiveQuery(() => db.cours.get(id).then((x) => x ?? null), [id]);
   const groupes = useLiveQuery(() => db.groupes.orderBy('nom').toArray(), []);
   const tousCours = useLiveQuery(() => db.cours.toArray(), []);

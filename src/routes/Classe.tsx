@@ -7,14 +7,14 @@ import { ChevronLeft, ChevronRight, ExternalLink, Maximize, Minimize, Pause, Pla
 import { Button } from '@/components/ui/button';
 import { Chargement } from '@/components/Chargement';
 import { avertissementsDe } from '@/components/Avertissements';
-import { useHorloge, VueProjetee } from '@/components/Classe';
+import { useEcranAllume, useHorloge, usePleinEcran, useResoudre, VueProjetee } from '@/components/Classe';
 import { ChoixEntree, cleBloc, VerrouEnseignant } from '@/components/Enseignant';
 import { Picto } from '@/components/Picto';
 import { useI18n } from '@/i18n';
-import { entree, useGroupes } from '@/data';
+import { entree, TOUS_GROUPES, useGroupes } from '@/data';
 import { db, type Cours } from '@/db/db';
 import { reglerUn, useReglages } from '@/db/reglages';
-import { basculerMinuteur, CANAL_CLASSE, mmss, positions, resteMinuteur, type EtatClasse, type MessageClasse } from '@/lib/classe';
+import { basculerMinuteur, CANAL_CLASSE, DELAI_PRESENCE, mmss, positions, resteMinuteur, type EtatClasse, type MessageClasse } from '@/lib/classe';
 import { nouvelleGraine } from '@/lib/hasard';
 import { cn, maintenant } from '@/lib/utils';
 import Introuvable from './Introuvable';
@@ -29,7 +29,7 @@ export default function Classe() {
 
 function Chargeur() {
   const { id } = useParams();
-  const pret = useGroupes(['figures', 'mouvements', 'exercices']);
+  const pret = useGroupes(TOUS_GROUPES);
   const c = useLiveQuery(async () => (id ? ((await db.cours.get(id)) ?? null) : null), [id]);
   if (!pret || c === undefined) return <Chargement />;
   if (id && c === null) return <Introuvable />;
@@ -51,6 +51,11 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   const [securite, setSecurite] = useState(false);
   const [ecranUnique, setEcranUnique] = useState(false);
   const [minuteur, setMinuteur] = useState<Minuteur | null>(null);
+  // Dernier signe de vie de la vue projetée (autre fenêtre).
+  const [vueVue, setVueVue] = useState(0);
+  const plein = usePleinEcran();
+  const resoudre = useResoudre();
+  useEcranAllume(true);
   const presents = useLiveQuery(async () => {
     if (!cours) return [];
     const p = await db.presences.where('cours').equals(cours.id).toArray();
@@ -64,7 +69,7 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   const k = Math.min(i, Math.max(0, n - 1));
   const p = pas[k];
   const bloc = cours && p ? cours.blocs[p.bloc] : undefined;
-  const figureDe = (x: (typeof pas)[number] | undefined) => (!x ? undefined : cours ? (x.etape !== null ? cours.blocs[x.bloc].etapes[x.etape]?.cle : undefined) : improvisees[x.etape ?? 0]);
+  const figureDe = (x: (typeof pas)[number] | undefined) => resoudre(!x ? undefined : cours ? (x.etape !== null ? cours.blocs[x.bloc].etapes[x.etape]?.cle : undefined) : improvisees[x.etape ?? 0]);
   const figure = figureDe(p);
   const f = figure ? entree(figure) : undefined;
   const suivantPas = pas[k + 1];
@@ -73,7 +78,14 @@ function Presentateur({ cours }: { cours: Cours | null }) {
 
   // Minuteur du bloc : repart de la durée prévue à chaque changement de bloc.
   const cleMinuteur = cours ? `b${p?.bloc ?? 0}` : 'improvise';
-  const m: Minuteur = minuteur?.cle === cleMinuteur ? minuteur : { cle: cleMinuteur, fin: null, reste: bloc ? bloc.duree * 60_000 : null };
+  const m: Minuteur =
+    minuteur?.cle === cleMinuteur
+      ? minuteur
+      : {
+          cle: cleMinuteur,
+          fin: null,
+          reste: bloc ? bloc.duree * 60_000 : null,
+        };
   const horloge = useHorloge(!!m.fin);
   const reste = resteMinuteur(m, horloge);
 
@@ -91,17 +103,29 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   const aller = (d: -1 | 1) => setI(Math.max(0, Math.min(n - 1, k + d)));
   const basculer = () => {
     const b = basculerMinuteur(m, maintenant());
-    setMinuteur({ cle: cleMinuteur, fin: b.fin ?? null, reste: b.reste ?? null });
+    setMinuteur({
+      cle: cleMinuteur,
+      fin: b.fin ?? null,
+      reste: b.reste ?? null,
+    });
   };
 
   // Diffusion vers la vue projetée ; elle redemande l’état quand elle s’ouvre ou se rouvre.
   const canal = useRef<BroadcastChannel | null>(null);
   const dernier = useRef(etat);
   const envoye = useRef('');
-  const actions = useRef({ aller, basculer, securite: () => setSecurite((s) => !s) });
+  const actions = useRef({
+    aller,
+    basculer,
+    securite: () => setSecurite((s) => !s),
+  });
   useEffect(() => {
     dernier.current = etat;
-    actions.current = { aller, basculer, securite: () => setSecurite((s) => !s) };
+    actions.current = {
+      aller,
+      basculer,
+      securite: () => setSecurite((s) => !s),
+    };
     const json = JSON.stringify(etat);
     if (canal.current && json !== envoye.current) {
       envoye.current = json;
@@ -114,15 +138,24 @@ function Presentateur({ cours }: { cours: Cours | null }) {
     canal.current = c;
     c.onmessage = (ev: MessageEvent<MessageClasse>) => {
       const msg = ev.data;
-      if (msg?.type === 'demande') c.postMessage({ type: 'etat', etat: dernier.current } satisfies MessageClasse);
-      else if (msg?.type === 'commande') {
+      if (msg?.type === 'present') setVueVue(Date.now());
+      else if (msg?.type === 'demande') {
+        setVueVue(Date.now());
+        c.postMessage({
+          type: 'etat',
+          etat: dernier.current,
+        } satisfies MessageClasse);
+      } else if (msg?.type === 'commande') {
         if (msg.commande === 'suivant') actions.current.aller(1);
         else if (msg.commande === 'precedent') actions.current.aller(-1);
         else if (msg.commande === 'pause') actions.current.basculer();
         else actions.current.securite();
       }
     };
-    c.postMessage({ type: 'etat', etat: dernier.current } satisfies MessageClasse);
+    c.postMessage({
+      type: 'etat',
+      etat: dernier.current,
+    } satisfies MessageClasse);
     return () => {
       c.close();
       canal.current = null;
@@ -149,9 +182,32 @@ function Presentateur({ cours }: { cours: Cours | null }) {
   }, [t]);
 
   const ouvrirProjection = () => window.open(`${location.pathname}#/projection`, 'acro-projection', 'popup,width=1280,height=720');
+  // Indicateur « vue projetée ouverte » : recalculé à chaque seconde d’horloge.
+  const [instant, setInstant] = useState(() => Date.now());
+  useEffect(() => {
+    const i = setInterval(() => setInstant(Date.now()), 2000);
+    return () => clearInterval(i);
+  }, []);
+  const vueOuverte = instant - vueVue < DELAI_PRESENCE;
+  // Projeter ici : plein écran quand le navigateur le permet ; sortir du plein écran revient à la vue présentateur.
+  const projeterIci = () => {
+    setEcranUnique(true);
+    if (plein.possible && !plein.actif) plein.basculer();
+  };
+  const quitterIci = () => {
+    setEcranUnique(false);
+    if (plein.actif) plein.basculer();
+  };
   const rotations = async () => {
-    const liste = (presents ?? []).map((e) => ({ surnom: e.nom, roles: e.roles?.length ? e.roles : (['base', 'voltige', 'parade'] as const).slice() }));
-    await reglerUn('jam', { ...(r.jam ?? { minutes: 5, changement: 30, tours: 6, niveau: 2 }), presents: liste, graine: nouvelleGraine() });
+    const liste = (presents ?? []).map((e) => ({
+      surnom: e.nom,
+      roles: e.roles?.length ? e.roles : (['base', 'voltige', 'parade'] as const).slice(),
+    }));
+    await reglerUn('jam', {
+      ...(r.jam ?? { minutes: 5, changement: 30, tours: 6, niveau: 2 }),
+      presents: liste,
+      graine: nouvelleGraine(),
+    });
     allerA('/jam');
   };
   const retour = cours ? `/enseigner/cours/${cours.id}` : '/enseigner';
@@ -183,7 +239,7 @@ function Presentateur({ cours }: { cours: Cours | null }) {
       <main className="flex min-h-dvh flex-col bg-background">
         <VueProjetee etat={etat} />
         <div className="zone-sure-bas flex items-center justify-between gap-2 p-2">
-          <Button variant="ghost" size="icon" onClick={() => setEcranUnique(false)} aria-label={t('vuePresentateur')} className="opacity-60 hover:opacity-100 focus-visible:opacity-100">
+          <Button variant="ghost" size="icon" onClick={quitterIci} aria-label={t('vuePresentateur')} className="opacity-60 hover:opacity-100 focus-visible:opacity-100">
             <Minimize aria-hidden="true" />
           </Button>
           {commandes(true)}
@@ -202,11 +258,15 @@ function Presentateur({ cours }: { cours: Cours | null }) {
           </Link>
         </Button>
         <h1 className="min-w-0 flex-1 truncate text-base font-semibold">{etat.titre}</h1>
-        <Button variant="outline" size="sm" onClick={ouvrirProjection}>
+        <span className={cn('flex items-center gap-1.5 text-sm max-md:hidden', vueOuverte ? 'text-foreground' : 'text-muted-foreground')} role="status">
+          <span className={cn('size-2 rounded-full', vueOuverte ? 'bg-success' : 'bg-muted-foreground/40')} aria-hidden="true" />
+          {vueOuverte ? t('projectionConnectee') : t('projectionAttendue')}
+        </span>
+        <Button variant="outline" size="sm" onClick={ouvrirProjection} className="pointer-coarse:hidden">
           <ExternalLink aria-hidden="true" />
           {t('ouvrirVueProjetee')}
         </Button>
-        <Button variant="outline" size="sm" onClick={() => setEcranUnique(true)}>
+        <Button variant="outline" size="sm" onClick={projeterIci}>
           <Maximize aria-hidden="true" />
           {t('projeterIci')}
         </Button>
@@ -309,6 +369,7 @@ function Presentateur({ cours }: { cours: Cours | null }) {
               </Button>
             </section>
           )}
+          <p className="text-sm text-muted-foreground">{t('projectionAide')}</p>
           <p className="text-sm text-muted-foreground">{t('raccourcisClasse')}</p>
         </aside>
       </div>

@@ -20,7 +20,11 @@ export interface EtatClasse {
   tour?: string;
 }
 
-export type MessageClasse = { type: 'etat'; etat: EtatClasse } | { type: 'demande' } | { type: 'commande'; commande: 'suivant' | 'precedent' | 'pause' | 'securite' };
+/** « present » : la vue projetée signale qu’elle est ouverte, toutes les quelques secondes. */
+export type MessageClasse = { type: 'etat'; etat: EtatClasse } | { type: 'demande' } | { type: 'present' } | { type: 'commande'; commande: 'suivant' | 'precedent' | 'pause' | 'securite' };
+
+/** Délai au-delà duquel la vue projetée est tenue pour fermée. */
+export const DELAI_PRESENCE = 7000;
 
 export interface Position {
   bloc: number;

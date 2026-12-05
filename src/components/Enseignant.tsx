@@ -7,13 +7,13 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useI18n } from '@/i18n';
 import { db, type BlocCours, type Groupe, type TypeBloc } from '@/db/db';
 import { useReglages } from '@/db/reglages';
 import { empreinte } from '@/lib/chiffrement';
 import { nouvelId } from '@/lib/enchainements';
-import { blocsDuModele, MODELES_COURS } from '@/lib/enseignement';
+import { blocsDuModele, dureeModele, MODELES, type ModeleCours } from '@/lib/enseignement';
 import { COULEURS_GROUPE, varCouleurGroupe } from '@/lib/couleursGroupe';
 import { cn } from '@/lib/utils';
 import { maintenant } from '@/lib/utils';
@@ -71,7 +71,10 @@ export function VerrouEnseignant({ children }: { children: ReactNode }) {
 /** Clé de traduction du type d’un bloc de cours. */
 export const cleBloc = (ty: TypeBloc) => `bloc_${ty.replace('-', '_')}` as Cle;
 
-export const jourSemaine = (j: number, langue: 'fr' | 'en') => new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', { weekday: 'long' }).format(new Date(2026, 10, 1 + j));
+export const jourSemaine = (j: number, langue: 'fr' | 'en') =>
+  new Intl.DateTimeFormat(langue === 'fr' ? 'fr-FR' : 'en-GB', {
+    weekday: 'long',
+  }).format(new Date(2026, 10, 1 + j));
 
 const AUCUN = '-';
 const versDateHeure = (t: number) => {
@@ -103,16 +106,18 @@ export function NouveauCours({ ouvert, fermer, cycle, groupeInitial }: { ouvert:
   const [groupe, setGroupe] = useState(groupeInitial ?? AUCUN);
   const [quand, setQuand] = useState<string | null>(null);
   const [duree, setDuree] = useState<string | null>(null);
-  const [modele, setModele] = useState<string>('decouverte');
+  const [modele, setModele] = useState<string>('debutant');
   const [instant] = useState(maintenant);
   const g = groupes?.find((x) => x.id === groupe);
   const quandAffiche = quand ?? versDateHeure(prochaineDate(g, instant));
-  const dureeAffichee = duree ?? String(g?.duree ?? 90);
+  const modeleConnu = (MODELES as string[]).includes(modele) ? (modele as ModeleCours) : undefined;
+  // Un modèle complet fixe la durée (2 h ou 1 h) ; sinon celle du groupe.
+  const dureeAffichee = duree ?? String(modeleConnu && MODELES.indexOf(modeleConnu) < 4 ? dureeModele(modeleConnu) : (g?.duree ?? 90));
   const creer = async () => {
     const id = nouvelId();
     const titreBloc = (ty: TypeBloc) => t(cleBloc(ty));
     const perso = modele.startsWith('perso:') ? r.modelesCours[Number(modele.slice(6))] : undefined;
-    const blocs: BlocCours[] = modele === 'vide' ? [] : perso ? perso.blocs.map((b) => ({ ...b, fait: undefined })) : blocsDuModele(modele as keyof typeof MODELES_COURS, titreBloc);
+    const blocs: BlocCours[] = modele === 'vide' ? [] : perso ? perso.blocs.map((b) => ({ ...b, fait: undefined })) : blocsDuModele(modele as ModeleCours, titreBloc, (c) => t(c as Cle));
     const debut = new Date(quandAffiche).getTime();
     await db.cours.put({
       id,
@@ -170,11 +175,23 @@ export function NouveauCours({ ouvert, fermer, cycle, groupeInitial }: { ouvert:
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {(['decouverte', 'inversion', 'therapeutique', 'jam-guidee'] as const).map((m) => (
-                    <SelectItem key={m} value={m}>
-                      {t(`modele_${m.replace('-', '_')}` as Cle)}
-                    </SelectItem>
-                  ))}
+                  <SelectGroup>
+                    <SelectLabel>{t('modelesComplets')}</SelectLabel>
+                    {MODELES.slice(0, 4).map((m) => (
+                      <SelectItem key={m} value={m}>
+                        {t(`modele_${m.replace('-', '_')}` as Cle)}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
+                  <SelectSeparator />
+                  <SelectGroup>
+                    <SelectLabel>{t('modelesStructure')}</SelectLabel>
+                    {MODELES.slice(4).map((m) => (
+                      <SelectItem key={m} value={m}>
+                        {t(`modele_${m.replace('-', '_')}` as Cle)}
+                      </SelectItem>
+                    ))}
+                  </SelectGroup>
                   {r.modelesCours.map((m, i) => (
                     <SelectItem key={`perso:${i}`} value={`perso:${i}`}>
                       {m.nom}
