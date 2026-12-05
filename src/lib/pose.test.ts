@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import poses from '../../docs/inventaire/poses.json';
-import { accroches, aimanter, arrondirPose, articulations, atteindre, construire, deplacer, dist, L, miroir, placer, pointDe, poseValide, type Personne, type Pose } from './pose';
+import { accroches, aimanter, arrondirPose, articulations, atteindre, construire, deplacer, dist, ecartEntre, ecartPoses, isolees, L, miroir, placer, pointDe, poseValide, type Personne, type Pose } from './pose';
 import { dessiner, versSvg } from './corps';
 
 const toutes = poses as unknown as Record<string, Pose>;
@@ -97,5 +97,40 @@ describe('poses (spec 006)', () => {
       const ids = [...svg.matchAll(/id="([^"]+)"/g)].map((m) => m[1]);
       expect(new Set(ids).size, id).toBe(ids.length);
     }
+  });
+});
+
+describe('revue des schémas (spec 031)', () => {
+  // Figures dont la description dit qu’il n’y a pas de contact entre partenaires.
+  const SANS_CONTACT = new Set(['fig-double-cat-cow']);
+
+  it('à deux ou plus, chaque personne touche le groupe : un appui ne flotte pas', () => {
+    for (const [id, p] of Object.entries(toutes)) {
+      if (SANS_CONTACT.has(id)) continue;
+      expect(isolees(p), id).toEqual([]);
+    }
+  });
+
+  it('repère une personne qui flotte, et deux personnes qui se touchent', () => {
+    const p = structuredClone(toutes['fig-front-bird']);
+    expect(isolees(p)).toEqual([]);
+    p.personnes[1].hanche = [p.personnes[1].hanche[0], p.personnes[1].hanche[1] - 20];
+    expect(isolees(p)).toEqual([1]);
+    expect(ecartEntre(toutes['fig-double-cat-cow'].personnes[0], toutes['fig-double-cat-cow'].personnes[1])).toBeGreaterThan(5);
+  });
+
+  it('deux figures n’ont pas le même dessin, sauf quand seul le sens de la voltige change', () => {
+    const l = Object.entries(toutes);
+    const proches: string[] = [];
+    for (let i = 0; i < l.length; i++)
+      for (let j = i + 1; j < l.length; j++) {
+        const [a, pa] = l[i],
+          [b, pb] = l[j];
+        if (ecartPoses(pa, pb) >= 1.6) continue;
+        // Mêmes articulations : le sens (ventre d’un côté ou de l’autre) doit différer pour au moins une personne.
+        const sens = pa.personnes.some((x, k) => (x.k ?? 1) !== (pb.personnes[k].k ?? 1));
+        if (!sens) proches.push(`${a} / ${b}`);
+      }
+    expect(proches).toEqual([]);
   });
 });

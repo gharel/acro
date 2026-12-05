@@ -259,3 +259,78 @@ export function construire(s: PersonneSaisie): Personne {
   base.bras = bras.map((m, i) => ('vers' in m ? atteindre(prov.epaulesMembres[i], m.vers, L.bras, L.avantBras, m.pli ?? 1) : { a: m.a, b: m.b }));
   return base;
 }
+
+// --- Contacts (spec 031) : un appui doit toucher. Chaque personne est une suite de segments épais (rayons proches
+// de ceux du rendu, src/lib/corps.ts) ; l’écart entre deux personnes est la plus petite distance entre leurs surfaces.
+type Segment = [Pt, Pt, number];
+
+function segmentsDe(p: Personne): Segment[] {
+  const q = placer(p);
+  const s: Segment[] = [[q.hanche, q.epaules, 5.6], [q.epaules, q.tete, 5.5]];
+  q.genoux.forEach((g, i) => s.push([q.hanches[i], g, 4.4], [g, q.pieds[i], 2.8]));
+  q.coudes.forEach((c, i) => s.push([q.epaulesMembres[i], c, 2.9], [c, q.mains[i], 2.2]));
+  return s;
+}
+
+function distPointSegment(p: Pt, a: Pt, b: Pt): number {
+  const dx = b[0] - a[0],
+    dy = b[1] - a[1],
+    l = dx * dx + dy * dy;
+  const t = l ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l)) : 0;
+  return dist(p, [a[0] + t * dx, a[1] + t * dy]);
+}
+
+function croisent(a: Pt, b: Pt, c: Pt, d: Pt): boolean {
+  const o = (p: Pt, q: Pt, r: Pt) => Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]));
+  return o(a, b, c) !== o(a, b, d) && o(c, d, a) !== o(c, d, b);
+}
+
+const distSegments = (a: Pt, b: Pt, c: Pt, d: Pt) =>
+  croisent(a, b, c, d) ? 0 : Math.min(distPointSegment(a, c, d), distPointSegment(b, c, d), distPointSegment(c, a, b), distPointSegment(d, a, b));
+
+/** Plus petit écart entre les surfaces de deux personnes (négatif quand elles se recouvrent). */
+export function ecartEntre(x: Personne, y: Personne): number {
+  let m = Infinity;
+  for (const [a, b, r] of segmentsDe(x)) for (const [c, d, s] of segmentsDe(y)) m = Math.min(m, distSegments(a, b, c, d) - r - s);
+  return m;
+}
+
+/** Personnes qui ne touchent personne (écart au-delà du seuil) : une pose à deux ou plus doit former un seul groupe. */
+export function isolees(pose: Pose, seuil = 1.5): number[] {
+  const n = pose.personnes.length;
+  if (n < 2) return [];
+  const vu = new Set([0]);
+  const pile = [0];
+  while (pile.length) {
+    const i = pile.pop()!;
+    for (let j = 0; j < n; j++)
+      if (!vu.has(j) && ecartEntre(pose.personnes[i], pose.personnes[j]) <= seuil) {
+        vu.add(j);
+        pile.push(j);
+      }
+  }
+  return [...Array(n).keys()].filter((i) => !vu.has(i));
+}
+
+/** Écart moyen entre les articulations de deux poses (mêmes personnes dans le même ordre), ou Infinity si elles ne se comparent pas. */
+export function ecartPoses(x: Pose, y: Pose): number {
+  if (x.personnes.length !== y.personnes.length) return Infinity;
+  let somme = 0,
+    n = 0;
+  x.personnes.forEach((p, i) => {
+    const q = y.personnes[i];
+    if (p.role !== q.role || p.jambes.length !== q.jambes.length || p.bras.length !== q.bras.length) {
+      somme = Infinity;
+      return;
+    }
+    const a = placer(p),
+      b = placer(q);
+    const pa = [a.hanche, a.epaules, a.tete, ...a.genoux, ...a.pieds, ...a.coudes, ...a.mains];
+    const pb = [b.hanche, b.epaules, b.tete, ...b.genoux, ...b.pieds, ...b.coudes, ...b.mains];
+    pa.forEach((pt, k) => {
+      somme += dist(pt, pb[k]);
+      n++;
+    });
+  });
+  return n ? somme / n : Infinity;
+}
