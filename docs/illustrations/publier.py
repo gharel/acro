@@ -28,7 +28,7 @@ def publier(dossier: pathlib.Path, date: str, choix: list[str]) -> None:
         image.save(SORTIE / cible, 'WEBP', quality=80, method=6)
         relues[ident] = {'fichier': cible, 'graine': int(graine), 'style': 'editorial', 'relue': date}
         print(f'{ident} -> {cible} ({(SORTIE / cible).stat().st_size // 1024} ko)')
-    fichier_relues.write_text(json.dumps(dict(sorted(relues.items())), ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    fichier_relues.write_text(json.dumps(dict(sorted(relues.items())), ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='')
 
 
 if __name__ == '__main__':

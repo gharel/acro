@@ -9,6 +9,15 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.5.2',
+    fonctions: [
+      {
+        fr: '93 nouvelles illustrations de figures, relues une à une.',
+        en: '93 new figure illustrations, each one reviewed.',
+      },
+    ],
+  },
+  {
     version: '0.5.1',
     fonctions: [
       {
