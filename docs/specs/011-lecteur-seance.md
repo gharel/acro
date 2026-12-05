@@ -1,6 +1,6 @@
 # 011 : lecteur de séance
 
-Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : boucle de tout l’enchaînement ajoutée ; boucle d’une seule étape et ralenti des animations à faire avec l’animation des schémas (spec 006). Lot 1.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0) : boucle de tout l’enchaînement, boucle d’une seule étape, ralenti et schéma animé depuis la figure précédente (v0.5.0). Lot 1.
 
 ## Pourquoi
 

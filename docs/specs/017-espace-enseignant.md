@@ -1,6 +1,6 @@
 # 017 : espace enseignant (élèves, groupes, présences, évaluations)
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.2.0) : activation dans Réglages, groupes, élèves, appel, évaluations rapides et suivi dans le temps, vue d’un élève et bilan imprimable, import et export CSV (modèle fourni, sans la vigilance), verrouillage par code local, export chiffré (AES-GCM), effacement d’un élève en un geste, rappel sur le consentement dans l’aide. Reste : couleur des groupes. Lot 3.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0, v0.5.0) : activation dans Réglages, groupes, élèves, appel, évaluations rapides et suivi dans le temps, vue d’un élève et bilan imprimable, import et export CSV (modèle fourni, sans la vigilance), verrouillage par code local, export chiffré (AES-GCM), effacement d’un élève en un geste, rappel sur le consentement dans l’aide. Couleur des groupes en v0.5.0 (six couleurs, pastille et nom écrit). Lot 3.
 
 ## Pourquoi
 

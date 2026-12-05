@@ -2,7 +2,7 @@
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, X } from 'lucide-react';
+import { ArrowLeft, PenLine, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -11,9 +11,12 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { Chargement } from '@/components/Chargement';
 import { ChoixEntree } from '@/components/ChoixEntree';
+import { EditeurPose, GABARITS, type Gabarit } from '@/components/EditeurPose';
 import { EnTete, Section } from '@/components/EnTete';
 import { useI18n } from '@/i18n';
-import { entree, useGroupes, type EntreeIndexee } from '@/data';
+import { entree, useGroupes, usePoses, type EntreeIndexee } from '@/data';
+import type { Pose } from '@/lib/pose';
+import type { Cle } from '@/i18n/fr';
 import { db } from '@/db/db';
 import { nouvelId } from '@/lib/enchainements';
 import { PREFIXE_PERSO, SchemaFigurePerso, type ContenuFigure, type FigurePerso } from '@/lib/figuresPerso';
@@ -67,6 +70,10 @@ function Formulaire({ existante, tout }: { existante: FigurePerso | null; tout: 
   const [sources, setSources] = useState(() => (existante?.sources ?? []).join('\n'));
   const [erreur, setErreur] = useState<string | null>(null);
   const maj = (x: Partial<ContenuFigure>) => setF((v) => ({ ...v, ...x }));
+  // Schéma (spec 006) : l’éditeur part d’un gabarit, ou de la pose déjà dessinée ; la pose suit dans f.pose.
+  const poses = usePoses();
+  const gabarits = useMemo(() => Object.fromEntries((Object.keys(GABARITS) as Gabarit[]).filter((g) => poses?.[GABARITS[g]]).map((g) => [g, poses![GABARITS[g]]])) as Partial<Record<Gabarit, Pose>>, [poses]);
+  const [departPose, setDepartPose] = useState<Pose | null>(() => existante?.pose ?? null);
   const familles = useMemo(() => [...new Set(tout.filter((e) => e.type === 'figure' && !e.perso && e.famille).map((e) => e.famille!))].sort((a, b) => a.localeCompare(b, 'fr')), [tout]);
   const prises = useMemo(() => [...new Set(tout.filter((e) => e.type === 'figure' && !e.perso && e.prise).map((e) => e.prise!))].sort((a, b) => a.localeCompare(b, 'fr')), [tout]);
 
@@ -229,6 +236,48 @@ function Formulaire({ existante, tout }: { existante: FigurePerso | null; tout: 
             {t('consignesAide')}
           </p>
         </div>
+      </Section>
+
+      <Section titre={t('schema')}>
+        {departPose ? (
+          <div className="flex flex-col gap-3">
+            <EditeurPose depart={departPose} gabarits={gabarits} onChange={(p) => maj({ pose: p })} />
+            <Button
+              type="button"
+              variant="outline"
+              className="self-start"
+              onClick={() => {
+                setDepartPose(null);
+                maj({ pose: undefined });
+              }}
+            >
+              <Trash2 aria-hidden="true" />
+              {t('retirerSchema')}
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3">
+            <p className="text-sm text-muted-foreground">{t('schemaPersoAide')}</p>
+            <div className="flex flex-wrap gap-2">
+              {(Object.keys(GABARITS) as Gabarit[])
+                .filter((g) => gabarits[g])
+                .map((g) => (
+                  <Button
+                    key={g}
+                    type="button"
+                    variant="outline"
+                    onClick={() => {
+                      setDepartPose(gabarits[g]!);
+                      maj({ pose: gabarits[g] });
+                    }}
+                  >
+                    <PenLine aria-hidden="true" />
+                    {t(`gabarit_${g}` as Cle)}
+                  </Button>
+                ))}
+            </div>
+          </div>
+        )}
       </Section>
 
       <Section titre={t('reliee')}>

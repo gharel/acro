@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { collecter, rapport, verdict, verifierTout } from './liens';
+import { collecter, liensMorts, rapport, verdict, verifierTout } from './liens';
 
 describe('contrôle des liens (spec 024)', () => {
   it('collecte les adresses uniques des sources et des vidéos, avec leurs entrées', () => {
@@ -9,6 +9,22 @@ describe('contrôle des liens (spec 024)', () => {
     ]);
     expect([...m.keys()].sort()).toEqual(['https://a.org/1', 'https://b.org/2', 'https://v.org/x']);
     expect(m.get('https://a.org/1')).toEqual(['fig-a', 'fig-b']);
+  });
+
+  it('lit aussi les sources écrites en objet { url } dans l’inventaire', () => {
+    const m = collecter([{ id: 'fig-a', sources: [{ url: 'https://a.org/1' }, 'https://b.org/2', {}] }]);
+    expect([...m.keys()].sort()).toEqual(['https://a.org/1', 'https://b.org/2']);
+  });
+
+  it('liste les seuls liens morts, triés et sans doublon, pour la mention « source à remplacer »', () => {
+    expect(
+      liensMorts([
+        { url: 'https://z.org/disparu', statut: 404, entrees: ['fig-a'] },
+        { url: 'https://a.org/robots', statut: 403, entrees: ['fig-b'] },
+        { url: 'https://b.org/vivant', statut: 200, entrees: ['fig-c'] },
+        { url: 'https://c.org/nom', statut: null, erreur: 'ENOTFOUND', entrees: ['fig-d'] },
+      ]),
+    ).toEqual(['https://c.org/nom', 'https://z.org/disparu']);
   });
 
   it('ne déclare mort que l’introuvable : un refus aux robots est à vérifier', () => {

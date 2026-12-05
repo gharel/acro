@@ -18,7 +18,18 @@ import { cn } from '@/lib/utils';
 
 function Ligne({ id, titre, aide, enLigne, children }: { id: string; titre: string; aide?: string; enLigne?: boolean; children: ReactNode }) {
   return (
-    <div className={cn('flex gap-2 px-4 py-4', enLigne ? 'items-center justify-between gap-4' : 'flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6')}>
+    // Ligne d’un interrupteur : un toucher n’importe où sur la ligne le bascule (le clavier passe par l’interrupteur lui-même).
+    <div
+      className={cn('flex gap-2 px-4 py-4', enLigne ? 'cursor-pointer items-center justify-between gap-4' : 'flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-6')}
+      onClick={
+        enLigne
+          ? (ev) => {
+              if ((ev.target as HTMLElement).closest('button, a, input, label')) return;
+              document.getElementById(id)?.click();
+            }
+          : undefined
+      }
+    >
       <div className="min-w-0">
         <Label htmlFor={id} className="text-base">
           {titre}

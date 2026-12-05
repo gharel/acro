@@ -4,6 +4,7 @@ import { Graphe, type DonneesGraphe } from '@/lib/graphe';
 import { ajoutsGraphe, estPerso, versEntree, type FigurePerso } from '@/lib/figuresPerso';
 import { plat, type Cherchable } from '@/lib/texte';
 import type { Entree, Groupe, Illustration, Picto, Terme } from './types';
+import type { Pose } from '@/lib/pose';
 
 export * from './types';
 
@@ -78,6 +79,10 @@ export const chargerGraphe = () => (graphe ??= import('./gen/graphe.json').then(
 let pictos: Promise<Record<string, Picto>> | null = null;
 export const chargerPictos = () => (pictos ??= import('./gen/pictos.json').then((m) => m.default as Record<string, Picto>));
 
+let poses: Promise<Record<string, Pose>> | null = null;
+/** Poses des figures (spec 006) : animation des transitions, éditeur, planche. */
+export const chargerPoses = () => (poses ??= import('./gen/poses.json').then((m) => m.default as unknown as Record<string, Pose>));
+
 let illustrations: Promise<Record<string, Illustration>> | null = null;
 export const chargerIllustrations = () => (illustrations ??= import('./gen/illustrations.json').then((m) => m.default as Record<string, Illustration>));
 
@@ -112,5 +117,6 @@ export async function chargerGrapheComplet(): Promise<Graphe> {
 }
 export const useGraphe = () => useCharge(chargerGrapheComplet);
 export const usePictos = () => useCharge(chargerPictos);
+export const usePoses = () => useCharge(chargerPoses);
 export const useIllustrations = () => useCharge(chargerIllustrations);
 export const useLexique = () => useCharge(chargerLexique);

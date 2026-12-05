@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Download, ExternalLink, PenLine, Trash2 } from 'lucide-react';
+import { Download, ExternalLink, LayoutGrid, PenLine, Shapes, Trash2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -13,8 +13,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
+import { EditeurPose, GABARITS, type Gabarit } from '@/components/EditeurPose';
 import { useI18n } from '@/i18n';
-import { useGroupes, type EntreeIndexee } from '@/data';
+import { useGroupes, usePoses, type EntreeIndexee } from '@/data';
+import { poseValide, type Pose } from '@/lib/pose';
 import type { Groupe } from '@/data/types';
 import { db, type Contribution } from '@/db/db';
 import { DEPOT } from '@/lib/liens';
@@ -67,6 +69,10 @@ export default function Contribuer() {
   const [choix, setChoix] = useState<EntreeIndexee | null>(null);
   const [valeurs, setValeurs] = useState<Record<string, string>>({});
   const [vus, setVus] = useState(PAS);
+  // Pose du schéma (spec 006) : dessinée dans l’éditeur, gardée en texte dans le champ « pose » de la contribution.
+  const poses = usePoses();
+  const gabarits = useMemo(() => Object.fromEntries((Object.keys(GABARITS) as Gabarit[]).filter((g) => poses?.[GABARITS[g]]).map((g) => [g, poses![GABARITS[g]]])) as Partial<Record<Gabarit, Pose>>, [poses]);
+  const [departPose, setDepartPose] = useState<Pose | null>(null);
 
   const file = useMemo(() => (tout ?? []).filter((e) => e.statut === 'nom' && GROUPES.indexOf(groupe) === GROUPES.indexOf(groupeDe(e))).sort((a, b) => nom(a).localeCompare(nom(b), 'fr')), [tout, groupe, nom]);
   const dejaFaites = useMemo(() => new Set((faites ?? []).map((c) => c.id)), [faites]);
@@ -77,6 +83,15 @@ export default function Contribuer() {
     const c = faites.find((x) => x.id === e.id);
     setChoix(e);
     setValeurs({ ...depart(e), ...(c?.champs ?? {}) });
+    const lire = (s?: string): unknown => {
+      try {
+        return s ? JSON.parse(s) : null;
+      } catch {
+        return null;
+      }
+    };
+    const p = lire(c?.champs.pose);
+    setDepartPose(poseValide(p) ? p : null);
     requestAnimationFrame(() => document.getElementById('formulaire')?.scrollIntoView({ block: 'start' }));
   };
   const enregistrer = async () => {
@@ -108,7 +123,26 @@ export default function Contribuer() {
 
   return (
     <>
-      <EnTete titre={t('contribuerTitre')} intro={t('contribuerIntro')} />
+      <EnTete
+        titre={t('contribuerTitre')}
+        intro={t('contribuerIntro')}
+        actions={
+          <>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/editeur">
+                <Shapes aria-hidden="true" />
+                {t('editeurTitre')}
+              </Link>
+            </Button>
+            <Button variant="outline" size="sm" asChild>
+              <Link to="/planche">
+                <LayoutGrid aria-hidden="true" />
+                {t('plancheTitre')}
+              </Link>
+            </Button>
+          </>
+        }
+      />
 
       {faites.length > 0 && (
         <Section
@@ -198,6 +232,34 @@ export default function Contribuer() {
                 </div>
               );
             })}
+            {choix.type === 'figure' && (
+              <fieldset className="flex flex-col gap-2">
+                <legend className="mb-1.5 text-sm leading-none font-medium">{t('poseSchema')}</legend>
+                {departPose ? (
+                  <EditeurPose depart={departPose} gabarits={gabarits} onChange={(p) => setValeurs((v) => ({ ...v, pose: JSON.stringify(p) }))} />
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {(Object.keys(GABARITS) as Gabarit[])
+                      .filter((g) => gabarits[g])
+                      .map((g) => (
+                        <Button
+                          key={g}
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => {
+                            setDepartPose(gabarits[g]!);
+                            setValeurs((v) => ({ ...v, pose: JSON.stringify(gabarits[g]) }));
+                          }}
+                        >
+                          <PenLine aria-hidden="true" />
+                          {t(`gabarit_${g}` as Cle)}
+                        </Button>
+                      ))}
+                  </div>
+                )}
+              </fieldset>
+            )}
             <p className="text-sm text-muted-foreground">{t('contributionPrudence')}</p>
             <div className="flex flex-wrap gap-2">
               <Button type="submit">{t('enregistrer')}</Button>

@@ -43,6 +43,13 @@
   --schema-sol: oklch(0.72 0.03 340);
   --solaire: oklch(0.52 0.11 65);
   --lunaire: oklch(0.48 0.09 260);
+  /* Couleurs des groupes (spec 017) : repère à côté du nom, ordre fixe, contrôlées pour les daltonismes. */
+  --groupe-bleu: #257de0;
+  --groupe-orange: #f47230;
+  --groupe-turquoise: #00b894;
+  --groupe-jaune: #f2a600;
+  --groupe-rose: #ee7fac;
+  --groupe-vert: #008a17;
 
   --radius: 0.5rem;
   --duree: 150ms;
@@ -79,6 +86,12 @@
     --schema-sol: oklch(0.45 0.03 340);
     --solaire: oklch(0.82 0.12 75);
     --lunaire: oklch(0.8 0.08 260);
+    --groupe-bleu: #338ced;
+    --groupe-orange: #e76624;
+    --groupe-turquoise: #00a888;
+    --groupe-jaune: #d28e05;
+    --groupe-rose: #e24d8b;
+    --groupe-vert: #0aac23;
   }
 }
 
@@ -111,6 +124,12 @@
   --schema-sol: oklch(0.45 0.03 340);
   --solaire: oklch(0.82 0.12 75);
   --lunaire: oklch(0.8 0.08 260);
+  --groupe-bleu: #338ced;
+  --groupe-orange: #e76624;
+  --groupe-turquoise: #00a888;
+  --groupe-jaune: #d28e05;
+  --groupe-rose: #e24d8b;
+  --groupe-vert: #0aac23;
 }
 
 @theme inline {

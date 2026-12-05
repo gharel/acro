@@ -1,9 +1,9 @@
 // Mode classe (spec 019) : vue projetée, partagée par la fenêtre de projection et l’écran unique du présentateur.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ShieldAlert } from 'lucide-react';
-import { Picto } from '@/components/Picto';
+import { SchemaAnime } from '@/components/Animation';
 import { useI18n } from '@/i18n';
-import { entree } from '@/data';
+import { entree, useGraphe } from '@/data';
 import { mmss, resteMinuteur, type EtatClasse } from '@/lib/classe';
 import { cn, maintenant } from '@/lib/utils';
 
@@ -22,6 +22,15 @@ export function useHorloge(actif: boolean) {
 export function VueProjetee({ etat, className }: { etat: EtatClasse | null; className?: string }) {
   const { t } = useI18n();
   const horloge = useHorloge(!!etat?.fin);
+  const graphe = useGraphe();
+  // Figure projetée juste avant : le schéma passe de l’une à l’autre quand le présentateur avance.
+  const [avant, setAvant] = useState<{ courante?: string; precedente?: string }>({});
+  const vu = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (etat?.figure === vu.current) return;
+    setAvant({ courante: etat?.figure, precedente: vu.current });
+    vu.current = etat?.figure;
+  }, [etat?.figure]);
   if (!etat) {
     return (
       <div className={cn('grid flex-1 place-items-center p-8 text-center', className)}>
@@ -35,6 +44,10 @@ export function VueProjetee({ etat, className }: { etat: EtatClasse | null; clas
   const f = etat.figure ? entree(etat.figure) : undefined;
   const reste = resteMinuteur(etat, horloge);
   const fr = f ? f.fr || f.en : null;
+  // Une transition, un pop ou un whip projeté se montre en boucle, de sa position de départ à celle d’arrivée.
+  const trajet = f && graphe && ['transition', 'pop', 'whip'].includes(f.type) ? graphe.passages.find((p) => p.ref === f.id && p.type !== 'suite') : undefined;
+  const trajetDe = trajet ? graphe?.noeuds.get(trajet.de)?.fig : undefined;
+  const trajetVers = trajet ? graphe?.noeuds.get(trajet.vers)?.fig : undefined;
   return (
     <div className={cn('relative flex flex-1 flex-col gap-4 p-4 sm:p-8', className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
@@ -48,7 +61,13 @@ export function VueProjetee({ etat, className }: { etat: EtatClasse | null; clas
       <div className="grid flex-1 items-center gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {f ? (
           <>
-            {f.picto ? <Picto id={f.id} nom={t('schemaTexte', { nom: fr ?? f.en })} style="deux" className="mx-auto w-full max-w-[min(70vh,36rem)]" /> : <div aria-hidden="true" />}
+            {trajetDe && trajetVers ? (
+              <SchemaAnime key={f.id} id={trajetVers} depuis={trajetDe} boucle nom={t('animationTexte', { nom: fr ?? f.en, de: graphe!.noeuds.get(trajet!.de)?.nom ?? '', vers: graphe!.noeuds.get(trajet!.vers)?.nom ?? '' })} className="mx-auto w-full max-w-[min(70vh,36rem)]" />
+            ) : f.picto ? (
+              <SchemaAnime key={f.id} id={f.id} depuis={avant.courante === f.id ? avant.precedente : undefined} nom={t('schemaTexte', { nom: fr ?? f.en })} className="mx-auto w-full max-w-[min(70vh,36rem)]" />
+            ) : (
+              <div aria-hidden="true" />
+            )}
             <div className="flex min-w-0 flex-col gap-3">
               <h1 className="text-4xl leading-tight font-semibold break-words sm:text-6xl">{fr}</h1>
               {fr !== f.en && (

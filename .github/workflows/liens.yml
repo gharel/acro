@@ -1,4 +1,5 @@
-# Contrôle hebdomadaire des liens des sources et des vidéos (spec 024). Ouvre ou met à jour un ticket s’il y a des liens morts.
+# Contrôle hebdomadaire des liens des sources et des vidéos (spec 024). Ouvre ou met à jour un ticket s’il y a des liens morts,
+# enregistre la liste des liens morts (docs/inventaire/liens-morts.json, « source à remplacer » dans les fiches) et republie le site.
 name: Contrôle des liens
 
 on:
@@ -7,8 +8,9 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  actions: write
 
 jobs:
   liens:
@@ -19,7 +21,7 @@ jobs:
         with:
           node-version: 24
       - id: liens
-        run: node scripts/liens.ts rapport-liens.md
+        run: node scripts/liens.ts rapport-liens.md docs/inventaire/liens-morts.json
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -38,3 +40,14 @@ jobs:
           else
             gh issue create --title "Liens morts dans les sources" --label liens-morts --body-file rapport-liens.md
           fi
+      - name: Liste des liens morts pour les fiches
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- docs/inventaire/liens-morts.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/inventaire/liens-morts.json
+          git commit -m "chore: liens morts du contrôle hebdomadaire (spec 024)"
+          git push
+          gh workflow run pages.yml --ref main

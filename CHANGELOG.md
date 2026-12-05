@@ -1,5 +1,18 @@
 # Journal des versions
 
+## 0.5.0 : 5 décembre 2026
+
+Spec 006 (schémas, animation, éditeur) et lot 4 (toutes les familles saisies, à relire).
+
+- **Animation des transitions** (spec 006) : la silhouette passe d’une figure à l’autre, lecture, pause, image par image et vitesse (×0,25 à ×1), toujours marquée « Animation indicative » et jamais lancée seule. Dans le lecteur : schéma animé depuis la figure précédente, boucle d’une seule étape, ralenti. En mode classe : la vue projetée anime chaque passage.
+- **Éditeur de pose** (`/editeur`) : articulations à faire glisser au doigt, à la souris ou au clavier (flèches, Maj : par 5), longueurs des membres toujours justes, pieds et mains aimantés sur l’autre personne, membres liés, grille, miroir, annuler et rétablir, aperçu à 24, 48 et 96 px, gabarits. Il sert au schéma des figures personnelles et aux contributions.
+- **Planche des pictogrammes** (`/planche`) : toutes les poses par famille, en silhouette ou en deux tons.
+- **Lot 4** : 133 poses (125 figures et 8 formes du corps), dans toutes les familles ; consignes par rôle, parade et erreurs fréquentes pour ces 125 figures, statut « complète », imprimées sur la fiche pédagogique. Une pose seulement quand la description dit où sont les appuis : les figures connues seulement par une vidéo passent « nom seul » (hors du tirage, dans la file des contributions). Tout reste « à relire » par une personne qui enseigne.
+- **Couleur des groupes** (spec 017) : six couleurs, en pastille et en toutes lettres.
+- **Source à remplacer** (spec 024) : le contrôle hebdomadaire des liens écrit les liens morts, republie l’appli, et la fiche les signale.
+- Réglages : toute la ligne d’un interrupteur se touche ; interrupteurs de 44 px au doigt.
+- Qualité : 110 tests unitaires (poses valides, animation sans saut pour toutes les paires, parade des figures de niveau 3), parcours Playwright de l’éditeur au clavier, axe-core sans violation.
+
 ## 0.4.0 : 5 décembre 2026
 
 Revue de l’interface, écran par écran, testée à 320 px avec des données remplies.

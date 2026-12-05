@@ -7,6 +7,9 @@ import bases from './gen/bases.json';
 import graphe from './gen/graphe.json';
 import pictos from './gen/pictos.json';
 import illustrations from './gen/illustrations.json';
+import poses from './gen/poses.json';
+import { poseValide } from '@/lib/pose';
+import { NOUVEAUTES } from './nouveautes';
 import { avertissementsDe } from '@/components/Avertissements';
 import { fr } from '@/i18n/fr';
 import { en } from '@/i18n/en';
@@ -53,12 +56,41 @@ describe('bibliothèque', () => {
     for (const k of Object.keys(illustrations)) expect(ids.has(k) || k.startsWith('page-'), k).toBe(true);
   });
 
+  it('ne pose que des figures décrites, avec des poses valides (spec 006)', () => {
+    const parId = new Map(tout.map((e) => [e.id, e]));
+    for (const [id, p] of Object.entries(poses)) {
+      expect(parId.get(id)?.statut, id).not.toBe('nom');
+      expect(poseValide(p), id).toBe(true);
+      expect(Object.keys(pictos), id).toContain(id);
+    }
+  });
+
+  it('donne des consignes par rôle seulement aux figures posées, avec la parade quand il la faut (lot 4)', () => {
+    const avecRoles = tout.filter((e) => e.roles);
+    expect(avecRoles.length).toBeGreaterThan(50);
+    for (const e of avecRoles) {
+      expect(e.picto, e.id).toBe(true);
+      expect(e.statut, e.id).not.toBe('nom');
+      if ((e.niveau?.n ?? 0) >= 3 || e.inversion) expect(e.roles?.parade, e.id).toBeDefined();
+      for (const l of [...Object.values(e.roles ?? {}), e.erreurs]) {
+        if (!l) continue;
+        expect(l.fr.length, e.id).toBe(l.en.length);
+        for (const x of l.fr) expect(x, e.id).not.toMatch(/ [:;!?]|'|\b(porteur|porteuse|voltigeur|voltigeuse)\b/i);
+      }
+    }
+    for (const e of tout.filter((x) => x.complete)) expect(e.roles && e.erreurs && e.picto, e.id).toBeTruthy();
+  });
+
   it('écrit les noms de rôle sans genre', () => {
     for (const d of [fr, en]) for (const v of Object.values(d)) expect(v).not.toMatch(/\b(porteur|porteuse|voltigeur|voltigeuse)\b/i);
   });
 });
 
 describe('interface', () => {
+  it('écrit « Quoi de neuf » avec la typographie française', () => {
+    for (const n of NOUVEAUTES) for (const f of n.fonctions) expect(f.fr, n.version).not.toMatch(/ [:;!?]|'/);
+  });
+
   it('a les mêmes clés en français et en anglais, sans texte vide', () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(fr).sort());
     for (const [k, v] of Object.entries(en)) expect(v, k).not.toBe('');

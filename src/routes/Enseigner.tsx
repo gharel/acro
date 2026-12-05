@@ -8,7 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
-import { FormGroupe, jourSemaine, NouveauCours, VerrouEnseignant } from '@/components/Enseignant';
+import { FormGroupe, jourSemaine, NouveauCours, PastilleGroupe, VerrouEnseignant } from '@/components/Enseignant';
 import { useI18n } from '@/i18n';
 import { db } from '@/db/db';
 import { nouvelId } from '@/lib/enchainements';
@@ -113,7 +113,10 @@ function Accueil() {
             {groupes.map((g) => (
               <li key={g.id}>
                 <Link to={`/enseigner/groupe/${g.id}`} className="flex h-full flex-col gap-1 rounded-xl border bg-card p-4 shadow-sm hover:border-input">
-                  <span className="font-semibold break-words">{g.nom}</span>
+                  <span className="flex min-w-0 items-center gap-2 font-semibold break-words">
+                    <PastilleGroupe couleur={g.couleur} />
+                    {g.nom}
+                  </span>
                   <span className="text-sm text-muted-foreground">
                     {[g.jour !== undefined ? jourSemaine(g.jour, langue) : '', g.heure, g.lieu, g.niveau ? t('niveauN', { n: g.niveau }) : ''].filter(Boolean).join(' · ') || t('nonPrecise')}
                   </span>

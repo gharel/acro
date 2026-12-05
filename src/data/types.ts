@@ -1,4 +1,5 @@
 // Modèle d’une entrée de la bibliothèque (spec 003, spec 023), tel qu’écrit par scripts/donnees.mjs.
+import type { Pose } from '@/lib/pose';
 export type TypeEntree =
   | 'figure'
   | 'machine'
@@ -52,6 +53,9 @@ export interface Entree {
   /** « nom » : la source ne donne qu’un titre ou une vidéo ; « decrite » : description reprise des sources. */
   statut: 'nom' | 'decrite';
   sources: string[];
+  /** Sources et vidéo que le contrôle des liens a trouvées mortes (spec 024) : affichées « source à remplacer ». */
+  sourcesMortes?: string[];
+  videoMorte?: boolean;
   video?: string;
   suite?: string[];
   /** Clés du graphe de chaque position de la suite (washing machines). */
@@ -74,6 +78,13 @@ export interface Entree {
   illustration?: string;
   /** Figure personnelle (spec 003) : consignes écrites par la personne, par rôle. */
   perso?: { base: string[]; voltige: string[]; parade: string[] };
+  /** Consignes par rôle (lot 4) : base et voltige, ou « à deux » au sol ; parade. À relire par une personne qui enseigne. */
+  roles?: Partial<Record<'base' | 'voltige' | 'deux' | 'parade', ListeBilingue>>;
+  erreurs?: ListeBilingue;
+  /** Pose, consignes par rôle, erreurs fréquentes et parade quand il la faut : statut « complète » (spec 023). */
+  complete?: boolean;
+  /** Pose dessinée dans l’éditeur (figure personnelle, spec 006) ; celles de la bibliothèque sont dans poses.json. */
+  pose?: Pose;
 }
 
 /** Terme du lexique (spec 008), écrit par scripts/donnees.mjs depuis docs/inventaire/lexique*.json. */

@@ -5,7 +5,8 @@
 //  - figures.json, mouvements.json, exercices.json, bases.json : entrées normalisées, par groupe
 //    (chargées à la demande, spec 021) ;
 //  - graphe.json : positions et passages (transitions, pops, whips, suites des washing machines), spec 007 ;
-//  - pictos.json : pictogramme (silhouette pleine) et schéma (deux tons) tracés par le code, spec 022 ;
+//  - pictos.json : pictogramme (silhouette pleine) et schéma (deux tons) tracés par le code (src/lib/corps.ts), spec 022 ;
+//  - poses.json : poses des figures (docs/inventaire/poses.json), pour l’animation et l’éditeur, spec 006 ;
 //  - illustrations.json : illustrations relues (spec 030), d’après public/illustrations/relues.json.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -27,7 +28,8 @@ export const plat = (s) =>
 
 const bi = (fr, en) => (fr || en ? { fr: fr || en || '', en: en || fr || '' } : undefined);
 const biListe = (fr, en) => (fr?.length || en?.length ? { fr: fr?.length ? fr : en, en: en?.length ? en : fr } : undefined);
-const nomSeul = (e) => e.titreSeul || /^Nommée? (dans la source|par Acropedia)/.test(e.description ?? '');
+// « Nom seul » (spec 023) : la source ne donne qu’un titre, ou une vidéo sans description écrite (figures).
+const nomSeul = (e) => e.titreSeul || /^Nommée? (dans la source|par Acropedia)/.test(e.description ?? '') || (e.type === 'figure' && /vidéo seulement, sans description/.test(e.description ?? ''));
 
 function normaliser(e) {
   const x = {
@@ -207,38 +209,60 @@ for (const e of entrees) if (e.type === 'machine' && e.suite?.length > 1) e.suit
   console.log(`carte : ${liste.length} positions, réseau principal de ${grand.length}, ${petits.length} petits groupes`);
 }
 
-// Pictogrammes et schémas tracés par le code (corps.mjs).
-const { corps } = await import(pathToFileURL(path.join(RACINE, 'docs/pictos/corps.mjs')).href);
-const { IDS } = await import(pathToFileURL(path.join(RACINE, 'docs/pictos/pictos.mjs')).href);
-const versBiblio = { 'forme-straight': 'forme-straight-layout' };
-// Couleurs du schéma passées en variables CSS (clair et sombre) : un style par élément.
-const SENTINELLES = { '#010101': 'var(--schema-base)', '#020202': 'var(--schema-voltige)', '#030303': 'var(--schema-sol)' };
-function enVariables(svg) {
-  return svg.replace(/<([a-z]+)([^>]*?)(\/?)>/g, (tout, tag, attrs, fin) => {
-    const styles = [];
-    const reste = attrs.replace(/\s(fill|stroke)="(#0[123]0[123]0[123])"/g, (m, prop, c) => {
-      if (!SENTINELLES[c]) return m;
-      styles.push(`${prop}:${SENTINELLES[c]}`);
-      return '';
-    });
-    return styles.length ? `<${tag}${reste} style="${styles.join(';')}"${fin}>` : tout;
-  });
-}
+// Pictogrammes et schémas tracés par le code (src/lib/corps.ts) à partir des poses (docs/inventaire/poses.json).
+const { dessiner, versSvg } = await import(pathToFileURL(path.join(RACINE, 'src/lib/corps.ts')).href);
+const { poseValide } = await import(pathToFileURL(path.join(RACINE, 'src/lib/pose.ts')).href);
+const poses = JSON.parse(fs.readFileSync(path.join(RACINE, 'docs/inventaire/poses.json'), 'utf8'));
 const pictos = {};
-for (const id of IDS) {
-  const cible = versBiblio[id] ?? id;
-  if (!entrees.some((e) => e.id === cible)) throw new Error(`pictogramme sans entrée : ${id}`);
-  pictos[cible] = {
-    plein: corps(id, 'plein'),
-    deux: enVariables(corps(id, 'deux', { base: '#010101', voltige: '#020202' }).replace(/stroke="#010101" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/, 'stroke="#030303" stroke-width="2.4" stroke-linecap="round"')),
-  };
+for (const [id, pose] of Object.entries(poses)) {
+  const e = entrees.find((x) => x.id === id);
+  if (!e) throw new Error(`pose sans entrée : ${id}`);
+  if (e.statut === 'nom') throw new Error(`pose d’une entrée « nom seul » (forme inconnue) : ${id}`);
+  if (!poseValide(pose)) throw new Error(`pose invalide : ${id}`);
+  const d = dessiner(pose);
+  pictos[id] = { plein: versSvg(d, 'plein', `plein-${id}`), deux: versSvg(d, 'deux', `deux-${id}`) };
 }
 for (const e of entrees) if (pictos[e.id]) e.picto = true;
+
+const typoFr = (v) =>
+  String(v ?? '')
+    .replace(/ :(?=\s|$)/g, '\u00a0:')
+    .replace(/ ([;!?])/g, '\u202f$1')
+    .replace(/« /g, '«\u202f')
+    .replace(/ »/g, '\u202f»')
+    .replace(/'/g, '’');
+
+// Consignes par rôle (lot 4, spec 023) : base, voltige (ou « à deux »), parade, erreurs fréquentes, à relire.
+// Une figure est « complète » quand elle a sa pose, ses consignes par rôle, ses erreurs fréquentes et, si elle
+// est de niveau 3 ou plus ou à inversion, sa parade (test automatique). « Relue » reste l’affaire d’une personne qui enseigne.
+const typoEn = (v) => String(v ?? '').replace(/'/g, '’');
+const fichierConsignes = path.join(RACINE, 'docs/inventaire/consignes.json');
+const consignes = fs.existsSync(fichierConsignes) ? JSON.parse(fs.readFileSync(fichierConsignes, 'utf8')) : {};
+for (const [id, c] of Object.entries(consignes)) {
+  const e = entrees.find((x) => x.id === id);
+  if (!e) throw new Error(`consignes sans entrée : ${id}`);
+  const liste = (l) => (l?.fr?.length && l?.en?.length ? { fr: l.fr.map((x) => typoFr(x.trim())), en: l.en.map((x) => typoEn(x.trim())) } : undefined);
+  const roles = {};
+  for (const r of ['base', 'voltige', 'deux', 'parade']) if (liste(c[r])) roles[r] = liste(c[r]);
+  if (Object.keys(roles).length) e.roles = roles;
+  if (liste(c.erreurs)) e.erreurs = liste(c.erreurs);
+  const paradeRequise = (e.niveau?.n ?? 0) >= 3 || e.inversion;
+  if (e.picto && ((roles.base && roles.voltige) || roles.deux) && e.erreurs && (!paradeRequise || roles.parade)) e.complete = true;
+}
 
 // Illustrations relues (spec 030).
 const fichierRelues = path.join(RACINE, 'public/illustrations/relues.json');
 const relues = fs.existsSync(fichierRelues) ? JSON.parse(fs.readFileSync(fichierRelues, 'utf8')) : {};
 for (const e of entrees) if (relues[e.id]) e.illustration = relues[e.id].fichier;
+
+// Liens morts relevés par le contrôle hebdomadaire (spec 024) : la fiche affiche « source à remplacer » sans masquer l’entrée.
+const fichierMorts = path.join(RACINE, 'docs/inventaire/liens-morts.json');
+const morts = new Set(fs.existsSync(fichierMorts) ? JSON.parse(fs.readFileSync(fichierMorts, 'utf8')) : []);
+for (const e of entrees) {
+  const m = e.sources.filter((u) => morts.has(u));
+  if (m.length) e.sourcesMortes = m;
+  if (e.video && morts.has(e.video)) e.videoMorte = true;
+}
 
 // Écriture par groupe.
 const GROUPES = {
@@ -249,13 +273,6 @@ const GROUPES = {
 };
 fs.mkdirSync(SORTIE, { recursive: true });
 // Lexique (spec 008) : termes relevés dans les sources (lexique.json) et couche de l’appli (lexique-appli.json).
-const typoFr = (v) =>
-  String(v ?? '')
-    .replace(/ :(?=\s|$)/g, '\u00a0:')
-    .replace(/ ([;!?])/g, '\u202f$1')
-    .replace(/« /g, '«\u202f')
-    .replace(/ »/g, '\u202f»')
-    .replace(/'/g, '’');
 const lexSources = JSON.parse(fs.readFileSync(path.join(RACINE, 'docs/inventaire/lexique.json'), 'utf8'));
 const lexAppli = JSON.parse(fs.readFileSync(path.join(RACINE, 'docs/inventaire/lexique-appli.json'), 'utf8'));
 const entreeDeNom = new Map();
@@ -282,6 +299,7 @@ const ecrire = (nom, donnees) => fs.writeFileSync(path.join(SORTIE, nom), JSON.s
 for (const [nom, types] of Object.entries(GROUPES)) ecrire(`${nom}.json`, entrees.filter((e) => types.includes(e.type)));
 ecrire('graphe.json', { noeuds: [...noeuds.values()], passages });
 ecrire('pictos.json', pictos);
+ecrire('poses.json', poses);
 ecrire('illustrations.json', relues);
 ecrire('lexique.json', lexique);
 const ids = new Set();

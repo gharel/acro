@@ -14,7 +14,7 @@ Les pictogrammes en bâtons ont été jugés trop simplistes. Acro a besoin d’
 
 | Méthode | Ce qu’elle donne | Limites |
 |---|---|---|
-| **Code** : corps en volume tracés à partir de la pose (`docs/pictos/corps.mjs`) | Pose exacte, homogène, 3 à 6 Ko, hors ligne, animable (spec 006), modifiable dans l’éditeur | Style simple, peu d’expression |
+| **Code** : corps en volume tracés à partir de la pose (`src/lib/corps.ts`) | Pose exacte, homogène, 3 à 6 Ko, hors ligne, animable (spec 006), modifiable dans l’éditeur | Style simple, peu d’expression |
 | **IA locale guidée par la pose** : FLUX.3 Klein dans Invoke (RTX 5080, déjà installé), image de référence tirée du code, puis vectorisation vtracer | Vraie illustration (tenues, galbe, ambiance), pose respectée, rien n’est envoyé en ligne, environ une minute par image | Chaque image doit être relue (mains, pieds, contacts) ; ne s’anime pas ; licence du modèle à vérifier avant publication |
 | **IA locale, autres styles** (trait fin, silhouette) | Essais du 5 décembre | Trait fin cassé et trop maigre ; la silhouette recopie la référence au lieu de dessiner un corps : écartés |
 | **IA en ligne gratuite sans compte** (Pollinations) | Rapide à essayer | Essai du 5 décembre : pose fausse, filigrane, deuxième demande refusée (paiement demandé) ; écartée |

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Trash2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Trash2, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -16,8 +16,10 @@ import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
 import { Etiquettes } from '@/components/Etiquettes';
 import { Picto } from '@/components/Picto';
+import { AnimationTransition } from '@/components/Animation';
 import { useI18n } from '@/i18n';
-import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, type CleListe } from '@/data';
+import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
+import { animable } from '@/lib/animation';
 import { db, STATUTS, type Role, type Statut } from '@/db/db';
 import type { Graphe, Passage } from '@/lib/graphe';
 import type { Cle } from '@/i18n/fr';
@@ -95,6 +97,7 @@ export default function Fiche() {
   const aller = useNavigate();
   const e = useCharge(() => chargerEntree(id), [id]);
   const graphe = useGraphe();
+  const poses = usePoses();
   // Figures et mouvements chargés pour nommer les positions, les prérequis et les passages.
   const voisins = useGroupes(['figures', 'mouvements']);
   const [miroir, setMiroir] = useState(false);
@@ -148,6 +151,8 @@ export default function Fiche() {
   const trajet = graphe && !e.picto && !e.illustration ? graphe.passages.find((p) => p.ref === e.id && p.type !== 'suite') : undefined;
   const figDe = trajet ? graphe?.noeuds.get(trajet.de)?.fig : undefined;
   const figVers = trajet ? graphe?.noeuds.get(trajet.vers)?.fig : undefined;
+  const poseDe = figDe ? (poses?.[figDe] ?? entreeDe(figDe)?.pose) : undefined;
+  const poseVers = figVers ? (poses?.[figVers] ?? entreeDe(figVers)?.pose) : undefined;
   const deuxVisuels = !!(e.picto && e.illustration);
   const alias = tousAlias ? e.alias : e.alias.slice(0, 3);
   const statutDe = (r: Role) => progres?.find((p) => p.role === r)?.statut ?? 'decouvrir';
@@ -373,6 +378,9 @@ export default function Fiche() {
         </div>
       )}
 
+      {trajet && figDe && figVers && poseDe && poseVers && animable(poseDe, poseVers) && (
+        <AnimationTransition de={poseDe} vers={poseVers} nom={n} nomDe={entreeDe(figDe) ? nom(entreeDe(figDe)!) : figDe} nomVers={entreeDe(figVers) ? nom(entreeDe(figVers)!) : figVers} />
+      )}
       {trajet && figDe && figVers && (
         <figure className="mb-8 flex items-center justify-center gap-2 rounded-xl border bg-card p-4 sm:gap-6">
           {[figDe, figVers].map((fig, i) => {
@@ -392,7 +400,7 @@ export default function Fiche() {
 
       <Section titre={t('description')}>
         {e.perso && !b(e.description) ? <p className="text-muted-foreground">{t('sansDescription')}</p> : <p className={cn('max-w-[70ch]', e.perso && 'whitespace-pre-line')}>{b(e.description)}</p>}
-        <p className="mt-3 max-w-[70ch] text-sm text-muted-foreground">{e.perso ? t('fichePerso') : e.statut === 'nom' ? t('ficheNomSeul') : t('ficheARelire')}</p>
+        <p className="mt-3 max-w-[70ch] text-sm text-muted-foreground">{e.perso ? t('fichePerso') : e.statut === 'nom' ? t('ficheNomSeul') : e.complete ? t('ficheComplete') : t('ficheARelire')}</p>
         {e.niveau && <p className="mt-1 text-sm text-muted-foreground">{e.niveau.estime ? t('niveauEstimeNote') : t('niveauIndicatif')}</p>}
       </Section>
 
@@ -430,6 +438,29 @@ export default function Fiche() {
           </dl>
         </Section>
       )}
+
+      {e.roles && (
+        <Section titre={t('consignesParRole')}>
+          <dl className="grid grid-cols-1 gap-3 sm:grid-cols-[auto_1fr] sm:gap-x-4">
+            {(['base', 'voltige', 'deux', 'parade'] as const)
+              .filter((r) => e.roles![r])
+              .map((r) => (
+                <div key={r} className="contents">
+                  <dt className="font-medium">{r === 'base' ? t('enBase') : r === 'voltige' ? t('enVoltige') : r === 'deux' ? t('aDeuxRole') : t('aLaParade')}</dt>
+                  <dd>
+                    <ul className="flex list-disc flex-col gap-1 pl-5">
+                      {bl(e.roles![r]).map((x, i) => (
+                        <li key={i}>{x}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              ))}
+          </dl>
+          <p className="mt-3 text-sm text-muted-foreground">{t('consignesARelire')}</p>
+        </Section>
+      )}
+      <Liste titre={t('erreursCourantes')} items={bl(e.erreurs)} />
 
       {LISTES.map((k) => (
         <Liste key={k} titre={t(`liste_${k}` as Cle)} items={bl(e.listes?.[k])} />
@@ -596,20 +627,22 @@ export default function Fiche() {
         <Section titre={t('sources')}>
           <ul className="flex flex-col gap-1.5">
             {e.sources.map((u) => (
-              <li key={u} className="min-w-0">
+              <li key={u} className="flex min-w-0 flex-wrap items-center gap-x-2">
                 <a href={u} rel="noopener noreferrer" target="_blank" className="lien cible inline-flex max-w-full items-center gap-1 break-all">
                   {new URL(u).hostname.replace(/^www\./, '')}
                   <span className="truncate text-muted-foreground no-underline">{decodeURIComponent(new URL(u).pathname).slice(0, 60)}</span>
                   <ExternalLink className="size-3.5 shrink-0" aria-hidden="true" />
                 </a>
+                {e.sourcesMortes?.includes(u) && <SourceARemplacer />}
               </li>
             ))}
             {e.video && (
-              <li>
+              <li className="flex flex-wrap items-center gap-x-2">
                 <a href={e.video} rel="noopener noreferrer" target="_blank" className="lien cible inline-flex items-center gap-1">
                   {t('video')}
                   <ExternalLink className="size-3.5" aria-hidden="true" />
                 </a>
+                {e.videoMorte && <SourceARemplacer />}
               </li>
             )}
           </ul>
@@ -637,5 +670,16 @@ export default function Fiche() {
         </div>
       )}
     </article>
+  );
+}
+
+/** Mention d’un lien que le contrôle hebdomadaire a trouvé mort (spec 024) : l’entrée reste affichée. */
+function SourceARemplacer() {
+  const { t } = useI18n();
+  return (
+    <span className="inline-flex items-center gap-1 rounded-[12px] border border-dashed px-2 py-0.5 text-xs text-muted-foreground">
+      <Unlink className="size-3" aria-hidden="true" />
+      {t('sourceARemplacer')}
+    </span>
   );
 }

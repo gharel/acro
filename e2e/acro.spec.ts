@@ -28,6 +28,10 @@ const ECRANS = [
   '/carte',
   '/carte?n=fig-front-bird',
   '/contribuer',
+  '/editeur',
+  '/editeur?depuis=fig-throne',
+  '/planche',
+  '/fiche/fig-airplane',
   '/decouvrir',
   '/lecteur/m:machine-3-step-3-1',
   '/apprendre/lexique',
@@ -462,6 +466,20 @@ test('figures personnelles : création reliée, fiche, bibliothèque, lien sans 
   await expect(page.getByRole('heading', { name: 'Étoile du parc' })).toHaveCount(1);
 });
 
+test('éditeur de pose : une articulation se déplace au clavier, Ctrl+Z annule (spec 006)', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/editeur?depuis=fig-throne');
+  const texte = page.getByLabel('Pose à coller');
+  await expect(texte).toHaveValue(/"fig-throne"/);
+  const avant = await texte.inputValue();
+  const zone = page.getByRole('application');
+  await zone.focus();
+  await page.keyboard.press('Shift+ArrowUp');
+  await expect(texte).not.toHaveValue(avant);
+  await page.keyboard.press('Control+z');
+  await expect(texte).toHaveValue(avant);
+});
+
 test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/fiche/fig-star');
@@ -559,6 +577,7 @@ for (const c of COMBINAISONS) {
   test(`écrans remplis, ${c.langue}, ${c.theme}`, async ({ page }, info) => {
     // Les quatre combinaisons à 390 px ; deux à 320 et 1440 px pour garder une durée raisonnable.
     test.skip(info.project.name !== '390' && (c.langue === 'fr') !== (c.theme === 'light'), 'combinaison couverte à 390 px');
+    test.setTimeout(300_000);
     await remplir(page, c);
     for (const chemin of ECRANS) await verifier(page, chemin, c.theme);
   });

@@ -9,18 +9,35 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.5.0',
+    fonctions: [
+      {
+        fr: 'Les transitions s’animent : la silhouette passe d’une figure à l’autre, au ralenti si vous le voulez, dans la fiche, le lecteur et le mode classe.',
+        en: 'Transitions come alive: the figure moves from one pose to the next, in slow motion if you like, on the page, in the player and in class mode.',
+      },
+      {
+        fr: 'Consignes par rôle, parade et erreurs fréquentes pour 125 figures, avec leur schéma ; elles restent à relire par une personne qui enseigne.',
+        en: 'Cues by role, spotting and common mistakes for 125 figures, with their diagram; they are still to be reviewed by a teacher.',
+      },
+      {
+        fr: 'Éditeur de pose : dessinez le schéma de vos propres figures ; planche de tous les pictogrammes ; couleur des groupes.',
+        en: 'Pose editor: draw the diagram of your own figures; sheet of every pictogram; group colours.',
+      },
+    ],
+  },
+  {
     version: '0.4.0',
     fonctions: [
       {
-        fr: 'Bibliothèque plus directe sur téléphone : les types défilent sur une ligne, les filtres se replient, les figures arrivent en premier.',
+        fr: 'Bibliothèque plus directe sur téléphone : les types défilent sur une ligne, les filtres se replient, les figures arrivent en premier.',
         en: 'A more direct library on phones: types scroll on one line, filters fold away, figures come first.',
       },
       {
-        fr: 'Fiches plus claires : action principale d’abord, illustration et schéma en bascule, une transition montre ses deux positions.',
+        fr: 'Fiches plus claires : action principale d’abord, illustration et schéma en bascule, une transition montre ses deux positions.',
         en: 'Clearer pages: main action first, illustration and diagram side by side or toggled, a transition shows both its positions.',
       },
       {
-        fr: 'Accueil et Pratiquer : vos raccourcis passent en tête ; tirage au sort, atelier et carte plus faciles au doigt.',
+        fr: 'Accueil et Pratiquer : vos raccourcis passent en tête ; tirage au sort, atelier et carte plus faciles au doigt.',
         en: 'Home and Practice: your shortcuts come first; random draw, workshop and map easier by touch.',
       },
     ],
@@ -29,11 +46,11 @@ export const NOUVEAUTES: Nouveautes[] = [
     version: '0.3.0',
     fonctions: [
       {
-        fr: 'Vos propres figures : créez-les depuis la bibliothèque, reliez-les aux autres, retrouvez-les sur la carte et dans l’atelier.',
+        fr: 'Vos propres figures : créez-les depuis la bibliothèque, reliez-les aux autres, retrouvez-les sur la carte et dans l’atelier.',
         en: 'Your own figures: create them from the library, link them to the others, find them on the map and in the workshop.',
       },
       {
-        fr: 'Partage d’une figure par lien : seule la figure part, jamais vos notes ni vos progrès.',
+        fr: 'Partage d’une figure par lien : seule la figure part, jamais vos notes ni vos progrès.',
         en: 'Share a figure by link: only the figure goes, never your notes or progress.',
       },
     ],
@@ -42,22 +59,22 @@ export const NOUVEAUTES: Nouveautes[] = [
     version: '0.2.0',
     fonctions: [
       {
-        fr: 'Carte des figures : toutes les positions, leurs passages et le chemin le plus court de l’une à l’autre.',
+        fr: 'Carte des figures : toutes les positions, leurs passages et le chemin le plus court de l’une à l’autre.',
         en: 'Figure map: every position, its transitions and the shortest path from one to another.',
       },
       { fr: 'Washing machines prêtes à jouer en boucle, depuis Pratiquer ou leur fiche.', en: 'Washing machines ready to play on a loop, from Practice or their page.' },
-      { fr: 'Atelier : les étapes se rangent en les faisant glisser, au doigt, à la souris ou au clavier.', en: 'Workshop: reorder steps by dragging them, by touch, mouse or keyboard.' },
+      { fr: 'Atelier : les étapes se rangent en les faisant glisser, au doigt, à la souris ou au clavier.', en: 'Workshop: reorder steps by dragging them, by touch, mouse or keyboard.' },
       {
-        fr: 'Bibliothèque : recherche par appuis (« qui touche quoi »), filtre par statut et filtres enregistrés.',
+        fr: 'Bibliothèque : recherche par appuis (« qui touche quoi »), filtre par statut et filtres enregistrés.',
         en: 'Library: search by contact points (“who touches what”), filter by status and saved filters.',
       },
       { fr: 'Mode contributeur pour compléter les entrées qui n’ont qu’un nom.', en: 'Contributor mode to complete the entries that only have a name.' },
       { fr: 'Lexique français-anglais, quiz et cartes à retourner pour mémoriser.', en: 'French-English glossary, quizzes and flashcards to memorise.' },
       { fr: 'Minuteur de renforcement et journal de séance complet (lieu, partenaires, ressenti, douleurs).', en: 'Strength timer and a full session log (place, partners, how it felt, aches).' },
       { fr: 'Partenaires, Duo par QR code pour comparer vos progrès, jam avec rotations minutées.', en: 'Partners, Duo by QR code to compare progress, jams with timed rotations.' },
-      { fr: 'Vos vidéos et photos : boucle A-B, image par image, ralenti, comparaison côte à côte.', en: 'Your videos and photos: A-B loop, frame by frame, slow motion, side-by-side comparison.' },
+      { fr: 'Vos vidéos et photos : boucle A-B, image par image, ralenti, comparaison côte à côte.', en: 'Your videos and photos: A-B loop, frame by frame, slow motion, side-by-side comparison.' },
       {
-        fr: 'Espace enseignant : élèves, appel, plans de cours, cycles, mode classe projeté et documents à imprimer.',
+        fr: 'Espace enseignant : élèves, appel, plans de cours, cycles, mode classe projeté et documents à imprimer.',
         en: 'Teacher space: students, attendance, lesson plans, series, projected class mode and printable documents.',
       },
     ],

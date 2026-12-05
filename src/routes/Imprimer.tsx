@@ -164,6 +164,21 @@ function DocFigure() {
       <Rubrique titre={t('objectif')}>
         <Lignes n={2} />
       </Rubrique>
+      {e.roles && (
+        <Rubrique titre={t('consignesParRole')}>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+            {(['base', 'voltige', 'deux', 'parade'] as const)
+              .filter((r) => e.roles![r])
+              .map((r) => (
+                <div key={r} className="contents">
+                  <dt className="font-medium">{r === 'base' ? t('enBase') : r === 'voltige' ? t('enVoltige') : r === 'deux' ? t('aDeuxRole') : t('aLaParade')}</dt>
+                  <dd>{bl(e.roles![r]).join(' · ')}</dd>
+                </div>
+              ))}
+          </dl>
+          <p className="mt-1 text-xs text-muted-foreground">{t('consignesARelire')}</p>
+        </Rubrique>
+      )}
       <Rubrique titre={t('pointsCles')}>
         {bl(e.listes?.consignes).length ? (
           <ol className="flex list-decimal flex-col gap-1 pl-5">
@@ -185,6 +200,13 @@ function DocFigure() {
         <Lignes n={2} />
       </Rubrique>
       <Rubrique titre={t('erreursFrequentes')}>
+        {bl(e.erreurs).length > 0 && (
+          <ul className="mb-2 flex list-disc flex-col gap-0.5 pl-5 text-sm">
+            {bl(e.erreurs).map((x, i) => (
+              <li key={i}>{x}</li>
+            ))}
+          </ul>
+        )}
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-sm font-medium">{t('enBase')}</p>

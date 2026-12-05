@@ -1,6 +1,6 @@
 # 003 : bibliothèque exhaustive, modèle et couverture
 
-Statut : validée le 5 décembre 2026, **codée** (v0.1.0 ; figures personnelles en v0.3.0). Lot 1 (modèle et premières familles), puis complétée à chaque lot. Le schéma d’une figure personnelle attend l’éditeur de la spec 006.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0 ; figures personnelles en v0.3.0). Lot 1 (modèle et premières familles), puis complétée à chaque lot. Le schéma d’une figure personnelle se dessine dans l’éditeur de pose (spec 006, v0.5.0).
 
 ## Pourquoi
 

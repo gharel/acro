@@ -33,14 +33,18 @@ STYLES = {
     'editorial': 'a warm editorial illustration in a soft risograph style, two stylized faceless people in loose yoga clothes, gentle grain texture, raspberry, coral and plum tones, plain cream background, no text',
 }
 
-def generer(ref, sortie, style, graine=7, scene=''):
+def generer(ref, sortie, style, graine=7, scene='', personnes=2):
     image = televerser(ref) if ref != '-' else None
     flux = modele('flux3', 'main')
-    if 'forme-' in ref:
+    if personnes >= 3:
+        groupe = STYLES[style].replace('two stylized faceless athletes', f'{personnes} stylized faceless athletes').replace('two faceless human silhouettes', f'{personnes} faceless human silhouettes').replace('two stylized faceless people', f'{personnes} stylized faceless people')
+        invite = (f'Redraw the group acroyoga pose shown in <ref_image_0> as {groupe}, with exactly {personnes} people. Keep exactly the same pose, the same contact points between the people, '
+                  'the same limb positions and the same framing, with feet and hands firmly touching where they touch in the reference. The blue figures are the bases, the orange figures are the flyers; do not use blue or orange anywhere, hair is dark plum or brown.')
+    elif 'forme-' in ref or personnes == 1:
         solo = STYLES[style].replace('two stylized faceless athletes', 'one stylized faceless athlete').replace('two faceless human silhouettes', 'one faceless human silhouette').replace('two stylized faceless people', 'one stylized faceless person')
         invite = (f'Redraw the body shape shown in <ref_image_0> as {solo}, with a single person only. Keep exactly the same pose, '
                   'the same limb positions and the same framing; do not use blue anywhere, hair is dark plum or brown.')
-    else:
+    if personnes == 2 and 'forme-' not in ref:
       invite = (f'Redraw the acroyoga pose shown in <ref_image_0> as {STYLES[style]}. Keep exactly the same pose, the same contact points between the two people, '
               'the same limb positions and the same framing, with feet and hands firmly touching where they touch in the reference. The blue figure is the base, the orange figure is the flyer; do not use blue or orange anywhere, hair is dark plum or brown.')
     if scene:

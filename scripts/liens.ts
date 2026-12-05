@@ -1,11 +1,13 @@
 // Contrôle des liens des sources et des vidéos (spec 024), lancé chaque semaine par la CI (.github/workflows/liens.yml).
-// Usage : node scripts/liens.ts [rapport.md]. Écrit un rapport Markdown ; « morts=N » dans GITHUB_OUTPUT.
+// Usage : node scripts/liens.ts [rapport.md] [liens-morts.json]. Écrit un rapport Markdown et la liste des liens morts,
+// que scripts/donnees.mjs lit pour afficher « source à remplacer » dans les fiches ; « morts=N » dans GITHUB_OUTPUT.
 // Un site qui refuse les robots (401, 403, 429) n’est pas compté mort : il est listé « à vérifier à la main ».
 import { appendFileSync, readFileSync, writeFileSync } from 'node:fs';
 
 export interface EntreeLiens {
   id: string;
-  sources?: string[];
+  /** Une source est une adresse, ou un objet { url } dans l’inventaire. */
+  sources?: (string | { url?: string })[];
   video?: string | null;
 }
 export interface Resultat {
@@ -20,7 +22,8 @@ export type Verdict = 'ok' | 'mort' | 'a-verifier';
 export function collecter(entrees: EntreeLiens[]): Map<string, string[]> {
   const m = new Map<string, string[]>();
   for (const e of entrees)
-    for (const u of [...(e.sources ?? []), ...(e.video ? [e.video] : [])]) {
+    for (const u of [...(e.sources ?? []).map((s) => (typeof s === 'string' ? s : s?.url)), ...(e.video ? [e.video] : [])]) {
+      if (!u) continue;
       if (!m.has(u)) m.set(u, []);
       if (!m.get(u)!.includes(e.id)) m.get(u)!.push(e.id);
     }
@@ -33,6 +36,9 @@ export function verdict(r: Pick<Resultat, 'statut' | 'erreur'>): Verdict {
   if (r.statut >= 200 && r.statut < 400) return 'ok';
   return 'a-verifier';
 }
+
+/** Liste triée des liens morts, sans doublon : ce que l’appli affiche comme « source à remplacer ». */
+export const liensMorts = (resultats: Resultat[]): string[] => [...new Set(resultats.filter((r) => verdict(r) === 'mort').map((r) => r.url))].sort();
 
 export function rapport(resultats: Resultat[], date: string): string {
   const morts = resultats.filter((r) => verdict(r) === 'mort');
@@ -107,9 +113,11 @@ export async function verifierTout(liens: Map<string, string[]>, verif = verifie
 
 if (process.argv[1]?.endsWith('liens.ts')) {
   const sortie = process.argv[2] ?? 'rapport-liens.md';
+  const sortieMorts = process.argv[3] ?? new URL('../docs/inventaire/liens-morts.json', import.meta.url);
   const entrees = JSON.parse(readFileSync(new URL('../docs/inventaire/bibliotheque.json', import.meta.url), 'utf8')) as EntreeLiens[];
   const resultats = await verifierTout(collecter(entrees));
   writeFileSync(sortie, rapport(resultats, new Date().toISOString().slice(0, 10)));
+  writeFileSync(sortieMorts, JSON.stringify(liensMorts(resultats), null, 2) + '\n');
   const morts = resultats.filter((r) => verdict(r) === 'mort').length;
   console.log(`${resultats.length} liens, ${morts} morts. Rapport : ${sortie}`);
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `morts=${morts}\n`);

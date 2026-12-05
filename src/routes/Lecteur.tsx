@@ -1,14 +1,14 @@
 // Lecteur de séance (spec 011) : plein écran, voix, minuteur, commandes au clavier, au casque et à l’écran.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
-import { Pause, Play, Repeat, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
+import { Pause, Play, Repeat, Repeat1, SkipBack, SkipForward, Volume2, VolumeX, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { Chargement } from '@/components/Chargement';
-import { Picto } from '@/components/Picto';
+import { SchemaAnime } from '@/components/Animation';
 import { IconeType } from '@/components/CarteEntree';
 import { useI18n } from '@/i18n';
 import { chargerEntree, entree, useGraphe, useGroupes } from '@/data';
@@ -44,6 +44,10 @@ export default function Lecteur() {
   const machine = source.startsWith('m:');
   // Boucle de tout l’enchaînement (spec 011) : active d’office pour une washing machine.
   const [boucle, setBoucle] = useState(machine);
+  // Boucle d’une seule étape et ralenti des animations (spec 011).
+  const [boucleEtape, setBoucleEtape] = useState(false);
+  const [ralenti, setRalenti] = useState<1 | 0.5 | 0.25>(1);
+  const [relance, setRelance] = useState(0);
   const [tours, setTours] = useState(1);
 
   useEffect(() => {
@@ -93,6 +97,7 @@ export default function Lecteur() {
       }
       setI(n);
       setPause(false);
+      setRelance((x) => x + 1);
       demarrerEtape(n);
     },
     [etapes.length, demarrerEtape, terminer, boucle],
@@ -118,10 +123,10 @@ export default function Lecteur() {
         dernierBip.current = s;
         if (!lunaire && r.voix) bip(660);
       }
-      if (reste <= 0) aller_(i + 1);
+      if (reste <= 0) aller_(boucleEtape ? i : i + 1);
     }, 200);
     return () => clearInterval(tic);
-  }, [etape, pause, fini, i, aller_, lunaire, r.voix]);
+  }, [etape, pause, fini, i, aller_, lunaire, r.voix, boucleEtape]);
 
   const basculerPause = useCallback(() => {
     if (!etape || fini) return;
@@ -237,7 +242,9 @@ export default function Lecteur() {
   const fiche = ficheEtape(etape.cle, graphe);
   const e = fiche ? entree(fiche) : undefined;
   const autre = e ? autreNom(e) : null;
-  const suivante = etapes[i + 1] ?? (boucle ? etapes[0] : undefined);
+  const suivante = boucleEtape ? etape : (etapes[i + 1] ?? (boucle ? etapes[0] : undefined));
+  // Figure de l’étape d’avant : le schéma passe de l’une à l’autre (le tour suivant repart de la dernière).
+  const precedente = boucleEtape ? undefined : ficheEtape((etapes[i - 1] ?? (tours > 1 ? etapes[etapes.length - 1] : undefined))?.cle ?? '', graphe);
   const secondes = Math.ceil(restant / 1000);
 
   return (
@@ -247,6 +254,12 @@ export default function Lecteur() {
           <X aria-hidden="true" />
         </Button>
         <h1 className="min-w-0 flex-1 truncate text-base font-semibold">{donnees.nom}</h1>
+        <Button variant="ghost" size="sm" onClick={() => setRalenti((v) => (v === 1 ? 0.5 : v === 0.5 ? 0.25 : 1))} aria-label={t('vitesseAnimations', { v: `${ralenti.toLocaleString(langue)}×` })} className="chiffres px-2">
+          {`${ralenti.toLocaleString(langue)}×`}
+        </Button>
+        <Button variant="ghost" size="icon" aria-pressed={boucleEtape} onClick={() => setBoucleEtape((b) => !b)} aria-label={t('boucleEtape')} className={cn(boucleEtape && 'text-primary')}>
+          <Repeat1 aria-hidden="true" />
+        </Button>
         <Button variant="ghost" size="icon" aria-pressed={boucle} onClick={() => setBoucle((b) => !b)} aria-label={t('boucle')} className={cn(boucle && 'text-primary')}>
           <Repeat aria-hidden="true" />
         </Button>
@@ -263,7 +276,7 @@ export default function Lecteur() {
           {boucle && tours > 1 && ` · ${t('tourN', { n: tours })}`}
         </span>
         {e?.picto ? (
-          <Picto id={e.id} nom={t('schemaTexte', { nom: nom(e) })} style="deux" className="w-[min(70vw,42dvh)]" />
+          <SchemaAnime key={relance} id={e.id} depuis={precedente ?? undefined} vitesse={ralenti} nom={t('schemaTexte', { nom: nom(e) })} className="w-[min(70vw,42dvh)]" />
         ) : (
           <span className="grid size-28 place-items-center rounded-2xl bg-muted text-muted-foreground">{e ? <IconeType type={e.type} className="size-12" /> : <IconeType type="transition" className="size-12" />}</span>
         )}

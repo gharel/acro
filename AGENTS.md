@@ -6,7 +6,7 @@ Les demandes explicites de l’utilisateur priment sur ce document.
 
 ## État du projet
 
-**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 30 specs sont **validées** (5 décembre 2026) ; le statut de chacune (codée, codée en partie, à coder) est en tête de son fichier. **v0.1.0 publiée le 5 décembre 2026**, **v0.2.0 le même jour** (lots 1 à 3 : carte, lexique et quiz, journal, Duo et jam, médias, espace enseignant, mode classe, documents imprimables), **v0.3.0** ensuite (figures personnelles, spec 003), **v0.4.0** (revue de l’interface à 320 px) sur https://gharel.github.io/acro/ (voir `CHANGELOG.md`). Base Dexie en version 4 (figures personnelles) : toute nouvelle table passe par une nouvelle version. Illustrations : code (pictogrammes, schémas) et IA locale au style éditorial, en WebP, relues une à une (spec 030). La maquette `maquette/` (HTML sans framework) n’évolue plus.
+**Cadrage du 4 décembre 2026** : nom Acro, dépôt public `gharel/acro` (licence MIT), interface en français et en anglais (ADR 0004), shadcn/ui officiel sur React, Vite, TypeScript et Tailwind (ADR 0003), données locales (ADR 0005), appli installable (ADR 0006), couleur de marque **framboise** (teinte 340), logo « Le mot » (`docs/logo/acro.svg`, choisi le 4 décembre 2026). Les 30 specs sont **validées** (5 décembre 2026) ; le statut de chacune (codée, codée en partie, à coder) est en tête de son fichier. **v0.1.0 publiée le 5 décembre 2026**, **v0.2.0 le même jour** (lots 1 à 3 : carte, lexique et quiz, journal, Duo et jam, médias, espace enseignant, mode classe, documents imprimables), **v0.3.0** ensuite (figures personnelles, spec 003), **v0.4.0** (revue de l’interface à 320 px), **v0.5.0** (spec 006 : éditeur de pose, animation des transitions, planche des pictogrammes ; lot 4 : poses, consignes par rôle et illustrations de toutes les familles, à relire) sur https://gharel.github.io/acro/ (voir `CHANGELOG.md`). Base Dexie en version 4 (figures personnelles) : toute nouvelle table passe par une nouvelle version. Illustrations : code (pictogrammes, schémas) et IA locale au style éditorial, en WebP, relues une à une (spec 030). La maquette `maquette/` (HTML sans framework) n’évolue plus.
 
 ## Le produit
 
@@ -20,12 +20,13 @@ src/
   components/      Composants de l’appli (schéma, carte de figure, lecteur…)
   routes/          Un fichier par écran (Bibliotheque, Fiche, Atelier, Tirage, Lecteur, Progres, Apprendre, PageBases…)
   data/            Types et chargement par groupe ; gen/ écrit par scripts/donnees.mjs (figures, mouvements, exercices, bases, graphe, pictos, illustrations)
-  lib/             Logique sans interface : graphe, tirage, schémas (cinématique), répétition espacée, minuteur, partage
+  lib/             Logique sans interface : graphe, tirage, pose.ts (modèle et cinématique), corps.ts (rendu SVG), animation.ts, répétition espacée, minuteur, partage
   db/              Dexie : tables, migrations, export et import (Zod)
   i18n/            fr.ts, en.ts, clés typées
 e2e/               Parcours Playwright et axe-core
 public/illustrations/  Illustrations relues (WebP) et relues.json
-scripts/           donnees.mjs
+scripts/           donnees.mjs, poses.mjs (lecture et écriture de poses.json), liens.ts (contrôle des liens)
+docs/inventaire/   bibliotheque.json, poses.json (une pose par figure décrite), consignes.json (consignes par rôle), liens-morts.json
 maquette/          Prototype v0 en HTML (référence, ne plus le faire évoluer)
 docs/              PLAN.md, BENCHMARK.md, BIBLIOTHEQUE.md, adr/, specs/, captures/
 ```
@@ -53,7 +54,7 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 - **Noms** : le nom le plus répandu pour chaque figure. Le français seulement s’il est très utilisé (au moins deux sources francophones, `fr` et `frSource`) ; sinon l’anglais, en français aussi, le nom français relevé en alias. Mots de la pratique (« washing machine », « pop », « whip ») en anglais. Les textes (descriptions, consignes) sont toujours dans les deux langues.
 - **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`) ; jamais de conseil médical.
 - **Rôles sans genre** : base, voltige, parade (« à deux » pour les figures au sol).
-- **Pictogrammes et schémas** (specs 022 et 006) : tracés par le code à partir de la pose de la figure. **Illustrations** (spec 030) : redessinées par une IA locale à partir de cette pose (style éditorial, WebP), relues une par une avant publication ; jamais d’IA dans l’appli ni de service en ligne. Une banque d’images sert de référence de style, jamais de source à décalquer.
+- **Pictogrammes et schémas** (specs 022 et 006) : tracés par le code à partir de la pose de la figure (`docs/inventaire/poses.json`). Une pose seulement quand la description dit où sont les appuis ; une figure connue seulement par une vidéo est « nom seul », sans pose ni consignes. Des consignes par rôle (`consignes.json`) seulement pour une figure posée. **Illustrations** (spec 030) : redessinées par une IA locale à partir de cette pose (style éditorial, WebP), relues une par une avant publication ; jamais d’IA dans l’appli ni de service en ligne. Une banque d’images sert de référence de style, jamais de source à décalquer.
 - Chaque figure à inversion, pop ou whip affiche son avertissement ; chaque figure de niveau 3 ou plus a une consigne de parade (test automatique).
 
 ### Design

@@ -14,6 +14,8 @@ import { useReglages } from '@/db/reglages';
 import { empreinte } from '@/lib/chiffrement';
 import { nouvelId } from '@/lib/enchainements';
 import { blocsDuModele, MODELES_COURS } from '@/lib/enseignement';
+import { COULEURS_GROUPE, varCouleurGroupe } from '@/lib/couleursGroupe';
+import { cn } from '@/lib/utils';
 import { maintenant } from '@/lib/utils';
 import type { Cle } from '@/i18n/fr';
 
@@ -206,6 +208,13 @@ export function NouveauCours({ ouvert, fermer, cycle, groupeInitial }: { ouvert:
 }
 
 /** Ajout ou modification d’un groupe. */
+/** Repère de couleur d’un groupe, toujours à côté de son nom ou de sa couleur écrite. */
+export function PastilleGroupe({ couleur, className }: { couleur?: string; className?: string }) {
+  const fond = varCouleurGroupe(couleur);
+  if (!fond) return null;
+  return <span aria-hidden="true" className={cn('inline-block size-3 shrink-0 rounded-[4px]', className)} style={{ backgroundColor: fond }} />;
+}
+
 export function FormGroupe({ groupe, ouvert, fermer }: { groupe?: Groupe; ouvert: boolean; fermer: (id?: string) => void }) {
   const { t, langue } = useI18n();
   const [g, setG] = useState<Groupe>(groupe ?? { id: '', nom: '' });
@@ -278,6 +287,29 @@ export function FormGroupe({ groupe, ouvert, fermer }: { groupe?: Groupe; ouvert
               </SelectContent>
             </Select>
           </div>
+          <fieldset className="flex flex-col gap-1.5 sm:col-span-2">
+            <legend className="mb-1.5 text-sm leading-none font-medium">
+              {t('couleur')}
+              <span className="font-normal text-muted-foreground"> · {g.couleur && varCouleurGroupe(g.couleur) ? t(`couleur_${g.couleur}` as Cle) : t('aucuneCouleur')}</span>
+            </legend>
+            <div className="flex flex-wrap gap-2">
+              {([undefined, ...COULEURS_GROUPE] as const).map((c) => (
+                <label
+                  key={c ?? 'aucune'}
+                  title={c ? t(`couleur_${c}` as Cle) : t('aucuneCouleur')}
+                  className="relative flex size-9 cursor-pointer items-center justify-center rounded-lg border bg-background has-checked:border-foreground has-checked:ring-2 has-checked:ring-ring/50 has-focus-visible:ring-[3px] has-focus-visible:ring-ring/50 pointer-coarse:size-11"
+                >
+                  <input type="radio" name="couleur-groupe" className="sr-only" checked={(g.couleur ?? undefined) === c || (!c && !varCouleurGroupe(g.couleur))} onChange={() => champ('couleur', c)} />
+                  <span className="sr-only">{c ? t(`couleur_${c}` as Cle) : t('aucuneCouleur')}</span>
+                  {c ? (
+                    <span aria-hidden="true" className="size-5 rounded-[6px]" style={{ backgroundColor: varCouleurGroupe(c) }} />
+                  ) : (
+                    <span aria-hidden="true" className="size-5 rounded-[6px] border border-dashed border-muted-foreground" />
+                  )}
+                </label>
+              ))}
+            </div>
+          </fieldset>
         </form>
         <DialogFooter>
           <Button variant="outline" onClick={() => fermer()}>

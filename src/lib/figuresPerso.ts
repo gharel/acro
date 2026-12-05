@@ -4,6 +4,7 @@
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
 import { z } from 'zod';
 import type { Entree } from '@/data/types';
+import { arrondirPose, poseValide, type Pose } from './pose';
 import type { Noeud, Passage } from './graphe';
 
 export const PREFIXE_PERSO = 'perso-';
@@ -31,6 +32,11 @@ export const SchemaContenuFigure = z.strictObject({
   vientDe: z.array(id).max(20).default([]),
   vaVers: z.array(id).max(20).default([]),
   sources: z.array(url).max(5).default([]),
+  /** Pose dessinée dans l’éditeur (spec 006) : vérifiée, arrondie, sans rien de personnel. */
+  pose: z
+    .custom<Pose>((v) => poseValide(v), 'pose')
+    .transform((p) => arrondirPose(p))
+    .optional(),
 });
 export type ContenuFigure = z.infer<typeof SchemaContenuFigure>;
 
@@ -67,6 +73,7 @@ export function versEntree(f: FigurePerso): Entree {
     statut: 'decrite',
     sources: f.sources,
     ...(f.prerequis.length ? { prerequisIds: f.prerequis, prerequis: f.prerequis } : {}),
+    ...(f.pose ? { pose: f.pose, picto: true } : {}),
     perso: {
       base: lignes(f.consignes.base),
       voltige: lignes(f.consignes.voltige),

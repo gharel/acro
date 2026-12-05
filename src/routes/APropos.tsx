@@ -19,12 +19,13 @@ export default function APropos() {
     () =>
       ORDRE.map((type) => {
         const l = (tout ?? []).filter((e) => e.type === type);
-        return { type, total: l.length, decrites: l.filter((e) => e.statut === 'decrite').length };
+        return { type, total: l.length, decrites: l.filter((e) => e.statut === 'decrite').length, completes: l.filter((e) => e.complete).length };
       }).filter((l) => l.total > 0),
     [tout],
   );
   const total = lignes.reduce((s, l) => s + l.total, 0);
   const decrites = lignes.reduce((s, l) => s + l.decrites, 0);
+  const completes = lignes.reduce((s, l) => s + l.completes, 0);
 
   return (
     <>
@@ -67,6 +68,9 @@ export default function APropos() {
                   <th scope="col" className="px-3 py-2 text-right font-medium">
                     {t('colonneNomSeul')}
                   </th>
+                  <th scope="col" className="px-3 py-2 text-right font-medium">
+                    {t('colonneCompletes')}
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -78,6 +82,7 @@ export default function APropos() {
                     <td className="chiffres px-3 py-2 text-right">{nombre(l.total)}</td>
                     <td className="chiffres px-3 py-2 text-right">{nombre(l.decrites)}</td>
                     <td className="chiffres px-3 py-2 text-right">{nombre(l.total - l.decrites)}</td>
+                    <td className="chiffres px-3 py-2 text-right">{nombre(l.completes)}</td>
                   </tr>
                 ))}
                 <tr className="border-t font-medium">
@@ -87,10 +92,19 @@ export default function APropos() {
                   <td className="chiffres px-3 py-2 text-right">{nombre(total)}</td>
                   <td className="chiffres px-3 py-2 text-right">{nombre(decrites)}</td>
                   <td className="chiffres px-3 py-2 text-right">{nombre(total - decrites)}</td>
+                  <td className="chiffres px-3 py-2 text-right">{nombre(completes)}</td>
                 </tr>
               </tbody>
             </table>
           </div>
+        )}
+        {tout && (
+          <p className="mt-3 text-sm text-muted-foreground">
+            {t('couverturePictos', { n: tout.filter((e) => e.type === 'figure' && e.picto && !e.perso).length, total: tout.filter((e) => e.type === 'figure' && e.statut === 'decrite' && !e.perso).length })}{' '}
+            <Link to="/planche" className="lien">
+              {t('voirPlanche')}
+            </Link>
+          </p>
         )}
       </Section>
 

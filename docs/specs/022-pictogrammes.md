@@ -1,6 +1,6 @@
 # 022 : pictogrammes des figures
 
-Statut : validée le 5 décembre 2026, **codée** (v0.1.0). Lot 1 (style, générateur, figures du lot 1), puis chaque famille avec sa saisie, toutes au lot 4.
+Statut : validée le 5 décembre 2026, **codée** (v0.1.0 ; v0.5.0 : 133 poses, toutes les familles, au lot 4). Lot 1 (style, générateur, figures du lot 1), puis chaque famille avec sa saisie. Seules les figures dont la description dit où sont les appuis ont une pose ; les autres restent sans pictogramme jusqu’à la relecture.
 
 ## Pourquoi
 
@@ -11,7 +11,7 @@ Dans une liste de 260 figures, le nom ne suffit pas : on reconnaît une figure 
 - **Un pictogramme par figure**, tiré de la même description de pose que le schéma (ADR 0002, spec 006) : une seule saisie, deux rendus.
   - Le **schéma** explique : couleurs par rôle, légende, membres lointains atténués, grand format dans la fiche.
   - Le **pictogramme** fait reconnaître : silhouette pleine d’une seule couleur, sans légende.
-- **Style** (planche `docs/captures/pictos-style.png`, prototype `docs/pictos/pictos.mjs` pour les poses, `docs/pictos/corps.mjs` pour les corps en volume, `docs/pictos/publier.mjs` pour écrire `pictos.json`) :
+- **Style** (planche `docs/captures/pictos-style.png`, poses dans `docs/inventaire/poses.json`, modèle `src/lib/pose.ts`, corps en volume `src/lib/corps.ts`, `pictos.json` écrit par `scripts/donnees.mjs`) :
   - traits épais à bouts ronds, tête ronde pleine, proportions identiques pour tout le monde ;
   - une seule couleur (`currentColor`), la voltige **détourée** sur la base par un liseré vide : on lit qui est devant sans seconde couleur ;
   - trait de sol sous les figures au sol ou à base allongée ;

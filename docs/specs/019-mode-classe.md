@@ -1,6 +1,6 @@
 # 019 : mode classe (projection, vue présentateur, rotations)
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.2.0) : vue présentateur et vue projetée synchronisées par `BroadcastChannel` (reprise à la réouverture), écran unique avec commandes discrètes, déroulé d’un plan bloc par bloc ou séance improvisée, minuteur du bloc, rappel sécurité, notes privées et vigilances des présents, rotations depuis l’appel (jam de la spec 014, défi du tour), clavier et télécommande. Reste : animation de transition (attend l’animation des schémas, spec 006). Lot 3.
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0, v0.5.0) : vue présentateur et vue projetée synchronisées par `BroadcastChannel` (reprise à la réouverture), écran unique avec commandes discrètes, déroulé d’un plan bloc par bloc ou séance improvisée, minuteur du bloc, rappel sécurité, notes privées et vigilances des présents, rotations depuis l’appel (jam de la spec 014, défi du tour), clavier et télécommande. Animation de transition en v0.5.0 (spec 006). Lot 3.
 
 ## Pourquoi
 

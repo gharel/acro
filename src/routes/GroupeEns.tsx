@@ -9,7 +9,9 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Chargement } from '@/components/Chargement';
 import { EnTete, Section } from '@/components/EnTete';
-import { FormGroupe, jourSemaine, NouveauCours, VerrouEnseignant } from '@/components/Enseignant';
+import { FormGroupe, jourSemaine, NouveauCours, PastilleGroupe, VerrouEnseignant } from '@/components/Enseignant';
+import { varCouleurGroupe } from '@/lib/couleursGroupe';
+import type { Cle } from '@/i18n/fr';
 import { useI18n } from '@/i18n';
 import { entree, useGroupes } from '@/data';
 import { db } from '@/db/db';
@@ -96,11 +98,21 @@ function Groupe() {
       </ol>
     );
 
+  const infos = [varCouleurGroupe(g.couleur) ? t(`couleur_${g.couleur}` as Cle) : '', g.jour !== undefined ? jourSemaine(g.jour, langue) : '', g.heure, g.lieu, g.niveau ? t('niveauN', { n: g.niveau }) : '']
+    .filter(Boolean)
+    .join(' · ');
   return (
     <>
       <EnTete
         titre={g.nom}
-        intro={[g.jour !== undefined ? jourSemaine(g.jour, langue) : '', g.heure, g.lieu, g.niveau ? t('niveauN', { n: g.niveau }) : ''].filter(Boolean).join(' · ') || undefined}
+        intro={
+          infos ? (
+            <span>
+              <PastilleGroupe couleur={g.couleur} className="mr-2 align-[-0.05em]" />
+              {infos}
+            </span>
+          ) : undefined
+        }
         avant={
           <Button asChild variant="ghost" size="sm" className="self-start">
             <Link to="/enseigner">

@@ -1,6 +1,6 @@
 # 006 : schémas, animation des transitions et éditeur de silhouettes
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.1.0) : schémas des 20 figures du lot 1 codés ; éditeur et animation à faire.
+Statut : validée le 5 décembre 2026, **codée** (v0.5.0) : modèle de pose et rendu en TypeScript (`src/lib/pose.ts`, `src/lib/corps.ts`), poses dans `docs/inventaire/poses.json` (133 au lot 4), animation des transitions (`src/lib/animation.ts`, « Animation indicative »), éditeur de pose (`/editeur`, figures personnelles, contributions), planche des pictogrammes (`/planche`).
 
 ## Pourquoi
 

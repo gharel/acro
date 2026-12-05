@@ -1,6 +1,6 @@
 # 023 : saisie et relecture de la bibliothèque
 
-Statut : validée le 5 décembre 2026, **codée en partie** (v0.2.0) : statuts affichés, entrées « nom seul » hors du tirage, mode contributeur (file, formulaire, export du fichier de modification), « Signaler une erreur » avec la version, tableau de couverture ; éditeur de pose et aperçu du pictogramme à faire (spec 006). Lot 1, lot 4 (bibliothèque complète relue).
+Statut : validée le 5 décembre 2026, **codée** (v0.2.0, v0.5.0) : statuts affichés, entrées « nom seul » hors du tirage, mode contributeur (file, formulaire, export du fichier de modification), « Signaler une erreur » avec la version, tableau de couverture ; éditeur de pose et aperçu du pictogramme (v0.5.0) ; consignes par rôle, parade et erreurs fréquentes des figures posées (lot 4, `docs/inventaire/consignes.json`), statut « complète » ; une figure connue seulement par une vidéo est « nom seul ». La relecture par une personne qui enseigne reste à faire. Lot 1, lot 4 (bibliothèque complète relue).
 
 ## Pourquoi
 
