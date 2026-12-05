@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.6.4 : 6 décembre 2026
+
+- **Schémas plus justes** (suite de la spec 031) : quatre paires de figures qui avaient le même dessin sont séparées (Foot to Hand en bras courts, Bird to Handstand on Palms en équerre, Handstand on Ankles, Reverse Star Variation) ; les bras de la base levés sans rien tenir passent au sol (Thrones, Tuck Sit, Kneeling on Feet) ; de profil, un petit nez dit dans quel sens regarde chaque personne.
+- **Deux illustrations régénérées** (Foot to Hand, Bird to Handstand on Palms).
+- **Consignes réécrites** pour Two Bases One Flyer Shoulderstand on Hands, Foot to Hand et Airplane.
+- Tests automatiques : chaque partenaire touche le groupe, et deux figures n’ont pas le même dessin.
+
 ## 0.6.3 : 6 décembre 2026
 
 - **29 schémas corrigés** après la revue de toutes les poses (spec 031) : 11 faux refaits (Baleine, High Flying Whale, Bat, Resting Bat et Paschimo, qui partageaient le même dessin, Airplane, Seated Forward and Backbend, Double Wheel, deux chandelles, Titibasana on Hands) et 18 approximatifs corrigés (appuis, position des bras de la base, Thigh Stand en fente, lisibilité).

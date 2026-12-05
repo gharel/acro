@@ -9,6 +9,19 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.6.4',
+    fonctions: [
+      {
+        fr: 'Schémas plus lisibles : sens du corps visible, figures voisines mieux distinguées.',
+        en: 'Clearer diagrams: facing direction visible, similar poses better told apart.',
+      },
+      {
+        fr: 'Consignes revues pour trois figures, dont Foot to Hand.',
+        en: 'Instructions revised for three poses, Foot to Hand included.',
+      },
+    ],
+  },
+  {
     version: '0.6.3',
     fonctions: [
       {
