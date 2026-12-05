@@ -46,17 +46,21 @@ export function DerouleClasse({
     <ol className="flex flex-col gap-1.5">
       {lignes.map((l, i) => (
         <Ligne key={l.id} l={l} i={i} courante={i === courante} modifiable={modifiable}>
+          {/* Numéro hors du bouton : le nom accessible (« Projeter Oiseau… ») contient ainsi tout le texte visible. */}
+          <span
+            aria-hidden="true"
+            className={cn('chiffres ml-1 grid size-6 shrink-0 place-items-center rounded-md text-xs', i === courante ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}
+          >
+            {i + 1}
+          </span>
           <button
             type="button"
             onClick={() => projeter(i)}
             aria-current={i === courante ? 'step' : undefined}
-            aria-label={t('projeterNom', { nom: l.libelle })}
             className="flex min-h-11 min-w-0 flex-1 items-center gap-3 rounded-md px-2 py-1.5 text-left hover:bg-accent focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            <span className={cn('chiffres grid size-6 shrink-0 place-items-center rounded-md text-xs', i === courante ? 'bg-primary text-primary-foreground' : 'bg-muted text-muted-foreground')}>
-              {i + 1}
-            </span>
             <span className="min-w-0 flex-1">
+              <span className="sr-only">{t('projeterNom', { nom: '' }).trim()} </span>
               <span className="block font-medium break-words">{l.libelle}</span>
               {l.detail && <span className="block text-xs break-words text-muted-foreground">{l.detail}</span>}
               {/* Sous le nom, pour laisser toute la largeur au nom même à 320 px. */}
