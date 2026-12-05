@@ -4,7 +4,7 @@ import type { Entree } from '@/data';
 import type { Cle } from '@/i18n/fr';
 import { cn } from '@/lib/utils';
 
-/** Pastilles d’une entrée : type, famille, niveau, inversion, pratique, statut de saisie. */
+/** Pastilles d’une entrée : type, figure personnelle, famille, niveau, inversion, pratique, statut de saisie. */
 export function Etiquettes({ e, sansType = false, className }: { e: Entree; sansType?: boolean; className?: string }) {
   const { t, famille, prise } = useI18n();
   return (
@@ -12,6 +12,11 @@ export function Etiquettes({ e, sansType = false, className }: { e: Entree; sans
       {!sansType && (
         <li>
           <Badge variant="secondary">{t(`type_${e.type}` as Cle)}</Badge>
+        </li>
+      )}
+      {e.perso && (
+        <li>
+          <Badge className="bg-primary-soft text-foreground">{t('figurePersonnelle')}</Badge>
         </li>
       )}
       {e.famille && e.type !== 'role' && e.type !== 'forme' && e.type !== 'notion' && (

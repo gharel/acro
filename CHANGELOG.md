@@ -1,5 +1,13 @@
 # Journal des versions
 
+## 0.3.0 : 5 décembre 2026
+
+- **Figures personnelles** (spec 003) : créez vos propres figures (noms français et anglais, autres noms, famille, prise, niveau, inversion, description, consignes par rôle, sources) et reliez-les à la bibliothèque (prérequis, d’où venir, où aller ensuite). Elles ont leur fiche, apparaissent dans la bibliothèque avec le filtre « Mes figures », sur la carte près de leurs voisines, dans l’atelier et le lecteur, partent avec la sauvegarde et se partagent par lien : le lien ne porte que la figure, sans identifiant, date ni donnée personnelle.
+- Base Dexie v4 : table des figures personnelles.
+- Qualité : 89 tests unitaires, parcours Playwright de création, de partage et de suppression d’une figure personnelle.
+
+Reste à faire (specs validées, voir le statut en tête de chacune) : éditeur et animation des schémas (le schéma d’une figure personnelle en dépend), écran de saisie et de relecture, vue calendrier des cycles, couleur des groupes.
+
 ## 0.2.0 : 5 décembre 2026
 
 Les trois lots des specs validées, publiés sur <https://gharel.github.io/acro/>.

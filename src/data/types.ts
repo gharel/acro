@@ -72,6 +72,8 @@ export interface Entree {
   prerequisIds?: string[];
   picto?: boolean;
   illustration?: string;
+  /** Figure personnelle (spec 003) : consignes écrites par la personne, par rôle. */
+  perso?: { base: string[]; voltige: string[]; parade: string[] };
 }
 
 /** Terme du lexique (spec 008), écrit par scripts/donnees.mjs depuis docs/inventaire/lexique*.json. */

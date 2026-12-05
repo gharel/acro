@@ -23,7 +23,7 @@ interface Lien {
 }
 
 export const NAVIGATION: Lien[] = [
-  { vers: '/bibliotheque', cle: 'navBibliotheque', icone: BookOpen, actifSi: ['/bibliotheque', '/fiche'] },
+  { vers: '/bibliotheque', cle: 'navBibliotheque', icone: BookOpen, actifSi: ['/bibliotheque', '/fiche', '/mes-figures', '/figure-partagee'] },
   {
     vers: '/pratiquer',
     cle: 'navPratiquer',

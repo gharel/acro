@@ -59,6 +59,8 @@ function CarteInterne({ depart }: { depart: string | null }) {
     return n === undefined || n <= Number(niveauMax);
   };
   const noeuds = useMemo(() => (graphe ? [...graphe.noeuds.values()] : []), [graphe]);
+  // Une figure personnelle sans voisin connu n’a pas de place sur la carte (spec 003) ; elle reste dans les listes.
+  const places = useMemo(() => noeuds.filter((n) => n.x !== undefined && n.y !== undefined), [noeuds]);
   const tries = useMemo(() => [...noeuds].sort((a, b) => libelle(a.k).localeCompare(libelle(b.k), 'fr')), [noeuds, nom]); // eslint-disable-line react-hooks/exhaustive-deps
   const chemin = useMemo(() => (graphe && de !== AUCUN && vers !== AUCUN ? graphe.chemin(de, vers, permis) : null), [graphe, de, vers, niveauMax]); // eslint-disable-line react-hooks/exhaustive-deps
   const surChemin = useMemo(() => {
@@ -116,7 +118,7 @@ function CarteInterne({ depart }: { depart: string | null }) {
     const c = versCarte(e);
     let meilleur: string | null = null;
     let dmin = 24 * echelle();
-    for (const n of noeuds) {
+    for (const n of places) {
       const d = Math.hypot((n.x ?? 0) - c.x, (n.y ?? 0) - c.y);
       if (d < dmin) [dmin, meilleur] = [d, n.k];
     }
@@ -183,6 +185,7 @@ function CarteInterne({ depart }: { depart: string | null }) {
             {graphe.passages.map((p, i) => {
               const a = graphe.noeuds.get(p.de)!;
               const b = graphe.noeuds.get(p.vers)!;
+              if (a.x === undefined || b.x === undefined) return null;
               const fort = surChemin.has(`${p.de}>${p.vers}`);
               const pale = !permis(p.de) || !permis(p.vers);
               return (
@@ -199,7 +202,7 @@ function CarteInterne({ depart }: { depart: string | null }) {
               );
             })}
           </g>
-          {noeuds.map((n) => {
+          {places.map((n) => {
             const acquise = !!n.fig && acquises.has(n.fig);
             const actif = n.k === choix || chemin?.includes(n.k);
             const r = n.fig ? rayon : rayon * 0.7;
@@ -218,7 +221,7 @@ function CarteInterne({ depart }: { depart: string | null }) {
           })}
           {/* Les noms par-dessus tous les points ; celui de la position choisie et du chemin en dernier. */}
           <g className="pointer-events-none" textAnchor="middle" fontSize={12 * u} fill="var(--foreground)" paintOrder="stroke" stroke="var(--card)" strokeWidth={3 * u} strokeLinejoin="round">
-            {[...noeuds]
+            {[...places]
               .map((n) => ({ n, actif: n.k === choix || !!chemin?.includes(n.k) }))
               .filter(({ actif }) => etiquettes || actif)
               .sort((a, b) => Number(a.actif) - Number(b.actif))

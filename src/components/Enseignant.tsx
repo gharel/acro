@@ -1,5 +1,5 @@
 // Éléments partagés de l’espace enseignant (specs 017 à 020) : choix d’une entrée, verrou par code local.
-import { useMemo, useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { LockKeyhole } from 'lucide-react';
@@ -9,61 +9,15 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useI18n } from '@/i18n';
-import { useGroupes, type EntreeIndexee } from '@/data';
 import { db, type BlocCours, type Groupe, type TypeBloc } from '@/db/db';
 import { useReglages } from '@/db/reglages';
 import { empreinte } from '@/lib/chiffrement';
 import { nouvelId } from '@/lib/enchainements';
 import { blocsDuModele, MODELES_COURS } from '@/lib/enseignement';
 import { maintenant } from '@/lib/utils';
-import { plat, rang } from '@/lib/texte';
 import type { Cle } from '@/i18n/fr';
 
-/** Recherche d’une figure, d’un mouvement ou d’un exercice à ajouter (bloc de cours, mode classe). */
-export function ChoixEntree({ id, libelle, choisir, types }: { id: string; libelle: string; choisir: (e: EntreeIndexee) => void; types?: string[] }) {
-  const { t, nom } = useI18n();
-  const tout = useGroupes(['figures', 'mouvements', 'exercices']);
-  const [q, setQ] = useState('');
-  const resultats = useMemo(() => {
-    const qp = plat(q);
-    if (!tout || qp.length < 2) return [];
-    return tout
-      .filter((e) => !types || types.includes(e.type))
-      .map((e) => ({ e, r: rang(e._c, qp) }))
-      .filter((x) => x.r !== null)
-      .sort((a, b) => a.r! - b.r! || nom(a.e).localeCompare(nom(b.e), 'fr'))
-      .slice(0, 8)
-      .map((x) => x.e);
-  }, [q, tout, types, nom]);
-  return (
-    <div className="flex flex-col gap-1.5">
-      <Label htmlFor={id}>{libelle}</Label>
-      <Input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('chercherPosition')} autoComplete="off" />
-      {resultats.length > 0 && (
-        <ul className="flex flex-col divide-y rounded-xl border">
-          {resultats.map((e) => (
-            <li key={e.id}>
-              <button
-                type="button"
-                onClick={() => {
-                  choisir(e);
-                  setQ('');
-                }}
-                className="flex min-h-11 w-full items-center justify-between gap-3 px-3 py-2 text-left hover:bg-accent"
-              >
-                <span className="font-medium">{nom(e)}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">
-                  {t(`type_${e.type}` as Cle)}
-                  {e.niveau ? ` · ${t('niveauN', { n: e.niveau.n })}` : ''}
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  );
-}
+export { ChoixEntree } from './ChoixEntree';
 
 /** L’espace enseignant demande le code local s’il est défini ; déverrouillé pour la durée de l’onglet. */
 export function VerrouEnseignant({ children }: { children: ReactNode }) {

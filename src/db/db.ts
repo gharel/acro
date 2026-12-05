@@ -1,6 +1,9 @@
 // Données personnelles, sur l’appareil seulement (ADR 0005, spec 002) : IndexedDB par Dexie.
 import type { EtatCarte } from '@/lib/repetition';
 import Dexie, { type Table } from 'dexie';
+import type { FigurePerso } from '@/lib/figuresPerso';
+
+export type { FigurePerso };
 
 export type Role = 'base' | 'voltige';
 export type Statut = 'decouvrir' | 'en-cours' | 'acquise' | 'maitrisee';
@@ -193,6 +196,7 @@ export class AcroDB extends Dexie {
   presences!: Table<Presence, string>;
   evaluations!: Table<Evaluation, string>;
   cycles!: Table<Cycle, string>;
+  figuresPerso!: Table<FigurePerso, string>;
 
   constructor(nom = 'acro') {
     super(nom);
@@ -218,6 +222,8 @@ export class AcroDB extends Dexie {
     });
     // v3 (lot 3) : cycles de cours. La v2 est publiée : toute nouvelle table passe par une nouvelle version.
     this.version(3).stores({ cycles: 'id, groupe', cours: 'id, date, groupe, cycle' });
+    // v4 : figures personnelles (spec 003).
+    this.version(4).stores({ figuresPerso: 'id, modifie' });
   }
 }
 
@@ -240,6 +246,7 @@ export const TABLES = [
   'douleurs',
   'partenaires',
   'cycles',
+  'figuresPerso',
 ] as const;
 export type NomTable = (typeof TABLES)[number];
 export const TOUTES_TABLES = [...TABLES, 'medias'] as const;

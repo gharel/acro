@@ -56,6 +56,8 @@ const Cycle = lazy(() => import('@/routes/Cycle'));
 const Classe = lazy(() => import('@/routes/Classe'));
 const Projection = lazy(() => import('@/routes/Projection'));
 const Imprimer = lazy(() => import('@/routes/Imprimer'));
+const FigurePerso = lazy(() => import('@/routes/FigurePerso'));
+const FigureRecue = lazy(() => import('@/routes/FigureRecue'));
 
 const s = (n: ReactNode) => <Suspense fallback={<Chargement />}>{n}</Suspense>;
 
@@ -66,6 +68,9 @@ const routeur = createHashRouter([
       { path: '/', element: s(<Accueil />) },
       { path: '/bibliotheque', element: s(<Bibliotheque />) },
       { path: '/fiche/:id', element: s(<Fiche />) },
+      { path: '/mes-figures/nouvelle', element: s(<FigurePerso />) },
+      { path: '/mes-figures/:id', element: s(<FigurePerso />) },
+      { path: '/figure-partagee/:code', element: s(<FigureRecue />) },
       { path: '/pratiquer', element: s(<Pratiquer />) },
       { path: '/tirage', element: s(<Tirage />) },
       { path: '/atelier', element: s(<Atelier />) },

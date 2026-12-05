@@ -3,6 +3,11 @@ import AxeBuilder from '@axe-core/playwright';
 import lz from 'lz-string';
 import { fileURLToPath } from 'node:url';
 
+// Figure personnelle partagée par lien (spec 003) : le contenu seul, sans identifiant ni date.
+const FIGURE_PARTAGEE = lz.compressToEncodedURIComponent(
+  JSON.stringify({ v: 1, f: { fr: 'Étoile du parc reçue par lien', description: 'Variante vue en jam.', consignes: { base: 'Bras verrouillés' }, vaVers: ['fig-star', 'perso-ailleurs'] } }),
+);
+
 const ECRANS = [
   '/',
   '/bibliotheque',
@@ -10,6 +15,12 @@ const ECRANS = [
   '/fiche/fig-star',
   '/fiche/fig-front-bird',
   '/fiche/transition-front-bird-to-star',
+  '/bibliotheque?mes=1',
+  '/fiche/perso-e2e',
+  '/mes-figures/nouvelle',
+  '/mes-figures/perso-e2e',
+  `/figure-partagee/${FIGURE_PARTAGEE}`,
+  '/figure-partagee/illisible',
   '/pratiquer',
   '/tirage',
   '/atelier',
@@ -83,7 +94,23 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
         r.onsuccess = () => ok(r.result);
         r.onerror = () => ko(r.error);
       });
-      const tables = ['reglages', 'progression', 'favoris', 'enchainements', 'seances', 'douleurs', 'cartes', 'partenaires', 'eleves', 'groupes', 'cours', 'cycles', 'presences', 'evaluations'];
+      const tables = [
+        'reglages',
+        'progression',
+        'favoris',
+        'enchainements',
+        'seances',
+        'douleurs',
+        'cartes',
+        'partenaires',
+        'eleves',
+        'groupes',
+        'cours',
+        'cycles',
+        'presences',
+        'evaluations',
+        'figuresPerso',
+      ];
       const tx = base.transaction(tables, 'readwrite');
       const t = (n: string) => tx.objectStore(n);
       t('reglages').put({ cle: 'accueilFait', valeur: true });
@@ -99,6 +126,23 @@ async function remplir(page: Page, { langue, theme }: Combinaison) {
       ])
         t('progression').put({ id: `${figure}:${role}`, figure, role, statut, historique: [{ statut, date: Date.now() - 3 * jour }] });
       t('favoris').put({ id: 'fig-star', date: Date.now() });
+      t('figuresPerso').put({
+        id: 'perso-e2e',
+        fr: 'Oiseau tournant du jeudi avec un nom assez long pour passer à la ligne',
+        en: 'Thursday turning bird',
+        alias: ['Oiseau du parc'],
+        famille: 'Base allongée',
+        niveau: 2,
+        inversion: false,
+        description: 'Variante travaillée en jam : la voltige tourne d’un quart.\nÀ tenir cinq secondes.',
+        consignes: { base: 'Bras verrouillés\nPieds sur les hanches', voltige: 'Gainage', parade: 'Aux épaules' },
+        prerequis: ['fig-front-bird'],
+        vientDe: ['fig-front-bird'],
+        vaVers: ['fig-star'],
+        sources: ['https://example.org/oiseau-tournant'],
+        cree: Date.now() - jour,
+        modifie: Date.now() - jour,
+      });
       t('favoris').put({ id: 'fig-throne', date: Date.now() });
       t('enchainements').put({
         id: 'e2e-1',
@@ -350,6 +394,66 @@ test('duo : le lien ne contient ni douleur ni donnée d’élève, et se reçoit
   await expect(page).toHaveURL(/#\/partenaires\/.+/);
   await expect(page.locator('h1')).toHaveText('Robin');
   await expect(page.getByText(/Dernier échange Duo/)).toBeVisible();
+});
+
+test('figures personnelles : création reliée, fiche, bibliothèque, lien sans donnée personnelle, suppression', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/bibliotheque');
+  await page.getByRole('link', { name: 'Créer une figure' }).click();
+  await expect(page.locator('h1')).toHaveText('Nouvelle figure');
+  // Sans nom, l’enregistrement est refusé avec un message lisible.
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByRole('alert')).toContainText('au moins un nom');
+  await page.getByLabel('Nom en français').fill('Étoile du parc');
+  await page.getByLabel('Description').fill('Variante vue en jam.');
+  await page.getByLabel('En base').fill('Bras verrouillés\nRegard sur la voltige');
+  await page.getByLabel('Prérequis', { exact: true }).fill('oiseau');
+  await page
+    .getByRole('button', { name: /^Oiseau/ })
+    .first()
+    .click();
+  await page.getByLabel('Où aller ensuite ?').fill('star');
+  await page.getByRole('button', { name: /^Star/ }).first().click();
+  await expect(page.getByRole('button', { name: 'Retirer Star' })).toBeVisible();
+  await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page).toHaveURL(/#\/fiche\/perso-[a-z0-9-]+$/);
+  const id = page.url().split('#/fiche/')[1];
+  await expect(page.locator('h1')).toHaveText('Étoile du parc');
+  await expect(page.getByText('Figure personnelle').first()).toBeVisible();
+  await expect(page.getByText('Regard sur la voltige')).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Star' }).first()).toBeVisible();
+  await expect(page.getByText('Proposer une correction')).toHaveCount(0);
+
+  // Le lien de partage ne porte que la figure : ni identifiant, ni date, ni donnée d’élève, de douleur ou de séance.
+  await page.evaluate(() => {
+    (window as unknown as { lien: string }).lien = '';
+    navigator.share = async (d?: ShareData) => void ((window as unknown as { lien: string }).lien = d?.url ?? '');
+  });
+  await page.getByRole('button', { name: 'Partager' }).click();
+  const lien = await page.evaluate(() => (window as unknown as { lien: string }).lien);
+  expect(lien).toMatch(/#\/figure-partagee\/[A-Za-z0-9+\-$]+$/);
+  const brut = lz.decompressFromEncodedURIComponent(lien.split('#/figure-partagee/')[1]);
+  expect(JSON.parse(brut).f.fr).toBe('Étoile du parc');
+  expect(brut).not.toMatch(/perso-|"cree"|"modifie"|"id"|poignets|Après la jam|Camille|Entorse|Séance solaire|Lou|Parc Brun/);
+
+  // Reçue par lien, la figure s’ajoute sous un nouvel identifiant.
+  await page.goto(`./#/figure-partagee/${lien.split('#/figure-partagee/')[1]}`);
+  await expect(page.locator('h1')).toHaveText('Étoile du parc');
+  await page.getByRole('button', { name: 'Ajouter à mes figures' }).click();
+  await expect(page).toHaveURL(/#\/fiche\/perso-[a-z0-9-]+$/);
+  expect(page.url().split('#/fiche/')[1]).not.toBe(id);
+
+  // La bibliothèque les retrouve avec le filtre « Mes figures » (la figure de remplir() comprise).
+  await page.goto('./#/bibliotheque?mes=1');
+  await expect(page.getByRole('button', { name: 'Mes figures (3)' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('heading', { name: 'Étoile du parc' })).toHaveCount(2);
+
+  // Suppression avec retour possible.
+  await page.goto(`./#/fiche/${id}`);
+  await page.getByRole('button', { name: 'Supprimer' }).click();
+  await expect(page).toHaveURL(/#\/bibliotheque\?mes=1$/);
+  await expect(page.getByText('Figure supprimée')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Étoile du parc' })).toHaveCount(1);
 });
 
 test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {

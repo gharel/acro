@@ -9,6 +9,19 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.3.0',
+    fonctions: [
+      {
+        fr: 'Vos propres figures : créez-les depuis la bibliothèque, reliez-les aux autres, retrouvez-les sur la carte et dans l’atelier.',
+        en: 'Your own figures: create them from the library, link them to the others, find them on the map and in the workshop.',
+      },
+      {
+        fr: 'Partage d’une figure par lien : seule la figure part, jamais vos notes ni vos progrès.',
+        en: 'Share a figure by link: only the figure goes, never your notes or progress.',
+      },
+    ],
+  },
+  {
     version: '0.2.0',
     fonctions: [
       {

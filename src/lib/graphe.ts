@@ -2,7 +2,7 @@
 // enchaînement, plus court chemin et tirage (spec 010).
 import { generateur } from './hasard';
 
-export type TypePassage = 'transition' | 'pop' | 'whip' | 'suite';
+export type TypePassage = 'transition' | 'pop' | 'whip' | 'suite' | 'perso';
 export interface Noeud {
   k: string; // identifiant de figure, ou « p:nom à plat » pour une position sans fiche
   nom: string;

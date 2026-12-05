@@ -1,8 +1,8 @@
 // Bibliothèque (specs 003 et 004) : recherche tolérante, filtres combinables, adresse partageable.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Bookmark, LayoutGrid, List, Search, X } from 'lucide-react';
+import { Bookmark, LayoutGrid, List, Plus, Search, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,6 +19,7 @@ import { TOUS_GROUPES, useGroupes, type EntreeIndexee, type TypeEntree } from '@
 import { db } from '@/db/db';
 import { reglerUn, useReglages } from '@/db/reglages';
 import { plat, rang } from '@/lib/texte';
+import { estPerso } from '@/lib/figuresPerso';
 import type { Cle } from '@/i18n/fr';
 
 export type Onglet = 'tout' | 'figure' | 'machine' | 'transition' | 'pw' | 'exercice' | 'bases' | 'massage';
@@ -33,8 +34,7 @@ const ONGLETS: { v: Onglet; cle: Cle }[] = [
   { v: 'massage', cle: 'ongletMassage' },
 ];
 const BASES: TypeEntree[] = ['role', 'forme', 'notion', 'pratique'];
-export const dansOnglet = (e: { type: TypeEntree }, o: Onglet) =>
-  o === 'tout' || e.type === o || (o === 'pw' && (e.type === 'pop' || e.type === 'whip')) || (o === 'bases' && BASES.includes(e.type));
+export const dansOnglet = (e: { type: TypeEntree }, o: Onglet) => o === 'tout' || e.type === o || (o === 'pw' && (e.type === 'pop' || e.type === 'whip')) || (o === 'bases' && BASES.includes(e.type));
 const RANG_TYPE: Record<TypeEntree, number> = { role: 0, forme: 1, notion: 2, pratique: 3, figure: 4, exercice: 5, massage: 6, machine: 7, transition: 8, pop: 9, whip: 10 };
 const PAS = 48;
 
@@ -55,6 +55,8 @@ export interface Filtres {
   pratique: string;
   sansInversion: boolean;
   favoris: boolean;
+  /** Figures personnelles seulement (spec 003). */
+  mes?: boolean;
   schema: boolean;
   decrites: boolean;
   tri: 'nom' | 'niveau' | 'famille';
@@ -75,6 +77,7 @@ export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>,
     if (f.pratique && e.pratique !== f.pratique) return false;
     if (f.sansInversion && e.inversion) return false;
     if (f.favoris && !favoris.has(e.id)) return false;
+    if (f.mes && !estPerso(e.id)) return false;
     if (f.schema && !e.picto) return false;
     if (f.decrites && e.statut !== 'decrite') return false;
     if (f.appuiBase || f.appuiVoltige) {
@@ -129,6 +132,7 @@ export default function Bibliotheque() {
     pratique: params.get('pra') ?? '',
     sansInversion: params.get('inv') === '0',
     favoris: params.get('fav') === '1',
+    mes: params.get('mes') === '1',
     schema: params.get('sch') === '1',
     decrites: params.get('dec') === '1',
     tri: (['nom', 'niveau', 'famille'].includes(params.get('tri') ?? '') ? params.get('tri') : 'nom') as Filtres['tri'],
@@ -150,8 +154,9 @@ export default function Bibliotheque() {
     () => (tout ? [...new Set(tout.filter((e) => dansOnglet(e, f.onglet) && e.famille).map((e) => e.famille!))].sort((a, b) => famille(a).localeCompare(famille(b), 'fr')) : []),
     [tout, f.onglet, famille],
   );
+  const nbPerso = useMemo(() => (tout ? tout.filter((e) => estPerso(e.id)).length : 0), [tout]);
   const comptes = useMemo(() => Object.fromEntries(ONGLETS.map((o) => [o.v, tout ? tout.filter((e) => dansOnglet(e, o.v)).length : 0])), [tout]);
-  const filtresActifs = !!(f.famille || f.niveau || f.pratique || f.sansInversion || f.favoris || f.schema || f.decrites || f.appuiBase || f.appuiVoltige || f.statut);
+  const filtresActifs = !!(f.famille || f.niveau || f.pratique || f.sansInversion || f.favoris || f.mes || f.schema || f.decrites || f.appuiBase || f.appuiVoltige || f.statut);
   const enregistrerFiltres = async () => {
     const nomF = nomFiltres?.trim();
     if (!nomF) return;
@@ -178,7 +183,18 @@ export default function Bibliotheque() {
 
   return (
     <>
-      <EnTete titre={t('bibliothequeTitre')} intro={t('bibliothequeIntro', { n: tout?.length ?? 2227 })} />
+      <EnTete
+        titre={t('bibliothequeTitre')}
+        intro={t('bibliothequeIntro', { n: tout?.length ?? 2227 })}
+        actions={
+          <Button asChild variant="outline" size="sm">
+            <Link to="/mes-figures/nouvelle">
+              <Plus aria-hidden="true" />
+              {t('creerFigure')}
+            </Link>
+          </Button>
+        }
+      />
 
       <div className="mb-4 flex flex-col gap-3">
         <div className="relative">
@@ -283,7 +299,15 @@ export default function Bibliotheque() {
                 <p className="text-sm text-muted-foreground" id={`l-${cle}`}>
                   {t(libelle)}
                 </p>
-                <ToggleGroup type="single" variant="outline" size="sm" value={valeur || ''} onValueChange={(v) => regler(cle, v || null)} aria-labelledby={`l-${cle}`} className="flex-wrap justify-start">
+                <ToggleGroup
+                  type="single"
+                  variant="outline"
+                  size="sm"
+                  value={valeur || ''}
+                  onValueChange={(v) => regler(cle, v || null)}
+                  aria-labelledby={`l-${cle}`}
+                  className="flex-wrap justify-start"
+                >
                   {parties.map((p) => (
                     <ToggleGroupItem key={p} value={p} className="px-3">
                       {t(clePartie(p))}
@@ -308,6 +332,11 @@ export default function Bibliotheque() {
               {t(libelle)}
             </Toggle>
           ))}
+          {(nbPerso > 0 || f.mes) && (
+            <Toggle variant="outline" size="sm" pressed={!!f.mes} onPressedChange={(p) => regler('mes', p ? '1' : null)}>
+              {t('mesFiguresN', { n: nbPerso })}
+            </Toggle>
+          )}
           {filtresActifs && (
             <Button variant="outline" size="sm" onClick={() => setNomFiltres('')}>
               <Bookmark aria-hidden="true" />
@@ -315,7 +344,11 @@ export default function Bibliotheque() {
             </Button>
           )}
           {filtresActifs && (
-            <Button variant="ghost" size="sm" onClick={() => setParams(f.q ? { q: f.q, ...(f.onglet !== 'tout' ? { t: f.onglet } : {}) } : f.onglet !== 'tout' ? { t: f.onglet } : {}, { replace: true })}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setParams(f.q ? { q: f.q, ...(f.onglet !== 'tout' ? { t: f.onglet } : {}) } : f.onglet !== 'tout' ? { t: f.onglet } : {}, { replace: true })}
+            >
               {t('effacerFiltres')}
             </Button>
           )}
@@ -338,7 +371,18 @@ export default function Bibliotheque() {
               <Button variant="ghost" size="sm" className="rounded-r-none" aria-pressed={cleParams === x.params} onClick={() => setParams(new URLSearchParams(x.params), { replace: true })}>
                 {x.nom}
               </Button>
-              <Button variant="ghost" size="icon-sm" className="rounded-l-none" aria-label={t('retirerFiltres', { nom: x.nom })} onClick={() => reglerUn('filtres', r.filtres.filter((y) => y.nom !== x.nom))}>
+              <Button
+                variant="ghost"
+                size="icon-sm"
+                className="rounded-l-none"
+                aria-label={t('retirerFiltres', { nom: x.nom })}
+                onClick={() =>
+                  reglerUn(
+                    'filtres',
+                    r.filtres.filter((y) => y.nom !== x.nom),
+                  )
+                }
+              >
                 <X aria-hidden="true" />
               </Button>
             </span>
