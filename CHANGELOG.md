@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 0.5.1 : 5 décembre 2026
+
+- **Espace enseignant plus pratique** : sur téléphone, « Enseigner » devient un onglet en mode enseignant (Progrès passe dans Plus) ; l’accueil s’ouvre sur le prochain cours avec « Dérouler » et « Préparer », puis des raccourcis (élèves, mode classe, cycles, documents) ; chaque groupe montre son prochain cours ; nouveau cycle sur demande, cours passés repliés. Un cours s’ouvre sur l’appel le jour même, et ses informations se replient une fois le plan commencé.
+- **Poses corrigées** : Baleine et High Flying Whale (voltige cambrée face au ciel, haut du dos sur les pieds de la base), Temple (avant-bras qui se rejoignent), Double Child’s Pose (bras qui traversait le sol).
+- **Bibliothèque** : en grille, les cartes d’une même rangée ont la même hauteur.
+
 ## 0.5.0 : 5 décembre 2026
 
 Spec 006 (schémas, animation, éditeur) et lot 4 (toutes les familles saisies, à relire).

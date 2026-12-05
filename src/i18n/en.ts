@@ -1254,4 +1254,11 @@ export const en: Record<Cle, string> = {
   consignesARelire: 'Cues to be reviewed: they replace neither a class nor spotting by an experienced person.',
   colonneCompletes: 'Complete',
   erreursCourantes: 'Common mistakes',
+  coursSuivants: 'Next classes',
+  cyclesN: 'Cycles ({n})',
+  cyclesTexte: 'A cycle groups several classes of one group, over a term for example.',
+  prochainLe: 'next class on {date}',
+  preparerCours: 'Prepare',
+  aucunCoursAVenirCourt: 'No upcoming class.',
+  creerCycle: 'Create',
 };

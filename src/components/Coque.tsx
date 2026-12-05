@@ -80,6 +80,7 @@ export const ENSEIGNER: Lien = {
   vers: '/enseigner',
   cle: 'navEnseigner',
   icone: Presentation,
+  actifSi: ['/enseigner', '/classe'],
   sous: [
     { vers: '/enseigner/eleves', cle: 'eleves' },
     { vers: '/classe', cle: 'modeClasse' },
@@ -95,6 +96,7 @@ export function Coque() {
   const r = useReglages();
   const { pathname } = useLocation();
   const [palette, setPalette] = useState(false);
+  const onglets = r.modeEnseignant ? NAVIGATION.map((l) => (l.vers === '/progres' ? ENSEIGNER : l)) : NAVIGATION;
   const laterale = r.modeEnseignant ? [...NAVIGATION.slice(0, 4), ENSEIGNER, ...NAVIGATION.slice(4)] : NAVIGATION;
 
   useEffect(() => {
@@ -196,8 +198,9 @@ export function Coque() {
 
       <nav aria-label={t('navPrincipale')} className="zone-sure-bas fixed inset-x-0 bottom-0 z-30 border-t bg-background min-[900px]:hidden">
         <ul className="grid grid-cols-5">
-          {NAVIGATION.map((l) => {
-            const actif = estActif(l, pathname) || (l.vers === '/plus' && estActif(ENSEIGNER, pathname));
+          {/* Mode enseignant : l’onglet Enseigner prend la place de Progrès, qui passe dans Plus. */}
+          {onglets.map((l) => {
+            const actif = estActif(l, pathname) || (l.vers === '/plus' && estActif(r.modeEnseignant ? NAVIGATION[2] : ENSEIGNER, pathname));
             return (
               <li key={l.vers}>
                 <NavLink

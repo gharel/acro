@@ -459,7 +459,7 @@ export default function Bibliotheque() {
           ) : (
             <ul className={r.vue === 'grille' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-2'}>
               {liste.slice(0, montres).map((e) => (
-                <li key={e.id} className="min-w-0">
+                <li key={e.id} className="flex min-w-0 flex-col">
                   <CarteEntree e={e} vue={r.vue} />
                 </li>
               ))}

@@ -1272,6 +1272,13 @@ export const fr = {
   consignesARelire: 'Consignes à relire : elles ne remplacent ni un cours ni la parade d’une personne expérimentée.',
   colonneCompletes: 'Complètes',
   erreursCourantes: 'Erreurs fréquentes',
+  coursSuivants: 'Cours suivants',
+  cyclesN: 'Cycles ({n})',
+  cyclesTexte: 'Un cycle regroupe plusieurs cours d’un même groupe, sur un trimestre par exemple.',
+  prochainLe: 'prochain cours le {date}',
+  preparerCours: 'Préparer',
+  aucunCoursAVenirCourt: 'Aucun cours à venir.',
+  creerCycle: 'Créer',
 };
 
 export type Cle = keyof typeof fr;

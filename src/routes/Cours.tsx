@@ -2,7 +2,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowDown, ArrowLeft, ArrowUp, BookmarkPlus, CalendarArrowDown, CircleAlert, CircleCheck, FileDown, MonitorPlay, Plus, Printer, ShieldAlert, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, BookmarkPlus, CalendarArrowDown, CircleAlert, CircleCheck, ChevronDown, FileDown, MonitorPlay, Plus, Printer, ShieldAlert, Trash2, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -24,6 +24,7 @@ import { nouvelId } from '@/lib/enchainements';
 import { controlesCours, coursEnMarkdown, nonFaits } from '@/lib/enseignement';
 import { ics } from '@/lib/ics';
 import { maintenant, telecharger } from '@/lib/utils';
+import { debutJour } from '@/lib/repetition';
 import Introuvable from './Introuvable';
 import type { Cle } from '@/i18n/fr';
 
@@ -52,6 +53,7 @@ function Plan() {
   const groupes = useLiveQuery(() => db.groupes.orderBy('nom').toArray(), []);
   const tousCours = useLiveQuery(() => db.cours.toArray(), []);
   const [titre, setTitre] = useState<string | null>(null);
+  const [aujourdhui] = useState(() => debutJour(maintenant()));
   const groupe = groupes?.find((g) => g.id === c?.groupe);
   const vusAvant = useMemo(() => {
     if (!c?.cycle || !tousCours) return new Set<string>();
@@ -133,7 +135,8 @@ function Plan() {
         }
       />
 
-      <Tabs defaultValue="plan">
+      {/* Le jour du cours, la page s’ouvre sur l’appel. */}
+      <Tabs defaultValue={debutJour(c.date) === aujourdhui ? 'appel' : 'plan'}>
         <TabsList className="mb-4 flex h-auto w-full flex-wrap justify-start">
           <TabsTrigger value="plan">{t('ongletPlan')}</TabsTrigger>
           <TabsTrigger value="appel">{t('ongletAppel')}</TabsTrigger>
@@ -142,8 +145,13 @@ function Plan() {
         </TabsList>
 
         <TabsContent value="plan">
-          <Section titre={t('informations')}>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {/* Repliées une fois le cours créé : le plan (contrôles, blocs) vient d’abord. */}
+          <details className="group mb-8 rounded-xl border bg-card" open={!c.blocs.length}>
+            <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 px-4 font-medium marker:hidden">
+              {t('informations')}
+              <ChevronDown className="ml-auto size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div className="grid grid-cols-1 gap-4 border-t p-4 sm:grid-cols-2">
               <div className="flex flex-col gap-1.5 sm:col-span-2">
                 <Label htmlFor="cours-titre">{t('titre')}</Label>
                 <Input
@@ -183,7 +191,7 @@ function Plan() {
                 <Input id="cours-objectif" defaultValue={c.objectif ?? ''} onBlur={(e) => maj({ objectif: e.target.value.trim() || undefined })} />
               </div>
             </div>
-          </Section>
+          </details>
 
           <Section titre={t('controles')}>
             <ul className="flex flex-col gap-2 rounded-xl border bg-card p-4 text-sm">

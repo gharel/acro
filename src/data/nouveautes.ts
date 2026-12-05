@@ -9,6 +9,19 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.5.1',
+    fonctions: [
+      {
+        fr: 'Espace enseignant plus direct : un onglet sur téléphone, le prochain cours en tête, l’appel ouvert le jour du cours.',
+        en: 'A more direct teacher space: a tab on phones, the next class first, attendance open on the day of the class.',
+      },
+      {
+        fr: 'Schémas corrigés (Baleine, Temple…) et cartes de la bibliothèque alignées.',
+        en: 'Fixed diagrams (Whale, Temple…) and aligned library cards.',
+      },
+    ],
+  },
+  {
     version: '0.5.0',
     fonctions: [
       {

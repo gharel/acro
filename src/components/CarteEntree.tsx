@@ -37,7 +37,7 @@ export function CarteEntree({ e, vue = 'grille', compacte = false, onOuvrir }: {
       onClick={onOuvrir}
       className={cn(
         'group flex min-w-0 gap-3 rounded-xl border bg-card text-card-foreground shadow-sm transition-colors hover:border-input focus-visible:outline-2',
-        vue === 'grille' ? 'flex-col p-4' : 'items-center p-3',
+        vue === 'grille' ? 'h-full flex-col p-4' : 'items-center p-3',
       )}
     >
       <div className={cn('flex shrink-0 items-start gap-3', vue === 'grille' ? 'w-full' : '', compacte && !e.picto && 'hidden')}>
