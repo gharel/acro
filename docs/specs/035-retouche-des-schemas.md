@@ -10,6 +10,7 @@ Un schéma faux se voit dans la fiche, pas dans `poses.json`. On le corrige sur 
 
 - **Dans la fiche** d’une figure posée de la bibliothèque : bouton « Retoucher le schéma ». L’éditeur de la spec 006 s’ouvre sous le visuel, sur le schéma actuel (retouché ou d’origine). Enregistrer, Annuler, « Revenir au schéma d’origine ».
 - **Pivoter les membres** (mode par défaut) : chaque segment tourne autour de son articulation, qui reste fixe ; la suite du membre suit. Genou : la cuisse tourne autour de la hanche. Pied : le tibia tourne autour du genou. Coude, main : de même pour le bras. Épaules : le haut du corps (tronc, tête, bras) tourne autour du bassin. Tête : autour des épaules. Le mode « Atteindre » (spec 006) reste disponible pour porter un pied ou une main sur un point.
+- **Tous les membres et toutes les articulations** : chaque personne a deux jambes et deux bras, chacun avec ses articulations (hanche, genou, cheville, pointe du pied ; épaule, coude, poignet, bout de la main). Chaque pied et chaque main se règle à part autour de la cheville ou du poignet (angle propre `c` du membre), puis suit son tibia ou son avant-bras quand le membre bouge.
 - **Déplacer et tourner une personne** : glisser le bassin déplace toute la personne ; deux boutons la font tourner de 15° autour du bassin (au clavier : R, Maj+R dans l’autre sens).
 - **Calques** : la liste des personnes et de leurs parties (jambes, corps, bras, tête), du dessus vers le dessous. Monter ou descendre une personne entière, ou une partie seule (le bras lointain de la base derrière la voltige, par exemple). Toucher une ligne choisit la personne dans l’éditeur. Le schéma garde le détourage entre personnes, jamais entre les parties d’une même personne.
 - **Partout dans l’appli** : une figure retouchée s’affiche avec son schéma retouché (fiche, listes, planche) ; la fiche porte la mention « Schéma retouché ». L’illustration n’est pas refaite dans l’appli : elle porte « Illustration du schéma d’origine ». Les animations de transition gardent les poses d’origine.
@@ -23,7 +24,7 @@ Un schéma faux se voit dans la fiche, pas dans `poses.json`. On le corrige sur 
   "schemas": [{ "id": "fig-star", "nom": "Star", "pose": { … }, "origine": { … }, "date": 1765000000000 }] }
 ```
 
-`pose` et `origine` suivent le modèle de `src/lib/pose.ts`. `couches` accepte désormais, en plus de `i` et `tete:i`, `jambe0:i`, `jambe1:i`, `bras0:i`, `bras1:i`.
+`pose` et `origine` suivent le modèle de `src/lib/pose.ts`. Chaque membre peut porter `c`, l’angle absolu du pied ou de la main. `couches` accepte désormais, en plus de `i` et `tete:i`, `jambe0:i`, `jambe1:i`, `bras0:i`, `bras1:i`.
 
 ## Ce que ça ne fait pas
 

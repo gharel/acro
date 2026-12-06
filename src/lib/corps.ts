@@ -2,7 +2,7 @@
 // cou et tête. Rendus : « plein » (une couleur, la voltige détourée sur la base), « deux » (couleur par rôle),
 // « trait » (contour encré sur aplat clair, impression) et « contact » (référence des illustrations, spec 030).
 // Module sans dépendance (importé aussi par scripts/donnees.mjs sous Node) : imports relatifs seulement.
-import { ang, at, placer, PARTIE_COUCHE, type Couche, type Pose, type Pt, type Role } from './pose.ts';
+import { ang, at, dirMain, dirPied, placer, PARTIE_COUCHE, type Couche, type Pose, type Pt, type Role } from './pose.ts';
 
 const f = (n: number) => +n.toFixed(2);
 const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -55,11 +55,7 @@ function habiller(p: Pose['personnes'][number]): Habit {
     formes.push(capsule(H, 5.4, K, 3.5));
     formes.push(...chaine([[K, 3.5], [lerp(K, F, 0.3), 3.9], [F, 2.1]]));
     const tibia = ang(K, F);
-    let dir: number | null;
-    if (typeof p.pieds === 'number') dir = p.pieds;
-    else if (p.pieds === 'flex') dir = tibia - 90 * k;
-    else if (p.pieds === 'face') dir = null;
-    else dir = tibia - 22 * k;
+    const dir = dirPied(p, i, K, F);
     if (dir === null) formes.push(ellipse(at(F, tibia, 1.5), 2.6, 2.2, tibia));
     else formes.push(capsule(F, 2.3, at(F, dir, 6.2), 1.5));
   });
@@ -78,7 +74,8 @@ function habiller(p: Pose['personnes'][number]): Habit {
   const bras = pts.mains.map((M, i) => {
     const Sh = pts.epaulesMembres[i],
       E = pts.coudes[i];
-    return [capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9), ellipse(at(M, ang(E, M), 2.2), 2.7, 1.9, ang(E, M))];
+    const d = dirMain(p, i, E, M);
+    return [capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9), ellipse(at(M, d, 2.2), 2.7, 1.9, d)];
   });
   // Cou et tête.
   const dirTete = ang(S, pts.tete);

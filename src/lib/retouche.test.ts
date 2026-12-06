@@ -64,6 +64,41 @@ describe('pivoter les membres (spec 035)', () => {
   });
 });
 
+describe('pieds et mains (spec 035)', () => {
+  it('chaque personne de chaque pose a deux jambes, deux bras, deux pieds et deux mains', () => {
+    for (const [id, pose] of Object.entries(toutes))
+      for (const p of pose.personnes) {
+        expect(p.jambes, id).toHaveLength(2);
+        expect(p.bras, id).toHaveLength(2);
+        const q = placer(p);
+        expect(q.orteils, id).toHaveLength(2);
+        expect(q.doigts, id).toHaveLength(2);
+      }
+  });
+  it('la pointe d’un pied tourne le pied autour de la cheville, un seul pied à la fois', () => {
+    const p = base();
+    const avant = placer(p);
+    const q = pivoter(p, 'orteils0', [avant.pieds[0][0], avant.pieds[0][1] - 10]);
+    expect(q.jambes[0].c).toBeCloseTo(-90, 1);
+    expect(q.jambes[1].c).toBeUndefined();
+    proche(placer(q).pieds[0], avant.pieds[0]);
+    expect(dist(placer(q).pieds[0], placer(q).orteils[0])).toBeCloseTo(6.2, 1);
+  });
+  it('le bout d’une main tourne la main autour du poignet', () => {
+    const p = base();
+    const m = placer(p).mains[1];
+    const q = pivoter(p, 'doigts1', [m[0] + 10, m[1]]);
+    expect(q.bras[1].c).toBeCloseTo(0, 1);
+    proche(placer(q).mains[1], m);
+  });
+  it('un pied réglé suit son tibia quand la jambe pivote', () => {
+    const p = pivoter(base(), 'orteils0', [0, 0]);
+    const c = p.jambes[0].c!;
+    const q = pivoter(p, 'pied0', [placer(p).genoux[0][0] + 10, placer(p).genoux[0][1]]);
+    expect(q.jambes[0].c! - c).toBeCloseTo(q.jambes[0].b - p.jambes[0].b, 1);
+  });
+});
+
 describe('tourner une personne (spec 035)', () => {
   it('tous les angles tournent autour du bassin, qui reste fixe', () => {
     const p = base();

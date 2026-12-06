@@ -1,7 +1,7 @@
 // Animation d’une transition (spec 006) : interpolation des angles entre la pose de départ et celle d’arrivée.
 // Les longueurs restent justes à chaque image (cinématique directe) ; les contacts, eux, peuvent glisser pendant le
 // mouvement : une animation non relue est toujours marquée « indicative ».
-import type { Couche, Personne, Pose } from './pose.ts';
+import type { Couche, Membre, Personne, Pose } from './pose.ts';
 
 /** Pour chaque personne du départ, l’indice de la même personne à l’arrivée (même rôle, dans l’ordre), ou null. */
 export function apparier(a: Pose, b: Pose): number[] | null {
@@ -28,6 +28,13 @@ export const angle = (x: number, y: number, t: number) => x + ((((y - x + 540) %
 /** Départ et arrivée en douceur. */
 export const adoucir = (t: number) => t * t * (3 - 2 * t);
 
+/** Angles d’un membre ; l’angle propre du pied ou de la main seulement quand les deux poses en ont un. */
+const membre = (m: Membre, n: Membre, t: number): Membre => ({
+  a: angle(m.a, n.a, t),
+  b: angle(m.b, n.b, t),
+  ...(m.c !== undefined && n.c !== undefined ? { c: angle(m.c, n.c, t) } : {}),
+});
+
 function personne(p: Personne, q: Personne, t: number): Personne {
   // Aux deux bouts, les poses elles-mêmes (un angle de 128° et de -232° se dessinent pareil, mais pas pour l’égalité).
   if (t <= 0) return p;
@@ -38,8 +45,8 @@ function personne(p: Personne, q: Personne, t: number): Personne {
     hanche: [lin(p.hanche[0], q.hanche[0], t), lin(p.hanche[1], q.hanche[1], t)],
     tronc: angle(p.tronc, q.tronc, t),
     tete: angle(p.tete, q.tete, t),
-    jambes: p.jambes.map((m, i) => ({ a: angle(m.a, q.jambes[i].a, t), b: angle(m.b, q.jambes[i].b, t) })),
-    bras: p.bras.map((m, i) => ({ a: angle(m.a, q.bras[i].a, t), b: angle(m.b, q.bras[i].b, t) })),
+    jambes: p.jambes.map((m, i) => membre(m, q.jambes[i], t)),
+    bras: p.bras.map((m, i) => membre(m, q.bras[i], t)),
     ...(typeof p.pieds === 'number' && typeof q.pieds === 'number' ? { pieds: angle(p.pieds, q.pieds, t) } : {}),
     ...(p.dos || q.dos ? { dos: lin(p.dos ?? 0, q.dos ?? 0, t) } : {}),
   };

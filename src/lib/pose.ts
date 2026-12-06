@@ -9,6 +9,8 @@ export type Pieds = 'flex' | 'pointe' | 'face' | number;
 export interface Membre {
   a: number;
   b: number;
+  /** Angle absolu du pied (depuis la cheville) ou de la main (depuis le poignet), spec 035 ; absent : déduit du tibia ou de l’avant-bras. */
+  c?: number;
 }
 export interface Personne {
   role: Role;
@@ -59,7 +61,25 @@ export interface Points {
   pieds: Pt[];
   coudes: Pt[];
   mains: Pt[];
+  /** Pointe de chaque pied et bout de chaque main (spec 035). */
+  orteils: Pt[];
+  doigts: Pt[];
 }
+
+/** Direction du pied i (depuis la cheville), ou null pour un pied vu de face sans angle propre. */
+export function dirPied(p: Personne, i: number, genou: Pt, cheville: Pt): number | null {
+  const c = p.jambes[i]?.c;
+  if (c !== undefined) return c;
+  const tibia = ang(genou, cheville);
+  const k = p.k ?? 1;
+  if (typeof p.pieds === 'number') return p.pieds;
+  if (p.pieds === 'flex') return tibia - 90 * k;
+  if (p.pieds === 'face') return null;
+  return tibia - 22 * k;
+}
+
+/** Direction de la main i (depuis le poignet). */
+export const dirMain = (p: Personne, i: number, coude: Pt, poignet: Pt) => p.bras[i]?.c ?? ang(coude, poignet);
 
 /** Position de chaque articulation d’une personne. */
 export function placer(p: Personne): Points {
@@ -76,7 +96,12 @@ export function placer(p: Personne): Points {
   const pieds = p.jambes.map((j, i) => at(genoux[i], j.b, L.tibia));
   const coudes = p.bras.map((b, i) => at(epaulesMembres[i], b.a, L.bras));
   const mains = p.bras.map((b, i) => at(coudes[i], b.b, L.avantBras));
-  return { hanche, taille, epaules, tete, hanches, epaulesMembres, genoux, pieds, coudes, mains };
+  const orteils = pieds.map((F, i) => {
+    const d = dirPied(p, i, genoux[i], F);
+    return d === null ? at(F, ang(genoux[i], F), 3) : at(F, d, 6.2);
+  });
+  const doigts = mains.map((M, i) => at(M, dirMain(p, i, coudes[i], M), 4.6));
+  return { hanche, taille, epaules, tete, hanches, epaulesMembres, genoux, pieds, coudes, mains, orteils, doigts };
 }
 
 /**
@@ -98,13 +123,23 @@ export function pliDe(racine: Pt, milieu: Pt, bout: Pt): 1 | -1 {
   return c < 0 ? 1 : -1;
 }
 
-export type Articulation = 'hanche' | 'taille' | 'epaules' | 'tete' | `genou${0 | 1}` | `pied${0 | 1}` | `coude${0 | 1}` | `main${0 | 1}`;
+export type Articulation =
+  | 'hanche'
+  | 'taille'
+  | 'epaules'
+  | 'tete'
+  | `genou${0 | 1}`
+  | `pied${0 | 1}`
+  | `orteils${0 | 1}`
+  | `coude${0 | 1}`
+  | `main${0 | 1}`
+  | `doigts${0 | 1}`;
 
 /** Articulations qu’on peut déplacer dans l’éditeur, pour une personne. */
 export function articulations(p: Personne): Articulation[] {
   const l: Articulation[] = ['hanche', 'taille', 'epaules', 'tete'];
-  p.jambes.forEach((_, i) => l.push(`genou${i as 0 | 1}`, `pied${i as 0 | 1}`));
-  p.bras.forEach((_, i) => l.push(`coude${i as 0 | 1}`, `main${i as 0 | 1}`));
+  p.jambes.forEach((_, i) => l.push(`genou${i as 0 | 1}`, `pied${i as 0 | 1}`, `orteils${i as 0 | 1}`));
+  p.bras.forEach((_, i) => l.push(`coude${i as 0 | 1}`, `main${i as 0 | 1}`, `doigts${i as 0 | 1}`));
   return l;
 }
 
@@ -117,6 +152,8 @@ export function pointDe(pts: Points, a: Articulation): Pt {
   if (a.startsWith('genou')) return pts.genoux[i];
   if (a.startsWith('pied')) return pts.pieds[i];
   if (a.startsWith('coude')) return pts.coudes[i];
+  if (a.startsWith('orteils')) return pts.orteils[i];
+  if (a.startsWith('doigts')) return pts.doigts[i];
   return pts.mains[i];
 }
 
@@ -126,6 +163,16 @@ export function pointDe(pts: Points, a: Articulation): Pt {
  * par la cinématique inverse en gardant le sens du pli.
  */
 export function deplacer(p: Personne, a: Articulation, vers: Pt): Personne {
+  return garderBouts(p, deplacerSeul(p, a, vers));
+}
+
+/** Un pied ou une main qui a son angle propre tourne avec son tibia ou son avant-bras. */
+export function garderBouts(avant: Personne, apres: Personne): Personne {
+  const suivre = (m: Membre, i: number, liste: Membre[]) => (m.c === undefined || !liste[i] ? m : { ...m, c: arrondi(m.c + (m.b - liste[i].b)) });
+  return { ...apres, jambes: apres.jambes.map((m, i) => suivre(m, i, avant.jambes)), bras: apres.bras.map((m, i) => suivre(m, i, avant.bras)) };
+}
+
+function deplacerSeul(p: Personne, a: Articulation, vers: Pt): Personne {
   const pts = placer(p);
   const q = structuredClone(p);
   if (a === 'hanche') {
@@ -150,19 +197,27 @@ export function deplacer(p: Personne, a: Articulation, vers: Pt): Personne {
     return q;
   }
   const i = Number(a.slice(-1));
+  if (a.startsWith('orteils')) {
+    q.jambes[i] = { ...q.jambes[i], c: arrondi(ang(pts.pieds[i], vers)) };
+    return q;
+  }
+  if (a.startsWith('doigts')) {
+    q.bras[i] = { ...q.bras[i], c: arrondi(ang(pts.mains[i], vers)) };
+    return q;
+  }
   const jambe = a.startsWith('genou') || a.startsWith('pied');
   const membres = jambe ? q.jambes : q.bras;
   const racine = jambe ? pts.hanches[i] : pts.epaulesMembres[i];
   const m = membres[i];
   if (a.startsWith('genou') || a.startsWith('coude')) {
     const nouvel = arrondi(ang(racine, vers));
-    membres[i] = { a: nouvel, b: arrondi(m.b + (nouvel - m.a)) };
+    membres[i] = { ...m, a: nouvel, b: arrondi(m.b + (nouvel - m.a)) };
     return q;
   }
   const [l1, l2] = jambe ? [L.cuisse, L.tibia] : [L.bras, L.avantBras];
   const milieu = jambe ? pts.genoux[i] : pts.coudes[i];
   const bout = jambe ? pts.pieds[i] : pts.mains[i];
-  membres[i] = atteindre(racine, vers, l1, l2, pliDe(racine, milieu, bout));
+  membres[i] = { ...atteindre(racine, vers, l1, l2, pliDe(racine, milieu, bout)), ...(m.c !== undefined ? { c: m.c } : {}) };
   return q;
 }
 
@@ -199,8 +254,8 @@ export function miroir(pose: Pose, cx = 60): Pose {
       hanche: [arrondi(2 * cx - p.hanche[0]), p.hanche[1]],
       tronc: sym(p.tronc),
       tete: sym(p.tete),
-      jambes: p.jambes.map((m) => ({ a: sym(m.a), b: sym(m.b) })),
-      bras: p.bras.map((m) => ({ a: sym(m.a), b: sym(m.b) })),
+      jambes: p.jambes.map((m) => ({ a: sym(m.a), b: sym(m.b), ...(m.c !== undefined ? { c: sym(m.c) } : {}) })),
+      bras: p.bras.map((m) => ({ a: sym(m.a), b: sym(m.b), ...(m.c !== undefined ? { c: sym(m.c) } : {}) })),
       ...(p.k ? { k: (-p.k) as 1 | -1 } : {}),
       ...(typeof p.pieds === 'number' ? { pieds: sym(p.pieds) } : {}),
     })),
@@ -209,7 +264,7 @@ export function miroir(pose: Pose, cx = 60): Pose {
 
 const fini = (n: unknown) => typeof n === 'number' && Number.isFinite(n);
 const finiPt = (p: unknown) => Array.isArray(p) && p.length === 2 && fini(p[0]) && fini(p[1]);
-const membreValide = (m: unknown) => !!m && typeof m === 'object' && fini((m as Membre).a) && fini((m as Membre).b);
+const membreValide = (m: unknown) => !!m && typeof m === 'object' && fini((m as Membre).a) && fini((m as Membre).b) && ((m as Membre).c === undefined || fini((m as Membre).c));
 
 /** Vérifie une pose (données saisies, importées ou reçues par lien) : rien de manquant, aucune valeur invalide. */
 export function poseValide(x: unknown): x is Pose {
@@ -252,8 +307,8 @@ export function arrondirPose(pose: Pose): Pose {
       hanche: [arrondi(p.hanche[0]), arrondi(p.hanche[1])],
       tronc: arrondi(p.tronc),
       tete: arrondi(p.tete),
-      jambes: p.jambes.map((m) => ({ a: arrondi(m.a), b: arrondi(m.b) })),
-      bras: p.bras.map((m) => ({ a: arrondi(m.a), b: arrondi(m.b) })),
+      jambes: p.jambes.map((m) => ({ a: arrondi(m.a), b: arrondi(m.b), ...(m.c !== undefined ? { c: arrondi(m.c) } : {}) })),
+      bras: p.bras.map((m) => ({ a: arrondi(m.a), b: arrondi(m.b), ...(m.c !== undefined ? { c: arrondi(m.c) } : {}) })),
       ...(p.dos ? { dos: arrondi(p.dos) } : {}),
     })),
   };

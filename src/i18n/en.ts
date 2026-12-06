@@ -1225,6 +1225,8 @@ export const en: Record<Cle, string> = {
   art_pied: 'Foot {n}',
   art_coude: 'Elbow {n}',
   art_main: 'Hand {n}',
+  art_orteils: 'Toes {n}',
+  art_doigts: 'Fingers {n}',
   retablir: 'Redo',
   grille: 'Grid',
   aimantation: 'Snapping',

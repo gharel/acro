@@ -1,7 +1,7 @@
 // Retouche des schémas (spec 035) : pivoter un membre autour de son articulation, tourner une personne entière,
 // réordonner les calques (personnes et parties). Module sans dépendance d’interface.
 import { developperCalques, personneDe } from './corps.ts';
-import { ang, deplacer, placer, type Articulation, type Couche, type Personne, type Pose, type Pt } from './pose.ts';
+import { ang, deplacer, garderBouts, placer, type Articulation, type Couche, type Personne, type Pose, type Pt } from './pose.ts';
 
 export { developperCalques, personneDe };
 
@@ -13,14 +13,19 @@ const arrondi = (n: number) => Math.round(n * 100) / 100;
  * tourne autour des épaules ; le bassin déplace la personne, la taille courbe le dos (comme dans l’éditeur, spec 006).
  */
 export function pivoter(p: Personne, a: Articulation, vers: Pt): Personne {
-  if (a === 'hanche' || a === 'taille' || a === 'tete' || /^(genou|coude)/.test(a)) return deplacer(p, a, vers);
+  // Mêmes gestes que l’éditeur de la spec 006 (deplacer garde déjà l’angle propre des pieds et des mains).
+  if (a === 'hanche' || a === 'taille' || a === 'tete' || /^(genou|coude|orteils|doigts)/.test(a)) return deplacer(p, a, vers);
+  return garderBouts(p, pivoterSeul(p, a, vers));
+}
+
+function pivoterSeul(p: Personne, a: Articulation, vers: Pt): Personne {
   const pts = placer(p);
   const q = structuredClone(p);
   if (a === 'epaules') {
     const d = ang(pts.hanche, vers) - p.tronc;
     q.tronc = arrondi(p.tronc + d);
     q.tete = arrondi(p.tete + d);
-    q.bras = p.bras.map((m) => ({ a: arrondi(m.a + d), b: arrondi(m.b + d) }));
+    q.bras = p.bras.map((m) => ({ ...m, a: arrondi(m.a + d), b: arrondi(m.b + d) }));
     return q;
   }
   const i = Number(a.slice(-1));
@@ -36,8 +41,8 @@ export function tournerPersonne(p: Personne, degres: number): Personne {
     ...p,
     tronc: r(p.tronc),
     tete: r(p.tete),
-    jambes: p.jambes.map((m) => ({ a: r(m.a), b: r(m.b) })),
-    bras: p.bras.map((m) => ({ a: r(m.a), b: r(m.b) })),
+    jambes: p.jambes.map((m) => ({ a: r(m.a), b: r(m.b), ...(m.c !== undefined ? { c: r(m.c) } : {}) })),
+    bras: p.bras.map((m) => ({ a: r(m.a), b: r(m.b), ...(m.c !== undefined ? { c: r(m.c) } : {}) })),
     ...(typeof p.pieds === 'number' ? { pieds: r(p.pieds) } : {}),
   };
 }

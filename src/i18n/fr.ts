@@ -1243,6 +1243,8 @@ export const fr = {
   art_pied: 'Pied {n}',
   art_coude: 'Coude {n}',
   art_main: 'Main {n}',
+  art_orteils: 'Pointe du pied {n}',
+  art_doigts: 'Bout de la main {n}',
   retablir: 'Rétablir',
   grille: 'Grille',
   aimantation: 'Aimantation',
