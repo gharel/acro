@@ -518,8 +518,8 @@
    {"role":"voltige","hanche":[50,-6.5],"tronc":-90,"tete":-90,"jambes":[{"a":98.29,"b":98.29},{"a":81.71,"b":81.71}],"bras":[{"a":180,"b":180},{"a":0,"b":0}],"face":true,"pieds":"face"}
  ]},
  "fig-whale": {"sol":104, "personnes": [
-   {"role":"base","hanche":[60,94],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":-52.14,"b":-98.34},{"a":-52.14,"b":-98.34}]},
-   {"role":"voltige","tronc":-18,"tete":12,"k":-1,"pieds":"pointe","dos":40,"jambes":[{"a":140,"b":-2},{"a":140,"b":-2}],"bras":[{"a":40,"b":46},{"a":40,"b":46}],"hanche":[36.27,58.53]}
+   {"role":"base","hanche":[60,94],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-80,"b":-80},{"a":-80,"b":-80}],"bras":[{"a":-140,"b":-140},{"a":-140,"b":-140}]},
+   {"role":"voltige","tronc":-12,"dos":50,"tete":43,"k":-1,"pieds":"pointe","jambes":[{"a":150.42,"b":150.42},{"a":150.42,"b":150.42}],"bras":[{"a":70,"b":80},{"a":70,"b":80}],"hanche":[47.17,56.38]}
  ]},
  "forme-arch": {"sol":100.5, "personnes": [
    {"role":"base","hanche":[56,92],"tronc":-167,"tete":-157,"jambes":[{"a":-9,"b":-11},{"a":-9,"b":-11}],"bras":[{"a":-158,"b":-158},{"a":-158,"b":-158}],"k":-1}
