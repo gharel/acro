@@ -54,7 +54,7 @@ describe('animation des transitions (spec 006)', () => {
               ...avant.mains.map((q, j): [Pt, Pt] => [q, ici.mains[j]]),
             ];
             for (const [m, n] of couples) if (dist(m, n) > pire.saut) pire = { saut: dist(m, n), paire: `${x} → ${y}` };
-            tronc = Math.max(tronc, Math.abs(dist(ici.hanche, ici.epaules) - L.tronc));
+            tronc = Math.max(tronc, Math.abs(dist(ici.hanche, ici.taille) + dist(ici.taille, ici.epaules) - L.tronc));
           });
         }
       }

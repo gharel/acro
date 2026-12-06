@@ -65,6 +65,8 @@ Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, picto
 |---|---|
 | [031](031-revue-des-schemas.md) | Revue des schémas : 29 poses à refaire ou corriger, contrôle des contacts |
 | [032](032-voix-naturelle.md) | Voix de lecture naturelle : choix de la voix, noms dans leur langue, voix enregistrées |
+| [033](033-tenue-et-orientation-des-poses.md) | (codée) Tenue du corps et orientation des poses : voltige gainée ou cambrée, sens du corps, angles impossibles, figures sans schéma |
+| [034](034-recherche-par-appuis-ecarter.md) | (codée) Recherche par appuis : montrer ou écarter, prises des Foot to Hand corrigées, contacts calculés |
 
 ## Modèle
 

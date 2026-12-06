@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowDownUp, Bookmark, LayoutGrid, List, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
+import { ArrowDownUp, Ban, Bookmark, Eye, LayoutGrid, List, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -20,7 +20,8 @@ import { db } from '@/db/db';
 import { reglerUn, useReglages } from '@/db/reglages';
 import { plat, rang } from '@/lib/texte';
 import { estPerso } from '@/lib/figuresPerso';
-import { maintenant } from '@/lib/utils';
+import { garder, liste as valeurs, paires, PARTIES_BASE, PARTIES_VOLTIGE } from '@/lib/appuis';
+import { cn, maintenant } from '@/lib/utils';
 import type { Cle } from '@/i18n/fr';
 
 export type Onglet = 'tout' | 'figure' | 'machine' | 'transition' | 'pw' | 'exercice' | 'bases' | 'massage';
@@ -52,13 +53,6 @@ const RANG_TYPE: Record<TypeEntree, number> = {
 };
 const PAS = 48;
 
-/** Parties du corps de la recherche par appuis (spec 004), d’après la prise « base-voltige » des fiches. */
-export const PARTIES_BASE = ['pieds', 'mains'] as const;
-export const PARTIES_VOLTIGE = ['hanches', 'épaules', 'mains', 'pieds', 'dos', 'cuisses', 'genoux', 'tibias'] as const;
-export function appuis(prise: string | undefined): [string, string] | null {
-  const i = prise?.indexOf('-') ?? -1;
-  return prise && i > 0 ? [prise.slice(0, i), prise.slice(i + 1)] : null;
-}
 const clePartie = (p: string) => `partie_${plat(p)}` as Cle;
 
 export interface Filtres {
@@ -74,8 +68,11 @@ export interface Filtres {
   schema: boolean;
   decrites: boolean;
   tri: 'nom' | 'niveau' | 'famille';
+  /** Parties choisies, séparées par des virgules (spec 034). */
   appuiBase?: string;
   appuiVoltige?: string;
+  /** Écarter les figures qui correspondent au lieu de les montrer (spec 034). */
+  ecarter?: boolean;
   /** « aucun » (pas encore suivie), « en-cours » ou « acquise » (acquise ou maîtrisée, dans un rôle au moins). */
   statut?: string;
 }
@@ -94,10 +91,7 @@ export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>,
     if (f.mes && !estPerso(e.id)) return false;
     if (f.schema && !e.picto) return false;
     if (f.decrites && e.statut !== 'decrite') return false;
-    if (f.appuiBase || f.appuiVoltige) {
-      const a = appuis(e.prise);
-      if (!a || (f.appuiBase && a[0] !== f.appuiBase) || (f.appuiVoltige && a[1] !== f.appuiVoltige)) return false;
-    }
+    if ((f.appuiBase || f.appuiVoltige) && !garder(e, valeurs(f.appuiBase), valeurs(f.appuiVoltige), !!f.ecarter)) return false;
     if (f.statut && (perso.get(e.id) ?? 'aucun') !== f.statut) return false;
     if (q) {
       const r = rang(e._c, q);
@@ -154,6 +148,7 @@ export default function Bibliotheque() {
     tri: (['nom', 'niveau', 'famille'].includes(params.get('tri') ?? '') ? params.get('tri') : 'nom') as Filtres['tri'],
     appuiBase: params.get('ab') ?? '',
     appuiVoltige: params.get('av') ?? '',
+    ecarter: params.get('ax') === '1',
     statut: params.get('st') ?? '',
   };
   const regler = (cle: string, v: string | null) => {
@@ -161,6 +156,7 @@ export default function Bibliotheque() {
     if (v) p.set(cle, v);
     else p.delete(cle);
     if (cle === 't') p.delete('fam');
+    if ((cle === 'ab' || cle === 'av') && !p.get('ab') && !p.get('av')) p.delete('ax');
     setParams(p, { replace: true });
   };
 
@@ -175,6 +171,14 @@ export default function Bibliotheque() {
     'en-cours': 'statut_en-cours',
     acquise: 'statut_acquise',
   };
+  const libelleAppui = (cle: Cle, v: string) => {
+    const l = `${t(cle)} · ${valeurs(v)
+      .map((x) => t(clePartie(x)))
+      .join(', ')}`;
+    return f.ecarter ? t('sansAppui', { nom: l }) : l;
+  };
+  // En mode Écarter, les figures gardées faute de savoir ce qu’elles touchent (prise mixte, pas de schéma).
+  const inconnues = f.ecarter && (f.appuiBase || f.appuiVoltige) ? liste.filter((e) => e.type === 'figure' && !paires(e).length).length : 0;
   const puces: { cle: string; libelle: string }[] = [
     f.famille && {
       cle: 'fam',
@@ -199,11 +203,11 @@ export default function Bibliotheque() {
     f.mes && { cle: 'mes', libelle: t('mesFiguresN', { n: nbPerso }) },
     f.appuiBase && {
       cle: 'ab',
-      libelle: `${t('appuiBase')} · ${t(clePartie(f.appuiBase))}`,
+      libelle: libelleAppui('appuiBase', f.appuiBase),
     },
     f.appuiVoltige && {
       cle: 'av',
-      libelle: `${t('appuiVoltige')} · ${t(clePartie(f.appuiVoltige))}`,
+      libelle: libelleAppui('appuiVoltige', f.appuiVoltige),
     },
   ].filter((x): x is { cle: string; libelle: string } => !!x);
   const basculerFavori = async (id: string) => {
@@ -214,6 +218,20 @@ export default function Bibliotheque() {
       await db.favoris.put({ id, date: maintenant() });
       toast(t('favoriAjoute'));
     }
+  };
+  const choisirMode = (v: string) => {
+    if (!v) return;
+    const p = new URLSearchParams(params);
+    if (v === 'ecarter') p.set('ax', '1');
+    else {
+      // Montrer : une seule partie de chaque côté.
+      p.delete('ax');
+      for (const c of ['ab', 'av']) {
+        const premier = valeurs(p.get(c))[0];
+        if (premier) p.set(c, premier);
+      }
+    }
+    setParams(p, { replace: true });
   };
   const effacerFiltres = () => setParams(f.q ? { q: f.q, ...(f.onglet !== 'tout' ? { t: f.onglet } : {}) } : f.onglet !== 'tout' ? { t: f.onglet } : {}, { replace: true });
   const enregistrerFiltres = async () => {
@@ -367,33 +385,52 @@ export default function Bibliotheque() {
               </div>
             </fieldset>
 
+            {/* Qui touche quoi ? Montrer les figures qui correspondent, ou les écarter (spec 034). */}
+            <div className="flex flex-col gap-1.5">
+              <p className="text-sm text-muted-foreground" id="l-ax">
+                {t('appuis')}
+              </p>
+              <ToggleGroup type="single" variant="outline" size="sm" value={f.ecarter ? 'ecarter' : 'montrer'} onValueChange={choisirMode} aria-labelledby="l-ax" className="justify-start">
+                <ToggleGroupItem value="montrer" className="px-3">
+                  <Eye aria-hidden="true" />
+                  {t('appuisMontrer')}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="ecarter" className="px-3">
+                  <Ban aria-hidden="true" />
+                  {t('appuisEcarter')}
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </div>
             {(
               [
                 ['ab', 'appuiBase', PARTIES_BASE, f.appuiBase],
                 ['av', 'appuiVoltige', PARTIES_VOLTIGE, f.appuiVoltige],
               ] as const
-            ).map(([cle, libelle, parties, valeur]) => (
-              <div key={cle} className="flex flex-col gap-1.5">
-                <p className="text-sm text-muted-foreground" id={`l-${cle}`}>
-                  {t(libelle)}
-                </p>
-                <ToggleGroup
-                  type="single"
-                  variant="outline"
-                  size="sm"
-                  value={valeur || ''}
-                  onValueChange={(v) => regler(cle, v || null)}
-                  aria-labelledby={`l-${cle}`}
-                  className="flex-wrap justify-start"
-                >
-                  {parties.map((p) => (
-                    <ToggleGroupItem key={p} value={p} className="px-3">
-                      {t(clePartie(p))}
-                    </ToggleGroupItem>
-                  ))}
-                </ToggleGroup>
-              </div>
-            ))}
+            ).map(([cle, libelle, parties, valeur]) => {
+              const items = parties.map((p) => (
+                <ToggleGroupItem key={p} value={p} className={cn('px-3', f.ecarter && 'data-[state=on]:line-through')}>
+                  {f.ecarter && valeurs(valeur).includes(p) && <Ban aria-hidden="true" />}
+                  {t(clePartie(p))}
+                </ToggleGroupItem>
+              ));
+              const commun = { variant: 'outline', size: 'sm', 'aria-labelledby': `l-${cle}`, className: 'flex-wrap justify-start' } as const;
+              return (
+                <div key={cle} className="flex flex-col gap-1.5">
+                  <p className="text-sm text-muted-foreground" id={`l-${cle}`}>
+                    {t(libelle)}
+                  </p>
+                  {f.ecarter ? (
+                    <ToggleGroup type="multiple" {...commun} value={valeurs(valeur)} onValueChange={(v) => regler(cle, v.join(',') || null)}>
+                      {items}
+                    </ToggleGroup>
+                  ) : (
+                    <ToggleGroup type="single" {...commun} value={valeurs(valeur)[0] ?? ''} onValueChange={(v) => regler(cle, v || null)}>
+                      {items}
+                    </ToggleGroup>
+                  )}
+                </div>
+              );
+            })}
 
             <div className="flex flex-wrap gap-2 border-t pt-3">
               <Button size="sm" onClick={() => setFiltresOuverts(false)}>
@@ -500,6 +537,7 @@ export default function Bibliotheque() {
           <div className="mb-3 flex items-center justify-between gap-2">
             <p id="etat" role="status" className="min-w-0 text-sm text-muted-foreground">
               {t('nResultats', { n: liste.length })}
+              {inconnues > 0 && <span className="block text-xs">{t('appuisInconnus', { n: inconnues })}</span>}
             </p>
             <div className="flex items-center gap-2">
               <Select value={f.tri} onValueChange={(v) => regler('tri', v === 'nom' ? null : v)}>

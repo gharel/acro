@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import poses from '../../docs/inventaire/poses.json';
-import { accroches, aimanter, arrondirPose, articulations, atteindre, construire, deplacer, dist, ecartEntre, ecartPoses, isolees, L, miroir, placer, pointDe, poseValide, type Personne, type Pose } from './pose';
+import bibliotheque from '../../docs/inventaire/bibliotheque.json';
+import { accroches, aimanter, arrondirPose, articulations, atteindre, construire, contacts, deplacer, dist, ecartEntre, ecartPoses, isolees, L, miroir, placer, pointDe, poseValide, type Personne, type Pose } from './pose';
+import { interpoler } from './animation';
+import { couvre } from './appuis';
 import { dessiner, versSvg } from './corps';
 
 const toutes = poses as unknown as Record<string, Pose>;
@@ -9,7 +12,7 @@ const base = (): Personne => construire({ role: 'base', hanche: [60, 94], tronc:
 /** Chaque segment d’une personne a sa longueur, à un centième près. */
 function longueursJustes(p: Personne) {
   const q = placer(p);
-  expect(dist(q.hanche, q.epaules)).toBeCloseTo(L.tronc, 2);
+  expect(dist(q.hanche, q.taille) + dist(q.taille, q.epaules)).toBeCloseTo(L.tronc, 2);
   expect(dist(q.epaules, q.tete)).toBeCloseTo(L.cou, 2);
   q.genoux.forEach((g, i) => {
     expect(dist(q.hanches[i], g)).toBeCloseTo(L.cuisse, 2);
@@ -132,5 +135,120 @@ describe('revue des schémas (spec 031)', () => {
         if (!sens) proches.push(`${a} / ${b}`);
       }
     expect(proches).toEqual([]);
+  });
+});
+
+describe('tenue du corps et orientation (spec 033)', () => {
+  const n = (d: number) => ((((d % 360) + 540) % 360) - 180);
+  /** Angles impossibles d’une personne de profil : cou, hanche, genou ou coude au-delà de ce que le corps permet. */
+  function defauts(p: Personne): string[] {
+    if (p.face) return [];
+    const k = p.k ?? 1,
+      d = ((p.dos ?? 0) * k) / 2,
+      bas = p.tronc + d,
+      haut = p.tronc - d;
+    const l: string[] = [];
+    const cou = n(p.tete - haut) * k;
+    if (cou > 55 || cou < -50) l.push('cou');
+    p.jambes.forEach((j, m) => {
+      const flexion = -k * n(j.a - (bas + 180));
+      if (flexion > 165 || flexion < -40) l.push(`hanche${m}`);
+      const g = n(j.b - j.a) * k;
+      if (g < -8 && g > -170) l.push(`genou${m}`);
+    });
+    p.bras.forEach((b, m) => {
+      const c = n(b.b - b.a) * k;
+      if (c > 30 && c < 170) l.push(`coude${m}`);
+    });
+    return l;
+  }
+  // Exceptions relues à l’œil : le geste sort du plan du dessin ou c’est la figure qui le veut.
+  const EXCEPTIONS: Record<string, string> = {
+    'fig-bat': 'bras qui passent entre les jambes de la base',
+    'fig-resting-bat': 'bras qui passent entre les jambes de la base',
+    'fig-bat-box': 'bras qui passent entre les jambes de la base',
+    'fig-paschimo': 'mains aux chevilles, épaules tournées',
+    'fig-cannonball': 'mains accrochées aux pieds, épaules tournées',
+    'fig-cake-with-candle': 'jambe en grand écart',
+    'fig-thigh-stand-flag': 'jambe du drapeau tendue en arrière',
+    'fig-one-legged-straddle-throne': 'jambe déverrouillée sur le côté',
+    'fig-partner-forward-fold': 'base pliée sur ses jambes, genoux vus de biais',
+    'fig-partner-seated-twist': 'torsion : la tête tourne hors du plan',
+    'fig-double-wheel': 'roue : tête renversée',
+    'fig-reverse-bird-s-nest': 'voltige cambrée en nid, jambes saisies',
+  };
+
+  it('aucun cou, hanche, genou ou coude ne plie au-delà du possible (exceptions relues)', () => {
+    const fautes: string[] = [];
+    for (const [id, p] of Object.entries(toutes)) {
+      if (!id.startsWith('fig-') || id in EXCEPTIONS) continue;
+      p.personnes.forEach((q, i) => {
+        const d = defauts(q);
+        if (d.length) fautes.push(`${id} ${i} ${d.join(' ')}`);
+      });
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it('une base allongée sur le dos regarde le ciel', () => {
+    const fautes: string[] = [];
+    for (const [id, p] of Object.entries(toutes)) {
+      if (!id.startsWith('fig-') || p.sol === undefined || id === 'fig-double-child-s-pose') continue;
+      p.personnes.forEach((q) => {
+        const allongee = Math.abs(n(q.tronc - 180)) < 25 || Math.abs(n(q.tronc)) < 25;
+        if (q.role !== 'base' || q.face || !allongee || q.hanche[1] < p.sol! - 14) return;
+        if (n(q.tete + 90 * (q.k ?? 1)) > 30) fautes.push(id);
+      });
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it('la prise de chaque figure posée fait partie des contacts de son schéma (spec 034)', () => {
+    const SANS_CONTROLE = new Set(['fig-partner-warrior-iii']); // bras entremêlés, prise par les avant-bras
+    const fautes: string[] = [];
+    for (const f of bibliotheque as { id: string; prise?: string | null }[]) {
+      const pose = toutes[f.id];
+      if (!pose || !f.prise || f.prise === 'mixte' || f.prise === 'dos à dos' || SANS_CONTROLE.has(f.id)) continue;
+      const [pb, pv] = f.prise.split('-');
+      const c = contacts(pose).map((x) => x.split('-'));
+      // Une prise « chevilles » est couverte par les zones pieds ou tibias du schéma.
+      const pris = (notee: string, zone: string) => couvre(zone, notee) || (notee === 'chevilles' && zone === 'tibias');
+      if (!c.some(([b, v]) => pris(pb, b) && pris(pv, v))) fautes.push(`${f.id} ${f.prise}`);
+    }
+    expect(fautes).toEqual([]);
+  });
+
+  it('les contacts disent qui touche quoi : Front Bird, les pieds de la base sur les hanches', () => {
+    expect(contacts(toutes['fig-front-bird'])).toContain('pieds-hanches');
+    expect(contacts(toutes['fig-foot-to-hand'])).toContain('mains-pieds');
+  });
+
+  it('un dos droit ne change rien ; cambré, il creuse vers le dos ; rond, il bombe', () => {
+    const debout: Personne = { role: 'base', hanche: [0, 0], tronc: -90, tete: -90, k: 1, jambes: [], bras: [] };
+    const droit = placer(debout);
+    expect(dist(placer({ ...debout, dos: 0 }).epaules, droit.epaules)).toBeLessThan(1e-9);
+    expect(dist(droit.taille, [0, -L.tronc / 2])).toBeLessThan(1e-9);
+    // Ventre vers la droite (k = 1) : cambré, la taille avance ; rond, elle recule.
+    expect(placer({ ...debout, dos: 40 }).taille[0]).toBeGreaterThan(0);
+    expect(placer({ ...debout, dos: -40 }).taille[0]).toBeLessThan(0);
+    const c = placer({ ...debout, dos: 40 });
+    expect(dist(c.hanche, c.taille) + dist(c.taille, c.epaules)).toBeCloseTo(L.tronc, 6);
+  });
+
+  it('la poignée du dos règle la courbure, bornée, et la pose reste valide', () => {
+    const b = base();
+    const t = placer(b).taille;
+    const q = deplacer(b, 'taille', [t[0], t[1] - 6]);
+    expect(q.dos).toBeDefined();
+    expect(Math.abs(q.dos!)).toBeLessThanOrEqual(120);
+    expect(poseValide({ personnes: [q] })).toBe(true);
+    expect(poseValide({ personnes: [{ ...q, dos: 200 }] })).toBe(false);
+    expect(arrondirPose({ personnes: [{ ...q, dos: 12.3456 }] }).personnes[0].dos).toBe(12.35);
+  });
+
+  it('l’animation fait passer la courbure du dos d’une pose à l’autre', () => {
+    const a: Pose = { personnes: [{ ...base(), dos: 0 }] };
+    const b: Pose = { personnes: [{ ...base(), dos: 40 }] };
+    expect(interpoler(a, b, 0.5).personnes[0].dos).toBeCloseTo(20, 6);
   });
 });

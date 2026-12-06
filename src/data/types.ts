@@ -46,6 +46,8 @@ export interface Entree {
   alias: string[];
   famille: string | null;
   prise?: string;
+  /** Contacts « base-voltige » calculés depuis le schéma (spec 034), pour les figures posées. */
+  contacts?: string[];
   niveau?: { n: number; estime: boolean };
   inversion: boolean;
   pratique?: 'solaire' | 'lunaire';

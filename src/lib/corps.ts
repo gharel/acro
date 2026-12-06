@@ -59,9 +59,11 @@ function habiller(p: Pose['personnes'][number]): Habit {
     else formes.push(capsule(F, 2.3, at(F, dir, 6.2), 1.5));
   });
   // Tronc : bassin, taille, poitrine, épaules.
+  // Le tronc passe par la taille (dos courbé, spec 033) ; droit, ces points sont ceux d’un seul segment.
   const H = pts.hanche,
+    T = pts.taille,
     S = pts.epaules;
-  formes.push(...chaine([[H, 6.2], [lerp(H, S, 0.42), 5.1], [lerp(H, S, 0.74), 6.4], [lerp(H, S, 0.94), 5.6]]));
+  formes.push(...chaine([[H, 6.2], [lerp(H, T, 0.84), 5.1], [lerp(T, S, 0.48), 6.4], [lerp(T, S, 0.88), 5.6]]));
   if (p.face) {
     const n = p.tronc + 90;
     formes.push(capsule(at(S, n, -6.2), 3.6, at(S, n, 6.2), 3.6), capsule(at(H, n, -3.6), 4.6, at(H, n, 3.6), 4.6));

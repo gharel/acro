@@ -12,6 +12,7 @@ const ECRANS = [
   '/',
   '/bibliotheque',
   '/bibliotheque?t=exercice',
+  '/bibliotheque?t=figure&ab=mains,pieds&av=pieds&ax=1',
   '/fiche/fig-star',
   '/fiche/fig-front-bird',
   '/fiche/transition-front-bird-to-star',
@@ -303,6 +304,19 @@ test('recherche tolérante : une faute de frappe et l’anglais trouvent la figu
   await expect(page.getByRole('link', { name: /^Étoile Star/ }).first()).toBeVisible();
   await page.goto('./#/bibliotheque?q=thron&t=figure');
   await expect(page.getByRole('link', { name: /^Trône/ }).first()).toBeVisible();
+});
+
+test('appuis : écarter les pieds de la voltige dans les mains de la base (spec 034)', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/bibliotheque?t=figure&q=foot%20to%20hand');
+  await expect(page.getByRole('heading', { name: 'Foot to Hand', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: /^Filtres/ }).click();
+  await page.getByRole('radio', { name: 'Écarter' }).click();
+  await page.getByRole('toolbar', { name: 'La base porte avec ses…' }).getByRole('button', { name: 'Mains' }).click();
+  await page.getByRole('toolbar', { name: '… sur la voltige, au niveau de…' }).getByRole('button', { name: 'Pieds' }).click();
+  await expect(page).toHaveURL(/ax=1/);
+  await expect(page.getByRole('button', { name: /^Retirer le filtre Sans.: La base porte avec ses… · Mains/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Foot to Hand', exact: true })).toHaveCount(0);
 });
 
 test('atelier : une étape se range au clavier par sa poignée', async ({ page }) => {

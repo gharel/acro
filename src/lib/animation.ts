@@ -41,6 +41,7 @@ function personne(p: Personne, q: Personne, t: number): Personne {
     jambes: p.jambes.map((m, i) => ({ a: angle(m.a, q.jambes[i].a, t), b: angle(m.b, q.jambes[i].b, t) })),
     bras: p.bras.map((m, i) => ({ a: angle(m.a, q.bras[i].a, t), b: angle(m.b, q.bras[i].b, t) })),
     ...(typeof p.pieds === 'number' && typeof q.pieds === 'number' ? { pieds: angle(p.pieds, q.pieds, t) } : {}),
+    ...(p.dos || q.dos ? { dos: lin(p.dos ?? 0, q.dos ?? 0, t) } : {}),
   };
 }
 

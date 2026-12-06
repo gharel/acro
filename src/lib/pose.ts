@@ -22,6 +22,8 @@ export interface Personne {
   /** Côté du ventre : +1 ou -1 (sens du pied fléchi ou pointé). */
   k?: 1 | -1;
   pieds?: Pieds;
+  /** Courbure du dos en degrés (spec 033) : positive cambrée, négative dos rond, absente ou 0 droit. Le tronc se plie en deux segments égaux. */
+  dos?: number;
 }
 export type Couche = number | `tete:${number}`;
 export interface Pose {
@@ -44,6 +46,8 @@ const arrondi = (n: number, d = 2) => Math.round(n * 10 ** d) / 10 ** d;
 
 export interface Points {
   hanche: Pt;
+  /** Milieu du dos, où le tronc se plie. */
+  taille: Pt;
   epaules: Pt;
   tete: Pt;
   hanches: Pt[];
@@ -57,7 +61,9 @@ export interface Points {
 /** Position de chaque articulation d’une personne. */
 export function placer(p: Personne): Points {
   const hanche = p.hanche;
-  const epaules = at(hanche, p.tronc, L.tronc);
+  const demi = ((p.k ?? 1) * (p.dos ?? 0)) / 2;
+  const taille = at(hanche, p.tronc + demi, L.tronc / 2);
+  const epaules = at(taille, p.tronc - demi, L.tronc / 2);
   const tete = at(epaules, p.tete, L.cou);
   const n = p.tronc + 90;
   const cote = (i: number) => (i ? 1 : -1);
@@ -67,7 +73,7 @@ export function placer(p: Personne): Points {
   const pieds = p.jambes.map((j, i) => at(genoux[i], j.b, L.tibia));
   const coudes = p.bras.map((b, i) => at(epaulesMembres[i], b.a, L.bras));
   const mains = p.bras.map((b, i) => at(coudes[i], b.b, L.avantBras));
-  return { hanche, epaules, tete, hanches, epaulesMembres, genoux, pieds, coudes, mains };
+  return { hanche, taille, epaules, tete, hanches, epaulesMembres, genoux, pieds, coudes, mains };
 }
 
 /**
@@ -89,11 +95,11 @@ export function pliDe(racine: Pt, milieu: Pt, bout: Pt): 1 | -1 {
   return c < 0 ? 1 : -1;
 }
 
-export type Articulation = 'hanche' | 'epaules' | 'tete' | `genou${0 | 1}` | `pied${0 | 1}` | `coude${0 | 1}` | `main${0 | 1}`;
+export type Articulation = 'hanche' | 'taille' | 'epaules' | 'tete' | `genou${0 | 1}` | `pied${0 | 1}` | `coude${0 | 1}` | `main${0 | 1}`;
 
 /** Articulations qu’on peut déplacer dans l’éditeur, pour une personne. */
 export function articulations(p: Personne): Articulation[] {
-  const l: Articulation[] = ['hanche', 'epaules', 'tete'];
+  const l: Articulation[] = ['hanche', 'taille', 'epaules', 'tete'];
   p.jambes.forEach((_, i) => l.push(`genou${i as 0 | 1}`, `pied${i as 0 | 1}`));
   p.bras.forEach((_, i) => l.push(`coude${i as 0 | 1}`, `main${i as 0 | 1}`));
   return l;
@@ -101,6 +107,7 @@ export function articulations(p: Personne): Articulation[] {
 
 export function pointDe(pts: Points, a: Articulation): Pt {
   if (a === 'hanche') return pts.hanche;
+  if (a === 'taille') return pts.taille;
   if (a === 'epaules') return pts.epaules;
   if (a === 'tete') return pts.tete;
   const i = Number(a.slice(-1));
@@ -120,6 +127,14 @@ export function deplacer(p: Personne, a: Articulation, vers: Pt): Personne {
   const q = structuredClone(p);
   if (a === 'hanche') {
     q.hanche = [arrondi(vers[0]), arrondi(vers[1])];
+    return q;
+  }
+  if (a === 'taille') {
+    // Le bas du dos suit le point : la courbure est le double de l’écart entre ce segment et l’axe du tronc.
+    const ecart = ((((ang(pts.hanche, vers) - p.tronc) % 360) + 540) % 360) - 180;
+    const dos = Math.max(-120, Math.min(120, 2 * (p.k ?? 1) * ecart));
+    q.dos = arrondi(dos);
+    if (!q.dos) delete q.dos;
     return q;
   }
   if (a === 'epaules') {
@@ -153,7 +168,7 @@ export function accroches(pose: Pose, sauf: number): Pt[] {
   return pose.personnes.flatMap((p, i) => {
     if (i === sauf) return [];
     const pts = placer(p);
-    return [pts.hanche, pts.epaules, ...pts.genoux, ...pts.pieds, ...pts.mains, ...pts.coudes];
+    return [pts.hanche, pts.taille, pts.epaules, ...pts.genoux, ...pts.pieds, ...pts.mains, ...pts.coudes];
   });
 }
 
@@ -207,6 +222,7 @@ export function poseValide(x: unknown): x is Pose {
     if (!Array.isArray(q.bras) || q.bras.length > 2 || !q.bras.every(membreValide)) return false;
     if (q.k !== undefined && q.k !== 1 && q.k !== -1) return false;
     if (q.pieds !== undefined && !['flex', 'pointe', 'face'].includes(q.pieds as string) && !fini(q.pieds)) return false;
+    if (q.dos !== undefined && (!fini(q.dos) || Math.abs(q.dos) > 120)) return false;
   }
   if (p.couches !== undefined) {
     if (!Array.isArray(p.couches)) return false;
@@ -230,6 +246,7 @@ export function arrondirPose(pose: Pose): Pose {
       tete: arrondi(p.tete),
       jambes: p.jambes.map((m) => ({ a: arrondi(m.a), b: arrondi(m.b) })),
       bras: p.bras.map((m) => ({ a: arrondi(m.a), b: arrondi(m.b) })),
+      ...(p.dos ? { dos: arrondi(p.dos) } : {}),
     })),
   };
 }
@@ -266,7 +283,7 @@ type Segment = [Pt, Pt, number];
 
 function segmentsDe(p: Personne): Segment[] {
   const q = placer(p);
-  const s: Segment[] = [[q.hanche, q.epaules, 5.6], [q.epaules, q.tete, 5.5]];
+  const s: Segment[] = [[q.hanche, q.taille, 5.6], [q.taille, q.epaules, 5.6], [q.epaules, q.tete, 5.5]];
   q.genoux.forEach((g, i) => s.push([q.hanches[i], g, 4.4], [g, q.pieds[i], 2.8]));
   q.coudes.forEach((c, i) => s.push([q.epaulesMembres[i], c, 2.9], [c, q.mains[i], 2.2]));
   return s;
@@ -333,4 +350,41 @@ export function ecartPoses(x: Pose, y: Pose): number {
     });
   });
   return n ? somme / n : Infinity;
+}
+
+// --- Contacts par partie du corps (spec 034) : quelle partie de la base touche quelle partie de la voltige, d’après le
+// schéma. Chaque personne est découpée en zones nommées comme les prises de la bibliothèque (« pieds », « hanches »…).
+type Zone = [string, Pt, Pt, number];
+const entre = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+function zonesDe(p: Personne): Zone[] {
+  const q = placer(p);
+  const z: Zone[] = [
+    ['hanches', q.hanche, entre(q.hanche, q.taille, 0.6), 5.8],
+    ['dos', entre(q.hanche, q.taille, 0.6), entre(q.taille, q.epaules, 0.6), 5.4],
+    ['épaules', entre(q.taille, q.epaules, 0.6), q.epaules, 5.8],
+    ['tête', q.epaules, q.tete, 5.5],
+  ];
+  q.genoux.forEach((g, i) => {
+    const pied = q.pieds[i];
+    z.push(['cuisses', q.hanches[i], entre(q.hanches[i], g, 0.8), 4.6], ['genoux', entre(q.hanches[i], g, 0.8), entre(g, pied, 0.2), 3.8]);
+    z.push(['tibias', entre(g, pied, 0.2), entre(g, pied, 0.85), 3.2], ['pieds', entre(g, pied, 0.85), at(pied, ang(g, pied), 3), 2.8]);
+  });
+  q.coudes.forEach((c, i) => {
+    const main = q.mains[i];
+    z.push(['bras', q.epaulesMembres[i], entre(q.epaulesMembres[i], c, 0.8), 3], ['coudes', entre(q.epaulesMembres[i], c, 0.8), entre(c, main, 0.2), 2.6]);
+    z.push(['avant-bras', entre(c, main, 0.2), entre(c, main, 0.75), 2.3], ['mains', entre(c, main, 0.75), at(main, ang(c, main), 3.5), 2.4]);
+  });
+  return z;
+}
+
+/** Contacts « partie de la base-partie de la voltige » d’une pose (écart des surfaces sous le seuil), triés, sans doublon. */
+export function contacts(pose: Pose, seuil = 1.5): string[] {
+  const vus = new Set<string>();
+  const bases = pose.personnes.filter((p) => p.role === 'base').map(zonesDe);
+  const voltiges = pose.personnes.filter((p) => p.role === 'voltige').map(zonesDe);
+  for (const b of bases)
+    for (const v of voltiges)
+      for (const [nb, a1, a2, r1] of b) for (const [nv, b1, b2, r2] of v) if (distSegments(a1, a2, b1, b2) - r1 - r2 <= seuil) vus.add(`${nb}-${nv}`);
+  return [...vus].sort((x, y) => x.localeCompare(y, 'fr'));
 }

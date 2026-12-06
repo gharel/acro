@@ -211,7 +211,7 @@ for (const e of entrees) if (e.type === 'machine' && e.suite?.length > 1) e.suit
 
 // Pictogrammes et schémas tracés par le code (src/lib/corps.ts) à partir des poses (docs/inventaire/poses.json).
 const { dessiner, versSvg } = await import(pathToFileURL(path.join(RACINE, 'src/lib/corps.ts')).href);
-const { poseValide } = await import(pathToFileURL(path.join(RACINE, 'src/lib/pose.ts')).href);
+const { poseValide, contacts } = await import(pathToFileURL(path.join(RACINE, 'src/lib/pose.ts')).href);
 const poses = JSON.parse(fs.readFileSync(path.join(RACINE, 'docs/inventaire/poses.json'), 'utf8'));
 const pictos = {};
 for (const [id, pose] of Object.entries(poses)) {
@@ -221,6 +221,9 @@ for (const [id, pose] of Object.entries(poses)) {
   if (!poseValide(pose)) throw new Error(`pose invalide : ${id}`);
   const d = dessiner(pose);
   pictos[id] = { plein: versSvg(d, 'plein', `plein-${id}`), deux: versSvg(d, 'deux', `deux-${id}`) };
+  // Contacts du schéma (spec 034) : la recherche par appuis s’en sert pour les figures de prise mixte.
+  const c = contacts(pose);
+  if (c.length) e.contacts = c;
 }
 for (const e of entrees) if (pictos[e.id]) e.picto = true;
 
