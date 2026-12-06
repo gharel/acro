@@ -1,6 +1,6 @@
 # 035 : retouche des schémas dans la fiche, calques, export pour l’IA
 
-Statut : validée le 6 décembre 2026 (demande de l’utilisateur), **codée**.
+Statut : validée le 6 décembre 2026 (demande de l’utilisateur), **codée**, publiée en v0.7.0.
 
 ## Pourquoi
 

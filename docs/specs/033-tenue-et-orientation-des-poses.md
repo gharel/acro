@@ -1,6 +1,6 @@
 # 033 : tenue du corps et orientation des poses
 
-Statut : **codée** le 6 décembre 2026 (non publiée). Lot 5. Fait suite à la spec 031 (revue des schémas).
+Statut : **codée** le 6 décembre 2026, publiée en v0.7.0. Lot 5. Fait suite à la spec 031 (revue des schémas).
 
 Ce qui est fait :
 

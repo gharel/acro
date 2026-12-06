@@ -1,6 +1,6 @@
 # 034 : recherche par appuis, montrer ou écarter
 
-Statut : **codée** le 6 décembre 2026 (non publiée). Lot 5. Complète la spec 004 (bibliothèque).
+Statut : **codée** le 6 décembre 2026, publiée en v0.7.0. Lot 5. Complète la spec 004 (bibliothèque).
 
 Ce qui est fait : choix `Montrer` / `Écarter`, puces multiples en mode `Écarter`, pastille « Sans : … », note des figures gardées faute de contacts connus, adresse `ax=1` (`src/lib/appuis.ts`, testé). La base peut aussi porter avec les tibias, les genoux, les cuisses, les épaules, le dos, les bras, les coudes ou les chevilles. **34 prises corrigées** : les 9 *Foot to Hand*, et 25 figures notées dans le sens voltige → base (*Handstand on Knees*, *Thigh Stand*, *Two High*, *Shoulder Sit*…). Contacts calculés pour chaque figure posée (`contacts()` dans `src/lib/pose.ts`, champ `contacts` des données) ; un test vérifie que chaque prise fait partie des contacts de son schéma.
 

@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.7.0 : 6 décembre 2026
+
+- **Retoucher un schéma dans la fiche** (spec 035) : chaque membre pivote autour de son articulation, qui reste fixe ; chaque pied et chaque main se règle à part ; la tête se tourne vers le dos ; une personne se déplace et tourne entière. Les articulations restent dans leur amplitude ; celles des poses déjà au-delà sont signalées en rouge.
+- **Calques** : monter ou descendre une personne, ou une seule partie (bras, jambe, tête, corps).
+- **Réglages, « Schémas retouchés »** : export (pour reporter les poses dans la bibliothèque et refaire leurs illustrations par l’IA locale), import, effacement ; les retouches sont aussi dans la sauvegarde complète.
+- **Poses gainées et cambrées, dos courbé** (spec 033) et **recherche par appuis « Écarter »** (spec 034).
+
 ## 0.6.4 : 6 décembre 2026
 
 - **Schémas plus justes** (suite de la spec 031) : quatre paires de figures qui avaient le même dessin sont séparées (Foot to Hand en bras courts, Bird to Handstand on Palms en équerre, Handstand on Ankles, Reverse Star Variation) ; les bras de la base levés sans rien tenir passent au sol (Thrones, Tuck Sit, Kneeling on Feet) ; de profil, un petit nez dit dans quel sens regarde chaque personne.
