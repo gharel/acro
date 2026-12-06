@@ -62,7 +62,9 @@ export function interpoler(a: Pose, b: Pose, t: number): Pose {
   const couchesB = b.couches?.map((c): Couche => (typeof c === 'number' ? versDepart.get(c)! : (c.replace(/\d+$/, (n) => String(versDepart.get(Number(n))!)) as Couche)));
   const couches = t < 0.5 ? a.couches : couchesB;
   const sol = a.sol !== undefined && b.sol !== undefined ? lin(a.sol, b.sol, t) : (t < 0.5 ? a : b).sol;
-  return { personnes, ...(sol !== undefined ? { sol } : {}), ...(couches ? { couches } : {}) };
+  // Vue et équipements (spec 036) : ceux du départ jusqu’à mi-chemin, puis ceux de l’arrivée.
+  const { vue, objets } = t < 0.5 ? a : b;
+  return { personnes, ...(sol !== undefined ? { sol } : {}), ...(couches ? { couches } : {}), ...(vue ? { vue } : {}), ...(objets ? { objets } : {}) };
 }
 
 /** Images régulières d’une animation (tests, cadre commun). */

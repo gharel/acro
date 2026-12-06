@@ -2,6 +2,7 @@
 // cou et tête. Rendus : « plein » (une couleur, la voltige détourée sur la base), « deux » (couleur par rôle),
 // « trait » (contour encré sur aplat clair, impression) et « contact » (référence des illustrations, spec 030).
 // Module sans dépendance (importé aussi par scripts/donnees.mjs sous Node) : imports relatifs seulement.
+import { formesObjet } from './objets.ts';
 import { ang, at, dirMain, dirPied, placer, PARTIE_COUCHE, type Couche, type Pose, type Pt, type Role } from './pose.ts';
 
 const f = (n: number) => +n.toFixed(2);
@@ -107,6 +108,15 @@ export function cadre(poses: Pose[]): Cadre {
       }
     }
     if (pose.sol !== undefined) y1 = Math.max(y1, pose.sol + 3);
+    // Équipements (spec 036) : leurs coins entrent dans le cadre.
+    for (const o of pose.objets ?? [])
+      for (const d of formesObjet(o, pose.vue))
+        for (const m of d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)) {
+          x0 = Math.min(x0, +m[1] - 2);
+          y0 = Math.min(y0, +m[2] - 2);
+          x1 = Math.max(x1, +m[1] + 2);
+          y1 = Math.max(y1, +m[2] + 2);
+        }
   }
   const w = x1 - x0,
     h = y1 - y0,
@@ -124,6 +134,8 @@ export interface Dessin {
   cadre: Cadre;
   sol?: number;
   couches: CoucheDessin[];
+  /** Équipements (spec 036), derrière ou devant les personnes. */
+  objets?: { formes: string[]; devant: boolean }[];
 }
 
 /**
@@ -170,6 +182,7 @@ export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {
     return {
       cadre: o.cadre ?? cadre([pose]),
       ...(pose.sol !== undefined ? { sol: pose.sol } : {}),
+      ...objetsDe(pose),
       couches: hab.map((h, i) => ({ role: pose.personnes[i].role, formes: [...h.jambes.flat(), ...h.corps, ...h.bras.flat(), ...h.tete], dessus: [] })),
     };
   const brutes = developperCalques(pose).map((c) => ({ qui: personneDe(c), formes: formesDe(c), role: pose.personnes[personneDe(c)].role }));
@@ -183,9 +196,12 @@ export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {
   return {
     cadre: o.cadre ?? cadre([pose]),
     ...(pose.sol !== undefined ? { sol: pose.sol } : {}),
+    ...objetsDe(pose),
     couches,
   };
 }
+
+const objetsDe = (pose: Pose) => (pose.objets?.length ? { objets: pose.objets.map((o) => ({ formes: formesObjet(o, pose.vue), devant: !!o.devant })) } : {});
 
 export type Style = 'plein' | 'deux' | 'trait';
 export interface Palette {
@@ -197,8 +213,9 @@ export interface Palette {
   encre?: string;
   aplatBase?: string;
   aplatVoltige?: string;
+  objet?: string;
 }
-export const PALETTE_SCHEMA: Palette = { plein: 'currentColor', base: 'var(--schema-base)', voltige: 'var(--schema-voltige)', parade: 'var(--schema-base)', sol: 'var(--schema-sol)' };
+export const PALETTE_SCHEMA: Palette = { plein: 'currentColor', base: 'var(--schema-base)', voltige: 'var(--schema-voltige)', parade: 'var(--schema-base)', sol: 'var(--schema-sol)', objet: 'var(--schema-sol)' };
 
 /** Épaisseur du lisere vide qui détoure la couche du dessus. */
 export const lisere = (style: Style) => (style === 'plein' ? 4.4 : 2.6);
@@ -212,7 +229,7 @@ export function versSvg(d: Dessin, style: Style, uid: string, pal: Palette = PAL
 /** Contenu d’un dessin (masques, sol, corps), à placer dans un <svg> ou un <g> dont le cadre est d.cadre. */
 export function contenuSvg(d: Dessin, style: Style, uid: string, pal: Palette = PALETTE_SCHEMA): string {
   const [vx, vy, c] = d.cadre;
-  const coul = { plein: 'currentColor', base: '#5e2a4f', voltige: '#c45a9f', parade: '#5e2a4f', sol: '#5e2a4f', encre: '#1c1917', aplatBase: '#f3dcea', aplatVoltige: '#ffffff', ...pal };
+  const coul = { plein: 'currentColor', base: '#5e2a4f', voltige: '#c45a9f', parade: '#5e2a4f', sol: '#5e2a4f', encre: '#1c1917', aplatBase: '#f3dcea', aplatVoltige: '#ffffff', objet: '#b8b4b0', ...pal };
   const st = (prop: string, v: string) => `style="${prop}:${v}"`;
   const sol =
     d.sol !== undefined
@@ -237,5 +254,14 @@ export function contenuSvg(d: Dessin, style: Style, uid: string, pal: Palette = 
       corps += `<g${attr} ${st('fill', style === 'plein' ? coul.plein : coul[role])}>${formes.map((x) => `<path d="${x}"/>`).join('')}</g>`;
     });
   }
-  return `<defs>${defs}</defs>${sol}${corps}`;
+  const objets = (devant: boolean) =>
+    (d.objets ?? [])
+      .filter((o) => o.devant === devant)
+      .map(({ formes }) =>
+        style === 'trait'
+          ? `<g ${st('fill', '#f5f5f4')} stroke="${coul.encre}" stroke-width="1" stroke-linejoin="round">${formes.map((x) => `<path d="${x}"/>`).join('')}</g>`
+          : `<g ${st('fill', style === 'plein' ? coul.plein : coul.objet)} fill-opacity="${style === 'plein' ? 0.3 : 0.55}" stroke-linejoin="round">${formes.map((x) => `<path d="${x}"/>`).join('')}</g>`,
+      )
+      .join('');
+  return `<defs>${defs}</defs>${sol}${objets(false)}${corps}${objets(true)}`;
 }

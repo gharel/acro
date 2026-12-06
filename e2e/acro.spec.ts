@@ -520,6 +520,29 @@ test('retouche du schéma : pivoter, calques, enregistrer, exporter depuis les R
   expect(f.schemas[0].id).toBe('fig-star');
 });
 
+test('éditeur : vue de face, tapis ajouté, déplacé au clavier, retiré (spec 036)', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/editeur?depuis=fig-throne');
+  const texte = page.getByLabel('Pose à coller');
+  await page.getByRole('radio', { name: 'Face' }).click();
+  await expect(texte).toHaveValue(/"vue":"face"/);
+  await page.getByRole('button', { name: 'Tapis' }).click();
+  await expect(texte).toHaveValue(/"type":"tapis"/);
+  const avant = await texte.inputValue();
+  await page.getByRole('application').focus();
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(texte).not.toHaveValue(avant);
+  await page.getByRole('button', { name: 'Tapis : devant les personnes' }).click();
+  await expect(texte).toHaveValue(/"devant":true/);
+  // En haut de page : la barre fixe ne recouvre aucune ligne (sinon axe y voit des cibles trop proches).
+  await page.evaluate(() => window.scrollTo(0, 0));
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+  await page.getByRole('button', { name: 'Retirer Tapis' }).click();
+  await expect(texte).not.toHaveValue(/tapis/);
+  await page.getByRole('radio', { name: 'Profil' }).click();
+  await expect(texte).not.toHaveValue(/"vue"/);
+});
+
 test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/fiche/fig-star');

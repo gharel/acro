@@ -3,6 +3,8 @@
 // cinématique directe les conserve par construction, ce qui rend l’éditeur et l’animation sûrs.
 // Module sans dépendance (importé aussi par scripts/donnees.mjs sous Node) : imports relatifs seulement.
 
+import { miroirObjet, objetValide, VUES, type Objet, type Vue } from './objets.ts';
+
 export type Pt = [number, number];
 export type Role = 'base' | 'voltige' | 'parade';
 export type Pieds = 'flex' | 'pointe' | 'face' | number;
@@ -39,6 +41,12 @@ export interface Pose {
   sol?: number;
   /** Ordre de dessin, du dessous vers le dessus ; « tete:i », « bras0:i »… dessinent à part une partie de la personne i. */
   couches?: Couche[];
+  /** Vue du schéma (spec 036) : profil par défaut. */
+  vue?: Vue;
+  /** Équipements (spec 036) : tapis, mur, bloc, chaise, sangle, coussin. */
+  objets?: Objet[];
+  /** Sol de la vue de profil, gardé pendant la vue de dessus (spec 036). */
+  solProfil?: number;
 }
 
 export const L = { tronc: 26, cou: 11, cuisse: 19, tibia: 19, bras: 14, avantBras: 13 } as const;
@@ -261,6 +269,7 @@ export function miroir(pose: Pose, cx = 60): Pose {
       ...(p.k ? { k: (-p.k) as 1 | -1 } : {}),
       ...(typeof p.pieds === 'number' ? { pieds: sym(p.pieds) } : {}),
     })),
+    ...(pose.objets ? { objets: pose.objets.map((o) => miroirObjet(o, cx)) } : {}),
   };
 }
 
@@ -274,6 +283,9 @@ export function poseValide(x: unknown): x is Pose {
   const p = x as Pose;
   if (!Array.isArray(p.personnes) || p.personnes.length < 1 || p.personnes.length > 5) return false;
   if (p.sol !== undefined && !fini(p.sol)) return false;
+  if (p.vue !== undefined && !VUES.includes(p.vue)) return false;
+  if (p.solProfil !== undefined && !fini(p.solProfil)) return false;
+  if (p.objets !== undefined && (!Array.isArray(p.objets) || p.objets.length > 12 || !p.objets.every(objetValide))) return false;
   for (const q of p.personnes) {
     if (!q || !['base', 'voltige', 'parade'].includes(q.role)) return false;
     if (!finiPt(q.hanche) || Math.abs(q.hanche[0]) > 1000 || Math.abs(q.hanche[1]) > 1000) return false;

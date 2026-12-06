@@ -9,6 +9,19 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.8.0',
+    fonctions: [
+      {
+        fr: 'Éditeur de schéma : vue de profil, de face ou de dessus.',
+        en: 'Diagram editor: side, front or top view.',
+      },
+      {
+        fr: 'Tapis, mur, bloc, chaise, sangle et coussin à placer dans le schéma.',
+        en: 'Mat, wall, block, chair, strap and cushion to place in the diagram.',
+      },
+    ],
+  },
+  {
     version: '0.7.0',
     fonctions: [
       {

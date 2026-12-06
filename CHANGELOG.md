@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.8.0 : 6 décembre 2026
+
+- **Vue du schéma** (spec 036) : profil, face ou dessus, choisie dans l’éditeur ; changer de vue redessine la position à partir des mêmes angles, à ajuster à la main.
+- **Équipements** : tapis, mur, bloc, chaise, sangle et coussin, à ajouter, déplacer, redimensionner, tourner, passer devant ou derrière les personnes, ou retirer ; ils sont dans l’export des schémas retouchés et dans les références des illustrations.
+
 ## 0.7.0 : 6 décembre 2026
 
 - **Retoucher un schéma dans la fiche** (spec 035) : chaque membre pivote autour de son articulation, qui reste fixe ; chaque pied et chaque main se règle à part ; la tête se tourne vers le dos ; une personne se déplace et tourne entière. Les articulations restent dans leur amplitude ; celles des poses déjà au-delà sont signalées en rouge.

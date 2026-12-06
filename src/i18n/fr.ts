@@ -1405,6 +1405,20 @@ export const fr = {
   jointure_coude: 'Coude {n}',
   jointure_poignet: 'Poignet {n}',
   jointure_cou: 'Cou',
+  vueSchema: 'Vue',
+  vue_profil: 'Profil',
+  vue_face: 'Face',
+  vue_dessus: 'Dessus',
+  equipements: 'Équipements',
+  equipementsAide: 'Touchez un équipement pour le choisir, faites-le glisser, réglez sa taille par la poignée d’angle ; les boutons de rotation et R le tournent, Suppr le retire.',
+  objet_tapis: 'Tapis',
+  objet_mur: 'Mur',
+  objet_bloc: 'Bloc',
+  objet_chaise: 'Chaise',
+  objet_sangle: 'Sangle',
+  objet_coussin: 'Coussin',
+  objetDevant: '{nom} : devant les personnes',
+  objetRetirer: 'Retirer {nom}',
 };
 
 export type Cle = keyof typeof fr;

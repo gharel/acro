@@ -67,6 +67,8 @@ Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, picto
 | [032](032-voix-naturelle.md) | Voix de lecture naturelle : choix de la voix, noms dans leur langue, voix enregistrées |
 | [033](033-tenue-et-orientation-des-poses.md) | (codée) Tenue du corps et orientation des poses : voltige gainée ou cambrée, sens du corps, angles impossibles, figures sans schéma |
 | [034](034-recherche-par-appuis-ecarter.md) | (codée) Recherche par appuis : montrer ou écarter, prises des Foot to Hand corrigées, contacts calculés |
+| [035](035-retouche-des-schemas.md) | (codée) Retouche des schémas dans la fiche : pivot des membres, pieds et mains, tête, amplitudes, calques, export pour l’IA |
+| [036](036-vues-et-equipements.md) | (codée) Vue du schéma (profil, face, dessus) et équipements dans l’éditeur |
 
 ## Modèle
 
