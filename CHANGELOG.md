@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.8.1 : 6 décembre 2026
+
+- **39 illustrations régénérées** depuis les poses corrigées de la spec 033 (dos courbé, prises, sens du corps), dont les 6 nouvelles figures, relues une à une.
+- **Whale refaite** : la base, jambes inclinées, tient les chevilles bras tendus au-dessus de la tête ; la voltige est tendue et cambrée entre ses pieds et ses mains.
+
 ## 0.8.0 : 6 décembre 2026
 
 - **Vue du schéma** (spec 036) : profil, face ou dessus, choisie dans l’éditeur ; changer de vue redessine la position à partir des mêmes angles, à ajuster à la main.

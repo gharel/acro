@@ -9,6 +9,15 @@ export interface Nouveautes {
 /** La plus récente en premier. */
 export const NOUVEAUTES: Nouveautes[] = [
   {
+    version: '0.8.1',
+    fonctions: [
+      {
+        fr: '39 illustrations redessinées d’après les schémas corrigés, et Whale refaite.',
+        en: '39 illustrations redrawn from the corrected diagrams, and Whale redone.',
+      },
+    ],
+  },
+  {
     version: '0.8.0',
     fonctions: [
       {
