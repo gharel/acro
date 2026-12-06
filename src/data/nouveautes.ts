@@ -12,7 +12,7 @@ export const NOUVEAUTES: Nouveautes[] = [
     version: '0.7.0',
     fonctions: [
       {
-        fr: 'Retouchez un schéma depuis sa fiche : membres, pieds, mains, tête et calques, exportables depuis les Réglages.',
+        fr: 'Retouchez un schéma depuis sa fiche : membres, pieds, mains, tête et calques, exportables depuis les Réglages.',
         en: 'Touch up a diagram from its page: limbs, feet, hands, head and layers, exportable from Settings.',
       },
       {
