@@ -24,6 +24,8 @@ export interface Personne {
   /** Côté du ventre : +1 ou -1 (sens du pied fléchi ou pointé). */
   k?: 1 | -1;
   pieds?: Pieds;
+  /** Tête tournée (spec 035) : -1 regarde vers le dos, absent ou 1 vers le ventre. */
+  regard?: 1 | -1;
   /** Courbure du dos en degrés (spec 033) : positive cambrée, négative dos rond, absente ou 0 droit. Le tronc se plie en deux segments égaux. */
   dos?: number;
 }
@@ -279,6 +281,7 @@ export function poseValide(x: unknown): x is Pose {
     if (!Array.isArray(q.jambes) || q.jambes.length > 2 || !q.jambes.every(membreValide)) return false;
     if (!Array.isArray(q.bras) || q.bras.length > 2 || !q.bras.every(membreValide)) return false;
     if (q.k !== undefined && q.k !== 1 && q.k !== -1) return false;
+    if (q.regard !== undefined && q.regard !== 1 && q.regard !== -1) return false;
     if (q.pieds !== undefined && !['flex', 'pointe', 'face'].includes(q.pieds as string) && !fini(q.pieds)) return false;
     if (q.dos !== undefined && (!fini(q.dos) || Math.abs(q.dos) > 120)) return false;
   }

@@ -1377,4 +1377,13 @@ export const en: Record<Cle, string> = {
   schemasFichierInvalide: 'This file is not an Acro touched-up diagrams export.',
   schemasEffaces: 'Touched-up diagrams cleared',
   table_schemasRetouches: 'Touched-up diagrams',
+  teteTournee: 'Head turned towards the back',
+  horsAmplitude: 'Beyond the range of motion',
+  jointure_hanche: 'Hip {n}',
+  jointure_genou: 'Knee {n}',
+  jointure_cheville: 'Ankle {n}',
+  jointure_epaule: 'Shoulder {n}',
+  jointure_coude: 'Elbow {n}',
+  jointure_poignet: 'Wrist {n}',
+  jointure_cou: 'Neck',
 };

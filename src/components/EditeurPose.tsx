@@ -2,7 +2,7 @@
 // mains au doigt, à la souris ou au clavier ; les longueurs des segments sont gardées (cinématique), un pied ou une
 // main s’aimante sur un point de l’autre personne ; annuler, rétablir, grille, miroir, aperçu à petite taille.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { ChevronDown, ChevronUp, FlipHorizontal2, Grid3x3, Link2, Magnet, Redo2, Rotate3d, RotateCcw, RotateCw, Undo2 } from 'lucide-react';
+import { ArrowLeftRight, ChevronDown, ChevronUp, FlipHorizontal2, Grid3x3, Link2, Magnet, Redo2, Rotate3d, RotateCcw, RotateCw, Undo2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -11,6 +11,7 @@ import { useI18n } from '@/i18n';
 import type { Cle } from '@/i18n/fr';
 import { cadre as cadreDe, contenuSvg, dessiner, type Cadre } from '@/lib/corps';
 import { accroches, aimanter, arrondirPose, articulations, deplacer, miroir, PARTIE_COUCHE, placer, pointDe, type Articulation, type Couche, type Personne, type Pose, type Pt } from '@/lib/pose';
+import { borner, horsLimites, type Jointure } from '@/lib/limites';
 import { compacterCalques, developperCalques, monterPartie, monterPersonne, personneDe, pivoter, tournerPersonne } from '@/lib/retouche';
 import { cn } from '@/lib/utils';
 
@@ -33,7 +34,8 @@ const egaux = (x?: { a: number; b: number }, y?: { a: number; b: number }) => !!
 
 /** Déplace une articulation ; des membres jumeaux (vue de profil, mêmes angles) bougent ensemble si « lier » est actif. */
 function bouger(p: Personne, a: Articulation, vers: Pt, lier: boolean, pivot: boolean): Personne {
-  const q = pivot ? pivoter(p, a, vers) : deplacer(p, a, vers);
+  // Amplitudes (spec 035) : les articulations que le geste change restent dans leurs bornes.
+  const q = borner(p, pivot ? pivoter(p, a, vers) : deplacer(p, a, vers));
   if (!lier || p.face || !/\d$/.test(a)) return q;
   const i = Number(a.slice(-1));
   const jambe = a.startsWith('genou') || a.startsWith('pied');
@@ -175,6 +177,13 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
     setAnnonce(t('articulationEn', { nom: `${nomRole(pers)} · ${nomArt(choix.a)}`, x: Math.round(n[0]), y: Math.round(n[1]) }));
   };
 
+  const retournerTete = () => {
+    const p = pose.personnes[choix.p];
+    const q: Personne = { ...p };
+    if (p.regard === -1) delete q.regard;
+    else q.regard = -1;
+    valider(pose, remplacer(q, choix.p));
+  };
   const tourner = (degres: number) => valider(pose, remplacer(tournerPersonne(pose.personnes[choix.p], degres), choix.p));
   const changerCalques = (complet: Couche[]) => {
     const couches = compacterCalques(pose, complet);
@@ -236,6 +245,18 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
           <Button type="button" variant="outline" size="icon-sm" aria-pressed={pivot} onClick={() => setPivot((g) => !g)} aria-label={t('modePivoter')} className={cn(pivot && 'bg-accent')}>
             <Rotate3d aria-hidden="true" />
           </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon-sm"
+            aria-pressed={pose.personnes[choix.p]?.regard === -1}
+            disabled={!!pose.personnes[choix.p]?.face}
+            onClick={retournerTete}
+            aria-label={t('teteTournee')}
+            className={cn(pose.personnes[choix.p]?.regard === -1 && 'bg-accent')}
+          >
+            <ArrowLeftRight aria-hidden="true" />
+          </Button>
           <Button type="button" variant="outline" size="icon-sm" onClick={() => tourner(-15)} aria-label={t('tournerGauche')}>
             <RotateCcw aria-hidden="true" />
           </Button>
@@ -266,10 +287,22 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
         <g aria-hidden="true">
           {pose.personnes.map((p, i) => {
             const pts = placer(p);
+            const hors = new Set(horsLimites(p).map((h) => BOUT[h.j]));
             return articulations(p).map((a) => {
               const q = pointDe(pts, a);
               const actif = choix.p === i && choix.a === a;
-              return <circle key={`${i}${a}`} cx={q[0]} cy={q[1]} r={actif ? 2.8 : 1.9} fill={actif ? 'var(--primary)' : 'var(--background)'} stroke="var(--foreground)" strokeWidth={0.6} />;
+              const rouge = hors.has(a);
+              return (
+                <circle
+                  key={`${i}${a}`}
+                  cx={q[0]}
+                  cy={q[1]}
+                  r={actif ? 2.8 : 1.9}
+                  fill={actif ? 'var(--primary)' : 'var(--background)'}
+                  stroke={rouge ? 'var(--destructive)' : 'var(--foreground)'}
+                  strokeWidth={rouge ? 1.1 : 0.6}
+                />
+              );
             });
           })}
           {accroche && <circle cx={accroche[0]} cy={accroche[1]} r={4.5} fill="none" stroke="var(--primary)" strokeWidth={0.8} strokeDasharray="1.5 1.2" />}
@@ -281,6 +314,7 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
       <p className="sr-only" aria-live="polite">
         {annonce}
       </p>
+      <HorsAmplitude pose={pose} />
 
       <Calques pose={pose} choisie={choix.p} onChoisir={setChoix} onChange={changerCalques} />
 
@@ -403,5 +437,41 @@ function Calques({ pose, choisie, onChoisir, onChange }: { pose: Pose; choisie: 
         </div>
       </div>
     </section>
+  );
+}
+
+/** Articulation de l’éditeur placée au bout du segment que mesure chaque jointure (marquée en rouge hors amplitude). */
+const BOUT: Record<Jointure, Articulation> = {
+  hanche0: 'genou0',
+  hanche1: 'genou1',
+  genou0: 'pied0',
+  genou1: 'pied1',
+  cheville0: 'orteils0',
+  cheville1: 'orteils1',
+  epaule0: 'coude0',
+  epaule1: 'coude1',
+  coude0: 'main0',
+  coude1: 'main1',
+  poignet0: 'doigts0',
+  poignet1: 'doigts1',
+  cou: 'tete',
+};
+
+/** Articulations au-delà de leur amplitude (pose reçue ainsi : l’éditeur n’y en crée pas). */
+function HorsAmplitude({ pose }: { pose: Pose }) {
+  const { t, langue } = useI18n();
+  const liste = pose.personnes.flatMap((p) =>
+    horsLimites(p).map((h) => {
+      const nom = /\d$/.test(h.j) ? t(`jointure_${h.j.slice(0, -1)}` as Cle, { n: Number(h.j.slice(-1)) + 1 }) : t(`jointure_${h.j}` as Cle);
+      return `${t(`role_${p.role}` as Cle)} · ${nom} (${h.angle}°)`;
+    }),
+  );
+  if (!liste.length) return null;
+  return (
+    <p className="text-sm text-destructive">
+      {t('horsAmplitude')}
+      {langue === 'fr' ? ' : ' : ': '}
+      {liste.join(', ')}
+    </p>
   );
 }

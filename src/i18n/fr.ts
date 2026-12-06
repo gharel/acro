@@ -1396,6 +1396,15 @@ export const fr = {
   schemasFichierInvalide: 'Ce fichier n’est pas un export de schémas retouchés d’Acro.',
   schemasEffaces: 'Schémas retouchés effacés',
   table_schemasRetouches: 'Schémas retouchés',
+  teteTournee: 'Tête tournée vers le dos',
+  horsAmplitude: 'Au-delà de l’amplitude',
+  jointure_hanche: 'Hanche {n}',
+  jointure_genou: 'Genou {n}',
+  jointure_cheville: 'Cheville {n}',
+  jointure_epaule: 'Épaule {n}',
+  jointure_coude: 'Coude {n}',
+  jointure_poignet: 'Poignet {n}',
+  jointure_cou: 'Cou',
 };
 
 export type Cle = keyof typeof fr;

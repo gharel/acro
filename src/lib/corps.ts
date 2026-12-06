@@ -82,7 +82,9 @@ function habiller(p: Pose['personnes'][number]): Habit {
   const tete = p.face ? cercle(pts.tete, 5.9) : ellipse(pts.tete, 6.3, 5.5, dirTete);
   const cou = capsule(S, 2.6, at(S, dirTete, 6.5), 2.3);
   // De profil, un nez du côté du ventre dit dans quel sens regarde la personne (Star et Reverse Star, spec 031).
-  const nez = p.face ? [] : [ellipse(at(pts.tete, dirTete + 90 * k + 14 * k, 5.3), 1.9, 1.4, dirTete + 90 * k)];
+  // Tête tournée vers le dos (spec 035) : le nez passe de l’autre côté.
+  const n = k * (p.regard ?? 1);
+  const nez = p.face ? [] : [ellipse(at(pts.tete, dirTete + 90 * n + 14 * n, 5.3), 1.9, 1.4, dirTete + 90 * n)];
   return { jambes, corps: formes, bras, tete: [cou, tete, ...nez] };
 }
 
