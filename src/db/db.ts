@@ -2,6 +2,7 @@
 import type { EtatCarte } from '@/lib/repetition';
 import Dexie, { type Table } from 'dexie';
 import type { FigurePerso } from '@/lib/figuresPerso';
+import type { Pose } from '@/lib/pose';
 
 export type { FigurePerso };
 
@@ -75,6 +76,13 @@ export interface Douleur {
 }
 
 /** Proposition de complément d’une entrée (spec 023), exportée en fichier pour une demande de fusion. */
+/** Schéma d’une figure de la bibliothèque retouché dans la fiche (spec 035), avec la pose d’origine au moment de la retouche. */
+export interface SchemaRetouche {
+  id: string;
+  pose: Pose;
+  origine: Pose;
+  date: number;
+}
 export interface Contribution {
   id: string; // identifiant de l’entrée
   champs: Record<string, string>;
@@ -187,6 +195,7 @@ export class AcroDB extends Dexie {
   seances!: Table<Seance, number>;
   douleurs!: Table<Douleur, string>;
   contributions!: Table<Contribution, string>;
+  schemasRetouches!: Table<SchemaRetouche, string>;
   cartes!: Table<Carte, string>;
   medias!: Table<Media, string>;
   partenaires!: Table<Partenaire, string>;
@@ -224,6 +233,8 @@ export class AcroDB extends Dexie {
     this.version(3).stores({ cycles: 'id, groupe', cours: 'id, date, groupe, cycle' });
     // v4 : figures personnelles (spec 003).
     this.version(4).stores({ figuresPerso: 'id, modifie' });
+    // v5 : schémas retouchés dans la fiche (spec 035).
+    this.version(5).stores({ schemasRetouches: 'id, date' });
   }
 }
 
@@ -247,6 +258,7 @@ export const TABLES = [
   'partenaires',
   'cycles',
   'figuresPerso',
+  'schemasRetouches',
 ] as const;
 export type NomTable = (typeof TABLES)[number];
 export const TOUTES_TABLES = [...TABLES, 'medias'] as const;

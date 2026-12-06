@@ -1,0 +1,89 @@
+// Retouche des schémas (spec 035) : pivoter un membre autour de son articulation, tourner une personne entière,
+// réordonner les calques (personnes et parties). Module sans dépendance d’interface.
+import { developperCalques, personneDe } from './corps.ts';
+import { ang, deplacer, placer, type Articulation, type Couche, type Personne, type Pose, type Pt } from './pose.ts';
+
+export { developperCalques, personneDe };
+
+const arrondi = (n: number) => Math.round(n * 100) / 100;
+
+/**
+ * Pivote un segment autour de son articulation, qui reste fixe : genou et coude tournent le segment du haut (le bas
+ * suit), pied et main tournent le segment du bas seul, les épaules tournent le haut du corps avec les bras, la tête
+ * tourne autour des épaules ; le bassin déplace la personne, la taille courbe le dos (comme dans l’éditeur, spec 006).
+ */
+export function pivoter(p: Personne, a: Articulation, vers: Pt): Personne {
+  if (a === 'hanche' || a === 'taille' || a === 'tete' || /^(genou|coude)/.test(a)) return deplacer(p, a, vers);
+  const pts = placer(p);
+  const q = structuredClone(p);
+  if (a === 'epaules') {
+    const d = ang(pts.hanche, vers) - p.tronc;
+    q.tronc = arrondi(p.tronc + d);
+    q.tete = arrondi(p.tete + d);
+    q.bras = p.bras.map((m) => ({ a: arrondi(m.a + d), b: arrondi(m.b + d) }));
+    return q;
+  }
+  const i = Number(a.slice(-1));
+  if (a.startsWith('pied')) q.jambes[i] = { ...q.jambes[i], b: arrondi(ang(pts.genoux[i], vers)) };
+  else q.bras[i] = { ...q.bras[i], b: arrondi(ang(pts.coudes[i], vers)) };
+  return q;
+}
+
+/** Tourne toute la personne de « degres » autour du bassin. */
+export function tournerPersonne(p: Personne, degres: number): Personne {
+  const r = (x: number) => arrondi(x + degres);
+  return {
+    ...p,
+    tronc: r(p.tronc),
+    tete: r(p.tete),
+    jambes: p.jambes.map((m) => ({ a: r(m.a), b: r(m.b) })),
+    bras: p.bras.map((m) => ({ a: r(m.a), b: r(m.b) })),
+    ...(typeof p.pieds === 'number' ? { pieds: r(p.pieds) } : {}),
+  };
+}
+
+const memes = (x: Couche[], y: Couche[]) => x.length === y.length && x.every((c, i) => c === y[i]);
+
+/**
+ * Plus courte liste « couches » qui redonne l’ordre complet : les parties à leur place naturelle (autour de leur
+ * corps) sont retirées ; l’ordre par défaut donne undefined.
+ */
+export function compacterCalques(pose: Pose, complet: Couche[]): Couche[] | undefined {
+  let l = [...complet];
+  // Retraits répétés jusqu’à ce qu’aucun ne passe (l’ordre des retraits compte : jambe 2 avant jambe 1).
+  for (let change = true; change; ) {
+    change = false;
+    for (const c of [...l].reverse()) {
+      if (typeof c === 'number') continue;
+      const essai = l.filter((x) => x !== c);
+      if (memes(developperCalques(pose, essai), complet)) {
+        l = essai;
+        change = true;
+      }
+    }
+  }
+  return memes(l, pose.personnes.map((_, i) => i)) ? undefined : l;
+}
+
+/** Échange une couche avec sa voisine du dessus (sens +1) ou du dessous (sens -1). */
+export function monterPartie(complet: Couche[], i: number, sens: 1 | -1): Couche[] {
+  const j = i + sens;
+  if (i < 0 || j < 0 || j >= complet.length) return complet;
+  const l = [...complet];
+  [l[i], l[j]] = [l[j], l[i]];
+  return l;
+}
+
+/** Passe toutes les couches d’une personne au-dessus (sens +1) ou au-dessous (sens -1) de la personne voisine. */
+export function monterPersonne(complet: Couche[], qui: number, sens: 1 | -1): Couche[] {
+  const corps = complet.indexOf(qui);
+  // Personnes classées par la place de leur corps.
+  const ordre = complet.filter((c): c is number => typeof c === 'number');
+  const voisine = ordre[ordre.indexOf(qui) + sens];
+  if (corps < 0 || voisine === undefined) return complet;
+  const bloc = complet.filter((c) => personneDe(c) === qui);
+  const reste = complet.filter((c) => personneDe(c) !== qui);
+  const places = reste.map((c, n) => (personneDe(c) === voisine ? n : -1)).filter((n) => n >= 0);
+  const ou = sens === 1 ? places[places.length - 1] + 1 : places[0];
+  return [...reste.slice(0, ou), ...bloc, ...reste.slice(ou)];
+}

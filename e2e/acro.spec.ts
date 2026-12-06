@@ -494,6 +494,32 @@ test('éditeur de pose : une articulation se déplace au clavier, Ctrl+Z annule 
   await expect(texte).toHaveValue(avant);
 });
 
+test('retouche du schéma : pivoter, calques, enregistrer, exporter depuis les Réglages (spec 035)', async ({ page }, info) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/fiche/fig-star');
+  if (info.project.name !== '1440') await page.getByRole('radio', { name: 'Schéma' }).click();
+  await page.getByRole('button', { name: 'Retoucher le schéma' }).click();
+  const retouche = page.locator('#retouche');
+  await expect(retouche.getByRole('heading', { name: 'Calques' })).toBeVisible();
+  await retouche.getByRole('application').focus();
+  await page.keyboard.press('r');
+  await retouche.getByRole('button', { name: 'Descendre Voltige · Bras 1' }).click();
+  await retouche.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByText('Schéma retouché', { exact: true })).toBeVisible();
+  // Le message de confirmation finit d’apparaître avant le contrôle des contrastes.
+  await expect(page.getByText('Schéma retouché enregistré')).toBeVisible();
+  await page.waitForTimeout(600);
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+  if (info.project.name === '320') await page.screenshot({ path: fileURLToPath(new URL('../docs/captures/retouche-320.png', import.meta.url)), fullPage: true });
+  await page.goto('./#/reglages');
+  await expect(page.getByText(/1 schéma\(s\) retouché\(s\)/)).toBeVisible();
+  const telechargement = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Exporter', exact: true }).click();
+  const f = JSON.parse(await (await (await telechargement).createReadStream()).toArray().then((b) => Buffer.concat(b).toString('utf8')));
+  expect(f).toMatchObject({ app: 'acro', type: 'schemas-retouches', version: 1 });
+  expect(f.schemas[0].id).toBe('fig-star');
+});
+
 test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/fiche/fig-star');

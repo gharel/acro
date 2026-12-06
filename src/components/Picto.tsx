@@ -2,6 +2,7 @@
 // Les SVG viennent de scripts/donnees.mjs (src/lib/corps.ts, poses de docs/inventaire/poses.json) : contenu du projet, jamais saisi par quelqu’un.
 import { cn } from '@/lib/utils';
 import { entree, usePictos } from '@/data';
+import { useSchemasRetouches } from '@/db/schemas';
 import { Silhouette } from './Silhouette';
 
 const masquer = (svg: string) => svg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
@@ -9,6 +10,9 @@ const masquer = (svg: string) => svg.replace('<svg ', '<svg aria-hidden="true" f
 /** Sans nom, le pictogramme est décoratif (le texte voisin dit tout) et masqué aux lecteurs d’écran. */
 export function Picto({ id, nom, className, style = 'plein', miroir = false }: { id: string; nom: string; className?: string; style?: 'plein' | 'deux'; miroir?: boolean }) {
   const pictos = usePictos();
+  // Schéma retouché dans la fiche (spec 035) : tracé ici, à la place du pictogramme écrit à la construction.
+  const retouche = useSchemasRetouches()[id];
+  if (retouche) return <Silhouette pose={retouche.pose} style={style} nom={nom || undefined} miroir={miroir} className={className} />;
   const p = pictos?.[id];
   if (!p) {
     // Figure personnelle dessinée dans l’éditeur : tracée ici, avec le même code que les pictogrammes.

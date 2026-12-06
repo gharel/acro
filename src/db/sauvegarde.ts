@@ -1,6 +1,7 @@
 // Export, import et effacement (spec 002). Le fichier .acro.json est vérifié par Zod avant toute écriture.
 import { z } from 'zod';
 import { SchemaFigurePerso } from '@/lib/figuresPerso';
+import { SchemaLigneRetouche } from './schemas';
 import { db, TABLES, TOUTES_TABLES, TYPES_BLOC, type AcroDB, type NomTable } from './db';
 
 const statut = z.enum(['decouvrir', 'en-cours', 'acquise', 'maitrisee']);
@@ -121,6 +122,7 @@ const SCHEMAS = {
     cree: z.number(),
   }),
   figuresPerso: SchemaFigurePerso,
+  schemasRetouches: SchemaLigneRetouche,
 } satisfies Record<NomTable, z.ZodType>;
 
 export const SchemaExport = z.object({

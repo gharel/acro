@@ -2,7 +2,7 @@
 // mains au doigt, à la souris ou au clavier ; les longueurs des segments sont gardées (cinématique), un pied ou une
 // main s’aimante sur un point de l’autre personne ; annuler, rétablir, grille, miroir, aperçu à petite taille.
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { FlipHorizontal2, Grid3x3, Link2, Magnet, Redo2, Undo2 } from 'lucide-react';
+import { ChevronDown, ChevronUp, FlipHorizontal2, Grid3x3, Link2, Magnet, Redo2, Rotate3d, RotateCcw, RotateCw, Undo2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -10,7 +10,8 @@ import { Silhouette } from '@/components/Silhouette';
 import { useI18n } from '@/i18n';
 import type { Cle } from '@/i18n/fr';
 import { cadre as cadreDe, contenuSvg, dessiner, type Cadre } from '@/lib/corps';
-import { accroches, aimanter, arrondirPose, articulations, deplacer, miroir, placer, pointDe, type Articulation, type Personne, type Pose, type Pt } from '@/lib/pose';
+import { accroches, aimanter, arrondirPose, articulations, deplacer, miroir, PARTIE_COUCHE, placer, pointDe, type Articulation, type Couche, type Personne, type Pose, type Pt } from '@/lib/pose';
+import { compacterCalques, developperCalques, monterPartie, monterPersonne, personneDe, pivoter, tournerPersonne } from '@/lib/retouche';
 import { cn } from '@/lib/utils';
 
 /** Gabarits de départ : poses de la bibliothèque, chacune représentative d’une famille. */
@@ -31,8 +32,8 @@ const marge = (c: Cadre): Cadre => [c[0] - 18, c[1] - 18, c[2] + 36];
 const egaux = (x?: { a: number; b: number }, y?: { a: number; b: number }) => !!x && !!y && Math.abs(x.a - y.a) < 0.01 && Math.abs(x.b - y.b) < 0.01;
 
 /** Déplace une articulation ; des membres jumeaux (vue de profil, mêmes angles) bougent ensemble si « lier » est actif. */
-function bouger(p: Personne, a: Articulation, vers: Pt, lier: boolean): Personne {
-  const q = deplacer(p, a, vers);
+function bouger(p: Personne, a: Articulation, vers: Pt, lier: boolean, pivot: boolean): Personne {
+  const q = pivot ? pivoter(p, a, vers) : deplacer(p, a, vers);
   if (!lier || p.face || !/\d$/.test(a)) return q;
   const i = Number(a.slice(-1));
   const jambe = a.startsWith('genou') || a.startsWith('pied');
@@ -53,6 +54,8 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
   const [grille, setGrille] = useState(true);
   const [aimant, setAimant] = useState(true);
   const [lier, setLier] = useState(true);
+  // Spec 035 : chaque segment tourne autour de son articulation ; sinon un pied ou une main va au point visé (spec 006).
+  const [pivot, setPivot] = useState(true);
   const [accroche, setAccroche] = useState<Pt | null>(null);
   const [annonce, setAnnonce] = useState('');
   const svg = useRef<SVGSVGElement>(null);
@@ -97,7 +100,7 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
     return [q.x, q.y];
   };
   const cible = (pt: Pt, c: Choix): Pt => {
-    if (!aimant || !/^(pied|main)/.test(c.a)) return pt;
+    if (!aimant || pivot || !/^(pied|main)/.test(c.a)) return pt;
     return aimanter(pt, accroches(pose, c.p), 5) ?? pt;
   };
 
@@ -107,7 +110,10 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
     // L’articulation la plus proche du doigt ou du pointeur, la personne du dessus d’abord à distance égale.
     let mieux: Choix | null = null;
     let d = 9;
-    pose.personnes.forEach((p, i) => {
+    // Du dessous vers le dessus : à distance égale, la personne dessinée au-dessus l’emporte.
+    const ordre = developperCalques(pose).filter((x): x is number => typeof x === 'number');
+    ordre.forEach((i) => {
+      const p = pose.personnes[i];
       const pts = placer(p);
       for (const a of articulations(p)) {
         const q = pointDe(pts, a);
@@ -130,7 +136,7 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
     if (!pt) return;
     const c = cible(pt, choix);
     setAccroche(c !== pt ? c : null);
-    setH((x) => ({ ...x, present: remplacer(bouger(x.present.personnes[choix.p], choix.a, c, lier), choix.p, x.present) }));
+    setH((x) => ({ ...x, present: remplacer(bouger(x.present.personnes[choix.p], choix.a, c, lier, pivot), choix.p, x.present) }));
   };
   const surLache = () => {
     if (!glisse.current) return;
@@ -152,16 +158,29 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
       retablir();
       return;
     }
+    if (ev.key.toLowerCase() === 'r' && !ev.ctrlKey && !ev.metaKey && !ev.altKey) {
+      ev.preventDefault();
+      tourner(ev.shiftKey ? -15 : 15);
+      return;
+    }
     const pas = ev.shiftKey ? 5 : 1;
     const d: Record<string, Pt> = { ArrowLeft: [-pas, 0], ArrowRight: [pas, 0], ArrowUp: [0, -pas], ArrowDown: [0, pas] };
     if (!d[ev.key]) return;
     ev.preventDefault();
     const pers = pose.personnes[choix.p];
     const q = pointDe(placer(pers), choix.a);
-    const apres = remplacer(bouger(pers, choix.a, cible([q[0] + d[ev.key][0], q[1] + d[ev.key][1]], choix), lier), choix.p);
+    const apres = remplacer(bouger(pers, choix.a, cible([q[0] + d[ev.key][0], q[1] + d[ev.key][1]], choix), lier, pivot), choix.p);
     valider(pose, apres);
     const n = pointDe(placer(apres.personnes[choix.p]), choix.a);
     setAnnonce(t('articulationEn', { nom: `${nomRole(pers)} · ${nomArt(choix.a)}`, x: Math.round(n[0]), y: Math.round(n[1]) }));
+  };
+
+  const tourner = (degres: number) => valider(pose, remplacer(tournerPersonne(pose.personnes[choix.p], degres), choix.p));
+  const changerCalques = (complet: Couche[]) => {
+    const couches = compacterCalques(pose, complet);
+    const reste: Pose = { ...pose };
+    delete reste.couches;
+    valider(pose, couches ? { ...reste, couches } : reste);
   };
 
   const dessin = useMemo(() => dessiner(pose, { cadre }), [pose, cadre]);
@@ -214,6 +233,15 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
           <Button type="button" variant="outline" size="icon-sm" aria-pressed={lier} onClick={() => setLier((g) => !g)} aria-label={t('membresLies')} className={cn(lier && 'bg-accent')}>
             <Link2 aria-hidden="true" />
           </Button>
+          <Button type="button" variant="outline" size="icon-sm" aria-pressed={pivot} onClick={() => setPivot((g) => !g)} aria-label={t('modePivoter')} className={cn(pivot && 'bg-accent')}>
+            <Rotate3d aria-hidden="true" />
+          </Button>
+          <Button type="button" variant="outline" size="icon-sm" onClick={() => tourner(-15)} aria-label={t('tournerGauche')}>
+            <RotateCcw aria-hidden="true" />
+          </Button>
+          <Button type="button" variant="outline" size="icon-sm" onClick={() => tourner(15)} aria-label={t('tournerDroite')}>
+            <RotateCw aria-hidden="true" />
+          </Button>
         </div>
       </div>
 
@@ -248,11 +276,13 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
         </g>
       </svg>
       <p id={aideId} className="text-sm text-muted-foreground">
-        {t('editeurAide')}
+        {t(pivot ? 'editeurAidePivot' : 'editeurAide')}
       </p>
       <p className="sr-only" aria-live="polite">
         {annonce}
       </p>
+
+      <Calques pose={pose} choisie={choix.p} onChoisir={setChoix} onChange={changerCalques} />
 
       <div className="flex flex-wrap items-center gap-4 rounded-xl border bg-card p-3">
         <span className="text-sm font-medium">{t('apercu')}</span>
@@ -276,5 +306,102 @@ export function EditeurPose({ depart, gabarits, onChange, className }: { depart:
         </div>
       )}
     </div>
+  );
+}
+
+/** Articulation à choisir quand on touche une ligne des calques. */
+function articulationDe(c: Couche): Articulation {
+  if (typeof c === 'number') return 'hanche';
+  const partie = PARTIE_COUCHE.exec(c)![1];
+  if (partie === 'tete') return 'tete';
+  return `${partie.startsWith('bras') ? 'main' : 'pied'}${Number(partie.slice(-1)) as 0 | 1}`;
+}
+
+function LigneCalque({ nom, role, actif, onToucher, haut, bas }: { nom: string; role: Personne['role']; actif: boolean; onToucher: () => void; haut: (() => void) | null; bas: (() => void) | null }) {
+  const { t } = useI18n();
+  return (
+    <li className="flex items-center gap-1">
+      <button type="button" aria-current={actif || undefined} className={cn('cible flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left text-sm hover:bg-accent', actif && 'font-medium')} onClick={onToucher}>
+        <span className={cn('size-3 shrink-0 rounded-[3px]', role === 'voltige' ? 'bg-[var(--schema-voltige)]' : 'bg-[var(--schema-base)]')} aria-hidden="true" />
+        <span className="truncate">{nom}</span>
+      </button>
+      <Button type="button" variant="ghost" size="icon-sm" disabled={!haut} onClick={haut ?? undefined} aria-label={t('monterCalque', { nom })}>
+        <ChevronUp aria-hidden="true" />
+      </Button>
+      <Button type="button" variant="ghost" size="icon-sm" disabled={!bas} onClick={bas ?? undefined} aria-label={t('descendreCalque', { nom })}>
+        <ChevronDown aria-hidden="true" />
+      </Button>
+    </li>
+  );
+}
+
+/** Calques (spec 035) : personnes et parties, du dessus vers le dessous, à monter ou descendre. */
+function Calques({ pose, choisie, onChoisir, onChange }: { pose: Pose; choisie: number; onChoisir: (c: Choix) => void; onChange: (complet: Couche[]) => void }) {
+  const { t } = useI18n();
+  const uid = 'c' + useId().replace(/[^a-zA-Z0-9]/g, '');
+  const complet = developperCalques(pose);
+  const personnes = complet.filter((c): c is number => typeof c === 'number');
+  const nomPersonne = (i: number) => {
+    const p = pose.personnes[i];
+    const memes = pose.personnes.filter((q) => q.role === p.role);
+    return `${t(`role_${p.role}` as Cle)}${memes.length > 1 ? ` ${pose.personnes.slice(0, i + 1).filter((q) => q.role === p.role).length}` : ''}`;
+  };
+  const nomPartie = (c: Couche) => {
+    if (typeof c === 'number') return t('calque_corps');
+    const partie = PARTIE_COUCHE.exec(c)![1];
+    return partie === 'tete' ? t('calque_tete') : t(`calque_${partie.slice(0, -1)}` as Cle, { n: Number(partie.slice(-1)) + 1 });
+  };
+  return (
+    <section className="rounded-xl border bg-card p-3" aria-labelledby={`${uid}-titre`}>
+      <h3 id={`${uid}-titre`} className="text-sm font-medium">
+        {t('calques')}
+      </h3>
+      <p className="mt-0.5 text-sm text-muted-foreground">{t('calquesAide')}</p>
+      <div className="mt-2 grid gap-3 sm:grid-cols-2">
+        {pose.personnes.length > 1 && (
+          <div>
+            <h4 className="text-xs font-medium text-muted-foreground">{t('calquesPersonnes')}</h4>
+            <ul className="mt-1">
+              {[...personnes].reverse().map((i) => {
+                const rang = personnes.indexOf(i);
+                return (
+                  <LigneCalque
+                    key={i}
+                    nom={nomPersonne(i)}
+                    role={pose.personnes[i].role}
+                    actif={i === choisie}
+                    onToucher={() => onChoisir({ p: i, a: 'hanche' })}
+                    haut={rang < personnes.length - 1 ? () => onChange(monterPersonne(complet, i, 1)) : null}
+                    bas={rang > 0 ? () => onChange(monterPersonne(complet, i, -1)) : null}
+                  />
+                );
+              })}
+            </ul>
+          </div>
+        )}
+        <div>
+          <h4 className="text-xs font-medium text-muted-foreground">{t('calquesParties')}</h4>
+          <ul className="mt-1">
+            {complet
+              .map((c, n) => ({ c, n }))
+              .reverse()
+              .map(({ c, n }) => {
+                const qui = personneDe(c);
+                return (
+                  <LigneCalque
+                    key={String(c)}
+                    nom={`${nomPersonne(qui)} · ${nomPartie(c)}`}
+                    role={pose.personnes[qui].role}
+                    actif={qui === choisie}
+                    onToucher={() => onChoisir({ p: qui, a: articulationDe(c) })}
+                    haut={n < complet.length - 1 ? () => onChange(monterPartie(complet, n, 1)) : null}
+                    bas={n > 0 ? () => onChange(monterPartie(complet, n, -1)) : null}
+                  />
+                );
+              })}
+          </ul>
+        </div>
+      </div>
+    </section>
   );
 }

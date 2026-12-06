@@ -52,7 +52,7 @@ export function interpoler(a: Pose, b: Pose, t: number): Pose {
   const personnes = a.personnes.map((p, i) => personne(p, b.personnes[paires[i]], t));
   // Ordre de dessin : celui du départ jusqu’à mi-chemin, puis celui de l’arrivée (indices ramenés à l’ordre du départ).
   const versDepart = new Map(paires.map((j, i) => [j, i]));
-  const couchesB = b.couches?.map((c): Couche => (typeof c === 'number' ? versDepart.get(c)! : `tete:${versDepart.get(Number(c.slice(5)))!}`));
+  const couchesB = b.couches?.map((c): Couche => (typeof c === 'number' ? versDepart.get(c)! : (c.replace(/\d+$/, (n) => String(versDepart.get(Number(n))!)) as Couche)));
   const couches = t < 0.5 ? a.couches : couchesB;
   const sol = a.sol !== undefined && b.sol !== undefined ? lin(a.sol, b.sol, t) : (t < 0.5 ? a : b).sol;
   return { personnes, ...(sol !== undefined ? { sol } : {}), ...(couches ? { couches } : {}) };

@@ -25,12 +25,15 @@ export interface Personne {
   /** Courbure du dos en degrés (spec 033) : positive cambrée, négative dos rond, absente ou 0 droit. Le tronc se plie en deux segments égaux. */
   dos?: number;
 }
-export type Couche = number | `tete:${number}`;
+/** Partie d’une personne qu’on peut dessiner à part (spec 035) ; jambe0, bras0 : premier membre. */
+export type Partie = 'tete' | 'jambe0' | 'jambe1' | 'bras0' | 'bras1';
+export type Couche = number | `${Partie}:${number}`;
+export const PARTIE_COUCHE = /^(tete|jambe[01]|bras[01]):(\d+)$/;
 export interface Pose {
   personnes: Personne[];
   /** Hauteur du sol, ou absent pour une figure sans sol. */
   sol?: number;
-  /** Ordre de dessin, du dessous vers le dessus ; « tete:i » dessine à part la tête de la personne i. */
+  /** Ordre de dessin, du dessous vers le dessus ; « tete:i », « bras0:i »… dessinent à part une partie de la personne i. */
   couches?: Couche[];
 }
 
@@ -227,8 +230,13 @@ export function poseValide(x: unknown): x is Pose {
   if (p.couches !== undefined) {
     if (!Array.isArray(p.couches)) return false;
     for (const c of p.couches) {
-      const i = typeof c === 'number' ? c : /^tete:\d+$/.test(c) ? Number(c.slice(5)) : -1;
+      const m = typeof c === 'string' ? PARTIE_COUCHE.exec(c) : null;
+      const i = typeof c === 'number' ? c : m ? Number(m[2]) : -1;
       if (!Number.isInteger(i) || i < 0 || i >= p.personnes.length) return false;
+      if (m && m[1] !== 'tete') {
+        const membres = m[1].startsWith('bras') ? p.personnes[i].bras : p.personnes[i].jambes;
+        if (Number(m[1].slice(-1)) >= membres.length) return false;
+      }
     }
   }
   return true;

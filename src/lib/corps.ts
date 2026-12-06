@@ -2,7 +2,7 @@
 // cou et tête. Rendus : « plein » (une couleur, la voltige détourée sur la base), « deux » (couleur par rôle),
 // « trait » (contour encré sur aplat clair, impression) et « contact » (référence des illustrations, spec 030).
 // Module sans dépendance (importé aussi par scripts/donnees.mjs sous Node) : imports relatifs seulement.
-import { ang, at, placer, type Couche, type Pose, type Pt, type Role } from './pose.ts';
+import { ang, at, placer, PARTIE_COUCHE, type Couche, type Pose, type Pt, type Role } from './pose.ts';
 
 const f = (n: number) => +n.toFixed(2);
 const lerp = (a: Pt, b: Pt, t: number): Pt => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
@@ -34,19 +34,24 @@ function ellipse(C: Pt, rx: number, ry: number, a: number): string {
 }
 const chaine = (pts: [Pt, number][]) => pts.slice(1).map((q, i) => capsule(pts[i][0], pts[i][1], q[0], q[1]));
 
+/** Formes d’une personne, partie par partie (calques, spec 035). */
 interface Habit {
-  formes: string[];
+  jambes: string[][];
+  corps: string[];
+  bras: string[][];
   tete: string[];
 }
 
 function habiller(p: Pose['personnes'][number]): Habit {
   const pts = placer(p);
   const k = p.k ?? 1;
-  const formes: string[] = [];
+  const jambes: string[][] = [];
   // Jambes : cuisse, mollet, pied.
   pts.pieds.forEach((F, i) => {
     const H = pts.hanches[i],
       K = pts.genoux[i];
+    const formes: string[] = [];
+    jambes.push(formes);
     formes.push(capsule(H, 5.4, K, 3.5));
     formes.push(...chaine([[K, 3.5], [lerp(K, F, 0.3), 3.9], [F, 2.1]]));
     const tibia = ang(K, F);
@@ -58,6 +63,7 @@ function habiller(p: Pose['personnes'][number]): Habit {
     if (dir === null) formes.push(ellipse(at(F, tibia, 1.5), 2.6, 2.2, tibia));
     else formes.push(capsule(F, 2.3, at(F, dir, 6.2), 1.5));
   });
+  const formes: string[] = [];
   // Tronc : bassin, taille, poitrine, épaules.
   // Le tronc passe par la taille (dos courbé, spec 033) ; droit, ces points sont ceux d’un seul segment.
   const H = pts.hanche,
@@ -69,11 +75,10 @@ function habiller(p: Pose['personnes'][number]): Habit {
     formes.push(capsule(at(S, n, -6.2), 3.6, at(S, n, 6.2), 3.6), capsule(at(H, n, -3.6), 4.6, at(H, n, 3.6), 4.6));
   }
   // Bras : épaule, coude, poignet, main.
-  pts.mains.forEach((M, i) => {
+  const bras = pts.mains.map((M, i) => {
     const Sh = pts.epaulesMembres[i],
       E = pts.coudes[i];
-    formes.push(capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9));
-    formes.push(ellipse(at(M, ang(E, M), 2.2), 2.7, 1.9, ang(E, M)));
+    return [capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9), ellipse(at(M, ang(E, M), 2.2), 2.7, 1.9, ang(E, M))];
   });
   // Cou et tête.
   const dirTete = ang(S, pts.tete);
@@ -81,7 +86,7 @@ function habiller(p: Pose['personnes'][number]): Habit {
   const cou = capsule(S, 2.6, at(S, dirTete, 6.5), 2.3);
   // De profil, un nez du côté du ventre dit dans quel sens regarde la personne (Star et Reverse Star, spec 031).
   const nez = p.face ? [] : [ellipse(at(pts.tete, dirTete + 90 * k + 14 * k, 5.3), 1.9, 1.4, dirTete + 90 * k)];
-  return { formes, tete: [cou, tete, ...nez] };
+  return { jambes, corps: formes, bras, tete: [cou, tete, ...nez] };
 }
 
 export type Cadre = [number, number, number];
@@ -122,22 +127,64 @@ export interface Dessin {
   couches: CoucheDessin[];
 }
 
+/**
+ * Ordre de dessin complet (spec 035) : chaque partie de chaque personne une fois, du dessous vers le dessus. Une
+ * personne nommée par son indice dessine son corps, précédé de ses jambes et suivi de ses bras et de sa tête quand
+ * ceux-ci ne sont pas placés ailleurs dans « couches » ; une personne absente de « couches » vient au-dessus.
+ */
+export function developperCalques(pose: Pose, couches: Couche[] | undefined = pose.couches): Couche[] {
+  const ordre: Couche[] = [...(couches ?? [])];
+  pose.personnes.forEach((_, i) => {
+    if (!ordre.includes(i)) ordre.push(i);
+  });
+  const aPart = new Set<Couche>(ordre.filter((c) => typeof c === 'string'));
+  const sortie: Couche[] = [];
+  for (const c of ordre) {
+    if (typeof c === 'string') {
+      sortie.push(c);
+      continue;
+    }
+    const p = pose.personnes[c];
+    const sauf = (x: Couche) => !aPart.has(x);
+    sortie.push(...p.jambes.map((_, j): Couche => `jambe${j as 0 | 1}:${c}`).filter(sauf), c, ...p.bras.map((_, j): Couche => `bras${j as 0 | 1}:${c}`).filter(sauf));
+    if (sauf(`tete:${c}`)) sortie.push(`tete:${c}`);
+  }
+  return sortie;
+}
+
+/** Personne d’une couche. */
+export const personneDe = (c: Couche) => (typeof c === 'number' ? c : Number(PARTIE_COUCHE.exec(c)![2]));
+
 /** Formes de chaque couche, du dessous vers le dessus. contact : chaque personne entière, sans détourage. */
 export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {}): Dessin {
   const hab = pose.personnes.map(habiller);
-  const ordre: Couche[] = (o.contact ? null : pose.couches) ?? pose.personnes.map((_, i) => i);
-  const brutes = ordre.map((c) => {
-    if (typeof c === 'string') {
-      const i = Number(c.slice(5));
-      return { formes: hab[i].tete, role: pose.personnes[i].role };
-    }
-    const sansTete = ordre.includes(`tete:${c}`);
-    return { formes: [...hab[c].formes, ...(sansTete ? [] : hab[c].tete)], role: pose.personnes[c].role };
+  const formesDe = (c: Couche): string[] => {
+    if (typeof c === 'number') return hab[c].corps;
+    const [, partie, n] = PARTIE_COUCHE.exec(c)!;
+    const h = hab[Number(n)];
+    if (partie === 'tete') return h.tete;
+    return (partie.startsWith('bras') ? h.bras : h.jambes)[Number(partie.slice(-1))] ?? [];
+  };
+  // Une couche est détourée par les couches du dessus des autres personnes, jamais par ses propres parties.
+  // contact : chaque personne entière, une couche chacune (références des illustrations).
+  if (o.contact)
+    return {
+      cadre: o.cadre ?? cadre([pose]),
+      ...(pose.sol !== undefined ? { sol: pose.sol } : {}),
+      couches: hab.map((h, i) => ({ role: pose.personnes[i].role, formes: [...h.jambes.flat(), ...h.corps, ...h.bras.flat(), ...h.tete], dessus: [] })),
+    };
+  const brutes = developperCalques(pose).map((c) => ({ qui: personneDe(c), formes: formesDe(c), role: pose.personnes[personneDe(c)].role }));
+  // Une couche est détourée par les couches du dessus des autres personnes, jamais par ses propres parties ; des
+  // parties voisines d’une même personne ne font qu’une couche (SVG plus léger, même dessin).
+  const couches: CoucheDessin[] = [];
+  brutes.forEach((b, n) => {
+    if (n > 0 && brutes[n - 1].qui === b.qui) couches[couches.length - 1].formes.push(...b.formes);
+    else couches.push({ role: b.role, formes: [...b.formes], dessus: brutes.slice(n + 1).filter((x) => x.qui !== b.qui).flatMap((x) => x.formes) });
   });
   return {
     cadre: o.cadre ?? cadre([pose]),
     ...(pose.sol !== undefined ? { sol: pose.sol } : {}),
-    couches: brutes.map((b, n) => ({ ...b, dessus: o.contact ? [] : brutes.slice(n + 1).flatMap((x) => x.formes) })),
+    couches,
   };
 }
 

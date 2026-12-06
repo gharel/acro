@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, Play, Repeat, Share2, Sparkles, Trash2, Unlink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, PenLine, Play, Repeat, Share2, Sparkles, Trash2, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,9 @@ import { Etiquettes } from '@/components/Etiquettes';
 import { Picto } from '@/components/Picto';
 import { CarteEntree } from '@/components/CarteEntree';
 import { AnimationTransition } from '@/components/Animation';
+import { EditeurPose } from '@/components/EditeurPose';
+import { enregistrerRetouche, retirerRetouche, useSchemasRetouches } from '@/db/schemas';
+import { ecartPoses, type Pose } from '@/lib/pose';
 import { useI18n } from '@/i18n';
 import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
 import { animable } from '@/lib/animation';
@@ -112,10 +115,18 @@ export default function Fiche() {
   // Sur téléphone, l’illustration et le schéma partagent la même place : on bascule de l’un à l’autre.
   const [visuel, setVisuel] = useState<'illustration' | 'schema'>('illustration');
   const toucher = useRef<{ x: number; y: number } | null>(null);
+  // Retouche du schéma (spec 035) : brouillon de l’éditeur, enregistré sur l’appareil.
+  const retouche = useSchemasRetouches()[id];
+  const [retoucher, setRetoucher] = useState(false);
+  const [brouillon, setBrouillon] = useState<Pose | null>(null);
+  const poseOrigine = poses?.[id];
+  const departRetouche = useMemo(() => retouche?.pose ?? poseOrigine, [retouche, poseOrigine]);
 
   useEffect(() => {
     setTexteNote(null);
     setTousAlias(false);
+    setRetoucher(false);
+    setBrouillon(null);
     window.scrollTo(0, 0);
   }, [id]);
 
@@ -171,6 +182,22 @@ export default function Fiche() {
   const poseDe = figDe ? (poses?.[figDe] ?? entreeDe(figDe)?.pose) : undefined;
   const poseVers = figVers ? (poses?.[figVers] ?? entreeDe(figVers)?.pose) : undefined;
   const deuxVisuels = !!(e.picto && e.illustration);
+  const retouchable = !!(e.picto && !e.perso && poseOrigine);
+  const enregistrer = async () => {
+    if (!brouillon || !poseOrigine) return;
+    const commeOrigine = ecartPoses(brouillon, poseOrigine) < 0.01 && JSON.stringify(brouillon.couches ?? null) === JSON.stringify(poseOrigine.couches ?? null);
+    if (commeOrigine) await retirerRetouche(id);
+    else await enregistrerRetouche(id, brouillon, poseOrigine);
+    setRetoucher(false);
+    setBrouillon(null);
+    toast(commeOrigine ? t('retoucheRetiree') : t('retoucheEnregistree'));
+  };
+  const revenirOrigine = async () => {
+    await retirerRetouche(id);
+    setRetoucher(false);
+    setBrouillon(null);
+    toast(t('retoucheRetiree'));
+  };
   const alias = tousAlias ? e.alias : e.alias.slice(0, 3);
   const statutDe = (r: Role) => progres?.find((p) => p.role === r)?.statut ?? 'decouvrir';
   const lienCorrection = `${DEPOT}/issues/new?${new URLSearchParams({
@@ -367,7 +394,7 @@ export default function Fiche() {
               />
               <figcaption className="flex items-center gap-1.5 border-t px-3 py-2 text-xs text-muted-foreground">
                 <Sparkles className="size-3.5 shrink-0" aria-hidden="true" />
-                {t('illustrationIA')}
+                {retouche ? t('illustrationOrigine') : t('illustrationIA')}
               </figcaption>
             </figure>
           )}
@@ -389,14 +416,56 @@ export default function Fiche() {
                 ) : (
                   <span>{t('schema')}</span>
                 )}
-                <Button variant="ghost" size="sm" aria-pressed={miroir} onClick={() => setMiroir((m) => !m)}>
-                  <FlipHorizontal2 aria-hidden="true" />
-                  {t('vueMiroir')}
-                </Button>
+                <span className="flex flex-wrap gap-1">
+                  <Button variant="ghost" size="sm" aria-pressed={miroir} onClick={() => setMiroir((m) => !m)}>
+                    <FlipHorizontal2 aria-hidden="true" />
+                    {t('vueMiroir')}
+                  </Button>
+                  {retouchable && (
+                    <Button variant="ghost" size="sm" aria-expanded={retoucher} aria-controls="retouche" onClick={() => setRetoucher((v) => !v)}>
+                      <PenLine aria-hidden="true" />
+                      {t('retoucherSchema')}
+                    </Button>
+                  )}
+                </span>
               </figcaption>
+              {retouche && (
+                <Badge variant="secondary" className="self-start">
+                  {t('schemaRetouche')}
+                </Badge>
+              )}
             </figure>
           )}
         </div>
+      )}
+
+      {retouchable && retoucher && departRetouche && (
+        <section id="retouche" className="mb-8" aria-labelledby="retouche-titre">
+          <h2 id="retouche-titre" className="text-lg font-semibold">
+            {t('retoucheTitre')}
+          </h2>
+          <p className="mt-1 mb-3 max-w-[70ch] text-sm text-muted-foreground">{t('retoucheIntro')}</p>
+          <EditeurPose depart={departRetouche} gabarits={{}} onChange={setBrouillon} />
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Button onClick={enregistrer} disabled={!brouillon}>
+              {t('enregistrer')}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setRetoucher(false);
+                setBrouillon(null);
+              }}
+            >
+              {t('annuler')}
+            </Button>
+            {retouche && (
+              <Button variant="ghost" onClick={revenirOrigine}>
+                {t('revenirOrigine')}
+              </Button>
+            )}
+          </div>
+        </section>
       )}
 
       {trajet && figDe && figVers && poseDe && poseVers && animable(poseDe, poseVers) && (

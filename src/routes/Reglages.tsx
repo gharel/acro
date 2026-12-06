@@ -1,5 +1,7 @@
 // Réglages (spec 001, spec 025) : langue, thème, rôle, niveau, voix du lecteur, rappel de sauvegarde.
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Download, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -14,7 +16,10 @@ import { empreinte } from '@/lib/chiffrement';
 import { changerTheme, useTheme, type Theme } from '@/lib/theme';
 import { dire } from '@/lib/voix';
 import type { Cle } from '@/i18n/fr';
-import { cn } from '@/lib/utils';
+import { cn, telecharger } from '@/lib/utils';
+import { chargerEntree } from '@/data';
+import { db } from '@/db/db';
+import { effacerRetouches, exporterRetouches, importerRetouches, lireRetouches } from '@/db/schemas';
 
 function Ligne({ id, titre, aide, enLigne, children }: { id: string; titre: string; aide?: string; enLigne?: boolean; children: ReactNode }) {
   return (
@@ -137,6 +142,7 @@ export default function Reglages() {
           <Switch id="enseignant" checked={r.modeEnseignant} onCheckedChange={(v) => reglerUn('modeEnseignant', v)} />
         </Ligne>
         {r.modeEnseignant && <CodeEnseignant defini={!!r.codeEnseignant} attendu={r.codeEnseignant} />}
+        <SchemasRetouches />
         <div className="px-4 py-4">
           <Button variant="outline" onClick={() => reglerUn('accueilFait', false)}>
             {t('revoirAccueil')}
@@ -203,5 +209,61 @@ function CodeEnseignant({ defini, attendu }: { defini: boolean; attendu: string 
         </p>
       )}
     </form>
+  );
+}
+
+/** Schémas retouchés dans les fiches (spec 035) : export pour la bibliothèque et l’IA locale, import, effacement. */
+function SchemasRetouches() {
+  const { t } = useI18n();
+  const n = useLiveQuery(() => db.schemasRetouches.count(), []) ?? 0;
+  const fichier = useRef<HTMLInputElement>(null);
+  const exporter = async () => {
+    const ids = (await db.schemasRetouches.toCollection().primaryKeys()) as string[];
+    const noms = new Map<string, string>();
+    for (const id of ids) {
+      const e = await chargerEntree(id);
+      if (e) noms.set(id, e.fr ? `${e.en} / ${e.fr}` : e.en);
+    }
+    const f = await exporterRetouches((id) => noms.get(id));
+    telecharger(`acro-schemas-${f.date.slice(0, 10)}.json`, JSON.stringify(f, null, 1), 'application/json');
+  };
+  const importer = async (ev: ChangeEvent<HTMLInputElement>) => {
+    const f = ev.target.files?.[0];
+    ev.target.value = '';
+    if (!f) return;
+    try {
+      const nb = await importerRetouches(lireRetouches(await f.text()));
+      toast(t('schemasImportes', { n: nb }));
+    } catch {
+      toast.error(t('schemasFichierInvalide'));
+    }
+  };
+  const effacer = async () => {
+    if (!confirm(t('effacerSchemasConfirmer', { n }))) return;
+    await effacerRetouches();
+    toast(t('schemasEffaces'));
+  };
+  return (
+    <div className="flex flex-col gap-2 px-4 py-4">
+      <h2 className="text-base font-medium">{t('schemasRetouches')}</h2>
+      <p className="text-sm text-muted-foreground">{t('schemasRetouchesAide', { n })}</p>
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={exporter} disabled={!n}>
+          <Download aria-hidden="true" />
+          {t('exporterSchemas')}
+        </Button>
+        <Button variant="outline" onClick={() => fichier.current?.click()}>
+          <Upload aria-hidden="true" />
+          {t('importerSchemas')}
+        </Button>
+        <input ref={fichier} type="file" accept="application/json,.json" className="sr-only" tabIndex={-1} aria-hidden="true" onChange={importer} />
+        {n > 0 && (
+          <Button variant="ghost" onClick={effacer}>
+            <Trash2 aria-hidden="true" />
+            {t('effacerSchemas')}
+          </Button>
+        )}
+      </div>
+    </div>
   );
 }
