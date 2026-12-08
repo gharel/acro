@@ -265,6 +265,29 @@ export function poseParDefaut(): Pose {
   };
 }
 
+/** Bouton « Défaut » de l’éditeur : chaque personne debout, de profil, côte à côte sur le sol ; les équipements restent. */
+export function poseDebout(pose: Pose): Pose {
+  const sol = pose.solProfil ?? pose.sol ?? 104;
+  const x0 = 60 - ((pose.personnes.length - 1) * 28) / 2;
+  const personnes = pose.personnes.map(
+    (p, i): Personne => ({
+      role: p.role,
+      hanche: [x0 + i * 28, sol - L.cuisse - L.tibia],
+      tronc: -90,
+      tete: -90,
+      k: 1,
+      pieds: 0,
+      jambes: [{ a: 90, b: 90 }, { a: 90, b: 90 }],
+      bras: [{ a: 90, b: 90 }, { a: 90, b: 90 }],
+    }),
+  );
+  const r: Pose = { ...pose, sol, personnes };
+  delete r.couches;
+  delete r.vue;
+  delete r.solProfil;
+  return r;
+}
+
 /** Miroir horizontal autour de x = cx. */
 export function miroir(pose: Pose, cx = 60): Pose {
   const sym = (a: number) => arrondi(180 - a);

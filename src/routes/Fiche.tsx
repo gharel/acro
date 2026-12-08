@@ -186,6 +186,7 @@ export default function Fiche() {
   const deuxVisuels = !!(e.picto && e.illustration);
   const schemaLibre = !e.picto && !e.illustration && !e.perso && (e.type === 'figure' || e.type === 'forme');
   const retouchable = !e.perso && ((!!e.picto && !!poseOrigine) || schemaLibre);
+  const enRetouche = retouchable && retoucher;
   const enregistrer = async () => {
     const origine = poseOrigine ?? (schemaLibre ? poseVide : undefined);
     if (!brouillon || !origine) return;
@@ -367,7 +368,7 @@ export default function Fiche() {
         <Avertissements e={e} />
       </div>
 
-      {deuxVisuels && (
+      {deuxVisuels && !enRetouche && (
         <ToggleGroup
           type="single"
           variant="outline"
@@ -385,7 +386,8 @@ export default function Fiche() {
           </ToggleGroupItem>
         </ToggleGroup>
       )}
-      {(e.picto || e.illustration || schemaLibre) && (
+      {/* Pendant la retouche, l’éditeur prend la place des visuels : le schéma et ses outils restent ensemble. */}
+      {(e.picto || e.illustration || schemaLibre) && !enRetouche && (
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {e.illustration && (
             <figure className={cn('overflow-hidden rounded-xl border bg-card', deuxVisuels && visuel !== 'illustration' && 'max-sm:hidden')}>
@@ -404,11 +406,11 @@ export default function Fiche() {
             </figure>
           )}
           {(e.picto || schemaLibre) && (
-            <figure className={cn('flex flex-col gap-3 rounded-xl border bg-card p-4', deuxVisuels && visuel !== 'schema' && 'max-sm:hidden')}>
+            <figure className={cn('flex flex-col gap-3 rounded-xl border bg-card p-2 sm:p-4', deuxVisuels && visuel !== 'schema' && 'max-sm:hidden')}>
               {/* Le schéma occupe la hauteur libre, centré, quand l’illustration voisine est plus haute. */}
               <div className="flex flex-1 items-center justify-center">
                 {e.picto || retouche ? (
-                  <Picto id={e.id} nom={t('schemaTexte', { nom: n })} style="deux" miroir={miroir} className="mx-auto w-full max-w-80" />
+                  <Picto id={e.id} nom={t('schemaTexte', { nom: n })} style="deux" miroir={miroir} className="w-full" />
                 ) : (
                   <p className="py-10 text-center text-sm text-muted-foreground">{t('schemaVide')}</p>
                 )}
@@ -453,7 +455,7 @@ export default function Fiche() {
         </div>
       )}
 
-      {retouchable && retoucher && departRetouche && (
+      {enRetouche && (
         <section id="retouche" className="mb-8" aria-labelledby="retouche-titre">
           <h2 id="retouche-titre" className="text-lg font-semibold">
             {t('retoucheTitre')}

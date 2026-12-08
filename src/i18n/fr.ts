@@ -1380,6 +1380,7 @@ export const fr = {
     'Touchez ou cliquez près d’une articulation et faites-la glisser : en mode « Pivoter les membres », chaque segment tourne autour de son articulation, qui reste fixe ; le bassin déplace toute la personne. Au clavier : choisissez l’articulation, déplacez-la avec les flèches (Maj : par 5), R tourne la personne (Maj+R dans l’autre sens) ; Ctrl+Z annule.',
   schemaVide: 'Pas encore de schéma pour cette entrée. Dessinez-le à partir du schéma de départ : la base allongée, jambes vers le haut, la voltige debout à côté.',
   dessinerSchema: 'Dessiner le schéma',
+  defaut: 'Défaut',
   retoucherSchema: 'Retoucher le schéma',
   retoucheTitre: 'Retoucher le schéma',
   retoucheIntro: 'La retouche reste sur cet appareil. Exportez-la depuis les Réglages pour la proposer à la bibliothèque et refaire l’illustration.',

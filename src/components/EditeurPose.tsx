@@ -22,6 +22,7 @@ import {
   Grid3x3,
   Link2,
   Magnet,
+  PersonStanding,
   Redo2,
   Rotate3d,
   RotateCcw,
@@ -55,6 +56,7 @@ import {
   miroir,
   PARTIE_COUCHE,
   placer,
+  poseDebout,
   pointDe,
   type Articulation,
   type Couche,
@@ -456,7 +458,9 @@ export function EditeurPose({
   const valeurChoix = `${choix.p}|${choix.a}`;
 
   return (
-    <div className={cn("flex flex-col gap-3", className)}>
+    // Téléphone : outils, dessin, puis le reste ; ordinateur : le dessin à gauche, toujours visible, les réglages à droite.
+    <div className={cn("grid items-start gap-3 lg:grid-cols-2 lg:gap-x-6", className)}>
+      <div className="flex flex-col gap-3 lg:col-start-2">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium" id={`${uid}-vue`}>
           {t("vueSchema")}
@@ -604,9 +608,20 @@ export function EditeurPose({
           >
             <RotateCw aria-hidden="true" />
           </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => valider(pose, poseDebout(pose))}
+          >
+            <PersonStanding aria-hidden="true" />
+            {t("defaut")}
+          </Button>
         </div>
       </div>
+      </div>
 
+      <div className="flex flex-col gap-3 lg:sticky lg:top-20 lg:col-start-1 lg:row-span-2 lg:row-start-1">
       <svg
         ref={svg}
         viewBox={`${vx} ${vy} ${c} ${c}`}
@@ -616,7 +631,7 @@ export function EditeurPose({
           nom: `${nomRole(pose.personnes[choix.p])} · ${nomArt(choix.a)}`,
         })}
         aria-describedby={aideId}
-        className="schema aspect-square w-full max-w-[min(100%,32rem)] touch-none self-center rounded-xl border bg-card outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        className="schema aspect-square w-full touch-none rounded-xl border bg-card outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
         onPointerDown={surAppui}
         onPointerMove={surGlisse}
         onPointerUp={surLache}
@@ -693,7 +708,9 @@ export function EditeurPose({
         {annonce}
       </p>
       <HorsAmplitude pose={pose} />
+      </div>
 
+      <div className="flex flex-col gap-3 lg:col-start-2">
       <Calques
         pose={pose}
         choisie={choix.p}
@@ -750,6 +767,7 @@ export function EditeurPose({
             ))}
         </div>
       )}
+      </div>
     </div>
   );
 }

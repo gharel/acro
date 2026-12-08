@@ -1361,6 +1361,7 @@ export const en: Record<Cle, string> = {
     'Touch or click near a joint and drag it: in “Rotate limbs” mode, each segment turns around its joint, which stays put; the pelvis moves the whole person. With the keyboard: choose the joint, move it with the arrow keys (Shift: by 5), R turns the person (Shift+R the other way); Ctrl+Z undoes.',
   schemaVide: 'No diagram yet for this entry. Draw it from the starting diagram: the base lying down, legs up, the flyer standing beside.',
   dessinerSchema: 'Draw the diagram',
+  defaut: 'Default',
   retoucherSchema: 'Touch up the diagram',
   retoucheTitre: 'Touch up the diagram',
   retoucheIntro: 'The touch-up stays on this device. Export it from Settings to suggest it for the library and redo the illustration.',

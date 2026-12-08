@@ -252,3 +252,18 @@ describe('tenue du corps et orientation (spec 033)', () => {
     expect(interpoler(a, b, 0.5).personnes[0].dos).toBeCloseTo(20, 6);
   });
 });
+
+describe('poseDebout (bouton « Défaut »)', () => {
+  it('met chaque personne debout sur le sol, de profil, sans calques', async () => {
+    const { poseDebout, poseParDefaut, placer } = await import('./pose');
+    const d = poseDebout({ ...poseParDefaut(), vue: 'face', couches: [1, 0] });
+    expect(d.vue).toBeUndefined();
+    expect(d.couches).toBeUndefined();
+    expect(d.personnes.map((p) => p.role)).toEqual(['base', 'voltige']);
+    for (const p of d.personnes) {
+      const pts = placer(p);
+      expect(pts.pieds[0]?.[1]).toBeCloseTo(104);
+      expect(pts.tete[1]).toBeLessThan(pts.hanche[1]);
+    }
+  });
+});

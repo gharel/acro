@@ -1,5 +1,11 @@
 # Journal des versions
 
+## Non publiée
+
+- **Éditeur à la place du schéma** : pendant la retouche, l’éditeur remplace les visuels de la fiche ; sur ordinateur, le dessin reste visible à gauche des réglages.
+- **Schéma pleine largeur** sur téléphone (il n’est plus limité à 320 px).
+- **Bouton « Défaut »** dans l’éditeur : chaque personne debout, de profil, côte à côte ; les équipements restent.
+
 ## 0.8.2 : 8 décembre 2026
 
 - **Schéma centré** dans son encart quand l’illustration voisine est plus haute.
