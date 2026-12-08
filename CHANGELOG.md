@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publiée
+## 0.8.2 : 8 décembre 2026
 
 - **Schéma centré** dans son encart quand l’illustration voisine est plus haute.
 - **Schéma à dessiner** pour les figures et les formes du corps sans illustration ni schéma : un schéma de départ (la base allongée, jambes vers le haut, la voltige debout à côté) s’ouvre dans l’éditeur ; enregistré, il s’exporte avec les schémas retouchés et `scripts/appliquer-schemas.mjs` l’ajoute comme nouvelle pose.
