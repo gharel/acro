@@ -21,15 +21,13 @@ const poses = lirePoses();
 const faits = [];
 for (const s of f.schemas) {
   if (garder && !garder.has(s.id)) continue;
-  if (!poses[s.id]) {
-    console.warn(`ignorée : ${s.id} n’a pas de pose dans la bibliothèque`);
-    continue;
-  }
   if (!poseValide(s.pose)) {
     console.warn(`ignorée : pose invalide pour ${s.id}`);
     continue;
   }
-  if (JSON.stringify(poses[s.id]) !== JSON.stringify(s.origine)) console.warn(`attention : la pose de ${s.id} a changé depuis la retouche, la retouche la remplace`);
+  // Schéma dessiné dans la fiche d’une figure ou d’une forme qui n’en avait pas : nouvelle pose, consignes à écrire.
+  if (!poses[s.id]) console.warn(`nouvelle pose : ${s.id} n’avait pas de schéma ; vérifier les sources et écrire ses consignes (consignes.json)`);
+  else if (JSON.stringify(poses[s.id]) !== JSON.stringify(s.origine)) console.warn(`attention : la pose de ${s.id} a changé depuis la retouche, la retouche la remplace`);
   poses[s.id] = arrondirPose(s.pose);
   faits.push(s.id);
 }

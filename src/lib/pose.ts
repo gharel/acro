@@ -254,6 +254,17 @@ export function aimanter(vers: Pt, points: Pt[], rayon = 4): Pt | null {
   return mieux;
 }
 
+/** Schéma de départ d’une figure ou d’une forme sans schéma : la base allongée, jambes vers le haut, la voltige debout à côté. */
+export function poseParDefaut(): Pose {
+  return {
+    sol: 104,
+    personnes: [
+      { role: 'base', hanche: [56, 94], tronc: 180, tete: 180, k: 1, pieds: 'flex', jambes: [{ a: -90, b: -90 }, { a: -90, b: -90 }], bras: [{ a: 0, b: 0 }, { a: 0, b: 0 }] },
+      { role: 'voltige', hanche: [92, 66], tronc: -90, tete: -90, k: -1, pieds: 180, jambes: [{ a: 90, b: 90 }, { a: 90, b: 90 }], bras: [{ a: 90, b: 90 }, { a: 90, b: 90 }] },
+    ],
+  };
+}
+
 /** Miroir horizontal autour de x = cx. */
 export function miroir(pose: Pose, cx = 60): Pose {
   const sym = (a: number) => arrondi(180 - a);

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## Non publiée
+
+- **Schéma centré** dans son encart quand l’illustration voisine est plus haute.
+- **Schéma à dessiner** pour les figures et les formes du corps sans illustration ni schéma : un schéma de départ (la base allongée, jambes vers le haut, la voltige debout à côté) s’ouvre dans l’éditeur ; enregistré, il s’exporte avec les schémas retouchés et `scripts/appliquer-schemas.mjs` l’ajoute comme nouvelle pose.
+
 ## 0.8.1 : 6 décembre 2026
 
 - **39 illustrations régénérées** depuis les poses corrigées de la spec 033 (dos courbé, prises, sens du corps), dont les 6 nouvelles figures, relues une à une.

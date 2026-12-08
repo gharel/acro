@@ -20,7 +20,7 @@ import { CarteEntree } from '@/components/CarteEntree';
 import { AnimationTransition } from '@/components/Animation';
 import { EditeurPose } from '@/components/EditeurPose';
 import { enregistrerRetouche, retirerRetouche, useSchemasRetouches } from '@/db/schemas';
-import { ecartPoses, type Pose } from '@/lib/pose';
+import { ecartPoses, poseParDefaut, type Pose } from '@/lib/pose';
 import { useI18n } from '@/i18n';
 import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
 import { animable } from '@/lib/animation';
@@ -120,7 +120,9 @@ export default function Fiche() {
   const [retoucher, setRetoucher] = useState(false);
   const [brouillon, setBrouillon] = useState<Pose | null>(null);
   const poseOrigine = poses?.[id];
-  const departRetouche = useMemo(() => retouche?.pose ?? poseOrigine, [retouche, poseOrigine]);
+  // Figure ou forme sans illustration ni schéma : un schéma de départ à retoucher.
+  const poseVide = useMemo(() => poseParDefaut(), []);
+  const departRetouche = useMemo(() => retouche?.pose ?? poseOrigine ?? poseVide, [retouche, poseOrigine, poseVide]);
 
   useEffect(() => {
     setTexteNote(null);
@@ -182,12 +184,15 @@ export default function Fiche() {
   const poseDe = figDe ? (poses?.[figDe] ?? entreeDe(figDe)?.pose) : undefined;
   const poseVers = figVers ? (poses?.[figVers] ?? entreeDe(figVers)?.pose) : undefined;
   const deuxVisuels = !!(e.picto && e.illustration);
-  const retouchable = !!(e.picto && !e.perso && poseOrigine);
+  const schemaLibre = !e.picto && !e.illustration && !e.perso && (e.type === 'figure' || e.type === 'forme');
+  const retouchable = !e.perso && ((!!e.picto && !!poseOrigine) || schemaLibre);
   const enregistrer = async () => {
-    if (!brouillon || !poseOrigine) return;
-    const commeOrigine = ecartPoses(brouillon, poseOrigine) < 0.01 && JSON.stringify(brouillon.couches ?? null) === JSON.stringify(poseOrigine.couches ?? null);
+    const origine = poseOrigine ?? (schemaLibre ? poseVide : undefined);
+    if (!brouillon || !origine) return;
+    const commeOrigine =
+      !schemaLibre && ecartPoses(brouillon, origine) < 0.01 && JSON.stringify(brouillon.couches ?? null) === JSON.stringify(origine.couches ?? null);
     if (commeOrigine) await retirerRetouche(id);
-    else await enregistrerRetouche(id, brouillon, poseOrigine);
+    else await enregistrerRetouche(id, brouillon, origine);
     setRetoucher(false);
     setBrouillon(null);
     toast(commeOrigine ? t('retoucheRetiree') : t('retoucheEnregistree'));
@@ -380,7 +385,7 @@ export default function Fiche() {
           </ToggleGroupItem>
         </ToggleGroup>
       )}
-      {(e.picto || e.illustration) && (
+      {(e.picto || e.illustration || schemaLibre) && (
         <div className="mb-8 grid gap-4 sm:grid-cols-2">
           {e.illustration && (
             <figure className={cn('overflow-hidden rounded-xl border bg-card', deuxVisuels && visuel !== 'illustration' && 'max-sm:hidden')}>
@@ -398,9 +403,16 @@ export default function Fiche() {
               </figcaption>
             </figure>
           )}
-          {e.picto && (
+          {(e.picto || schemaLibre) && (
             <figure className={cn('flex flex-col gap-3 rounded-xl border bg-card p-4', deuxVisuels && visuel !== 'schema' && 'max-sm:hidden')}>
-              <Picto id={e.id} nom={t('schemaTexte', { nom: n })} style="deux" miroir={miroir} className="mx-auto w-full max-w-80" />
+              {/* Le schéma occupe la hauteur libre, centré, quand l’illustration voisine est plus haute. */}
+              <div className="flex flex-1 items-center justify-center">
+                {e.picto || retouche ? (
+                  <Picto id={e.id} nom={t('schemaTexte', { nom: n })} style="deux" miroir={miroir} className="mx-auto w-full max-w-80" />
+                ) : (
+                  <p className="py-10 text-center text-sm text-muted-foreground">{t('schemaVide')}</p>
+                )}
+              </div>
               <figcaption className="flex flex-wrap items-center justify-between gap-2 text-sm">
                 {e.type === 'figure' ? (
                   <span className="flex flex-wrap gap-3">
@@ -417,14 +429,16 @@ export default function Fiche() {
                   <span>{t('schema')}</span>
                 )}
                 <span className="flex flex-wrap gap-1">
-                  <Button variant="ghost" size="sm" aria-pressed={miroir} onClick={() => setMiroir((m) => !m)}>
-                    <FlipHorizontal2 aria-hidden="true" />
-                    {t('vueMiroir')}
-                  </Button>
+                  {(e.picto || retouche) && (
+                    <Button variant="ghost" size="sm" aria-pressed={miroir} onClick={() => setMiroir((m) => !m)}>
+                      <FlipHorizontal2 aria-hidden="true" />
+                      {t('vueMiroir')}
+                    </Button>
+                  )}
                   {retouchable && (
                     <Button variant="ghost" size="sm" aria-expanded={retoucher} aria-controls="retouche" onClick={() => setRetoucher((v) => !v)}>
                       <PenLine aria-hidden="true" />
-                      {t('retoucherSchema')}
+                      {e.picto || retouche ? t('retoucherSchema') : t('dessinerSchema')}
                     </Button>
                   )}
                 </span>

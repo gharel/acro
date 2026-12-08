@@ -520,6 +520,26 @@ test('retouche du schéma : pivoter, calques, enregistrer, exporter depuis les R
   expect(f.schemas[0].id).toBe('fig-star');
 });
 
+test('figure et forme sans schéma : schéma de départ à dessiner, enregistré', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'dark' });
+  await page.goto('./#/fiche/forme-split');
+  await expect(page.getByText(/Pas encore de schéma pour cette entrée/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Dessiner le schéma' })).toBeVisible();
+  await page.goto('./#/fiche/fig-hanging-bird');
+  await expect(page.getByRole('button', { name: 'Vue miroir' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Dessiner le schéma' }).click();
+  const retouche = page.locator('#retouche');
+  await retouche.getByRole('application').focus();
+  await page.keyboard.press('r');
+  await retouche.getByRole('button', { name: 'Enregistrer' }).click();
+  await expect(page.getByRole('img', { name: /Schéma de Hanging Bird/ })).toBeVisible();
+  await expect(page.getByText('Schéma retouché', { exact: true })).toBeVisible();
+  await expect(page.getByText('Schéma retouché enregistré')).toBeVisible();
+  await page.waitForTimeout(600);
+  expect((await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
 test('éditeur : vue de face, tapis ajouté, déplacé au clavier, retiré (spec 036)', async ({ page }) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/editeur?depuis=fig-throne');
