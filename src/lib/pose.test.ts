@@ -193,7 +193,8 @@ describe('tenue du corps et orientation (spec 033)', () => {
   it('une base allongée sur le dos regarde le ciel', () => {
     const fautes: string[] = [];
     for (const [id, p] of Object.entries(toutes)) {
-      if (!id.startsWith('fig-') || p.sol === undefined || id === 'fig-double-child-s-pose') continue;
+      // Bases face au sol voulues : posture de l’enfant, base à plat ventre.
+      if (!id.startsWith('fig-') || p.sol === undefined || id === 'fig-double-child-s-pose' || id === 'fig-shoulderstand-on-prone-base-s-feet') continue;
       p.personnes.forEach((q) => {
         const allongee = Math.abs(n(q.tronc - 180)) < 25 || Math.abs(n(q.tronc)) < 25;
         if (q.role !== 'base' || q.face || !allongee || q.hanche[1] < p.sol! - 14) return;

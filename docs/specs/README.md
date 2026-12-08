@@ -69,6 +69,7 @@ Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, picto
 | [034](034-recherche-par-appuis-ecarter.md) | (codée) Recherche par appuis : montrer ou écarter, prises des Foot to Hand corrigées, contacts calculés |
 | [035](035-retouche-des-schemas.md) | (codée) Retouche des schémas dans la fiche : pivot des membres, pieds et mains, tête, amplitudes, calques, export pour l’IA |
 | [036](036-vues-et-equipements.md) | (codée) Vue du schéma (profil, face, dessus) et équipements dans l’éditeur |
+| [037](037-corrections-de-contenu.md) | (codée) Corrections de contenu : 7 nouveaux schémas, prises remises dans le sens base → voltige, Star et Reverse Star distinctes, illustrations |
 
 ## Modèle
 

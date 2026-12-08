@@ -6,7 +6,7 @@ const { dessiner, versSvg } = await import(new URL('../../src/lib/corps.ts', imp
 const { chromium } = await import(process.env.PLAYWRIGHT ?? new URL('../../node_modules/playwright/index.mjs', import.meta.url).href);
 const poses = JSON.parse(fs.readFileSync(new URL('../inventaire/poses.json', import.meta.url), 'utf8'));
 const [out, liste] = process.argv.slice(2);
-const nav = await chromium.launch();
+const nav = await chromium.launch({ args: ['--mute-audio'] });
 const page = await nav.newPage({ viewport: { width: 1024, height: 1024 } });
 for (const id of liste.split(',')) {
   if (!poses[id]) throw new Error(`pas de pose : ${id}`);

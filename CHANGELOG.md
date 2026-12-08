@@ -1,5 +1,14 @@
 # Journal des versions
 
+## Non publié
+
+Corrections de contenu (spec 037).
+
+- **Sept nouveaux schémas** : Reverse Back Plank, Shoulderstand on Prone Base’s Feet, Standing on Shins, Couch (voltige sur le côté), Infinity, Table Pose et Partner Savasana (vue de dessus), avec leurs consignes par rôle, à relire.
+- **Star et Reverse Star** se distinguent : la tête de la voltige passe devant ses bras (le nez se voit) ; dans Reverse Star, coudes rentrés et mains aux chevilles de la base.
+- **Shoulder sit** : les tibias de la voltige entourent la taille de la base, qui les tient, coudes écartés.
+- **Prises remises dans le sens base → voltige** : Standing on Shins et Shin Mount 1 (tibias-pieds), Foot to Knee et Foot-2-Knee Balance (genoux-pieds).
+
 ## 0.9.0 : 8 décembre 2026
 
 Interface commune des éditeurs de schémas (analyse UX du 8 décembre 2026, partagée avec Braise et Fonte).
