@@ -60,7 +60,6 @@ import {
   arrondirPose,
   articulations,
   deplacer,
-  dist,
   miroir,
   PARTIE_COUCHE,
   placer,
@@ -108,6 +107,21 @@ import {
   tournerPersonne,
 } from "@/lib/retouche";
 import { cn } from "@/lib/utils";
+import {
+  decalage,
+  defaireGeste,
+  historique,
+  pixelsParUnite,
+  plusProche,
+  poserEtat,
+  refaireGeste,
+  suiviButees,
+  toleranceDessin,
+  validerGeste,
+  versDessin,
+  vise,
+  type Historique,
+} from "@/lib/editeur-schema";
 
 /** Gabarits de départ : poses de la bibliothèque, chacune représentative d’une famille. */
 export const GABARITS = {
@@ -121,11 +135,6 @@ export type Gabarit = keyof typeof GABARITS;
 interface Choix {
   p: number;
   a: Articulation;
-}
-interface Historique {
-  passe: Pose[];
-  present: Pose;
-  futur: Pose[];
 }
 type Onglet = "personne" | "calques" | "equipements" | "options";
 interface Glisse {
@@ -141,8 +150,6 @@ interface ButeeVue extends Butee {
   p: number;
 }
 
-/** Rayon de toucher autour d’une articulation ou d’une poignée, en pixels d’écran. */
-const TOLERANCE_PX = 22;
 /** Boutons à libellé long : le texte passe à la ligne plutôt que de déborder à 320 px. */
 const LONG =
   "h-auto min-h-8 max-w-full whitespace-normal py-1.5 text-left pointer-coarse:h-auto pointer-coarse:min-h-11";
@@ -267,11 +274,7 @@ export function EditeurPose({
   const { t, langue } = useI18n();
   const uid = "e" + useId().replace(/[^a-zA-Z0-9]/g, "");
   const aideId = `${uid}-aide`;
-  const [h, setH] = useState<Historique>({
-    passe: [],
-    present: depart,
-    futur: [],
-  });
+  const [h, setH] = useState<Historique<Pose>>(() => historique(depart));
   const [cadre, setCadre] = useState<Cadre>(() => marge(cadreDe([depart])));
   const [choix, setChoix] = useState<Choix>({
     p: depart.personnes.length > 1 ? 1 : 0,
@@ -293,14 +296,15 @@ export function EditeurPose({
   const racine = useRef<HTMLDivElement>(null);
   const listeOnglets = useRef<HTMLDivElement>(null);
   const glisse = useRef<Glisse | null>(null);
-  const derniereButee = useRef("");
+  // Une butée s’annonce une fois par jointure, jusqu’à ce que son message s’efface.
+  const suivi = useRef(suiviButees());
   const grossier = useMedia("(pointer: coarse)");
   const pose = h.present;
   const objets = useMemo(() => pose.objets ?? [], [pose]);
 
   // La pose de départ change (autre gabarit, autre figure) : on repart de zéro.
   useEffect(() => {
-    setH({ passe: [], present: depart, futur: [] });
+    setH(historique(depart));
     setCadre(marge(cadreDe([depart])));
     setChoix({ p: depart.personnes.length > 1 ? 1 : 0, a: "hanche" });
     setObjet(null);
@@ -320,7 +324,7 @@ export function EditeurPose({
   useEffect(() => {
     if (!butee) return;
     const id = setTimeout(() => {
-      derniereButee.current = "";
+      suivi.current.oublier();
       setButee(null);
     }, 1600);
     return () => clearTimeout(id);
@@ -367,47 +371,25 @@ export function EditeurPose({
   );
 
   const valider = (avant: Pose, apres: Pose) => {
-    setH((x) => ({
-      passe: [...x.passe.slice(-49), avant],
-      present: apres,
-      futur: [],
-    }));
+    setH((x) => validerGeste(x, avant, apres));
     onChange(arrondirPose(apres));
   };
   const remplacer = (pers: Personne, i: number, base = pose): Pose => ({
     ...base,
     personnes: base.personnes.map((q, k) => (k === i ? pers : q)),
   });
-  const defaire = () =>
+  /** Défaire ou Refaire : la pose rétablie part aussitôt à l’écran qui ouvre l’éditeur. */
+  const revenir = (geste: (x: Historique<Pose>) => Historique<Pose>) =>
     setH((x) => {
-      if (!x.passe.length) return x;
-      const present = x.passe[x.passe.length - 1];
-      onChange(arrondirPose(present));
-      return {
-        passe: x.passe.slice(0, -1),
-        present,
-        futur: [x.present, ...x.futur],
-      };
+      const y = geste(x);
+      if (y !== x) onChange(arrondirPose(y.present));
+      return y;
     });
-  const refaire = () =>
-    setH((x) => {
-      if (!x.futur.length) return x;
-      const [present, ...futur] = x.futur;
-      onChange(arrondirPose(present));
-      return { passe: [...x.passe, x.present], present, futur };
-    });
+  const defaire = () => revenir(defaireGeste);
+  const refaire = () => revenir(refaireGeste);
 
-  const versPoint = (ev: PointerEvent): Pt | null => {
-    const m = svg.current?.getScreenCTM();
-    if (!m) return null;
-    const q = new DOMPoint(ev.clientX, ev.clientY).matrixTransform(m.inverse());
-    return [q.x, q.y];
-  };
-  /** Pixels d’écran par unité du dessin. */
-  const echelleEcran = () => {
-    const m = svg.current?.getScreenCTM();
-    return m ? Math.hypot(m.a, m.b) || 1 : 1;
-  };
+  const versPoint = (ev: PointerEvent): Pt | null =>
+    versDessin(svg.current, ev.clientX, ev.clientY);
   const cible = (pt: Pt, c: Choix, base: Pose): Pt => {
     if (!aimant || pivot || !/^(pied|main)/.test(c.a)) return pt;
     return aimanter(pt, accroches(base, c.p), 5) ?? pt;
@@ -417,16 +399,13 @@ export function EditeurPose({
     if (!butees.length) return false;
     const b = butees[0];
     setButee({ p, ...b });
-    const cle = `${p}|${b.j}`;
-    if (derniereButee.current !== cle) {
-      derniereButee.current = cle;
+    if (suivi.current.signaler(`${p}|${b.j}`))
       setAnnonce(
         t("amplitudeAtteinte", {
           nom: `${nomPersonne(p)} · ${minuscule(nomJointure(b.j))}`,
           angle: b.angle,
         }),
       );
-    }
     return true;
   };
   const deplacerChoix = (base: Pose, c: Choix, vers: Pt) => {
@@ -442,32 +421,32 @@ export function EditeurPose({
     if (ev.button > 0) return;
     const pt = versPoint(ev);
     if (!pt) return;
-    // Tolérance en pixels d’écran : la même au doigt sur un téléphone de 320 px et à la souris sur un grand écran.
-    const unPx = 1 / echelleEcran();
-    let mieux: Choix | null = null;
-    let d = TOLERANCE_PX * unPx;
-    // Du dessous vers le dessus : à distance égale, la personne dessinée au-dessus l’emporte.
+    // Tolérance en pixels d’écran (22 px) : la même au doigt sur un téléphone de 320 px et à la souris sur un grand
+    // écran.
+    const unPx = 1 / pixelsParUnite(svg.current);
+    const tol = toleranceDessin(svg.current);
+    // Du dessus vers le dessous : à distance égale, la personne dessinée au-dessus l’emporte (et, dans une personne, la
+    // dernière articulation de la liste).
     const ordre = developperCalques(pose).filter(
       (x): x is number => typeof x === "number",
     );
-    for (const i of ordre) {
+    const candidats = ordre.flatMap((i) => {
       const p = pose.personnes[i];
       const pts = placer(p);
-      for (const a of articulations(p)) {
-        const e = dist(pointDe(pts, a), pt);
-        if (e <= d) {
-          d = e;
-          mieux = { p: i, a };
-        }
-      }
-    }
+      return articulations(p).map(
+        (a): readonly [Choix, Pt] => [{ p: i, a }, pointDe(pts, a)],
+      );
+    });
+    const trouve = plusProche(candidats.reverse(), pt, tol);
+    const mieux = trouve?.cle ?? null;
+    const d = trouve?.distance ?? tol;
     const prendreObjet = (i: number, taille: boolean) => {
       const o = objets[i];
       const q = taille ? poignee(o) : pt;
       setObjet(i);
       glisse.current = {
         avant: pose,
-        decalage: [q[0] - pt[0], q[1] - pt[1]],
+        decalage: decalage(q, pt),
         objet: { i, o, depart: pt, taille },
       };
       capturer(ev);
@@ -476,8 +455,8 @@ export function EditeurPose({
     if (sel && objet !== null) {
       // La poignée de l’équipement choisi passe avant une articulation plus loin ; dans l’équipement, loin de toute
       // articulation, on le déplace.
-      const dPoignee = dist(poignee(sel), pt);
-      if (dPoignee <= TOLERANCE_PX * unPx && (!mieux || dPoignee <= d))
+      const prise = plusProche([[objet, poignee(sel)] as const], pt, tol);
+      if (prise && (!mieux || prise.distance <= d))
         return prendreObjet(objet, true);
       if (contient(sel, pt, 0) && (!mieux || d > 10 * unPx))
         return prendreObjet(objet, false);
@@ -490,7 +469,7 @@ export function EditeurPose({
       glisse.current = {
         avant: pose,
         choix: c,
-        decalage: [q[0] - pt[0], q[1] - pt[1]],
+        decalage: decalage(q, pt),
       };
       capturer(ev);
       return;
@@ -513,7 +492,7 @@ export function EditeurPose({
     const pt = versPoint(ev);
     if (!pt) return;
     const base = g.apres ?? g.avant;
-    const vise: Pt = [pt[0] + g.decalage[0], pt[1] + g.decalage[1]];
+    const vers = vise(pt, g.decalage);
     let apres: Pose;
     if (g.objet) {
       const { i, o, depart, taille } = g.objet;
@@ -521,16 +500,16 @@ export function EditeurPose({
         base,
         i,
         taille
-          ? redimensionner(o, vise)
+          ? redimensionner(o, vers)
           : deplacerObjet(o, pt[0] - depart[0], pt[1] - depart[1]),
       );
     } else if (g.choix) {
-      const c = cible(vise, g.choix, base);
-      setAccroche(c !== vise ? c : null);
+      const c = cible(vers, g.choix, base);
+      setAccroche(c !== vers ? c : null);
       apres = deplacerChoix(base, g.choix, c).pose;
     } else return;
     g.apres = apres;
-    setH((x) => ({ ...x, present: apres }));
+    setH((x) => poserEtat(x, apres));
   };
   const surLache = () => {
     const g = glisse.current;
