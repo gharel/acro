@@ -17,11 +17,23 @@
     "style": "editorial",
     "relue": "2026-12-06"
   },
+  "fig-back-plank-on-hands": {
+    "fichier": "fig-back-plank-on-hands.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-back-to-back-breathing": {
     "fichier": "fig-back-to-back-breathing.webp",
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-05"
+  },
+  "fig-back-to-back-chair": {
+    "fichier": "fig-back-to-back-chair.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-bat": {
     "fichier": "fig-bat.webp",
@@ -249,7 +261,7 @@
     "fichier": "fig-handstand-on-knees-base-sitting.webp",
     "graine": 7,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-08"
   },
   "fig-handstand-on-shins": {
     "fichier": "fig-handstand-on-shins.webp",
@@ -267,7 +279,7 @@
     "fichier": "fig-handstand-on-thighs.webp",
     "graine": 7,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-08"
   },
   "fig-handstand-on-triceps-face-up": {
     "fichier": "fig-handstand-on-triceps-face-up.webp",
@@ -293,6 +305,12 @@
     "style": "editorial",
     "relue": "2026-12-06"
   },
+  "fig-infinity": {
+    "fichier": "fig-infinity.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-jedi-box": {
     "fichier": "fig-jedi-box.webp",
     "graine": 33,
@@ -304,6 +322,12 @@
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-06"
+  },
+  "fig-kneeling-on-feet": {
+    "fichier": "fig-kneeling-on-feet.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-l-sit-on-feet": {
     "fichier": "fig-l-sit-on-feet.webp",
@@ -364,6 +388,12 @@
     "graine": 33,
     "style": "editorial",
     "relue": "2026-12-06"
+  },
+  "fig-partner-handstand-guided": {
+    "fichier": "fig-partner-handstand-guided.webp",
+    "graine": 11,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-partner-savasana": {
     "fichier": "fig-partner-savasana.webp",
@@ -467,6 +497,12 @@
     "style": "editorial",
     "relue": "2026-12-06"
   },
+  "fig-reverse-l-sit-on-feet": {
+    "fichier": "fig-reverse-l-sit-on-feet.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-reverse-l-sit-on-hands": {
     "fichier": "fig-reverse-l-sit-on-hands.webp",
     "graine": 7,
@@ -485,6 +521,12 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "fig-reverse-shoulderstand-on-hands": {
+    "fichier": "fig-reverse-shoulderstand-on-hands.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-reverse-shoulderstand-with-forearm-hold": {
     "fichier": "fig-reverse-shoulderstand-with-forearm-hold.webp",
     "graine": 7,
@@ -495,7 +537,7 @@
     "fichier": "fig-reverse-star.webp",
     "graine": 7,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-08"
   },
   "fig-reverse-star-variation-one-leg-out": {
     "fichier": "fig-reverse-star-variation-one-leg-out.webp",
@@ -503,11 +545,29 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "fig-reverse-straddle-throne": {
+    "fichier": "fig-reverse-straddle-throne.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-reverse-thigh-stand": {
     "fichier": "fig-reverse-thigh-stand.webp",
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-05"
+  },
+  "fig-reverse-throne": {
+    "fichier": "fig-reverse-throne.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
+  "fig-reverse-tuck-sit-on-feet": {
+    "fichier": "fig-reverse-tuck-sit-on-feet.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-reverse-tuck-sit-on-hands": {
     "fichier": "fig-reverse-tuck-sit-on-hands.webp",
@@ -539,11 +599,29 @@
     "style": "editorial",
     "relue": "2026-12-08"
   },
+  "fig-shoulderstand-holding-the-ankles": {
+    "fichier": "fig-shoulderstand-holding-the-ankles.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
+  "fig-shoulderstand-on-hands": {
+    "fichier": "fig-shoulderstand-on-hands.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-shoulderstand-on-sitting-base": {
     "fichier": "fig-shoulderstand-on-sitting-base.webp",
     "graine": 33,
     "style": "editorial",
     "relue": "2026-12-06"
+  },
+  "fig-shoulderstand-with-forearm-holds": {
+    "fichier": "fig-shoulderstand-with-forearm-holds.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-side-by-side-tree": {
     "fichier": "fig-side-by-side-tree.webp",
@@ -609,7 +687,7 @@
     "fichier": "fig-standing-reverse-hand-to-hand.webp",
     "graine": 7,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-08"
   },
   "fig-standing-shoulderstand": {
     "fichier": "fig-standing-shoulderstand.webp",
@@ -621,7 +699,7 @@
     "fichier": "fig-star.webp",
     "graine": 7,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-08"
   },
   "fig-star-with-arms-at-90-degrees": {
     "fichier": "fig-star-with-arms-at-90-degrees.webp",
@@ -665,6 +743,12 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "fig-the-thinkers": {
+    "fichier": "fig-the-thinkers.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-thigh-stand": {
     "fichier": "fig-thigh-stand.webp",
     "graine": 7,
@@ -681,7 +765,7 @@
     "fichier": "fig-thighstand-to-handstand-on-knees.webp",
     "graine": 7,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-08"
   },
   "fig-throne": {
     "fichier": "fig-throne.webp",

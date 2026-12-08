@@ -38,6 +38,20 @@ Sept schémas avaient le visage d’un côté et les pieds de l’autre, ce qui 
 | *Thigh Stand Flag* | Jambe levée vers l’arrière : pied tendu dans l’axe du tibia |
 | *Two Bases One Flyer Shoulderstand on Hands* | Base de gauche : pieds à plat, orteils loin du corps |
 
+## Illustrations refaites depuis les nouvelles références
+
+Le 8 décembre 2026, 21 figures ont été illustrées depuis les références avec cheveux et camaïeu (graine 7, puis 11 et 23 pour les refus), et relues une à une :
+
+| Figure | Résultat |
+|---|---|
+| *Star*, *Reverse Star*, *Thighstand to Handstand on Knees*, *Handstand on Knees (Base Sitting)*, *Handstand on Thighs*, *Standing Reverse Hand to Hand* | Illustration fausse remplacée (tête cachée, bras ou pieds du mauvais côté) |
+| *Infinity* | Enfin juste : la charrue se lit, le bas du corps plus foncé montre les jambes passées par-dessus |
+| *Back Plank on Hands*, *Reverse Throne*, *Reverse Straddle Throne*, *Shoulderstand on Hands*, *Shoulderstand Holding the Ankles*, *Reverse Shoulderstand on Hands*, *Reverse Tuck Sit on Feet*, *Reverse L Sit on Feet*, *Kneeling on Feet*, *Back-to-Back Chair*, *The Thinkers*, *Shoulderstand with Forearm Holds* | Première illustration publiée |
+| *Partner Handstand (guided)* | Publiée avec la graine 11 (graine 7 : bras de la base invisibles) |
+| *Shoulderstand on Prone Base’s Feet* | Refusée avec les graines 7, 11 et 23 (tête posée sur les pieds de la base) : schéma seul |
+
+Il reste une seule figure posée sans illustration : *Shoulderstand on Prone Base’s Feet*.
+
 ## Tests
 
 - Chaque personne de chaque schéma a des cheveux ; de profil, ils sont du côté opposé au nez (`src/lib/cheveux.test.ts`).
@@ -47,4 +61,4 @@ Sept schémas avaient le visage d’un côté et les pieds de l’autre, ce qui 
 
 ## Ce que ça ne fait pas
 
-- Les illustrations déjà publiées ne sont pas refaites. Les figures sans illustration ou à illustration refusée (*Infinity*, *Shoulderstand on Prone Base’s Feet*, *Reverse Star*) se régénèrent à partir des nouvelles références, puis sont relues une à une.
+- Les illustrations justes publiées avant le 8 décembre ne sont pas refaites, même si leur référence n’avait ni cheveux ni camaïeu.
