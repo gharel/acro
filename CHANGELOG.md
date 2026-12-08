@@ -8,6 +8,7 @@ Corrections de contenu (spec 037).
 - **Star et Reverse Star** se distinguent : la tête de la voltige passe devant ses bras (le nez se voit) ; dans Reverse Star, coudes rentrés et mains aux chevilles de la base.
 - **Shoulder sit** : les tibias de la voltige entourent la taille de la base, qui les tient, coudes écartés.
 - **Prises remises dans le sens base → voltige** : Standing on Shins et Shin Mount 1 (tibias-pieds), Foot to Knee et Foot-2-Knee Balance (genoux-pieds).
+- **Six illustrations nouvelles**, relues une à une : Reverse Back Plank, Standing on Shins, Couch, Table Pose, Partner Savasana et Shoulder sit. Infinity et Shoulderstand on Prone Base’s Feet gardent le schéma seul (trois images refusées pour chacune).
 
 ## 0.9.0 : 8 décembre 2026
 

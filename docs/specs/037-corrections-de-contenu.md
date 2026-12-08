@@ -41,10 +41,18 @@ Pose inchangée. Le cadre de chaque schéma est carré et calé sur la plus gran
 
 ### Illustrations
 
-- *Shoulder sit* : une cinquième image, refusée (mains de la base posées sur les tibias sans les tenir, pieds qui pendent de chaque côté). Le défaut venait aussi du schéma, qui montrait les jambes pendantes : il est corrigé (cuisses sur les épaules, tibias ramenés vers la taille de la base, mains de la base sur les tibias, coudes écartés). L’illustration est à refaire depuis ce schéma.
+- *Shoulder sit* : une cinquième image, refusée le 8 décembre (mains de la base posées sur les tibias sans les tenir, pieds qui pendent de chaque côté). Le défaut venait aussi du schéma, qui montrait les jambes pendantes : il est corrigé (cuisses sur les épaules, tibias ramenés vers la taille de la base, mains de la base sur les tibias, coudes écartés). Une sixième image, tirée du schéma corrigé, est publiée.
 - *Reverse Star* : nouvelle image refusée (la tête de la voltige repose sur les pieds de la base, qui disparaissent). L’illustration du 5 décembre reste en place : bras écartés au lieu des mains aux chevilles, mais appuis justes.
 - *Resting Bat* : déjà illustrée depuis la v0.8.1, rien à faire.
-- Les sept nouveaux schémas : illustrations à générer. Le 8 décembre, la carte graphique, partagée avec un autre modèle chargé en mémoire, tournait à 100 s par étape au lieu de 4 (environ 25 min par image) : le lot a été arrêté. Il se relance avec `python docs/illustrations/lot.py <dossier> <graine> <ids>` quand la carte est libre ; chaque image est relue avant `publier.py`, et une image refusée laisse le schéma seul.
+- Les sept nouveaux schémas, illustrés le 8 décembre (graine 7, carte graphique libérée, 80 s par image) :
+
+| Figure | Image |
+|---|---|
+| *Reverse Back Plank*, *Standing on Shins*, *Couch*, *Table Pose*, *Partner Savasana* | Publiée |
+| *Infinity* | Refusée avec les graines 7, 11 et 23 : la voltige est dessinée debout au lieu de la charrue tête en bas |
+| *Shoulderstand on Prone Base’s Feet* | Refusée avec les graines 7, 11 et 23 : la tête de la voltige repose sur les pieds de la base au lieu des épaules, et les pieds de la base disparaissent |
+
+Ces deux figures gardent le schéma seul.
 
 ## Figures décrites encore sans schéma
 

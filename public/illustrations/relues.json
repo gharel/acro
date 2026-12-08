@@ -89,6 +89,12 @@
     "style": "editorial",
     "relue": "2026-12-06"
   },
+  "fig-couch": {
+    "fichier": "fig-couch.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-double-cat-cow": {
     "fichier": "fig-double-cat-cow.webp",
     "graine": 7,
@@ -359,6 +365,12 @@
     "style": "editorial",
     "relue": "2026-12-06"
   },
+  "fig-partner-savasana": {
+    "fichier": "fig-partner-savasana.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-partner-seated-twist": {
     "fichier": "fig-partner-seated-twist.webp",
     "graine": 7,
@@ -400,6 +412,12 @@
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-05"
+  },
+  "fig-reverse-back-plank": {
+    "fichier": "fig-reverse-back-plank.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-reverse-bird": {
     "fichier": "fig-reverse-bird.webp",
@@ -515,6 +533,12 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "fig-shoulder-sit": {
+    "fichier": "fig-shoulder-sit.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-shoulderstand-on-sitting-base": {
     "fichier": "fig-shoulderstand-on-sitting-base.webp",
     "graine": 33,
@@ -569,6 +593,12 @@
     "style": "editorial",
     "relue": "2026-12-06"
   },
+  "fig-standing-on-shins": {
+    "fichier": "fig-standing-on-shins.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
+  },
   "fig-standing-reverse-foot-to-hand": {
     "fichier": "fig-standing-reverse-foot-to-hand.webp",
     "graine": 33,
@@ -622,6 +652,12 @@
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-06"
+  },
+  "fig-table-pose": {
+    "fichier": "fig-table-pose.webp",
+    "graine": 7,
+    "style": "editorial",
+    "relue": "2026-12-08"
   },
   "fig-temple": {
     "fichier": "fig-temple.webp",
