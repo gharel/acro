@@ -59,6 +59,6 @@ describe('éditeur de schémas : code commun', () => {
     expect(b.signaler('coude')).toBe(true);
     b.oublier();
     expect(b.signaler('coude')).toBe(true);
-    expect(texteButee('genou proche', -4.6)).toBe('Amplitude atteinte : genou proche (-5°)');
+    expect(texteButee('genou proche', -4.6)).toBe('Amplitude atteinte : genou proche (−5°)');
   });
 });

@@ -5,6 +5,8 @@
 // évolution se fait ici puis se recopie dans les trois dépôts (vérifier avec cmp). Aucune dépendance, aucun framework.
 
 export type Point = [number, number];
+/** Point reçu en entrée : un tableau en lecture seule convient aussi. */
+export type PointLu = readonly [number, number];
 
 /** Rayon du toucher, en pixels d’écran, quelle que soit la taille du dessin (cible de 44 px au doigt). */
 export const TOUCHER_PX = 22;
@@ -45,7 +47,7 @@ export function refaireGeste<T>(h: Historique<T>): Historique<T> {
 
 // --- Écran et dessin ---------------------------------------------------------------------------------------------------
 
-export const ecart = (p: Point, q: Point): number => Math.hypot(p[0] - q[0], p[1] - q[1]);
+export const ecart = (p: PointLu, q: PointLu): number => Math.hypot(p[0] - q[0], p[1] - q[1]);
 
 /** Position du pointeur dans le repère du dessin ; null si le dessin n’est pas affiché. */
 export function versDessin(svg: SVGGraphicsElement | null | undefined, clientX: number, clientY: number): Point | null {
@@ -78,11 +80,11 @@ export interface Trouve<K> {
  * Le point le plus proche du doigt, dans la tolérance. À égalité, le premier de la liste gagne : l’ordre des candidats
  * dit la priorité (le côté proche avant l’éloigné, la poignée avant l’articulation).
  */
-export function plusProche<K>(candidats: Iterable<readonly [K, Point]>, ici: Point, tolerance: number): Trouve<K> | null {
+export function plusProche<K>(candidats: Iterable<readonly [K, PointLu]>, ici: PointLu, tolerance: number): Trouve<K> | null {
   let mieux: Trouve<K> | null = null;
   for (const [cle, point] of candidats) {
     const distance = ecart(point, ici);
-    if (distance <= tolerance && (!mieux || distance < mieux.distance)) mieux = { cle, point, distance };
+    if (distance <= tolerance && (!mieux || distance < mieux.distance)) mieux = { cle, point: [point[0], point[1]], distance };
   }
   return mieux;
 }
@@ -90,15 +92,15 @@ export function plusProche<K>(candidats: Iterable<readonly [K, Point]>, ici: Poi
 // --- Glisser sans saut ---------------------------------------------------------------------------------------------------
 
 /** Écart entre le point saisi et le doigt au moment de l’appui. */
-export const decalage = (point: Point, ici: Point): Point => [point[0] - ici[0], point[1] - ici[1]];
+export const decalage = (point: PointLu, ici: PointLu): Point => [point[0] - ici[0], point[1] - ici[1]];
 
 /** Où va le point pendant le geste : sous le doigt, à l’écart près de l’appui. */
-export const vise = (ici: Point, d: Point): Point => [ici[0] + d[0], ici[1] + d[1]];
+export const vise = (ici: PointLu, d: PointLu): Point => [ici[0] + d[0], ici[1] + d[1]];
 
 // --- Butées --------------------------------------------------------------------------------------------------------------
 
-/** Texte de la ligne d’état et de l’annonce : « Amplitude atteinte : genou proche (-5°) ». */
-export const texteButee = (nom: string, angle: number): string => `Amplitude atteinte : ${nom} (${Math.round(angle)}°)`;
+/** Texte de la ligne d’état et de l’annonce : « Amplitude atteinte : genou proche (−5°) » (vrai signe moins). */
+export const texteButee = (nom: string, angle: number): string => `Amplitude atteinte : ${nom} (${String(Math.round(angle)).replace('-', '−')}°)`;
 
 /**
  * Une butée s’annonce aux lecteurs d’écran une fois par jointure et par geste : signaler() dit s’il faut l’annoncer,
