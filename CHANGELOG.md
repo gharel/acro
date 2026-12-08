@@ -2,7 +2,10 @@
 
 ## Non publié
 
-Corrections de contenu (spec 037).
+Corrections de contenu (spec 037), cheveux et camaïeu (spec 038).
+
+- **Cheveux et camaïeu sur les schémas** : des cheveux à l’opposé du nez, le bas du corps un peu plus foncé que le haut. Le visage, l’arrière de la tête et les jambes se lisent sans ambiguïté, dans l’appli comme dans les références des illustrations.
+- **Pieds remis du côté du visage** sur sept schémas où ils pointaient vers le dos (figures tête en bas surtout) ; un test l’interdit désormais.
 
 - **Sept nouveaux schémas** : Reverse Back Plank, Shoulderstand on Prone Base’s Feet, Standing on Shins, Couch (voltige sur le côté), Infinity, Table Pose et Partner Savasana (vue de dessus), avec leurs consignes par rôle, à relire.
 - **Star et Reverse Star** se distinguent : la tête de la voltige passe devant ses bras (le nez se voit) ; dans Reverse Star, coudes rentrés et mains aux chevilles de la base.

@@ -40,6 +40,11 @@
   /* Couleurs de données des schémas (base, voltige, sol). */
   --schema-base: oklch(0.36 0.08 340);
   --schema-voltige: oklch(0.6 0.15 340);
+  /* Camaïeu (spec 038) : bas du corps un peu plus foncé, cheveux foncés. */
+  --schema-base-bas: oklch(0.29 0.07 340);
+  --schema-base-cheveux: oklch(0.2 0.04 340);
+  --schema-voltige-bas: oklch(0.5 0.14 340);
+  --schema-voltige-cheveux: oklch(0.34 0.09 340);
   --schema-sol: oklch(0.72 0.03 340);
   --solaire: oklch(0.52 0.11 65);
   --lunaire: oklch(0.48 0.09 260);
@@ -83,6 +88,10 @@
     --theme-color: #0a0a0a;
     --schema-base: oklch(0.62 0.1 340);
     --schema-voltige: oklch(0.84 0.1 340);
+    --schema-base-bas: oklch(0.54 0.09 340);
+    --schema-base-cheveux: oklch(0.4 0.06 340);
+    --schema-voltige-bas: oklch(0.75 0.11 340);
+    --schema-voltige-cheveux: oklch(0.55 0.09 340);
     --schema-sol: oklch(0.45 0.03 340);
     --solaire: oklch(0.82 0.12 75);
     --lunaire: oklch(0.8 0.08 260);
@@ -121,6 +130,10 @@
   --theme-color: #0a0a0a;
   --schema-base: oklch(0.62 0.1 340);
   --schema-voltige: oklch(0.84 0.1 340);
+  --schema-base-bas: oklch(0.54 0.09 340);
+  --schema-base-cheveux: oklch(0.4 0.06 340);
+  --schema-voltige-bas: oklch(0.75 0.11 340);
+  --schema-voltige-cheveux: oklch(0.55 0.09 340);
   --schema-sol: oklch(0.45 0.03 340);
   --solaire: oklch(0.82 0.12 75);
   --lunaire: oklch(0.8 0.08 260);
@@ -288,6 +301,10 @@
     --primary-soft: #fff !important;
     --schema-base: #222 !important;
     --schema-voltige: #777 !important;
+    --schema-base-bas: #000 !important;
+    --schema-base-cheveux: #000 !important;
+    --schema-voltige-bas: #5a5a5a !important;
+    --schema-voltige-cheveux: #333 !important;
     --schema-sol: #aaa !important;
     color-scheme: light;
   }

@@ -35,48 +35,84 @@ function ellipse(C: Pt, rx: number, ry: number, a: number): string {
 }
 const chaine = (pts: [Pt, number][]) => pts.slice(1).map((q, i) => capsule(pts[i][0], pts[i][1], q[0], q[1]));
 
+/**
+ * Teinte d’une forme (spec 038) : haut du corps, bas du corps (jambes et bassin) et cheveux, en camaïeu de la couleur
+ * de la personne. Les illustrations confondaient parfois le nez avec un chignon : les cheveux, à l’opposé du nez, et
+ * le bas du corps plus foncé disent où sont la tête, le dos et les jambes.
+ */
+export type Ton = 'haut' | 'bas' | 'cheveux';
+interface Forme {
+  d: string;
+  t: Ton;
+}
+const ton =
+  (t: Ton) =>
+  (d: string): Forme => ({ d, t });
+
 /** Formes d’une personne, partie par partie (calques, spec 035). */
 interface Habit {
-  jambes: string[][];
-  corps: string[];
-  bras: string[][];
-  tete: string[];
+  jambes: Forme[][];
+  corps: Forme[];
+  bras: Forme[][];
+  tete: Forme[];
+}
+
+/**
+ * Cheveux : calotte qui couvre le haut et l’arrière de la tête, à l’opposé du nez. Repère local de la tête : u vers le
+ * sommet (haut), v vers le nez (nez) ; angle 0 au sommet, 90 au nez, -90 à la nuque. La calotte va de l’angle de à a.
+ */
+function cheveux(C: Pt, rx: number, ry: number, haut: number, nez: number, de: number, a: number): string {
+  const u = rad(haut),
+    v = rad(nez);
+  const pt = (deg: number, s: number): Pt => {
+    const c = Math.cos(rad(deg)) * rx * s,
+      w = Math.sin(rad(deg)) * ry * s;
+    return [C[0] + c * Math.cos(u) + w * Math.cos(v), C[1] + c * Math.sin(u) + w * Math.sin(v)];
+  };
+  const pts: Pt[] = [];
+  for (let d = de; d > a; d -= 10) pts.push(pt(d, 1.12));
+  pts.push(pt(a, 1.12));
+  // Retour par l’intérieur de la tête : la limite des cheveux passe un peu derrière le centre.
+  pts.push(pt(a + 30, 0.55), pt((de + a) / 2, 0.25), pt(de - 25, 0.6));
+  return `M${pts.map((q) => `${f(q[0])} ${f(q[1])}`).join('L')}Z`;
 }
 
 function habiller(p: Pose['personnes'][number]): Habit {
   const pts = placer(p);
   const k = p.k ?? 1;
-  const jambes: string[][] = [];
+  const jambes: Forme[][] = [];
   // Jambes : cuisse, mollet, pied.
   pts.pieds.forEach((F, i) => {
     const H = pts.hanches[i],
       K = pts.genoux[i];
     const formes: string[] = [];
-    jambes.push(formes);
     formes.push(capsule(H, 5.4, K, 3.5));
     formes.push(...chaine([[K, 3.5], [lerp(K, F, 0.3), 3.9], [F, 2.1]]));
     const tibia = ang(K, F);
     const dir = dirPied(p, i, K, F);
     if (dir === null) formes.push(ellipse(at(F, tibia, 1.5), 2.6, 2.2, tibia));
     else formes.push(capsule(F, 2.3, at(F, dir, 6.2), 1.5));
+    jambes.push(formes.map(ton('bas')));
   });
-  const formes: string[] = [];
+  const formes: Forme[] = [];
   // Tronc : bassin, taille, poitrine, épaules.
   // Le tronc passe par la taille (dos courbé, spec 033) ; droit, ces points sont ceux d’un seul segment.
   const H = pts.hanche,
     T = pts.taille,
     S = pts.epaules;
-  formes.push(...chaine([[H, 6.2], [lerp(H, T, 0.84), 5.1], [lerp(T, S, 0.48), 6.4], [lerp(T, S, 0.88), 5.6]]));
+  // Le bassin (premier segment) est du bas du corps.
+  const tronc = chaine([[H, 6.2], [lerp(H, T, 0.84), 5.1], [lerp(T, S, 0.48), 6.4], [lerp(T, S, 0.88), 5.6]]);
+  formes.push(...tronc.map((d, i) => ton(i === 0 ? 'bas' : 'haut')(d)));
   if (p.face) {
     const n = p.tronc + 90;
-    formes.push(capsule(at(S, n, -6.2), 3.6, at(S, n, 6.2), 3.6), capsule(at(H, n, -3.6), 4.6, at(H, n, 3.6), 4.6));
+    formes.push(ton('haut')(capsule(at(S, n, -6.2), 3.6, at(S, n, 6.2), 3.6)), ton('bas')(capsule(at(H, n, -3.6), 4.6, at(H, n, 3.6), 4.6)));
   }
   // Bras : épaule, coude, poignet, main.
   const bras = pts.mains.map((M, i) => {
     const Sh = pts.epaulesMembres[i],
       E = pts.coudes[i];
     const d = dirMain(p, i, E, M);
-    return [capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9), ellipse(at(M, d, 2.2), 2.7, 1.9, d)];
+    return [capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9), ellipse(at(M, d, 2.2), 2.7, 1.9, d)].map(ton('haut'));
   });
   // Cou et tête.
   const dirTete = ang(S, pts.tete);
@@ -86,7 +122,9 @@ function habiller(p: Pose['personnes'][number]): Habit {
   // Tête tournée vers le dos (spec 035) : le nez passe de l’autre côté.
   const n = k * (p.regard ?? 1);
   const nez = p.face ? [] : [ellipse(at(pts.tete, dirTete + 90 * n + 14 * n, 5.3), 1.9, 1.4, dirTete + 90 * n)];
-  return { jambes, corps: formes, bras, tete: [cou, tete, ...nez] };
+  // Cheveux à l’opposé du nez ; de face, une calotte sur le sommet.
+  const meche = p.face ? cheveux(pts.tete, 5.9, 5.9, dirTete, dirTete + 90, 75, -75) : cheveux(pts.tete, 6.3, 5.5, dirTete, dirTete + 90 * n, 40, -150);
+  return { jambes, corps: formes, bras, tete: [...[cou, tete, ...nez].map(ton('haut')), ton('cheveux')(meche)] };
 }
 
 export type Cadre = [number, number, number];
@@ -127,6 +165,8 @@ export function cadre(poses: Pose[]): Cadre {
 export interface CoucheDessin {
   role: Role;
   formes: string[];
+  /** Teinte de chaque forme (spec 038), dans l’ordre de formes. */
+  tons: Ton[];
   /** Formes des couches du dessus, à détourer dans celle-ci (lisere vide). */
   dessus: string[];
 }
@@ -169,7 +209,7 @@ export const personneDe = (c: Couche) => (typeof c === 'number' ? c : Number(PAR
 /** Formes de chaque couche, du dessous vers le dessus. contact : chaque personne entière, sans détourage. */
 export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {}): Dessin {
   const hab = pose.personnes.map(habiller);
-  const formesDe = (c: Couche): string[] => {
+  const formesDe = (c: Couche): Forme[] => {
     if (typeof c === 'number') return hab[c].corps;
     const [, partie, n] = PARTIE_COUCHE.exec(c)!;
     const h = hab[Number(n)];
@@ -183,15 +223,29 @@ export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {
       cadre: o.cadre ?? cadre([pose]),
       ...(pose.sol !== undefined ? { sol: pose.sol } : {}),
       ...objetsDe(pose),
-      couches: hab.map((h, i) => ({ role: pose.personnes[i].role, formes: [...h.jambes.flat(), ...h.corps, ...h.bras.flat(), ...h.tete], dessus: [] })),
+      couches: hab.map((h, i) => {
+        const tout = [...h.jambes.flat(), ...h.corps, ...h.bras.flat(), ...h.tete];
+        return { role: pose.personnes[i].role, formes: tout.map((x) => x.d), tons: tout.map((x) => x.t), dessus: [] };
+      }),
     };
   const brutes = developperCalques(pose).map((c) => ({ qui: personneDe(c), formes: formesDe(c), role: pose.personnes[personneDe(c)].role }));
   // Une couche est détourée par les couches du dessus des autres personnes, jamais par ses propres parties ; des
   // parties voisines d’une même personne ne font qu’une couche (SVG plus léger, même dessin).
   const couches: CoucheDessin[] = [];
   brutes.forEach((b, n) => {
-    if (n > 0 && brutes[n - 1].qui === b.qui) couches[couches.length - 1].formes.push(...b.formes);
-    else couches.push({ role: b.role, formes: [...b.formes], dessus: brutes.slice(n + 1).filter((x) => x.qui !== b.qui).flatMap((x) => x.formes) });
+    if (n > 0 && brutes[n - 1].qui === b.qui) {
+      couches[couches.length - 1].formes.push(...b.formes.map((x) => x.d));
+      couches[couches.length - 1].tons.push(...b.formes.map((x) => x.t));
+    } else
+      couches.push({
+        role: b.role,
+        formes: b.formes.map((x) => x.d),
+        tons: b.formes.map((x) => x.t),
+        dessus: brutes
+          .slice(n + 1)
+          .filter((x) => x.qui !== b.qui)
+          .flatMap((x) => x.formes.map((y) => y.d)),
+      });
   });
   return {
     cadre: o.cadre ?? cadre([pose]),
@@ -214,8 +268,32 @@ export interface Palette {
   aplatBase?: string;
   aplatVoltige?: string;
   objet?: string;
+  /** Camaïeu (spec 038) : bas du corps et cheveux de chaque rôle ; à défaut, la couleur du rôle. */
+  baseBas?: string;
+  baseCheveux?: string;
+  voltigeBas?: string;
+  voltigeCheveux?: string;
 }
-export const PALETTE_SCHEMA: Palette = { plein: 'currentColor', base: 'var(--schema-base)', voltige: 'var(--schema-voltige)', parade: 'var(--schema-base)', sol: 'var(--schema-sol)', objet: 'var(--schema-sol)' };
+export const PALETTE_SCHEMA: Palette = {
+  plein: 'currentColor',
+  base: 'var(--schema-base)',
+  voltige: 'var(--schema-voltige)',
+  parade: 'var(--schema-base)',
+  sol: 'var(--schema-sol)',
+  objet: 'var(--schema-sol)',
+  baseBas: 'var(--schema-base-bas)',
+  baseCheveux: 'var(--schema-base-cheveux)',
+  voltigeBas: 'var(--schema-voltige-bas)',
+  voltigeCheveux: 'var(--schema-voltige-cheveux)',
+};
+
+/** Couleur d’une forme en rendu « deux » : rôle, puis teinte du camaïeu. */
+function teinte(coul: Required<Palette>, role: Role, t: Ton): string {
+  const r = role === 'voltige' ? 'voltige' : 'base';
+  if (t === 'bas') return coul[`${r}Bas`] || coul[role];
+  if (t === 'cheveux') return coul[`${r}Cheveux`] || coul[role];
+  return coul[role];
+}
 
 /** Épaisseur du lisere vide qui détoure la couche du dessus. */
 export const lisere = (style: Style) => (style === 'plein' ? 4.4 : 2.6);
@@ -229,7 +307,22 @@ export function versSvg(d: Dessin, style: Style, uid: string, pal: Palette = PAL
 /** Contenu d’un dessin (masques, sol, corps), à placer dans un <svg> ou un <g> dont le cadre est d.cadre. */
 export function contenuSvg(d: Dessin, style: Style, uid: string, pal: Palette = PALETTE_SCHEMA): string {
   const [vx, vy, c] = d.cadre;
-  const coul = { plein: 'currentColor', base: '#5e2a4f', voltige: '#c45a9f', parade: '#5e2a4f', sol: '#5e2a4f', encre: '#1c1917', aplatBase: '#f3dcea', aplatVoltige: '#ffffff', objet: '#b8b4b0', ...pal };
+  const coul: Required<Palette> = {
+    plein: 'currentColor',
+    base: '#5e2a4f',
+    voltige: '#c45a9f',
+    parade: '#5e2a4f',
+    sol: '#5e2a4f',
+    encre: '#1c1917',
+    aplatBase: '#f3dcea',
+    aplatVoltige: '#ffffff',
+    objet: '#b8b4b0',
+    baseBas: '',
+    baseCheveux: '',
+    voltigeBas: '',
+    voltigeCheveux: '',
+    ...pal,
+  };
   const st = (prop: string, v: string) => `style="${prop}:${v}"`;
   const sol =
     d.sol !== undefined
@@ -245,13 +338,27 @@ export function contenuSvg(d: Dessin, style: Style, uid: string, pal: Palette = 
       })
       .join('');
   } else {
-    d.couches.forEach(({ formes, role, dessus }, n) => {
+    d.couches.forEach(({ formes, tons, role, dessus }, n) => {
       let attr = '';
       if (dessus.length) {
         defs += `<mask id="${uid}-${n}" maskUnits="userSpaceOnUse" x="${f(vx)}" y="${f(vy)}" width="${f(c)}" height="${f(c)}"><rect x="${f(vx)}" y="${f(vy)}" width="${f(c)}" height="${f(c)}" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="${lisere(style)}" stroke-linejoin="round">${dessus.map((x) => `<path d="${x}"/>`).join('')}</g></mask>`;
         attr = ` mask="url(#${uid}-${n})"`;
       }
-      corps += `<g${attr} ${st('fill', style === 'plein' ? coul.plein : coul[role])}>${formes.map((x) => `<path d="${x}"/>`).join('')}</g>`;
+      if (style === 'plein') corps += `<g${attr} ${st('fill', coul.plein)}>${formes.map((x) => `<path d="${x}"/>`).join('')}</g>`;
+      else {
+        // Une teinte par forme, dans l’ordre des formes : les suites de même teinte font un seul groupe.
+        let dedans = '',
+          courant = '';
+        formes.forEach((x, i) => {
+          const c = teinte(coul, role, tons[i] ?? 'haut');
+          if (c !== courant) {
+            dedans += `${courant ? '</g>' : ''}<g ${st('fill', c)}>`;
+            courant = c;
+          }
+          dedans += `<path d="${x}"/>`;
+        });
+        corps += `<g${attr}>${dedans}${courant ? '</g>' : ''}</g>`;
+      }
     });
   }
   const objets = (devant: boolean) =>
