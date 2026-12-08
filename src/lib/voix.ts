@@ -3,8 +3,11 @@ export type Langue = 'fr' | 'en';
 
 export const voixDisponible = () => typeof window !== 'undefined' && 'speechSynthesis' in window;
 
+/** Navigateur piloté par un robot (tests) : la voix de Windows passe outre --mute-audio, on se tait. */
+const navigateurPilote = () => typeof navigator !== 'undefined' && navigator.webdriver === true;
+
 export function dire(texte: string, langue: Langue, vitesse = 1) {
-  if (!voixDisponible() || !texte) return;
+  if (!voixDisponible() || !texte || navigateurPilote()) return;
   const u = new SpeechSynthesisUtterance(texte);
   u.lang = langue === 'fr' ? 'fr-FR' : 'en-GB';
   u.rate = vitesse;
