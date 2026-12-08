@@ -1,5 +1,19 @@
 # Journal des versions
 
+## Non publiée
+
+Interface commune des éditeurs de schémas (analyse UX du 8 décembre 2026, partagée avec Braise et Fonte).
+
+- **Barre du haut** dans le même ordre partout : « Défaire » et « Refaire » avec leur libellé (icône seule sous 360 px), la vue Profil, Face ou Dessus, puis « Défaut » et « Recadrer ». « Annuler » ne sert plus qu’à quitter l’éditeur ; le miroir qui change la pose devient « Retourner le dessin ».
+- **Téléphone** : le dessin reste en haut de l’écran (42 % de la hauteur au plus), une ligne d’état dessous (« Voltige · Pied 1 · genou 1 à 112° »), des onglets Personne, Calques, Équipements et Options, et une barre Enregistrer, Annuler, « ⋯ » (Revenir au schéma d’origine) au-dessus des onglets de l’appli. Sur ordinateur, cette barre reste en bas de la colonne des réglages.
+- **Toucher** : tolérance de 22 px d’écran autour des articulations et de la poignée, points d’au moins 6 px de rayon au doigt, poignée d’au moins 12 px, et le point garde l’écart avec le doigt pendant le glisser au lieu de sauter dessous.
+- **Amplitudes** : un geste arrêté par une borne le dit (« Amplitude atteinte : genou 1 (-5°) », halo rouge bref, annonce pour les lecteurs d’écran) ; l’alerte « Au-delà de l’amplitude » choisit l’articulation d’un toucher et « Ramener dans l’amplitude » corrige la pose ; de face et de dessus, « Amplitudes non mesurées dans cette vue ».
+- **Vocabulaire** en casse de phrase : « Bassin (déplace la personne) », « Tourner de 15° à gauche » (« Tourner l’équipement… » quand un équipement est choisi), « Tourner la tête vers l’arrière ». Le choix de l’articulation se fait par personne, puis dans une liste courte.
+- **Calques** : une seule liste, équipements compris, avec la pastille de chaque personne ; une ligne touchée choisit la personne et l’articulation, ou l’équipement. « Passer devant » et « Passer derrière » déplacent la personne choisie entière.
+- **Équipements** : l’équipement ajouté est choisi ; Tourner, Retourner (chaise de profil, équipement incliné), Devant les personnes et Retirer agissent sur lui. La chaise retournée garde son dossier de l’autre côté, aussi après « Retourner le dessin ».
+- **Clavier** : flèches de 1 % du cadre (5 % avec Maj), `[` et `]` pour l’articulation précédente ou suivante, Échap, Suppr, R et Maj+R, Ctrl+Z et Ctrl+Maj+Z ; résumé dans « Raccourcis » (onglet Options).
+- **Ouverture et fermeture** : l’éditeur vient à l’écran avec le focus sur le dessin ; le focus revient au bouton « Retoucher le schéma » à la fermeture. Quitter avec des changements (Annuler, autre page) demande confirmation ; « Enregistrer » reste désactivé tant que le dessin n’a pas changé.
+
 ## 0.8.3 : 8 décembre 2026
 
 - **Éditeur à la place du schéma** : pendant la retouche, l’éditeur remplace les visuels de la fiche ; sur ordinateur, le dessin reste visible à gauche des réglages.

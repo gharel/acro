@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { construire, miroir, poseValide, type Pose } from './pose';
-import { contient, deplacerObjet, formesObjet, miroirObjet, nouvelObjet, objetValide, poignee, redimensionner, tournerObjet, TYPES_OBJET, VUES, type Objet } from './objets';
+import { contient, deplacerObjet, formesObjet, miroirObjet, nouvelObjet, objetValide, poignee, redimensionner, retournerObjet, tournerObjet, TYPES_OBJET, VUES, type Objet } from './objets';
 import { changerVue } from './retouche';
 import { cadre, contenuSvg, dessiner } from './corps';
 
@@ -63,6 +63,30 @@ describe('équipements (spec 036)', () => {
     expect(x).toBeLessThanOrEqual(-42);
     expect(c).toBeGreaterThanOrEqual(204);
     expect(miroir(p, 60).objets![0].x).toBe(10);
+  });
+});
+
+describe('retourner un équipement (analyse UX des éditeurs)', () => {
+  it('la chaise retournée a son dossier de l’autre côté, à la même place', () => {
+    const chaise = nouvelObjet('chaise', 'profil', [0, 0, 120], 104);
+    const r = retournerObjet(chaise);
+    expect(r).toMatchObject({ x: chaise.x, y: chaise.y, retourne: true });
+    const xs = (o: Objet) => formesObjet(o)[3].match(/-?[\d.]+/g)!.map(Number).filter((_, i) => i % 2 === 0);
+    // Dossier à droite, puis à gauche.
+    expect(Math.min(...xs(chaise))).toBeGreaterThan(chaise.x + chaise.l / 2);
+    expect(Math.max(...xs(r))).toBeLessThan(chaise.x + chaise.l / 2);
+    expect(retournerObjet(r)).toEqual(chaise);
+    expect(objetValide(r)).toBe(true);
+    expect(objetValide({ ...r, retourne: 'oui' })).toBe(false);
+  });
+  it('un équipement symétrique retourné garde sa forme, son inclinaison s’inverse', () => {
+    expect(retournerObjet({ ...tapis, a: 20 })).toEqual({ ...tapis, a: -20 });
+    expect(retournerObjet(tapis)).toEqual(tapis);
+  });
+  it('le miroir de toute la pose retourne aussi la chaise', () => {
+    const p: Pose = { ...pose(), objets: [nouvelObjet('chaise', 'profil', [0, 0, 120], 104)] };
+    expect(miroir(p).objets![0].retourne).toBe(true);
+    expect(miroir(miroir(p)).objets![0].retourne).toBeUndefined();
   });
 });
 

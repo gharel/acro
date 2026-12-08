@@ -16,6 +16,8 @@ export interface Objet {
   a?: number;
   /** Dessiné au-dessus des personnes. */
   devant?: boolean;
+  /** Retourné de gauche à droite (chaise : le dossier passe de l’autre côté). */
+  retourne?: boolean;
 }
 type P = [number, number];
 
@@ -52,14 +54,14 @@ export function nouvelObjet(type: TypeObjet, vue: Vue, cadre: [number, number, n
   return { type, x: arrondi(cx - l / 2), y: arrondi(sol - h), l, h };
 }
 
-function versMonde(o: Objet) {
+function versMonde(o: Objet, retourne = false) {
   const cx = o.x + o.l / 2,
     cy = o.y + o.h / 2;
   const c = Math.cos(rad(o.a ?? 0)),
     s = Math.sin(rad(o.a ?? 0));
-  // Point local (0..l, 0..h) vers le repère de la pose.
+  // Point local (0..l, 0..h) vers le repère de la pose ; retourné, la largeur se lit de droite à gauche.
   return (u: number, v: number): P => {
-    const dx = o.x + u - cx,
+    const dx = o.x + (retourne ? o.l - u : u) - cx,
       dy = o.y + v - cy;
     return [cx + dx * c - dy * s, cy + dx * s + dy * c];
   };
@@ -73,7 +75,7 @@ function rect(m: (u: number, v: number) => P, u: number, v: number, l: number, h
 
 /** Formes d’un équipement (chemins SVG), selon la vue. */
 export function formesObjet(o: Objet, vue: Vue = 'profil'): string[] {
-  const m = versMonde(o);
+  const m = versMonde(o, !!o.retourne);
   const { l, h } = o;
   if (o.type === 'chaise') {
     if (vue === 'dessus') return [rect(m, 0, 0, l, h), rect(m, 0, 0, l, h * 0.16)];
@@ -135,11 +137,21 @@ export function tournerObjet(o: Objet, degres: number): Objet {
   return q;
 }
 
+/** Équipement qui n’est pas symétrique de profil : son miroir le retourne (le dossier de la chaise change de côté). */
+export const asymetrique = (type: TypeObjet) => type === 'chaise';
+
 export function miroirObjet(o: Objet, cx: number): Objet {
   const q = { ...o, x: arrondi(2 * cx - o.x - o.l) };
   if (o.a) q.a = arrondi(-o.a);
+  if (asymetrique(o.type)) {
+    if (o.retourne) delete q.retourne;
+    else q.retourne = true;
+  }
   return q;
 }
+
+/** « Retourner » un équipement sur place : miroir autour de son centre (inclinaison inversée, dossier de l’autre côté). */
+export const retournerObjet = (o: Objet): Objet => miroirObjet(o, o.x + o.l / 2);
 
 const fini = (n: unknown) => typeof n === 'number' && Number.isFinite(n);
 
@@ -159,6 +171,7 @@ export function objetValide(x: unknown): x is Objet {
     o.l <= 400 &&
     o.h <= 400 &&
     (o.a === undefined || fini(o.a)) &&
-    (o.devant === undefined || typeof o.devant === 'boolean')
+    (o.devant === undefined || typeof o.devant === 'boolean') &&
+    (o.retourne === undefined || typeof o.retourne === 'boolean')
   );
 }

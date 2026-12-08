@@ -129,17 +129,34 @@ export function bornerJointure(p: Personne, j: Jointure): Personne {
   return q;
 }
 
+/** Jointure ramenée dans ses bornes par un geste, avec l’angle atteint (la borne, arrondie). */
+export interface Butee {
+  j: Jointure;
+  angle: number;
+}
+
 /**
  * Bornes appliquées après un geste de l’éditeur : seules les jointures que le geste a changées sont ramenées dans
  * leurs bornes, du tronc vers les extrémités (une pose de la bibliothèque déjà hors bornes ne saute pas ailleurs).
+ * Rend aussi les butées, pour dire au geste où il s’est arrêté.
  */
-export function borner(avant: Personne, apres: Personne): Personne {
+export function bornerDetail(avant: Personne, apres: Personne): { personne: Personne; butees: Butee[] } {
   let q = apres;
+  const butees: Butee[] = [];
   for (const j of JOINTURES(apres)) {
     const v0 = angleDe(avant, j);
     const v1 = angleDe(q, j);
     if (v1 === null || (v0 !== null && Math.abs(norm(v1 - v0)) < 0.01)) continue;
-    q = bornerJointure(q, j);
+    const r = bornerJointure(q, j);
+    if (r !== q) butees.push({ j, angle: Math.round(angleDe(r, j) ?? v1) });
+    q = r;
   }
-  return q;
+  return { personne: q, butees };
+}
+
+export const borner = (avant: Personne, apres: Personne): Personne => bornerDetail(avant, apres).personne;
+
+/** « Ramener dans l’amplitude » : chaque jointure au-delà de ses bornes y revient, les segments qui en dépendent suivent. */
+export function ramenerDansAmplitude(p: Personne): Personne {
+  return horsLimites(p).reduce((q, h) => bornerJointure(q, h.j), p);
 }

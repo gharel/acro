@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { construire, placer, poseValide, type Personne } from './pose';
-import { angleDe, borner, bornerJointure, horsLimites, LIMITES } from './limites';
+import { angleDe, borner, bornerDetail, bornerJointure, horsLimites, LIMITES, ramenerDansAmplitude } from './limites';
 import { pivoter } from './retouche';
 import { dessiner } from './corps';
 
@@ -69,5 +69,28 @@ describe('tête tournée (spec 035)', () => {
     expect(apres.slice(0, -1)).toEqual(avant.slice(0, -1));
     expect(poseValide({ personnes: [{ ...p, regard: -1 }] })).toBe(true);
     expect(poseValide({ personnes: [{ ...p, regard: 2 }] })).toBe(false);
+  });
+});
+
+describe('butées visibles (analyse UX des éditeurs)', () => {
+  it('un geste arrêté par une borne dit quelle jointure a buté, à quel angle', () => {
+    const p = debout();
+    const genou = placer(p).genoux[0];
+    const { personne, butees } = bornerDetail(p, pivoter(p, 'pied0', [genou[0] + 10, genou[1]]));
+    expect(butees).toEqual([{ j: 'genou0', angle: LIMITES.genou[0] }]);
+    expect(horsLimites(personne)).toEqual([]);
+  });
+  it('un geste dans les bornes ne signale rien', () => {
+    const p = debout();
+    const genou = placer(p).genoux[0];
+    expect(bornerDetail(p, pivoter(p, 'pied0', [genou[0] - 10, genou[1] + 10])).butees).toEqual([]);
+  });
+  it('« Ramener dans l’amplitude » remet chaque jointure dans ses bornes', () => {
+    const p: Personne = { ...debout(), bras: [{ a: 90, b: 150 }, { a: 90, b: 90 }], jambes: [{ a: 90, b: 30 }, { a: 90, b: 90 }] };
+    expect(horsLimites(p).map((h) => h.j)).toEqual(['genou0', 'coude0']);
+    const q = ramenerDansAmplitude(p);
+    expect(horsLimites(q)).toEqual([]);
+    expect(q.bras[1]).toEqual(p.bras[1]);
+    expect(ramenerDansAmplitude(q)).toBe(q);
   });
 });

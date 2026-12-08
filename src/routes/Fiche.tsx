@@ -1,11 +1,13 @@
 // Fiche d’une entrée (spec 005) : noms, schéma, description, sécurité, transitions, ma pratique, sources.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router';
+import { Link, useBlocker, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, PenLine, Play, Repeat, Share2, Sparkles, Trash2, Unlink } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, PenLine, Play, Repeat, RotateCcw, Share2, Sparkles, Trash2, Unlink } from 'lucide-react';
 import { toast } from 'sonner';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
@@ -20,7 +22,7 @@ import { CarteEntree } from '@/components/CarteEntree';
 import { AnimationTransition } from '@/components/Animation';
 import { EditeurPose } from '@/components/EditeurPose';
 import { enregistrerRetouche, retirerRetouche, useSchemasRetouches } from '@/db/schemas';
-import { ecartPoses, poseParDefaut, type Pose } from '@/lib/pose';
+import { arrondirPose, ecartPoses, poseParDefaut, type Pose } from '@/lib/pose';
 import { useI18n } from '@/i18n';
 import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
 import { animable } from '@/lib/animation';
@@ -123,6 +125,25 @@ export default function Fiche() {
   // Figure ou forme sans illustration ni schéma : un schéma de départ à retoucher.
   const poseVide = useMemo(() => poseParDefaut(), []);
   const departRetouche = useMemo(() => retouche?.pose ?? poseOrigine ?? poseVide, [retouche, poseOrigine, poseVide]);
+  // Changements non enregistrés : « Enregistrer » s’active, quitter demande confirmation (analyse UX des éditeurs).
+  const modifie = useMemo(() => !!brouillon && JSON.stringify(brouillon) !== JSON.stringify(arrondirPose(departRetouche)), [brouillon, departRetouche]);
+  const [confirmerSortie, setConfirmerSortie] = useState(false);
+  const blocage = useBlocker(({ currentLocation, nextLocation }) => retoucher && modifie && currentLocation.pathname !== nextLocation.pathname);
+  // Fermeture de l’éditeur : le focus revient au bouton « Retoucher le schéma ».
+  const boutonRetouche = useRef<HTMLButtonElement>(null);
+  const rendreFocus = useRef(false);
+  const sortieParNavigation = useRef(false);
+  useEffect(() => {
+    if (retoucher || !rendreFocus.current) return;
+    rendreFocus.current = false;
+    boutonRetouche.current?.focus();
+  }, [retoucher]);
+  useEffect(() => {
+    if (!retoucher || !modifie) return;
+    const garder = (ev: BeforeUnloadEvent) => ev.preventDefault();
+    addEventListener('beforeunload', garder);
+    return () => removeEventListener('beforeunload', garder);
+  }, [retoucher, modifie]);
 
   useEffect(() => {
     setTexteNote(null);
@@ -187,6 +208,11 @@ export default function Fiche() {
   const schemaLibre = !e.picto && !e.illustration && !e.perso && (e.type === 'figure' || e.type === 'forme');
   const retouchable = !e.perso && ((!!e.picto && !!poseOrigine) || schemaLibre);
   const enRetouche = retouchable && retoucher;
+  const fermerRetouche = () => {
+    rendreFocus.current = true;
+    setRetoucher(false);
+    setBrouillon(null);
+  };
   const enregistrer = async () => {
     const origine = poseOrigine ?? (schemaLibre ? poseVide : undefined);
     if (!brouillon || !origine) return;
@@ -194,15 +220,26 @@ export default function Fiche() {
       !schemaLibre && ecartPoses(brouillon, origine) < 0.01 && JSON.stringify(brouillon.couches ?? null) === JSON.stringify(origine.couches ?? null);
     if (commeOrigine) await retirerRetouche(id);
     else await enregistrerRetouche(id, brouillon, origine);
-    setRetoucher(false);
-    setBrouillon(null);
+    fermerRetouche();
     toast(commeOrigine ? t('retoucheRetiree') : t('retoucheEnregistree'));
   };
   const revenirOrigine = async () => {
     await retirerRetouche(id);
-    setRetoucher(false);
-    setBrouillon(null);
+    fermerRetouche();
     toast(t('retoucheRetiree'));
+  };
+  const quitterSansEnregistrer = () => {
+    setConfirmerSortie(false);
+    if (blocage.state === 'blocked') {
+      sortieParNavigation.current = true;
+      setRetoucher(false);
+      setBrouillon(null);
+      blocage.proceed();
+    } else fermerRetouche();
+  };
+  const continuerRetouche = () => {
+    setConfirmerSortie(false);
+    if (blocage.state === 'blocked') blocage.reset();
   };
   const alias = tousAlias ? e.alias : e.alias.slice(0, 3);
   const statutDe = (r: Role) => progres?.find((p) => p.role === r)?.statut ?? 'decouvrir';
@@ -250,7 +287,8 @@ export default function Fiche() {
 
   return (
     <article
-      onTouchStart={(ev) => (toucher.current = { x: ev.touches[0].clientX, y: ev.touches[0].clientY })}
+      // Glisser d’une fiche à l’autre, sauf pendant la retouche (le doigt y déplace les articulations).
+      onTouchStart={(ev) => (toucher.current = retoucher ? null : { x: ev.touches[0].clientX, y: ev.touches[0].clientY })}
       onTouchEnd={(ev) => {
         const d = toucher.current;
         toucher.current = null;
@@ -438,7 +476,7 @@ export default function Fiche() {
                     </Button>
                   )}
                   {retouchable && (
-                    <Button variant="ghost" size="sm" aria-expanded={retoucher} aria-controls="retouche" onClick={() => setRetoucher((v) => !v)}>
+                    <Button ref={boutonRetouche} variant="ghost" size="sm" aria-expanded={retoucher} aria-controls="retouche" onClick={() => setRetoucher((v) => !v)}>
                       <PenLine aria-hidden="true" />
                       {e.picto || retouche ? t('retoucherSchema') : t('dessinerSchema')}
                     </Button>
@@ -461,28 +499,65 @@ export default function Fiche() {
             {t('retoucheTitre')}
           </h2>
           <p className="mt-1 mb-3 max-w-[70ch] text-sm text-muted-foreground">{t('retoucheIntro')}</p>
-          <EditeurPose depart={departRetouche} gabarits={{}} onChange={setBrouillon} />
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Button onClick={enregistrer} disabled={!brouillon}>
-              {t('enregistrer')}
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setRetoucher(false);
-                setBrouillon(null);
-              }}
-            >
-              {t('annuler')}
-            </Button>
-            {retouche && (
-              <Button variant="ghost" onClick={revenirOrigine}>
-                {t('revenirOrigine')}
-              </Button>
-            )}
-          </div>
+          <EditeurPose
+            depart={departRetouche}
+            gabarits={{}}
+            onChange={setBrouillon}
+            focusAuDebut
+            actions={
+              <>
+                <Button onClick={enregistrer} disabled={!modifie}>
+                  {t('enregistrer')}
+                </Button>
+                <Button variant="outline" onClick={() => (modifie ? setConfirmerSortie(true) : fermerRetouche())}>
+                  {t('annulerSortie')}
+                </Button>
+                {retouche && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="ml-auto" aria-label={t('plusActions')}>
+                        <Ellipsis aria-hidden="true" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem onSelect={revenirOrigine}>
+                        <RotateCcw aria-hidden="true" />
+                        {t('revenirOrigine')}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+              </>
+            }
+          />
         </section>
       )}
+      <Dialog open={confirmerSortie || blocage.state === 'blocked'} onOpenChange={(o) => !o && continuerRetouche()}>
+        <DialogContent
+          className="sm:max-w-md"
+          showCloseButton={false}
+          onCloseAutoFocus={(ev) => {
+            // Sortie confirmée : le bouton « Annuler » n’existe plus, le focus va au bouton « Retoucher le schéma ».
+            if (retoucher) return;
+            ev.preventDefault();
+            if (sortieParNavigation.current) sortieParNavigation.current = false;
+            else boutonRetouche.current?.focus();
+          }}
+        >
+          <DialogHeader>
+            <DialogTitle>{t('quitterRetouche')}</DialogTitle>
+            <DialogDescription>{t('quitterRetoucheTexte')}</DialogDescription>
+          </DialogHeader>
+          <DialogFooter>
+            <Button variant="outline" onClick={continuerRetouche}>
+              {t('continuerRetouche')}
+            </Button>
+            <Button variant="destructive" onClick={quitterSansEnregistrer}>
+              {t('quitterSansEnregistrer')}
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       {trajet && figDe && figVers && poseDe && poseVers && animable(poseDe, poseVers) && (
         <AnimationTransition de={poseDe} vers={poseVers} nom={n} nomDe={entreeDe(figDe) ? nom(entreeDe(figDe)!) : figDe} nomVers={entreeDe(figVers) ? nom(entreeDe(figVers)!) : figVers} />

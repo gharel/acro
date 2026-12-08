@@ -500,12 +500,15 @@ test('retouche du schéma : pivoter, calques, enregistrer, exporter depuis les R
   if (info.project.name !== '1440') await page.getByRole('radio', { name: 'Schéma' }).click();
   await page.getByRole('button', { name: 'Retoucher le schéma' }).click();
   const retouche = page.locator('#retouche');
-  await expect(retouche.getByRole('heading', { name: 'Calques' })).toBeVisible();
-  await retouche.getByRole('application').focus();
+  // À l’ouverture, le dessin a le focus : R tourne la personne choisie.
+  await expect(retouche.getByRole('application')).toBeFocused();
   await page.keyboard.press('r');
+  await retouche.getByRole('tab', { name: 'Calques' }).click();
   await retouche.getByRole('button', { name: 'Descendre Voltige · Bras 1' }).click();
   await retouche.getByRole('button', { name: 'Enregistrer' }).click();
   await expect(page.getByText('Schéma retouché', { exact: true })).toBeVisible();
+  // À la fermeture, le focus revient au bouton qui a ouvert l’éditeur.
+  await expect(page.getByRole('button', { name: 'Retoucher le schéma' })).toBeFocused();
   // Le message de confirmation finit d’apparaître avant le contrôle des contrastes.
   await expect(page.getByText('Schéma retouché enregistré')).toBeVisible();
   await page.waitForTimeout(600);
@@ -546,8 +549,13 @@ test('éditeur : vue de face, tapis ajouté, déplacé au clavier, retiré (spec
   const texte = page.getByLabel('Pose à coller');
   await page.getByRole('radio', { name: 'Face' }).click();
   await expect(texte).toHaveValue(/"vue":"face"/);
-  await page.getByRole('button', { name: 'Tapis' }).click();
+  await expect(page.getByTestId('etat')).toContainText('Amplitudes non mesurées dans cette vue');
+  await page.getByRole('tab', { name: 'Équipements' }).click();
+  await page.getByRole('button', { name: 'Tapis', exact: true }).first().click();
   await expect(texte).toHaveValue(/"type":"tapis"/);
+  // L’équipement ajouté est choisi : la ligne d’état et les boutons de rotation le disent.
+  await expect(page.getByTestId('etat')).toHaveText('Équipement · Tapis');
+  await expect(page.getByRole('button', { name: 'Tourner l’équipement de 15° à droite' })).toBeVisible();
   const avant = await texte.inputValue();
   await page.getByRole('application').focus();
   await page.keyboard.press('Shift+ArrowRight');
@@ -561,6 +569,69 @@ test('éditeur : vue de face, tapis ajouté, déplacé au clavier, retiré (spec
   await expect(texte).not.toHaveValue(/tapis/);
   await page.getByRole('radio', { name: 'Profil' }).click();
   await expect(texte).not.toHaveValue(/"vue"/);
+});
+
+test('éditeur : barre du haut, ligne d’état, amplitudes, onglets, sortie confirmée (analyse UX des éditeurs)', async ({ page }, info) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/fiche/fig-star');
+  if (info.project.name !== '1440') await page.getByRole('radio', { name: 'Schéma' }).click();
+  await page.getByRole('button', { name: 'Retoucher le schéma' }).click();
+  const retouche = page.locator('#retouche');
+  const zone = retouche.getByRole('application');
+  const etat = retouche.getByTestId('etat');
+  await expect(zone).toBeFocused();
+  await expect(etat).toHaveText('Voltige · Bassin');
+  const defaire = retouche.getByRole('button', { name: 'Défaire' });
+  await expect(defaire).toBeDisabled();
+  await expect(retouche.getByRole('button', { name: 'Refaire' })).toBeDisabled();
+  await expect(retouche.getByRole('button', { name: 'Enregistrer' })).toBeDisabled();
+
+  // Onglets : un seul panneau ouvert à la fois.
+  for (const nom of ['Calques', 'Équipements', 'Options', 'Personne']) {
+    await retouche.getByRole('tab', { name: nom }).click();
+    await expect(retouche.getByRole('tabpanel')).toHaveCount(1);
+    await expect(retouche.getByRole('tabpanel', { name: nom })).toBeVisible();
+  }
+
+  // Au-delà de l’amplitude : l’alerte choisit l’articulation, « Ramener dans l’amplitude » corrige.
+  await retouche.getByRole('button', { name: /^Voltige · Coude 1 \(/ }).click();
+  await expect(etat).toHaveText(/^Voltige · Main 1 · coude 1 à -?\d+°$/);
+  await retouche.getByRole('button', { name: 'Ramener dans l’amplitude' }).click();
+  await expect(retouche.getByRole('heading', { name: 'Au-delà de l’amplitude' })).toHaveCount(0);
+  await expect(etat).toHaveText('Voltige · Main 1 · coude 1 à -10°');
+  await expect(defaire).toBeEnabled();
+  await expect(retouche.getByRole('button', { name: 'Enregistrer' })).toBeEnabled();
+
+  // Butée : le pied de la base vers l’avant, le genou s’arrête à sa borne et le dit.
+  await retouche.getByRole('button', { name: 'Défaut' }).click();
+  await retouche.getByRole('radio', { name: 'Base' }).click();
+  await retouche.getByRole('combobox', { name: 'Articulation' }).click();
+  await page.getByRole('option', { name: 'Pied 1', exact: true }).click();
+  await expect(etat).toHaveText('Base · Pied 1 · genou 1 à 0°');
+  await zone.focus();
+  await page.keyboard.press('Shift+ArrowRight');
+  await expect(etat).toHaveText(/^Amplitude atteinte\s:\sgenou 1 \(-5°\)$/);
+  await expect(zone.locator('circle.halo-butee')).toHaveCount(1);
+  await expect(retouche.locator('[aria-live=polite]')).toHaveText(/^Amplitude atteinte\s:\sBase · genou 1 \(-5°\)$/);
+  await expect(etat).toHaveText('Base · Pied 1 · genou 1 à -5°', { timeout: 4000 });
+  // [ et ] : articulation précédente et suivante.
+  await page.keyboard.press(']');
+  await expect(etat).toHaveText(/^Base · Pointe du pied 1/);
+  await page.keyboard.press('[');
+  await expect(etat).toHaveText(/^Base · Pied 1/);
+
+  // Quitter avec des changements demande confirmation ; le focus revient ensuite au bouton « Retoucher le schéma ».
+  await retouche.getByRole('button', { name: 'Annuler', exact: true }).click();
+  const dialogue = page.getByRole('dialog', { name: /Quitter sans enregistrer/ });
+  await expect(dialogue).toBeVisible();
+  await dialogue.getByRole('button', { name: 'Continuer la retouche' }).click();
+  await expect(dialogue).toBeHidden();
+  await expect(zone).toBeVisible();
+  await retouche.getByRole('button', { name: 'Annuler', exact: true }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Quitter sans enregistrer' }).click();
+  await expect(page.locator('#retouche')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Retoucher le schéma' })).toBeFocused();
+  await expect(page.getByText('Schéma retouché', { exact: true })).toHaveCount(0);
 });
 
 test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {

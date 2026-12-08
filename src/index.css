@@ -251,6 +251,28 @@
 .zone-sure-bas {
   padding-bottom: env(safe-area-inset-bottom);
 }
+/* Butée d’amplitude dans l’éditeur : un halo rouge bref sur la jointure (fixe quand les animations sont réduites). */
+@media (prefers-reduced-motion: no-preference) {
+  .halo-butee {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: halo-butee 1.4s ease-out forwards;
+  }
+}
+@keyframes halo-butee {
+  0% {
+    opacity: 1;
+    transform: scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.15);
+  }
+}
 
 /* Impression (spec 020) : toujours en clair, lisible en noir et blanc, sans coupure de schéma entre deux pages. */
 @media print {
