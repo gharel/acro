@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publiée
+## 0.8.3 : 8 décembre 2026
 
 - **Éditeur à la place du schéma** : pendant la retouche, l’éditeur remplace les visuels de la fiche ; sur ordinateur, le dessin reste visible à gauche des réglages.
 - **Schéma pleine largeur** sur téléphone (il n’est plus limité à 320 px).
