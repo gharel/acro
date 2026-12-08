@@ -55,3 +55,4 @@ Les annonces de sécurité (« Parade en place », rappel d’une figure à inve
 - Tests unitaires : classement des voix (une voix « Natural » locale passe devant une voix standard, une voix en ligne est écartée), découpage d’une phrase en morceaux par langue, choix du fichier enregistré puis repli sur la synthèse.
 - E2E : réglage de la voix conservé après rechargement ; le lecteur annonce l’étape suivante sans erreur quand la synthèse est absente.
 - Écoute à la main sur iPhone (Brave), Android et Windows ; chaque fichier enregistré est écouté avant publication, comme les illustrations.
+- Tests muets : aucune voix ni aucun son quand `navigator.webdriver` est vrai (la voix de Windows passe outre `--mute-audio`), comme dans Acro, Braise, Horizon et Teatime.
