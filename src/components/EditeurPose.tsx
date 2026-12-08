@@ -819,7 +819,7 @@ export function EditeurPose({
             aria-keyshortcuts="Control+Z"
           >
             <Undo2 aria-hidden="true" />
-            <span className="max-[359px]:sr-only">{t("defaire")}</span>
+            <span className="max-sm:sr-only">{t("defaire")}</span>
           </Button>
           <Button
             type="button"
@@ -832,7 +832,7 @@ export function EditeurPose({
             aria-keyshortcuts="Control+Shift+Z"
           >
             <Redo2 aria-hidden="true" />
-            <span className="max-[359px]:sr-only">{t("refaire")}</span>
+            <span className="max-sm:sr-only">{t("refaire")}</span>
           </Button>
         </div>
         <div className="flex items-center gap-2">
@@ -859,19 +859,21 @@ export function EditeurPose({
             type="button"
             variant="outline"
             size="sm"
+            className="pointer-coarse:min-w-11"
             onClick={() => valider(pose, poseDebout(pose))}
           >
             <PersonStanding aria-hidden="true" />
-            {t("defaut")}
+            <span className="max-sm:sr-only">{t("defaut")}</span>
           </Button>
           <Button
             type="button"
             variant="outline"
             size="sm"
+            className="pointer-coarse:min-w-11"
             onClick={() => setCadre(marge(cadreDe([pose])))}
           >
             <Scan aria-hidden="true" />
-            {t("recadrer")}
+            <span className="max-sm:sr-only">{t("recadrer")}</span>
           </Button>
         </div>
       </div>
