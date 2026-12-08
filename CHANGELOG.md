@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publiée
+## 0.9.0 : 8 décembre 2026
 
 Interface commune des éditeurs de schémas (analyse UX du 8 décembre 2026, partagée avec Braise et Fonte).
 
