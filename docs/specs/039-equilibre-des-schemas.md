@@ -73,11 +73,11 @@ Planches avant et après : `docs/captures/039-formes-avant-apres.png`, `docs/ca
 
 ## Illustrations refaites
 
-Faites le 12 décembre 2026 depuis les schémas corrigés (Invoke en local, style éditorial), puis relues une à une à côté de leur référence : 35 publiées sur 36.
+Faites le 12 décembre 2026 depuis les schémas corrigés (Invoke en local, style éditorial), puis relues une à une à côté de leur référence : 35 publiées sur 36, puis la 36e en v0.10.1.
 
 - **Graine 7, gardées du premier coup** : 9 formes (candlestick, hollow, pike, star, straddle, split, plank, handstand, L-shape) et 23 figures.
 - **Refaites avec une autre graine** : arch (91) et straight (33) montraient un seul bras levé ; tuck (91) flottait sans sol.
-- **Double Child’s Pose** : trois essais refusés (graines 7, 33 et 91), les deux corps se mêlent et la posture de l’enfant ne se lit pas. L’ancienne illustration, faite d’après le schéma faux, est retirée : la fiche montre le schéma seul.
+- **Double Child’s Pose** : trois essais refusés le 12 décembre (graines 7, 33 et 91), les deux corps se mêlent et la posture de l’enfant ne se lit pas. Refaite en v0.10.1 avec une invite qui décrit chaque rôle et habille chacun d’une couleur (base en prune, voltige en corail et framboise, aucun torse nu, liseré clair au contact) : la graine 91 est retenue, base en posture de l’enfant, voltige allongée sur son dos, pieds au sol et bras au-dessus de la tête.
 
 ## Vérification
 

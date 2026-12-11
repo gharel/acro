@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.10.1 : 12 décembre 2026
+
+- **Illustration de Double Child’s Pose** : la base en posture de l’enfant, la voltige allongée dos sur son dos, chacune dans sa couleur ; relue à côté du schéma.
+
 ## 0.10.0 : 12 décembre 2026
 
 Corrections de contenu (spec 037), cheveux et camaïeu (spec 038), équilibre des schémas (spec 039).
