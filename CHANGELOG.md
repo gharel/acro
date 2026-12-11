@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publié
+## 0.10.0 : 12 décembre 2026
 
 Corrections de contenu (spec 037), cheveux et camaïeu (spec 038), équilibre des schémas (spec 039).
 
