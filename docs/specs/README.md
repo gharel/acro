@@ -71,6 +71,7 @@ Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, picto
 | [036](036-vues-et-equipements.md) | (codée) Vue du schéma (profil, face, dessus) et équipements dans l’éditeur |
 | [037](037-corrections-de-contenu.md) | (codée) Corrections de contenu : 7 nouveaux schémas, prises remises dans le sens base → voltige, Star et Reverse Star distinctes, illustrations |
 | [038](038-cheveux-et-camaieu.md) | (codée) Cheveux à l’opposé du nez et camaïeu (haut, bas, cheveux) sur les schémas et les références d’illustration |
+| [039](039-equilibre-des-schemas.md) | (codée) Équilibre des schémas : centre de gravité, appuis au sol, formes de base reprises, 25 figures corrigées |
 
 ## Modèle
 
