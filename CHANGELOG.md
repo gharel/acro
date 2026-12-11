@@ -6,6 +6,7 @@ Corrections de contenu (spec 037), cheveux et camaïeu (spec 038), équilibre de
 
 - **Formes de base reprises** (spec 039) : le cambré se tient debout (hanches vers l’avant, tête en arrière) et ne ressemble plus au creux ; groupé et carpé assis sur les fesses ; chandelle avec les mains sous le dos ; nouvelles poses pour le grand écart, la planche, l’équilibre sur les mains et la base en L.
 - **Équilibre des schémas** : plus personne ne flotte au-dessus du sol ni ne s’y enfonce, et chaque voltige a son centre de gravité au-dessus de ses appuis. 25 figures redessinées (Airplane, Paschimo, Double Child’s Pose, Handstand on Shoulders, Titibasana on Hands, les figures sur les cuisses avec une base en squat…). Un test le vérifie, avec quatre contrepoids relus en exception.
+- **35 illustrations refaites** depuis ces schémas et relues une à une : les douze formes de base et 23 figures. Double Child’s Pose garde le schéma seul.
 
 - **Cheveux et camaïeu sur les schémas** : des cheveux à l’opposé du nez, le bas du corps un peu plus foncé que le haut. Le visage, l’arrière de la tête et les jambes se lisent sans ambiguïté, dans l’appli comme dans les références des illustrations.
 - **Pieds remis du côté du visage** sur sept schémas où ils pointaient vers le dos (figures tête en bas surtout) ; un test l’interdit désormais.

@@ -71,14 +71,13 @@ Planches avant et après : `docs/captures/039-formes-avant-apres.png`, `docs/ca
 | Thigh Stand | voltige penchée en avant, retenue par les mains de la base |
 | Thigh Stand Flag | la base retient la voltige, jambe libre en contrepoids |
 
-## Illustrations à refaire
+## Illustrations refaites
 
-Aucune illustration n’est générée pour l’instant : l’IA locale (Invoke, carte graphique) sert à Fonte. Quand elle sera libre, refaire depuis les nouveaux schémas, puis relire une à une :
+Faites le 12 décembre 2026 depuis les schémas corrigés (Invoke en local, style éditorial), puis relues une à une à côté de leur référence : 35 publiées sur 36.
 
-- **Formes** : forme-arch, forme-candlestick, forme-hollow, forme-pike, forme-star, forme-straddle, forme-straight-layout, forme-tuck ; nouvelles : forme-split, forme-plank, forme-handstand, forme-l-shape-l-sit-l-basing.
-- **Figures** : fig-airplane, fig-straddle-star-entry, fig-handstand-on-triceps-face-up, fig-double-child-s-pose, fig-handstand-on-shoulders, fig-paschimo, fig-handstand-on-thighs, fig-thighstand-to-handstand-on-knees, fig-reverse-thigh-stand, fig-standing-shoulderstand, fig-thigh-stand, fig-thigh-stand-flag, fig-reverse-two-high, fig-free-bird, fig-pike-throne, fig-reverse-throne, fig-reverse-back-bird, fig-high-flying-whale, fig-hand-to-hand, fig-hollow-back-handstand, fig-titibasana-on-hands, fig-reverse-bird-s-nest, fig-one-legged-straddle-throne, fig-handstand-on-shins.
-
-Les autres figures n’ont bougé que de quelques unités vers le sol : leurs illustrations restent justes.
+- **Graine 7, gardées du premier coup** : 9 formes (candlestick, hollow, pike, star, straddle, split, plank, handstand, L-shape) et 23 figures.
+- **Refaites avec une autre graine** : arch (91) et straight (33) montraient un seul bras levé ; tuck (91) flottait sans sol.
+- **Double Child’s Pose** : trois essais refusés (graines 7, 33 et 91), les deux corps se mêlent et la posture de l’enfant ne se lit pas. L’ancienne illustration, faite d’après le schéma faux, est retirée : la fiche montre le schéma seul.
 
 ## Vérification
 
