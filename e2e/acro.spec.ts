@@ -523,12 +523,11 @@ test('retouche du schéma : pivoter, calques, enregistrer, exporter depuis les R
   expect(f.schemas[0].id).toBe('fig-star');
 });
 
-test('figure et forme sans schéma : schéma de départ à dessiner, enregistré', async ({ page }) => {
+test('figure sans schéma : schéma de départ à dessiner, enregistré', async ({ page }) => {
+  // Toutes les formes ont un schéma depuis la spec 039 : seule une figure « nom seul » reste à dessiner.
   await remplir(page, { langue: 'fr', theme: 'dark' });
-  await page.goto('./#/fiche/forme-split');
-  await expect(page.getByText(/Pas encore de schéma pour cette entrée/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Dessiner le schéma' })).toBeVisible();
   await page.goto('./#/fiche/fig-hanging-bird');
+  await expect(page.getByText(/Pas encore de schéma pour cette entrée/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Vue miroir' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Dessiner le schéma' }).click();
   const retouche = page.locator('#retouche');
