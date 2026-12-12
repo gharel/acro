@@ -2,7 +2,7 @@
 
 ## Non publié
 
-- **Schéma de Double Child’s Pose refait d’après son illustration** : la base en posture de l’enfant, front et bras au sol ; la voltige allongée dos contre son dos, hanches au-dessus de son bassin, pieds au sol, bras au-dessus de la tête. Consignes ajustées.
+- **Schéma de Double Child’s Pose refait d’après son illustration** : la base en posture de l’enfant, front et bras au sol ; la voltige les fesses basses contre ses talons, le dos collé au sien, pieds au sol, bras au-dessus de la tête. Consignes ajustées.
 
 ## 0.10.1 : 12 décembre 2026
 

@@ -49,7 +49,7 @@ Toutes les figures posées ont été relues une à une sur planche, contre leur 
 | Straddle Star Entry | mains libres | prise en V des mains |
 | Shoulderstand on Prone Base’s Feet | pieds de la base trop bas | cuisses et pieds de la base relevés sous les épaules |
 | Handstand on Triceps (Face Up) | bras de la base en l’air | bras au sol, mains de la voltige sur les bras |
-| Double Child’s Pose | voltige glissée à côté | refait le 12 décembre d’après l’illustration validée (v0.10.1) : base en posture de l’enfant, fesses sur les talons, front et bras au sol ; voltige allongée dos contre son dos, hanches au-dessus de son bassin, dos cambré, pieds au sol, bras au-dessus de la tête (capture `039-double-child-avant-apres.png`) |
+| Double Child’s Pose | voltige glissée à côté | refait le 12 décembre d’après l’illustration validée (v0.10.1) : base en posture de l’enfant, fesses sur les talons, front et bras au sol ; voltige les fesses basses contre ses talons, le dos cambré collé à son dos d’un bout à l’autre, pieds au sol, bras au-dessus de la tête (capture `039-double-child-avant-apres.png`) |
 | Handstand on Shoulders | vue de face illisible | de profil, mains sur les épaules de la base qui tient la voltige |
 | Paschimo | voltige à plat | voltige pliée sur les pieds de la base, mains aux chevilles |
 | Handstand on Thighs, Thighstand to Handstand on Knees, Reverse Thigh Stand, Standing Shoulderstand | base debout, appui impossible | base en squat, tibias vers l’avant, mains à la taille ou aux genoux de la voltige |
