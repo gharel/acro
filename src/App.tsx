@@ -4,6 +4,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { Coque } from '@/components/Coque';
 import { Chargement } from '@/components/Chargement';
+import { retirerLancement } from '@/lib/lancement';
 import { FournisseurLangue } from '@/i18n';
 import { useReglages } from '@/db/reglages';
 
@@ -62,7 +63,18 @@ const FigureRecue = lazy(() => import('@/routes/FigureRecue'));
 const Editeur = lazy(() => import('@/routes/Editeur'));
 const Planche = lazy(() => import('@/routes/Planche'));
 
-const s = (n: ReactNode) => <Suspense fallback={<Chargement />}>{n}</Suspense>;
+/** Monté avec l’écran une fois son code chargé : retire l’écran de lancement (spec 040). */
+function Pret() {
+  useEffect(retirerLancement, []);
+  return null;
+}
+
+const s = (n: ReactNode) => (
+  <Suspense fallback={<Chargement />}>
+    <Pret />
+    {n}
+  </Suspense>
+);
 
 const routeur = createHashRouter([
   {

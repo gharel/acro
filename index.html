@@ -13,8 +13,96 @@
     <script src="/acro/theme.js"></script>
     <link rel="icon" href="/acro/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/acro/apple-touch-icon.png" />
+    <style>
+      /* Écran de lancement (spec 040) : affiché dès la page reçue, avant le code de l’appli ; retiré quand le
+         premier écran est prêt (src/lib/lancement.ts). Pas de script en ligne (CSP) : theme.js le cache après
+         une mise à jour (data-lancement="non"). */
+      #lancement {
+        position: fixed;
+        inset: 0;
+        z-index: 1000;
+        display: grid;
+        place-content: center;
+        justify-items: center;
+        gap: 14px;
+        background: #ffffff;
+        color: oklch(0.5 0.139 340);
+        font: 600 22px/1.2 system-ui, -apple-system, sans-serif;
+        transition: opacity 0.25s ease;
+      }
+      :root[data-lancement='non'] #lancement {
+        display: none;
+      }
+      #lancement img {
+        width: 88px;
+        height: 88px;
+        border-radius: 20px;
+      }
+      #lancement .lancement-barre {
+        width: 96px;
+        height: 4px;
+        overflow: hidden;
+        border-radius: 2px;
+        background: oklch(0.5 0.139 340 / 0.15);
+      }
+      /* Barre d’avancement : 90 % en 4 s, complétée quand le premier écran est prêt. L’animation est posée en
+         style en ligne : la règle « Réduire les animations » d’index.css (couche base, !important) la figerait. */
+      #lancement .lancement-avance {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 2px;
+        background: oklch(0.5 0.139 340);
+        transform-origin: left center;
+        transform: scaleX(0.9);
+      }
+      @keyframes lancement-remplir {
+        from {
+          transform: scaleX(0.05);
+        }
+        to {
+          transform: scaleX(0.9);
+        }
+      }
+      #lancement.fini {
+        opacity: 0;
+        pointer-events: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) #lancement {
+          background: #0a0a0a;
+          color: oklch(0.8 0.139 340);
+        }
+        :root:not([data-theme='light']) #lancement .lancement-avance {
+          background: oklch(0.8 0.139 340);
+        }
+        :root:not([data-theme='light']) #lancement .lancement-barre {
+          background: oklch(0.8 0.139 340 / 0.2);
+        }
+      }
+      :root[data-theme='dark'] #lancement {
+        background: #0a0a0a;
+        color: oklch(0.8 0.139 340);
+      }
+      :root[data-theme='dark'] #lancement .lancement-avance {
+        background: oklch(0.8 0.139 340);
+      }
+      :root[data-theme='dark'] #lancement .lancement-barre {
+        background: oklch(0.8 0.139 340 / 0.2);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #lancement {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="lancement" role="status" aria-label="Acro">
+      <img src="/acro/favicon.svg" alt="" />
+      <span>Acro</span>
+      <span class="lancement-barre" aria-hidden="true"><span class="lancement-avance" style="animation: lancement-remplir 4s cubic-bezier(0.2, 0.7, 0.3, 1) both !important"></span></span>
+    </div>
     <div id="racine"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

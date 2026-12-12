@@ -76,7 +76,18 @@ export function BandeauPwa() {
           <Button size="sm" variant="ghost" onClick={() => setAMettreAJour(false)}>
             {t('plusTard')}
           </Button>
-          <Button size="sm" onClick={() => updateServiceWorker(true)}>
+          <Button
+            size="sm"
+            onClick={() => {
+              // Rechargement voulu : pas d’écran de lancement (spec 040, public/theme.js).
+              try {
+                sessionStorage.setItem('acro:maj', '1');
+              } catch {
+                // Stockage bloqué : l’écran de lancement s’affichera, sans gravité.
+              }
+              void updateServiceWorker(true);
+            }}
+          >
             {t('mettreAJour')}
           </Button>
         </div>

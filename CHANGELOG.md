@@ -1,5 +1,9 @@
 # Journal des versions
 
+## Non publié
+
+- **Écran de lancement** (spec 040) : à l’ouverture, l’icône, le nom et une barre d’avancement s’affichent tout de suite, au lieu d’une page blanche ; l’écran s’efface dès que l’appli est prête, et pas après une mise à jour.
+
 ## 0.10.2 : 12 décembre 2026
 
 - **Schéma de Double Child’s Pose refait d’après son illustration** : la base en posture de l’enfant, front et bras au sol ; la voltige les fesses basses contre ses talons, le dos collé au sien, pieds au sol, bras au-dessus de la tête. Consignes ajustées.
