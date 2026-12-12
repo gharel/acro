@@ -3,6 +3,7 @@
 ## Non publié
 
 - **Groupé (tuck) repris** : la forme groupée tient ses tibias, coudes dans le bon sens ; dans Tuck Sit (sur les pieds, sur les mains, et inversés), la voltige s’appuie sur ses mains bras tendus, bassin décollé, genoux devant la poitrine, au lieu d’être assise bras pendants ; Cannonball en vraie boule ; dans Bat, la voltige tient ses chevilles.
+- **Sept illustrations refaites** d’après ces schémas (forme groupée, Tuck Sit et ses variantes, Cannonball, Bat), relues une à une.
 
 ## 0.11.0 : 12 décembre 2026
 

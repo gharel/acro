@@ -37,9 +37,9 @@
   },
   "fig-bat": {
     "fichier": "fig-bat.webp",
-    "graine": 33,
+    "graine": 92,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-13"
   },
   "fig-bat-box": {
     "fichier": "fig-bat-box.webp",
@@ -97,9 +97,9 @@
   },
   "fig-cannonball": {
     "fichier": "fig-cannonball.webp",
-    "graine": 33,
+    "graine": 91,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-13"
   },
   "fig-couch": {
     "fichier": "fig-couch.webp",
@@ -565,15 +565,15 @@
   },
   "fig-reverse-tuck-sit-on-feet": {
     "fichier": "fig-reverse-tuck-sit-on-feet.webp",
-    "graine": 7,
+    "graine": 91,
     "style": "editorial",
-    "relue": "2026-12-08"
+    "relue": "2026-12-13"
   },
   "fig-reverse-tuck-sit-on-hands": {
     "fichier": "fig-reverse-tuck-sit-on-hands.webp",
-    "graine": 7,
+    "graine": 91,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-13"
   },
   "fig-reverse-two-high": {
     "fichier": "fig-reverse-two-high.webp",
@@ -787,15 +787,15 @@
   },
   "fig-tuck-sit-on-feet": {
     "fichier": "fig-tuck-sit-on-feet.webp",
-    "graine": 7,
+    "graine": 91,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-13"
   },
   "fig-tuck-sit-on-hands": {
     "fichier": "fig-tuck-sit-on-hands.webp",
-    "graine": 7,
+    "graine": 91,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-13"
   },
   "fig-two-bases-one-flyer-shoulderstand-on-hands": {
     "fichier": "fig-two-bases-one-flyer-shoulderstand-on-hands.webp",
@@ -885,7 +885,7 @@
     "fichier": "forme-tuck.webp",
     "graine": 91,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-13"
   },
   "page-accueil": {
     "fichier": "page-accueil.webp",

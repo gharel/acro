@@ -94,5 +94,5 @@ Signalé : « le schéma de la forme tuck est bizarre ». Capture `039-tuck-avan
 - **Cannonball** : genoux au-delà de l’amplitude (180°) ; la voltige est en boule, talons aux fesses, et tient les pieds de la base, coudes dans le bon sens.
 - **Bat** : la voltige tenait ses genoux, coudes à l’envers (259°) ; elle tient ses chevilles, comme le dit la description.
 
-Les illustrations de ces sept entrées, faites d’après les anciens schémas, reprennent leurs erreurs : à refaire.
+Les illustrations de ces sept entrées, faites d’après les anciens schémas, reprenaient leurs erreurs : refaites le 13 décembre 2026 d’après les nouveaux schémas et relues une à une (graine 91, Bat en 92, plus lisible que 91 et 93).
 
