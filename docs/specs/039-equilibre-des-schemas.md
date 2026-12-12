@@ -96,3 +96,5 @@ Signalé : « le schéma de la forme tuck est bizarre ». Capture `039-tuck-avan
 
 Les illustrations de ces sept entrées, faites d’après les anciens schémas, reprenaient leurs erreurs : refaites le 13 décembre 2026 d’après les nouveaux schémas et relues une à une (graine 91, Bat en 92, plus lisible que 91 et 93).
 
+Le 13 décembre 2026, signalé : « la tête doit être droite, alignée avec le tronc ». La tête de la forme groupée et des voltiges de Tuck Sit suit désormais le haut du dos (forme : 15° de moins vers l’avant ; Tuck Sit : 7,5°). L’illustration de la forme groupée, tête penchée, est à refaire.
+

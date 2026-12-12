@@ -378,11 +378,11 @@
  ]},
  "fig-reverse-tuck-sit-on-feet": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":172,"b":178},{"a":172,"b":178}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","tronc":290,"tete":290,"k":1,"dos":-15,"pieds":"pointe","jambes":[{"a":-35,"b":95},{"a":-35,"b":95}],"bras":[{"a":104.12,"b":83.41},{"a":104.12,"b":83.41}],"hanche":[50.11,53.54]}
+   {"role":"voltige","tronc":290,"tete":297.5,"k":1,"dos":-15,"pieds":"pointe","jambes":[{"a":-35,"b":95},{"a":-35,"b":95}],"bras":[{"a":104.12,"b":83.41},{"a":104.12,"b":83.41}],"hanche":[50.11,53.54]}
  ]},
  "fig-reverse-tuck-sit-on-hands": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-52.11,"b":78.17},{"a":-52.11,"b":78.17}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","tronc":290,"tete":290,"k":1,"dos":-15,"pieds":"pointe","jambes":[{"a":-35,"b":95},{"a":-35,"b":95}],"bras":[{"a":104.12,"b":83.41},{"a":104.12,"b":83.41}],"hanche":[27.11,63.54]}
+   {"role":"voltige","tronc":290,"tete":297.5,"k":1,"dos":-15,"pieds":"pointe","jambes":[{"a":-35,"b":95},{"a":-35,"b":95}],"bras":[{"a":104.12,"b":83.41},{"a":104.12,"b":83.41}],"hanche":[27.11,63.54]}
  ]},
  "fig-reverse-two-high": {"sol":104,"couches":[1,0,"tete:0"], "personnes": [
    {"role":"base","hanche":[50,63.4],"tronc":-90,"tete":-84,"k":1,"pieds":0,"jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":-57.1,"b":-170.05},{"a":-57.1,"b":-170.05}]},
@@ -530,11 +530,11 @@
  ]},
  "fig-tuck-sit-on-feet": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":172,"b":178},{"a":172,"b":178}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","tronc":250,"tete":250,"k":-1,"dos":-15,"pieds":"pointe","jambes":[{"a":215,"b":85},{"a":215,"b":85}],"bras":[{"a":75.88,"b":96.59},{"a":75.88,"b":96.59}],"hanche":[64.89,53.54]}
+   {"role":"voltige","tronc":250,"tete":242.5,"k":-1,"dos":-15,"pieds":"pointe","jambes":[{"a":215,"b":85},{"a":215,"b":85}],"bras":[{"a":75.88,"b":96.59},{"a":75.88,"b":96.59}],"hanche":[64.89,53.54]}
  ]},
  "fig-tuck-sit-on-hands": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-52.11,"b":78.17},{"a":-52.11,"b":78.17}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","tronc":250,"tete":250,"k":-1,"dos":-15,"pieds":"pointe","jambes":[{"a":215,"b":85},{"a":215,"b":85}],"bras":[{"a":75.88,"b":96.59},{"a":75.88,"b":96.59}],"hanche":[40.89,63.54]}
+   {"role":"voltige","tronc":250,"tete":242.5,"k":-1,"dos":-15,"pieds":"pointe","jambes":[{"a":215,"b":85},{"a":215,"b":85}],"bras":[{"a":75.88,"b":96.59},{"a":75.88,"b":96.59}],"hanche":[40.89,63.54]}
  ]},
  "fig-two-bases-one-flyer-shoulderstand-on-hands": {"sol":104, "personnes": [
    {"role":"base","hanche":[16,97.8],"tronc":0,"tete":0,"k":-1,"pieds":180,"jambes":[{"a":-132,"b":128},{"a":-132,"b":128}],"bras":[{"a":-62.59,"b":-62.59},{"a":-62.59,"b":-62.59}]},
@@ -583,6 +583,6 @@
    {"role":"base","hanche":[60,63.4],"tronc":-90,"tete":-90,"k":1,"pieds":0,"jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}]}
  ]},
  "forme-tuck": {"sol":104, "personnes": [
-   {"role":"base","hanche":[56,97.8],"tronc":-84,"tete":-55,"k":1,"dos":-28,"pieds":"flex","jambes":[{"a":-54.15,"b":90.39},{"a":-54.15,"b":90.39}],"bras":[{"a":94.05,"b":3.19},{"a":94.05,"b":3.19}]}
+   {"role":"base","hanche":[56,97.8],"tronc":-84,"tete":-70,"k":1,"dos":-28,"pieds":"flex","jambes":[{"a":-54.15,"b":90.39},{"a":-54.15,"b":90.39}],"bras":[{"a":94.05,"b":3.19},{"a":94.05,"b":3.19}]}
  ]}
 }
