@@ -84,3 +84,15 @@ Faites le 12 décembre 2026 depuis les schémas corrigés (Invoke en local, styl
 - `src/lib/equilibre.test.ts` : masses des segments (corps entier), centre de gravité d’une personne debout, `poserAuSol`, aucune pose qui s’enfonce, flotte ou bascule hors des exceptions relues, formes de base présentes et valides.
 - Les tests existants passent toujours : contacts, doublons de dessin, amplitudes des articulations, prises dans les contacts, pieds du côté du visage.
 - Relecture à l’œil de toutes les poses sur planche.
+
+## Groupé (tuck) repris le 12 décembre 2026
+
+Signalé : « le schéma de la forme tuck est bizarre ». Capture `039-tuck-avant-apres.png`.
+
+- **Forme groupée** : coudes pliés à l’envers (263°) ; désormais assise sur les fesses, buste penché en avant et dos rond, genoux contre la poitrine, mains sur le devant des tibias.
+- **Tuck Sit on Feet, on Hands, et leurs versions inversées** : la voltige était assise sur les pieds ou les mains de la base, bras pendants, genoux en hyperextension (185°). Elle s’appuie maintenant sur ses mains, bras tendus, épaules au-dessus des mains, bassin décollé en arrière, genoux devant la poitrine et tibias qui pendent, centre de gravité au-dessus des mains.
+- **Cannonball** : genoux au-delà de l’amplitude (180°) ; la voltige est en boule, talons aux fesses, et tient les pieds de la base, coudes dans le bon sens.
+- **Bat** : la voltige tenait ses genoux, coudes à l’envers (259°) ; elle tient ses chevilles, comme le dit la description.
+
+Les illustrations de ces sept entrées, faites d’après les anciens schémas, reprennent leurs erreurs : à refaire.
+

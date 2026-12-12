@@ -1,5 +1,9 @@
 # Journal des versions
 
+## Non publié
+
+- **Groupé (tuck) repris** : la forme groupée tient ses tibias, coudes dans le bon sens ; dans Tuck Sit (sur les pieds, sur les mains, et inversés), la voltige s’appuie sur ses mains bras tendus, bassin décollé, genoux devant la poitrine, au lieu d’être assise bras pendants ; Cannonball en vraie boule ; dans Bat, la voltige tient ses chevilles.
+
 ## 0.11.0 : 12 décembre 2026
 
 - **Écran de lancement** (spec 040) : à l’ouverture, l’icône, le nom et une barre d’avancement s’affichent tout de suite, au lieu d’une page blanche ; l’écran s’efface dès que l’appli est prête, et pas après une mise à jour.
