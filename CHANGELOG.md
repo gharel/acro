@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publié
+## 0.11.0 : 12 décembre 2026
 
 - **Écran de lancement** (spec 040) : à l’ouverture, l’icône, le nom et une barre d’avancement s’affichent tout de suite, au lieu d’une page blanche ; l’écran s’efface dès que l’appli est prête, et pas après une mise à jour.
 
