@@ -1,5 +1,9 @@
 # Journal des versions
 
+## Non publié
+
+- **Bat et Cannonball refaits d’après photos** : dans Bat, la base a les jambes au sol et les bras tendus, la voltige en boule en équilibre sur ses mains ; dans Cannonball, la voltige tête en bas, dos contre les tibias de la base, genoux repliés. Schémas, consignes et illustrations repris.
+
 ## 0.11.1 : 13 décembre 2026
 
 - **Groupé (tuck) repris** : la forme groupée tient ses tibias, coudes dans le bon sens ; dans Tuck Sit (sur les pieds, sur les mains, et inversés), la voltige s’appuie sur ses mains bras tendus, bassin décollé, genoux devant la poitrine, au lieu d’être assise bras pendants ; Cannonball en vraie boule ; dans Bat, la voltige tient ses chevilles.

@@ -98,3 +98,11 @@ Les illustrations de ces sept entrées, faites d’après les anciens schémas, 
 
 Le 13 décembre 2026, signalé : « la tête doit être droite, alignée avec le tronc ». La tête de la forme groupée et des voltiges de Tuck Sit suit désormais le haut du dos (forme : 15° de moins vers l’avant ; Tuck Sit : 7,5°). L’illustration de la forme groupée, tête penchée, a été refaite le même jour (graine 93, tête droite).
 
+## Bat et Cannonball repris d’après photos (13 décembre 2026)
+
+Signalé : « Bat et Cannonball ont l’air bizarres ». Vérifiés sur des photos publiques (capture `039-bat-cannonball-avant-apres.png`) :
+
+- **Bat** (manuel gratuit VanCityAcro, planche 39) : la base garde les jambes allongées au sol et tend les bras à la verticale ; la voltige, en boule, dos rond, tient ses chevilles et repose en équilibre sur les mains de la base. Le schéma la montrait sur les pieds de la base, mains sur la tête. Prise passée de `pieds-hanches` à `mains-dos`, description et consignes de la base réécrites.
+- **Cannonball** (photo d’Acrodemy) : jambes de la base verticales ; la voltige tête en bas, dos contre ses tibias, tête à sa poitrine, bras tendus vers ses pieds, genoux repliés, pieds en haut ; la base tient ses épaules. Le schéma avait les jambes de la voltige dépliées sur le côté.
+
+Illustrations refaites et relues (graine 92 pour les deux).
