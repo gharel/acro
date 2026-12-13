@@ -44,6 +44,7 @@ function normaliser(e) {
     statut: nomSeul(e) ? 'nom' : 'decrite',
     sources: [...new Set((e.sources ?? []).map((u) => (typeof u === 'string' ? u : u.url)).filter(Boolean))],
   };
+  if (e.numero) x.numero = e.numero;
   if (e.prise) x.prise = e.prise;
   if (e.niveau) x.niveau = e.niveau;
   if (e.pratique) x.pratique = e.pratique.toLowerCase();
@@ -309,5 +310,12 @@ const ids = new Set();
 for (const e of entrees) {
   if (ids.has(e.id)) throw new Error(`identifiant en double : ${e.id}`);
   ids.add(e.id);
+}
+// Numéros des formes et des figures (spec 041) : chacune le sien, jamais réutilisé ; une nouvelle prend le suivant.
+const numeros = new Map();
+for (const e of entrees.filter((x) => x.type === 'forme' || x.type === 'figure')) {
+  if (!Number.isInteger(e.numero) || e.numero < 1) throw new Error(`numéro manquant : ${e.id} (prendre le plus grand + 1)`);
+  if (numeros.has(e.numero)) throw new Error(`numéro ${e.numero} en double : ${numeros.get(e.numero)} et ${e.id}`);
+  numeros.set(e.numero, e.id);
 }
 console.log(`${entrees.length} entrées, ${noeuds.size} positions, ${passages.length} passages, ${Object.keys(pictos).length} pictogrammes, ${Object.keys(relues).length} illustrations`);

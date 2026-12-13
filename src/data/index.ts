@@ -29,6 +29,7 @@ function indexer(e: Entree): EntreeIndexee {
     noms: [plat(e.en), plat(e.fr)].filter(Boolean),
     alias: e.alias.map(plat),
     texte: plat([e.description.fr, e.description.en, e.famille, e.prise, ...(e.suite ?? []), e.de, e.vers].join(' ')),
+    ...(e.numero ? { num: String(e.numero) } : {}),
   };
   parId.set(e.id, x);
   return x;

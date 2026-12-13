@@ -1,5 +1,9 @@
 # Journal des versions
 
+## Non publié
+
+- **Numéros des formes et des figures** (spec 041) : chaque forme et chaque figure porte un numéro (formes 1 à 12, figures 13 à 272), affiché sur les cartes et dans la fiche ; taper un numéro dans la recherche ouvre la bonne.
+
 ## 0.11.2 : 13 décembre 2026
 
 - **Bat et Cannonball refaits d’après photos** : dans Bat, la base a les jambes au sol et les bras tendus, la voltige en boule en équilibre sur ses mains ; dans Cannonball, la voltige tête en bas, dos contre les tibias de la base, genoux repliés. Schémas, consignes et illustrations repris.

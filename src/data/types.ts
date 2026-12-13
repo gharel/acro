@@ -45,6 +45,8 @@ export interface Entree {
   fr: string | null;
   alias: string[];
   famille: string | null;
+  /** Numéro des formes et des figures (spec 041), stable, pour les repérer d’un coup d’œil. */
+  numero?: number;
   prise?: string;
   /** Contacts « base-voltige » calculés depuis le schéma (spec 034), pour les figures posées. */
   contacts?: string[];

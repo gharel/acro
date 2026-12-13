@@ -32,6 +32,7 @@ export interface Cherchable {
   noms: string[]; // noms principaux (à plat)
   alias: string[]; // alias (à plat)
   texte: string; // description et autres champs (à plat)
+  num?: string; // numéro de forme ou de figure (spec 041)
 }
 
 /**
@@ -127,6 +128,9 @@ export function variantes(q: string): string[] {
  *  La requête est aussi cherchée traduite (français ou anglais) : « bird » trouve Oiseau, « oiseau » trouve Bird on Hands. */
 export function rang(c: Cherchable, q: string): number | null {
   if (!q) return 0;
+  // Un numéro seul (« 12 », « n° 12 », « no 12 », « #12 ») ne trouve que la forme ou la figure qui le porte.
+  const num = /^(?:n[o°]?\.? ?|#)?(\d+)$/.exec(q.trim());
+  if (num) return c.num === num[1] ? 0 : null;
   let meilleur: number | null = null;
   for (const v of variantesEnCache(q)) {
     const r = rangSimple(c, v);

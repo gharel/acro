@@ -58,3 +58,14 @@ describe('recherche bilingue', () => {
     expect(variantes('handstand')).toContain('poirier');
   });
 });
+
+describe('recherche par numéro (spec 041)', () => {
+  const douze: Cherchable = { noms: ['front bird'], alias: [], texte: 'oiseau 12 pieds', num: '12' };
+  const autre: Cherchable = { noms: ['figure 12'], alias: [], texte: '', num: '120' };
+  it('un numéro seul trouve la figure qui le porte, et elle seule', () => {
+    for (const q of ['12', 'n 12', 'no 12', 'n12']) {
+      expect(rang(douze, q)).toBe(0);
+      expect(rang(autre, q)).toBeNull();
+    }
+  });
+});

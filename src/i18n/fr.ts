@@ -160,6 +160,7 @@ export const fr = {
   retirerFavori: 'Retirer des favoris',
   favoriAjoute: 'Ajoutée aux favoris.',
   favoriRetire: 'Retirée des favoris.',
+  numeroN: 'n°\u00a0{n}',
   aussiAppelee: 'Aussi appelée',
   famille: 'Famille',
   prise: 'Prise',

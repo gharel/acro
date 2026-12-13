@@ -155,6 +155,7 @@ export const en: Record<Cle, string> = {
   retirerFavori: 'Remove from favourites',
   favoriAjoute: 'Added to favourites.',
   favoriRetire: 'Removed from favourites.',
+  numeroN: 'No.\u00a0{n}',
   aussiAppelee: 'Also called',
   famille: 'Family',
   prise: 'Grip',

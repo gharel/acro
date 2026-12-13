@@ -73,7 +73,10 @@ export function CarteEntree({
   const autre = autreNom(e);
   const titres = (
     <div className={cn('min-w-0', onFavori && 'pr-9')}>
-      <h3 className="text-base leading-snug font-semibold break-words group-hover:underline">{n}</h3>
+      <h3 className="text-base leading-snug font-semibold break-words group-hover:underline">
+        {e.numero && <span className="mr-1.5 font-normal text-muted-foreground tabular-nums">{t('numeroN', { n: e.numero })}</span>}
+        {n}
+      </h3>
       {autre && <p className="text-sm break-words text-muted-foreground">{autre}</p>}
     </div>
   );

@@ -73,6 +73,7 @@ Toutes les familles de `docs/BIBLIOTHEQUE.md` saisies avec leurs schémas, picto
 | [038](038-cheveux-et-camaieu.md) | (codée) Cheveux à l’opposé du nez et camaïeu (haut, bas, cheveux) sur les schémas et les références d’illustration |
 | [039](039-equilibre-des-schemas.md) | (codée) Équilibre des schémas : centre de gravité, appuis au sol, formes de base reprises, 25 figures corrigées |
 | [040](040-ecran-de-lancement.md) | (codée) Écran de lancement : icône, nom et barre d’avancement dès l’ouverture, comme Hometastic |
+| [041](041-numeros-des-figures.md) | (codée) Numéros des formes et des figures : affichés, cherchables, stables |
 
 ## Modèle
 

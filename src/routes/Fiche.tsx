@@ -321,6 +321,7 @@ export default function Fiche() {
         titre={n}
         intro={
           <>
+            {e.numero && <span className="block text-sm text-muted-foreground tabular-nums">{t('numeroN', { n: e.numero })}</span>}
             {autre && <span className="block text-base text-foreground/80">{autre}</span>}
             {e.alias.length > 0 && (
               <span className="mt-1 block text-sm">
