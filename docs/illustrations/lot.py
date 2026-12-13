@@ -23,6 +23,8 @@ def lot(dossier: pathlib.Path, graine: int, ids: list[str]) -> None:
     manquantes = [i for i in ids if not (refs / f'{i}.png').exists()]
     if manquantes:
         subprocess.run(['node', str(ICI / 'refs.mjs'), str(refs), ','.join(manquantes)], check=True, cwd=RACINE)
+    # Tête de chaque personne et sol, dits à l’IA (orientation.mjs).
+    sens = json.loads(subprocess.run(['node', str(ICI / 'orientation.mjs'), ','.join(ids)], check=True, cwd=RACINE, capture_output=True, text=True, encoding='utf-8').stdout)
     debut = time.time()
     for n, i in enumerate(ids, 1):
         sortie = dossier / f'{i}-{graine}.png'
@@ -30,7 +32,7 @@ def lot(dossier: pathlib.Path, graine: int, ids: list[str]) -> None:
             continue
         personnes = len(poses[i]['personnes'])
         try:
-            generer(str(refs / f'{i}.png'), str(sortie), 'editorial', graine, '', personnes)
+            generer(str(refs / f'{i}.png'), str(sortie), 'editorial', graine, sens[i], personnes)
         except SystemExit as e:
             print(f'{i} : {e}', flush=True)
         reste = (time.time() - debut) / n * (len(ids) - n)
