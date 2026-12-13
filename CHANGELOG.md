@@ -1,6 +1,6 @@
 # Journal des versions
 
-## Non publié
+## 0.11.2 : 13 décembre 2026
 
 - **Bat et Cannonball refaits d’après photos** : dans Bat, la base a les jambes au sol et les bras tendus, la voltige en boule en équilibre sur ses mains ; dans Cannonball, la voltige tête en bas, dos contre les tibias de la base, genoux repliés. Schémas, consignes et illustrations repris.
 
