@@ -40,7 +40,7 @@ const chaine = (pts: [Pt, number][]) => pts.slice(1).map((q, i) => capsule(pts[i
  * de la personne. Les illustrations confondaient parfois le nez avec un chignon : les cheveux, à l’opposé du nez, et
  * le bas du corps plus foncé disent où sont la tête, le dos et les jambes.
  */
-export type Ton = 'haut' | 'bas' | 'cheveux';
+export type Ton = 'haut' | 'bas' | 'cheveux' | 'peau';
 interface Forme {
   d: string;
   t: Ton;
@@ -124,7 +124,7 @@ function habiller(p: Pose['personnes'][number]): Habit {
   const nez = p.face ? [] : [ellipse(at(pts.tete, dirTete + 90 * n + 14 * n, 5.3), 1.9, 1.4, dirTete + 90 * n)];
   // Cheveux à l’opposé du nez ; de face, une calotte sur le sommet.
   const meche = p.face ? cheveux(pts.tete, 5.9, 5.9, dirTete, dirTete + 90, 75, -75) : cheveux(pts.tete, 6.3, 5.5, dirTete, dirTete + 90 * n, 40, -150);
-  return { jambes, corps: formes, bras, tete: [...[cou, tete, ...nez].map(ton('haut')), ton('cheveux')(meche)] };
+  return { jambes, corps: formes, bras, tete: [...[cou, tete, ...nez].map(ton('peau')), ton('cheveux')(meche)] };
 }
 
 export type Cadre = [number, number, number];
@@ -273,6 +273,8 @@ export interface Palette {
   baseCheveux?: string;
   voltigeBas?: string;
   voltigeCheveux?: string;
+  /** Peau du visage et du cou (références des illustrations) ; à défaut, la couleur du rôle. */
+  peau?: string;
 }
 export const PALETTE_SCHEMA: Palette = {
   plein: 'currentColor',
@@ -292,6 +294,7 @@ function teinte(coul: Required<Palette>, role: Role, t: Ton): string {
   const r = role === 'voltige' ? 'voltige' : 'base';
   if (t === 'bas') return coul[`${r}Bas`] || coul[role];
   if (t === 'cheveux') return coul[`${r}Cheveux`] || coul[role];
+  if (t === 'peau') return coul.peau || coul[role];
   return coul[role];
 }
 
@@ -321,6 +324,7 @@ export function contenuSvg(d: Dessin, style: Style, uid: string, pal: Palette = 
     baseCheveux: '',
     voltigeBas: '',
     voltigeCheveux: '',
+    peau: '',
     ...pal,
   };
   const st = (prop: string, v: string) => `style="${prop}:${v}"`;

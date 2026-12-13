@@ -182,7 +182,7 @@
  ]},
  "fig-handstand-on-shoulders": {"sol":104, "personnes": [
    {"role":"base","hanche":[56,63.7],"tronc":-90,"tete":-90,"k":1,"pieds":0,"jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":-82.22,"b":-82.22},{"a":-82.22,"b":-82.22}]},
-   {"role":"voltige","tronc":90,"tete":90,"k":1,"pieds":"pointe","jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":106.13,"b":106.13},{"a":106.13,"b":106.13}],"hanche":[65,-22.24]}
+   {"role":"voltige","tronc":90,"tete":90,"k":1,"pieds":"pointe","jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":102.59,"b":76.42},{"a":102.59,"b":76.42}],"hanche":[56,-17.6]}
  ]},
  "fig-handstand-on-thighs": {"sol":103, "personnes": [
    {"role":"base","hanche":[30,83.48],"tronc":-95,"tete":-95,"k":1,"pieds":0,"jambes":[{"a":5,"b":125},{"a":5,"b":125}],"bras":[{"a":-18.88,"b":-110.94},{"a":-18.88,"b":-110.94}]},
@@ -284,9 +284,9 @@
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":172,"b":178},{"a":172,"b":178}],"k":1,"pieds":"flex","tete":180},
    {"role":"voltige","hanche":[66,51.3],"tronc":-90,"jambes":[{"a":180,"b":180},{"a":180,"b":180}],"bras":[{"a":-120,"b":-120},{"a":-60,"b":-60}],"k":-1,"tete":-90}
  ]},
- "fig-resting-bat": {"sol":104, "personnes": [
+ "fig-resting-bat": {"sol":104,"couches":[0,1], "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":-67.07,"b":-67.07},{"a":-67.07,"b":-67.07}]},
-   {"role":"voltige","hanche":[61,53.8],"tronc":112,"tete":100,"k":-1,"pieds":"pointe","jambes":[{"a":62,"b":66},{"a":62,"b":66}],"bras":[{"a":39.19,"b":-94.91},{"a":39.19,"b":-94.91}],"dos":-30}
+   {"role":"voltige","hanche":[61,53.8],"tronc":112,"tete":100,"k":-1,"pieds":"pointe","jambes":[{"a":62,"b":66},{"a":62,"b":66}],"bras":[{"a":-69.23,"b":65.24},{"a":-69.23,"b":65.24}],"dos":-30}
  ]},
  "fig-reverse-back-bird": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":172,"b":178},{"a":172,"b":178}]},

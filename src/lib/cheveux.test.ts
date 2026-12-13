@@ -23,7 +23,7 @@ describe('cheveux et camaïeu (spec 038)', () => {
         expect(tons.filter((t) => t === 'cheveux'), id).toHaveLength(1);
         if (p.face) return;
         const t = placer(p).tete;
-        const nez = centre(formes[tons.lastIndexOf('haut')]);
+        const nez = centre(formes[tons.lastIndexOf('peau')]);
         const meche = centre(formes[tons.indexOf('cheveux')]);
         const produit = (nez[0] - t[0]) * (meche[0] - t[0]) + (nez[1] - t[1]) * (meche[1] - t[1]);
         expect(produit, `${id} · ${p.role}`).toBeLessThan(0);

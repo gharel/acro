@@ -11,7 +11,7 @@ const page = await nav.newPage({ viewport: { width: 1024, height: 1024 } });
 for (const id of liste.split(',')) {
   if (!poses[id]) throw new Error(`pas de pose : ${id}`);
   // Camaïeu (spec 038) : haut, bas du corps plus foncé, cheveux foncés à l’opposé du nez.
-  const pal = { base: '#3b82f6', voltige: '#f97316', parade: '#3b82f6', sol: '#9dbcf0', baseBas: '#1d4ed8', baseCheveux: '#1e3a8a', voltigeBas: '#c2410c', voltigeCheveux: '#7c2d12' };
+  const pal = { base: '#3b82f6', voltige: '#f97316', parade: '#3b82f6', sol: '#9dbcf0', baseBas: '#1d4ed8', baseCheveux: '#1e3a8a', voltigeBas: '#c2410c', voltigeCheveux: '#7c2d12', peau: '#e8b48a' };
   const svg = versSvg(dessiner(poses[id], { contact: true }), 'deux', `ref-${id}`, pal).replace('<svg ', '<svg width="1024" height="1024" ');
   await page.setContent(`<body style="margin:0;background:#fff">${svg}</body>`);
   await page.screenshot({ path: `${out}/${id}.png`, clip: { x: 0, y: 0, width: 1024, height: 1024 } });
