@@ -169,6 +169,8 @@ export interface CoucheDessin {
   tons: Ton[];
   /** Formes des couches du dessus, à détourer dans celle-ci (lisere vide). */
   dessus: string[];
+  /** Membre du fond (spec 041) : un peu plus sombre. */
+  fond?: boolean;
 }
 export interface Dessin {
   cadre: Cadre;
@@ -188,6 +190,9 @@ export function developperCalques(pose: Pose, couches: Couche[] | undefined = po
   pose.personnes.forEach((_, i) => {
     if (!ordre.includes(i)) ordre.push(i);
   });
+  // Profondeur (spec 041) : sans partie placée à la main, les membres du fond de chacun passent sous les troncs et
+  // les têtes, les membres de devant au-dessus, dans l’ordre inverse des personnes.
+  if (!ordre.some((c) => typeof c === 'string')) return profondeur(pose, ordre as number[]);
   const aPart = new Set<Couche>(ordre.filter((c) => typeof c === 'string'));
   const sortie: Couche[] = [];
   for (const c of ordre) {
@@ -203,6 +208,28 @@ export function developperCalques(pose: Pose, couches: Couche[] | undefined = po
   return sortie;
 }
 
+/** Vue de profil d’une personne : un membre devant (indice 0), un au fond (indice 1). */
+const deProfil = (pose: Pose, i: number) => (pose.vue ?? 'profil') === 'profil' && !pose.personnes[i].face;
+
+/** Ordre par profondeur : membres du fond, troncs et têtes, membres de devant. */
+export function profondeur(pose: Pose, personnes: number[]): Couche[] {
+  const membres = (c: number, j: 0 | 1): Couche[] => {
+    const p = pose.personnes[c];
+    return [...(p.jambes[j] ? [`jambe${j}:${c}` as Couche] : []), ...(p.bras[j] ? [`bras${j}:${c}` as Couche] : [])];
+  };
+  const fond = personnes.filter((c) => deProfil(pose, c)).flatMap((c) => membres(c, 1));
+  const milieu = personnes.flatMap((c): Couche[] =>
+    deProfil(pose, c)
+      ? [c, `tete:${c}`]
+      : [...pose.personnes[c].jambes.map((_, j): Couche => `jambe${j as 0 | 1}:${c}`), c, ...pose.personnes[c].bras.map((_, j): Couche => `bras${j as 0 | 1}:${c}`), `tete:${c}`],
+  );
+  const devant = [...personnes].reverse().filter((c) => deProfil(pose, c)).flatMap((c) => membres(c, 0));
+  return [...fond, ...milieu, ...devant];
+}
+
+/** Membre du fond d’une personne de profil, dessiné un peu plus sombre. */
+export const auFond = (pose: Pose, c: Couche) => typeof c === 'string' && /^(bras|jambe)1:/.test(c) && deProfil(pose, personneDe(c));
+
 /** Personne d’une couche. */
 export const personneDe = (c: Couche) => (typeof c === 'number' ? c : Number(PARTIE_COUCHE.exec(c)![2]));
 
@@ -216,24 +243,20 @@ export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {
     if (partie === 'tete') return h.tete;
     return (partie.startsWith('bras') ? h.bras : h.jambes)[Number(partie.slice(-1))] ?? [];
   };
-  // Une couche est détourée par les couches du dessus des autres personnes, jamais par ses propres parties.
-  // contact : chaque personne entière, une couche chacune (références des illustrations).
+  const brutes = developperCalques(pose).map((c) => ({ qui: personneDe(c), formes: formesDe(c), role: pose.personnes[personneDe(c)].role, fond: auFond(pose, c) }));
+  // contact : même ordre par profondeur (spec 041), sans détourage (références des illustrations).
   if (o.contact)
     return {
       cadre: o.cadre ?? cadre([pose]),
       ...(pose.sol !== undefined ? { sol: pose.sol } : {}),
       ...objetsDe(pose),
-      couches: hab.map((h, i) => {
-        const tout = [...h.jambes.flat(), ...h.corps, ...h.bras.flat(), ...h.tete];
-        return { role: pose.personnes[i].role, formes: tout.map((x) => x.d), tons: tout.map((x) => x.t), dessus: [] };
-      }),
+      couches: brutes.map((b) => ({ role: b.role, formes: b.formes.map((x) => x.d), tons: b.formes.map((x) => x.t), dessus: [], ...(b.fond ? { fond: true } : {}) })),
     };
-  const brutes = developperCalques(pose).map((c) => ({ qui: personneDe(c), formes: formesDe(c), role: pose.personnes[personneDe(c)].role }));
   // Une couche est détourée par les couches du dessus des autres personnes, jamais par ses propres parties ; des
   // parties voisines d’une même personne ne font qu’une couche (SVG plus léger, même dessin).
   const couches: CoucheDessin[] = [];
   brutes.forEach((b, n) => {
-    if (n > 0 && brutes[n - 1].qui === b.qui) {
+    if (n > 0 && brutes[n - 1].qui === b.qui && brutes[n - 1].fond === b.fond) {
       couches[couches.length - 1].formes.push(...b.formes.map((x) => x.d));
       couches[couches.length - 1].tons.push(...b.formes.map((x) => x.t));
     } else
@@ -241,6 +264,7 @@ export function dessiner(pose: Pose, o: { cadre?: Cadre; contact?: boolean } = {
         role: b.role,
         formes: b.formes.map((x) => x.d),
         tons: b.formes.map((x) => x.t),
+        ...(b.fond ? { fond: true } : {}),
         dessus: brutes
           .slice(n + 1)
           .filter((x) => x.qui !== b.qui)
@@ -342,11 +366,11 @@ export function contenuSvg(d: Dessin, style: Style, uid: string, pal: Palette = 
       })
       .join('');
   } else {
-    d.couches.forEach(({ formes, tons, role, dessus }, n) => {
-      let attr = '';
+    d.couches.forEach(({ formes, tons, role, dessus, fond }, n) => {
+      let attr = fond && style !== 'plein' ? ' style="filter:brightness(0.78)"' : '';
       if (dessus.length) {
         defs += `<mask id="${uid}-${n}" maskUnits="userSpaceOnUse" x="${f(vx)}" y="${f(vy)}" width="${f(c)}" height="${f(c)}"><rect x="${f(vx)}" y="${f(vy)}" width="${f(c)}" height="${f(c)}" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="${lisere(style)}" stroke-linejoin="round">${dessus.map((x) => `<path d="${x}"/>`).join('')}</g></mask>`;
-        attr = ` mask="url(#${uid}-${n})"`;
+        attr += ` mask="url(#${uid}-${n})"`;
       }
       if (style === 'plein') corps += `<g${attr} ${st('fill', coul.plein)}>${formes.map((x) => `<path d="${x}"/>`).join('')}</g>`;
       else {

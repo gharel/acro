@@ -154,19 +154,19 @@ describe('calques (spec 035)', () => {
   });
   it('monter une personne passe tout son bloc au-dessus de l’autre', () => {
     const p = duo();
-    const e = monterPersonne(developperCalques(p), 0, 1);
+    const e = monterPersonne(developperCalques(p), 0, 1, p);
     expect(e.indexOf(0)).toBeGreaterThan(e.indexOf(1));
-    expect(e.slice(-6).every((c) => c === 0 || String(c).endsWith(':0'))).toBe(true);
+    // Profondeur (spec 041) : les membres de devant suivent l’ordre inverse des personnes.
+    expect(e.slice(-2).every((c) => String(c).endsWith(':1'))).toBe(true);
     expect(compacterCalques(p, e)).toEqual([1, 0]);
   });
   it('un bras au-dessus de l’autre personne la détoure, jamais son propre corps', () => {
     const p = duo();
     const m = [...developperCalques(p).filter((c) => c !== 'bras1:0'), 'bras1:0' as const];
     const d = dessiner({ ...p, couches: m });
-    expect(d.couches).toHaveLength(3);
-    const voltige = dessiner({ ...p, personnes: [p.personnes[1]] }).couches[0].formes;
-    expect([...d.couches[0].dessus].sort()).toEqual([...voltige].sort());
-    expect(d.couches[1].dessus).toEqual(d.couches[2].formes);
-    expect(d.couches[2].dessus).toEqual([]);
+    const bras = d.couches.at(-1)!;
+    expect(bras.dessus).toEqual([]);
+    for (const c of d.couches.slice(0, -1))
+      expect(bras.formes.every((x) => c.dessus.includes(x))).toBe(c.role === 'voltige');
   });
 });

@@ -1,6 +1,6 @@
 // Retouche des schémas (spec 035) : pivoter un membre autour de son articulation, tourner une personne entière,
 // réordonner les calques (personnes et parties). Module sans dépendance d’interface.
-import { developperCalques, personneDe } from "./corps.ts";
+import { developperCalques, personneDe, profondeur } from "./corps.ts";
 import type { Vue } from "./objets.ts";
 import {
   ang,
@@ -88,6 +88,10 @@ export function compacterCalques(
   pose: Pose,
   complet: Couche[],
 ): Couche[] | undefined {
+  // Ordre par profondeur (spec 041) : seul l’ordre des personnes est gardé.
+  const gens = complet.filter((c): c is number => typeof c === "number");
+  if (memes(profondeur(pose, gens), complet))
+    return memes(gens, pose.personnes.map((_, i) => i)) ? undefined : gens;
   let l = [...complet];
   // Retraits répétés jusqu’à ce qu’aucun ne passe (l’ordre des retraits compte : jambe 2 avant jambe 1).
   for (let change = true; change;) {
@@ -127,8 +131,17 @@ export function monterPersonne(
   complet: Couche[],
   qui: number,
   sens: 1 | -1,
+  pose?: Pose,
 ): Couche[] {
   const corps = complet.indexOf(qui);
+  const gens = complet.filter((c): c is number => typeof c === "number");
+  // Ordre par profondeur (spec 041) : la personne change de rang, ses membres suivent la règle.
+  if (pose && memes(profondeur(pose, gens), complet)) {
+    const i = gens.indexOf(qui), j = i + sens;
+    if (j < 0 || j >= gens.length) return complet;
+    [gens[i], gens[j]] = [gens[j], gens[i]];
+    return profondeur(pose, gens);
+  }
   // Personnes classées par la place de leur corps.
   const ordre = complet.filter((c): c is number => typeof c === "number");
   const voisine = ordre[ordre.indexOf(qui) + sens];

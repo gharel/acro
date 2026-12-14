@@ -1086,7 +1086,7 @@ export function EditeurPose({
                     variant="outline"
                     size="sm"
                     disabled={rang < 0 || rang >= ordrePersonnes.length - 1}
-                    onClick={() => changerCalques(monterPersonne(complet, choix.p, 1))}
+                    onClick={() => changerCalques(monterPersonne(complet, choix.p, 1, pose))}
                   >
                     <BringToFront aria-hidden="true" />
                     {t("passerDevant")}
@@ -1096,7 +1096,7 @@ export function EditeurPose({
                     variant="outline"
                     size="sm"
                     disabled={rang <= 0}
-                    onClick={() => changerCalques(monterPersonne(complet, choix.p, -1))}
+                    onClick={() => changerCalques(monterPersonne(complet, choix.p, -1, pose))}
                   >
                     <SendToBack aria-hidden="true" />
                     {t("passerDerriere")}

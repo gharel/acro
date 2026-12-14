@@ -63,12 +63,11 @@ describe('amplitudes des articulations (spec 035)', () => {
 describe('tête tournée (spec 035)', () => {
   it('le nez passe de l’autre côté, la pose reste valide', () => {
     const p = debout();
-    const avant = dessiner({ personnes: [p] }).couches[0].formes;
-    const apres = dessiner({ personnes: [{ ...p, regard: -1 }] }).couches[0].formes;
-    // Les deux dernières formes sont le nez et les cheveux (spec 038) : les deux changent de côté, le reste ne bouge pas.
-    expect(apres.at(-1)).not.toBe(avant.at(-1));
-    expect(apres.at(-2)).not.toBe(avant.at(-2));
-    expect(apres.slice(0, -2)).toEqual(avant.slice(0, -2));
+    const avant = dessiner({ personnes: [p] }).couches.flatMap((c) => c.formes);
+    const apres = dessiner({ personnes: [{ ...p, regard: -1 }] }).couches.flatMap((c) => c.formes);
+    // Le nez et les cheveux (spec 038) changent de côté, le reste ne bouge pas.
+    expect(apres).toHaveLength(avant.length);
+    expect(apres.filter((x, i) => x !== avant[i])).toHaveLength(2);
     expect(poseValide({ personnes: [{ ...p, regard: -1 }] })).toBe(true);
     expect(poseValide({ personnes: [{ ...p, regard: 2 }] })).toBe(false);
   });

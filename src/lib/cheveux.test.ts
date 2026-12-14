@@ -17,14 +17,17 @@ const centre = (d: string): [number, number] => {
 describe('cheveux et camaïeu (spec 038)', () => {
   it('chaque personne a des cheveux, à l’opposé du nez quand elle est de profil', () => {
     for (const [id, pose] of Object.entries(poses as unknown as Record<string, Pose>)) {
-      const d = dessiner(pose, { contact: true });
-      pose.personnes.forEach((p, i) => {
-        const { formes, tons } = d.couches[i];
+      pose.personnes.forEach((p) => {
+        // Une personne seule : ses parties sont réparties en couches par profondeur (spec 041).
+        const d = dessiner({ ...pose, personnes: [p], couches: undefined }, { contact: true });
+        const tons = d.couches.flatMap((c) => c.tons);
+        // Couche de la tête : celle des cheveux, dont le nez est la dernière forme « peau ».
+        const tete = d.couches.find((c) => c.tons.includes('cheveux'))!;
         expect(tons.filter((t) => t === 'cheveux'), id).toHaveLength(1);
         if (p.face) return;
         const t = placer(p).tete;
-        const nez = centre(formes[tons.lastIndexOf('peau')]);
-        const meche = centre(formes[tons.indexOf('cheveux')]);
+        const nez = centre(tete.formes[tete.tons.lastIndexOf('peau')]);
+        const meche = centre(tete.formes[tete.tons.indexOf('cheveux')]);
         const produit = (nez[0] - t[0]) * (meche[0] - t[0]) + (nez[1] - t[1]) * (meche[1] - t[1]);
         expect(produit, `${id} · ${p.role}`).toBeLessThan(0);
       });
@@ -52,13 +55,14 @@ describe('cheveux et camaïeu (spec 038)', () => {
 
   it('jambes et bassin en teinte « bas », bras et tête en « haut »', () => {
     const pose = (poses as unknown as Record<string, Pose>)['fig-throne'];
-    const d = dessiner(pose, { contact: true });
-    const tons = d.couches[0].tons;
-    // Deux jambes (cuisse, deux segments de mollet, pied) puis le bassin.
-    expect(tons.slice(0, 9).every((t) => t === 'bas')).toBe(true);
-    expect(tons[9]).toBe('haut');
-    expect(tons.at(-1)).toBe('cheveux');
-    expect(tons.filter((t) => t === 'haut').length).toBeGreaterThan(5);
+    // De profil (spec 041) : jambe et bras du fond, tronc, tête, jambe et bras de devant.
+    const c = dessiner({ ...pose, personnes: [pose.personnes[0]], couches: undefined }, { contact: true }).couches.map((x) => x.tons);
+    expect(c).toHaveLength(6);
+    for (const j of [0, 4]) expect(c[j].every((t) => t === 'bas')).toBe(true);
+    for (const j of [1, 5]) expect(c[j].every((t) => t === 'haut' || t === 'peau')).toBe(true);
+    expect(c[2]).toContain('bas');
+    expect(c[2]).toContain('haut');
+    expect(c[3].at(-1)).toBe('cheveux');
   });
 
   it('le rendu « deux » emploie les teintes du camaïeu, le rendu « plein » une seule couleur', () => {
