@@ -1,7 +1,9 @@
 # Journal des versions
 
-## Non publié
+## 0.11.3 : 15 décembre 2026
 
+- **Schémas corrigés** : bras et jambes dessinés dans l’ordre de la profondeur (membres du fond plus foncés, cachés par la tête et le tronc), un bras de chaque côté du partenaire ; Handstand on Biceps (base assise, avant-bras cachés), Handstand on Ankles (base assise jambes tendues), Handstand on Triceps (bras croisés) et plusieurs prises de mains repris d’après photos ; un test vérifie la profondeur des membres.
+- **Dix illustrations refaites** d’après ces schémas, relues une à une.
 - **Numéros des formes et des figures** (spec 041) : chaque forme et chaque figure porte un numéro (formes 1 à 12, figures 13 à 272), affiché sur les cartes et dans la fiche ; taper un numéro dans la recherche ouvre la bonne.
 
 ## 0.11.2 : 13 décembre 2026
