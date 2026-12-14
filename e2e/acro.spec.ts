@@ -301,22 +301,22 @@ test('premier lancement : vitrine, puis bienvenue accessible, puis accueil', asy
 test('recherche tolérante : une faute de frappe et l’anglais trouvent la figure', async ({ page }) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/bibliotheque?q=%C3%A9toille');
-  await expect(page.getByRole('link', { name: /^Étoile Star/ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /^n°.\d+\s?Étoile Star/ }).first()).toBeVisible();
   await page.goto('./#/bibliotheque?q=thron&t=figure');
-  await expect(page.getByRole('link', { name: /^Trône/ }).first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /^n°.\d+\s?Trône/ }).first()).toBeVisible();
 });
 
 test('appuis : écarter les pieds de la voltige dans les mains de la base (spec 034)', async ({ page }) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/bibliotheque?t=figure&q=foot%20to%20hand');
-  await expect(page.getByRole('heading', { name: 'Foot to Hand', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^n°.\d+\s?Foot to Hand$/ })).toBeVisible();
   await page.getByRole('button', { name: /^Filtres/ }).click();
   await page.getByRole('radio', { name: 'Écarter' }).click();
   await page.getByRole('toolbar', { name: 'La base porte avec ses…' }).getByRole('button', { name: 'Mains' }).click();
   await page.getByRole('toolbar', { name: '… sur la voltige, au niveau de…' }).getByRole('button', { name: 'Pieds' }).click();
   await expect(page).toHaveURL(/ax=1/);
   await expect(page.getByRole('button', { name: /^Retirer le filtre Sans.: La base porte avec ses… · Mains/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Foot to Hand', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /^n°.\d+\s?Foot to Hand$/ })).toHaveCount(0);
 });
 
 test('atelier : une étape se range au clavier par sa poignée', async ({ page }) => {
