@@ -112,7 +112,7 @@ function habiller(p: Pose['personnes'][number]): Habit {
     const Sh = pts.epaulesMembres[i],
       E = pts.coudes[i];
     const d = dirMain(p, i, E, M);
-    return [capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9), ellipse(at(M, d, 2.2), 2.7, 1.9, d)].map(ton('haut'));
+    return [...[capsule(Sh, 3.3, E, 2.5), capsule(E, 2.5, M, 1.9)].map(ton('haut')), ton('peau')(ellipse(at(M, d, 2.2), 2.7, 1.9, d))];
   });
   // Cou et tête.
   const dirTete = ang(S, pts.tete);

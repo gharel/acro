@@ -48,7 +48,7 @@ def generer(ref, sortie, style, graine=7, scene='', personnes=2):
       invite = (f'Redraw the acroyoga pose shown in <ref_image_0> as {STYLES[style]}. Keep exactly the same pose, the same contact points between the two people, '
               'the same limb positions and the same framing, with feet and hands firmly touching where they touch in the reference. The blue figure is the base, the orange figure is the flyer; do not use blue or orange anywhere, hair is dark plum or brown.')
     # Visages (retours du 13 décembre 2026) : la peau beige de la référence, jamais la couleur des vêtements.
-    invite += ' Faces, necks and hands have a warm natural skin tone like the beige heads of the reference, clearly different from the clothes.'
+    invite += ' Faces, necks and hands have a warm natural skin tone like the beige heads of the reference, clearly different from the clothes. Every arm is drawn whole from shoulder to hand, in the same place as in the reference, clearly separate from the torso and from the other person, never merged with another limb.'
     if scene:
         invite += ' ' + scene
     if image is None:

@@ -14,6 +14,45 @@ const cote = (a) => {
 };
 const NOMS = { base: 'blue base', voltige: 'orange flyer', parade: 'spotter' };
 
+// Bras (retours du 14 décembre 2026 : bras manquants, fusionnés, en trop) : chaque bras dit à l’IA, avec sa direction,
+// tendu ou plié, et ce que touche la main ; deux bras confondus de profil sont dits ensemble.
+const PARTIES = { tete: 'head', epaules: 'shoulders', hanche: 'hips', genoux: 'knees', pieds: 'feet', mains: 'hands', coudes: 'elbows' };
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+function touche(pose, i, m) {
+  let mieux = null;
+  pose.personnes.forEach((o, j) => {
+    if (j === i) return;
+    const q = placer(o);
+    const mil = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    q.cuisses = q.genoux.map((g) => mil(q.hanche, g));
+    q.hautBras = q.coudes.map((c, k) => mil(q.epaulesMembres[k], c));
+    q.tronc = [mil(q.hanche, q.epaules)];
+    for (const [k, nom] of Object.entries({ ...PARTIES, cuisses: 'thighs', hautBras: 'upper arms', tronc: 'torso' }))
+      for (const pt of Array.isArray(q[k][0]) ? q[k] : [q[k]]) {
+        const d = dist(m, pt);
+        if (d < 6 && (!mieux || d < mieux.d)) mieux = { d, s: `the ${NOMS[o.role] ?? o.role}'s ${nom}` };
+      }
+  });
+  if (mieux) return mieux.s;
+  if (pose.sol !== undefined && m[1] > pose.sol - 5) return 'the floor';
+  return null;
+}
+export function bras(pose) {
+  return pose.personnes.map((p, i) => {
+    const q = placer(p);
+    const qui = `the ${NOMS[p.role] ?? p.role}`;
+    const un = (k) => {
+      const m = q.mains[k], e = q.epaulesMembres[k];
+      const tendu = dist(e, m) > 0.9 * (dist(e, q.coudes[k]) + dist(q.coudes[k], m));
+      const t = touche(pose, i, m);
+      return `${tendu ? 'straight' : 'bent at the elbow'}, the hand going ${cote(ang(e, m))} from the shoulder${t ? ` to ${t}` : ''}`;
+    };
+    const a = un(0), b = q.mains.length > 1 ? un(1) : a;
+    const mots = Object.keys(pose.personnes).length > 1 ? `${qui[0].toUpperCase()}${qui.slice(1)}` : 'The person';
+    return a === b ? `${mots} has exactly two arms, side by side and both visible: ${a}.` : `${mots} has exactly two arms, both visible: one ${a}; the other ${b}.`;
+  });
+}
+
 /** Phrase sur la tête de chaque personne et le sol, en anglais, pour l’invite. */
 export function orientation(pose) {
   const n = pose.personnes.length;
@@ -26,7 +65,7 @@ export function orientation(pose) {
     const visage = cote(dt + 90 * (p.k ?? 1) * (p.regard ?? 1));
     return `${qui} has the head ${sens}, seen in profile with the face and nose pointing ${visage} and the hair on the opposite side`;
   });
-  let s = `Head check: ${phrases.join('; ')}. Never draw a bun or ponytail that could look like a nose.`;
+  let s = `Head check: ${phrases.join('; ')}. Never draw a bun or ponytail that could look like a nose. ${bras(pose).join(' ')}`;
   if (pose.sol !== undefined) s += ' The floor is one straight line across the whole width of the image; every hand, foot, knee or head that touches the floor rests on that line, never past its ends.';
   return s;
 }
