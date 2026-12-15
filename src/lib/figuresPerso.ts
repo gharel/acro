@@ -42,12 +42,17 @@ export type ContenuFigure = z.infer<typeof SchemaContenuFigure>;
 
 export const SchemaFigurePerso = SchemaContenuFigure.extend({
   id: z.string().regex(/^perso-[a-z0-9-]{1,60}$/),
+  /** Numéro stable (plus grand + 1 à la création, jamais réutilisé) ; absent des figures créées avant son ajout, qui le reçoivent au chargement. */
+  numero: z.number().int().min(1).optional(),
   cree: z.number(),
   modifie: z.number(),
 }).refine((f) => !!(f.fr || f.en), { message: 'nom', path: ['fr'] });
 export type FigurePerso = z.infer<typeof SchemaFigurePerso>;
 
 /** Nom affiché : le français s’il est donné, sinon l’anglais (même règle que la bibliothèque, spec 003). */
+/** Numéro à donner à une nouvelle figure personnelle : le plus grand déjà pris + 1. */
+export const prochainNumero = (figures: Pick<FigurePerso, 'numero'>[]) => Math.max(0, ...figures.map((f) => f.numero ?? 0)) + 1;
+
 export const nomFigure = (f: Pick<ContenuFigure, 'fr' | 'en'>) => f.fr || f.en || '';
 
 /** Entrée de la bibliothèque correspondante : même fiche, même recherche, même atelier que les autres figures. */
@@ -62,6 +67,7 @@ export function versEntree(f: FigurePerso): Entree {
   return {
     id: f.id,
     type: 'figure',
+    ...(f.numero ? { numero: f.numero } : {}),
     en: f.en || f.fr || '',
     fr: f.fr || null,
     alias: f.alias,
@@ -101,10 +107,11 @@ export function ajoutsGraphe(figures: FigurePerso[], noeuds: Map<string, Noeud>)
   return { noeuds: ajoutes, passages };
 }
 
-/** Lien de partage : la figure seule, compressée ; l’identifiant et les dates restent sur l’appareil. */
+/** Lien de partage : la figure seule, compressée ; l’identifiant, le numéro et les dates restent sur l’appareil. */
 export function encoderFigure(f: FigurePerso): string {
-  const { id: _id, cree: _cree, modifie: _modifie, ...contenu } = f;
+  const { id: _id, numero: _numero, cree: _cree, modifie: _modifie, ...contenu } = f;
   void _id;
+  void _numero;
   void _cree;
   void _modifie;
   const propre = Object.fromEntries(Object.entries(SchemaContenuFigure.parse(contenu)).filter(([, v]) => v !== undefined && v !== '' && !(Array.isArray(v) && !v.length)));

@@ -1,7 +1,7 @@
 // Chargement de la bibliothèque par tranches (spec 021) : chaque groupe est un fichier chargé à la demande.
 import { useEffect, useState } from 'react';
 import { Graphe, type DonneesGraphe } from '@/lib/graphe';
-import { ajoutsGraphe, estPerso, versEntree, type FigurePerso } from '@/lib/figuresPerso';
+import { ajoutsGraphe, estPerso, prochainNumero, versEntree, type FigurePerso } from '@/lib/figuresPerso';
 import { plat, type Cherchable } from '@/lib/texte';
 import type { Entree, Groupe, Illustration, Picto, Terme } from './types';
 import type { Pose } from '@/lib/pose';
@@ -52,6 +52,16 @@ export async function chargerFiguresPerso(): Promise<FigurePerso[]> {
 }
 export async function chargerPersos(): Promise<EntreeIndexee[]> {
   const figures = await chargerFiguresPerso();
+  // Figures créées avant les numéros : dans l’ordre de création, à la suite des numéros déjà pris.
+  const sans = figures.filter((f) => !f.numero).sort((a, b) => a.cree - b.cree);
+  if (sans.length) {
+    const { db } = await import('@/db/db');
+    let n = prochainNumero(figures);
+    for (const f of sans) {
+      f.numero = n++;
+      await db.figuresPerso.update(f.id, { numero: f.numero });
+    }
+  }
   for (const k of persosConnus) parId.delete(k);
   persosConnus = figures.map((f) => f.id);
   return figures.map((f) => indexer(versEntree(f)));

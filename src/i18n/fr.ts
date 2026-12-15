@@ -161,6 +161,8 @@ export const fr = {
   favoriAjoute: 'Ajoutée aux favoris.',
   favoriRetire: 'Retirée des favoris.',
   numeroN: 'n°\u00a0{n}',
+  numeroTypeId: '{type} n°\u00a0{n}',
+  type_perso: 'Figure perso',
   aussiAppelee: 'Aussi appelée',
   famille: 'Famille',
   prise: 'Prise',

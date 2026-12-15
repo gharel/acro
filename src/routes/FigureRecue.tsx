@@ -11,7 +11,7 @@ import { useI18n } from '@/i18n';
 import { useGroupes } from '@/data';
 import { db } from '@/db/db';
 import { nouvelId } from '@/lib/enchainements';
-import { decoderFigure, estPerso, nomFigure, PREFIXE_PERSO, SchemaFigurePerso } from '@/lib/figuresPerso';
+import { decoderFigure, estPerso, nomFigure, PREFIXE_PERSO, prochainNumero, SchemaFigurePerso } from '@/lib/figuresPerso';
 import { maintenant } from '@/lib/utils';
 
 export default function FigureRecue() {
@@ -44,7 +44,7 @@ export default function FigureRecue() {
       .toLowerCase()
       .replace(/[^a-z0-9-]/g, '')
       .slice(0, 36)}`;
-    const f = SchemaFigurePerso.parse({ ...recue, ...liens, id, cree: maintenant(), modifie: maintenant() });
+    const f = SchemaFigurePerso.parse({ ...recue, ...liens, id, numero: prochainNumero(await db.figuresPerso.toArray()), cree: maintenant(), modifie: maintenant() });
     await db.figuresPerso.put(f);
     toast(t('figureAjoutee'));
     aller(`/fiche/${id}`, { replace: true });

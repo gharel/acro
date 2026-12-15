@@ -19,7 +19,7 @@ import type { Pose } from '@/lib/pose';
 import type { Cle } from '@/i18n/fr';
 import { db } from '@/db/db';
 import { nouvelId } from '@/lib/enchainements';
-import { PREFIXE_PERSO, SchemaFigurePerso, type ContenuFigure, type FigurePerso } from '@/lib/figuresPerso';
+import { PREFIXE_PERSO, prochainNumero, SchemaFigurePerso, type ContenuFigure, type FigurePerso } from '@/lib/figuresPerso';
 import { maintenant } from '@/lib/utils';
 import Introuvable from './Introuvable';
 
@@ -100,6 +100,7 @@ function Formulaire({ existante, tout }: { existante: FigurePerso | null; tout: 
         .filter(Boolean)
         .slice(0, 5),
       id,
+      numero: existante?.numero ?? prochainNumero(await db.figuresPerso.toArray()),
       cree: existante?.cree ?? maintenant(),
       modifie: maintenant(),
     });

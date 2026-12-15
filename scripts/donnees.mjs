@@ -311,11 +311,13 @@ for (const e of entrees) {
   if (ids.has(e.id)) throw new Error(`identifiant en double : ${e.id}`);
   ids.add(e.id);
 }
-// Numéros des formes et des figures (spec 041) : chacune le sien, jamais réutilisé ; une nouvelle prend le suivant.
+// Numéros (spec 041, étendus à tous les types) : une série par type, figures et formes partageant la leur ; jamais réutilisés, une nouvelle entrée prend le plus grand + 1.
 const numeros = new Map();
-for (const e of entrees.filter((x) => x.type === 'forme' || x.type === 'figure')) {
-  if (!Number.isInteger(e.numero) || e.numero < 1) throw new Error(`numéro manquant : ${e.id} (prendre le plus grand + 1)`);
-  if (numeros.has(e.numero)) throw new Error(`numéro ${e.numero} en double : ${numeros.get(e.numero)} et ${e.id}`);
-  numeros.set(e.numero, e.id);
+for (const e of entrees) {
+  const serie = e.type === 'forme' ? 'figure' : e.type;
+  if (!Number.isInteger(e.numero) || e.numero < 1) throw new Error(`numéro manquant : ${e.id} (prendre le plus grand + 1 dans la série ${serie})`);
+  const k = serie + ':' + e.numero;
+  if (numeros.has(k)) throw new Error(`numéro ${e.numero} en double (${serie}) : ${numeros.get(k)} et ${e.id}`);
+  numeros.set(k, e.id);
 }
 console.log(`${entrees.length} entrées, ${noeuds.size} positions, ${passages.length} passages, ${Object.keys(pictos).length} pictogrammes, ${Object.keys(relues).length} illustrations`);

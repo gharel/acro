@@ -322,7 +322,11 @@ export default function Fiche() {
         titre={n}
         intro={
           <>
-            {e.numero && <span className="block text-sm text-muted-foreground tabular-nums">{t('numeroN', { n: e.numero })}</span>}
+            {e.numero && (
+              <span className="block select-text text-sm text-muted-foreground tabular-nums">
+                {t('numeroTypeId', { type: t(e.perso ? 'type_perso' : `type_${e.type}`), n: e.numero })} <span aria-hidden="true">·</span> <span className="font-mono text-xs">{e.id}</span>
+              </span>
+            )}
             {autre && <span className="block text-base text-foreground/80">{autre}</span>}
             {e.alias.length > 0 && (
               <span className="mt-1 block text-sm">
