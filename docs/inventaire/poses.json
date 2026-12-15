@@ -261,7 +261,7 @@
    {"role":"voltige","hanche":[97,97.8],"tronc":-95,"tete":-95,"k":-1,"pieds":"flex","jambes":[{"a":180,"b":180},{"a":180,"b":180}],"bras":[{"a":166.36,"b":166.36},{"a":166.36,"b":166.36}]}
  ]},
  "fig-partner-handstand-guided": {"sol":104, "personnes": [
-   {"role":"base","hanche":[58,63.4],"tronc":-92,"tete":-110,"k":-1,"pieds":"flex","jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":-122.01,"b":-101.98},{"a":-112.01,"b":-91.98}]},
+   {"role":"base","hanche":[58,63.4],"tronc":-92,"tete":-110,"k":-1,"pieds":"flex","jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":-122.01,"b":-101.98},{"a":97.38,"b":-154.09}]},
    {"role":"voltige","hanche":[41,46.62],"tronc":90,"tete":95,"k":1,"jambes":[{"a":-84,"b":-84},{"a":-84,"b":-84}],"bras":[{"a":92.12,"b":92.12},{"a":102.12,"b":102.12}]}
  ]},
  "fig-partner-savasana": {"vue":"dessus", "personnes": [
@@ -354,7 +354,7 @@
  ]},
  "fig-reverse-shoulderstand-with-forearm-hold": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-52.11,"b":78.17},{"a":-52.11,"b":78.17}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","tronc":90,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":81.67,"b":110.86},{"a":81.67,"b":110.86}],"k":-1,"hanche":[34,38.8],"tete":90}
+   {"role":"voltige","tronc":90,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":90,"b":90},{"a":90,"b":90}],"k":-1,"hanche":[34,38.8],"tete":90}
  ]},
  "fig-reverse-star": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":4,"b":4},{"a":4,"b":4}],"k":1,"pieds":"flex","tete":180},
