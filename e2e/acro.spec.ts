@@ -857,4 +857,10 @@ test('les bases : un intertitre par type, chacun sa série de numéros', async (
   await remplir(page, { langue: 'fr', theme: 'light' });
   await page.goto('./#/bibliotheque?t=bases');
   for (const n of [/^Rôles/, /^Formes du corps/, /^Notions partagées/]) await expect(page.getByRole('heading', { level: 2, name: n })).toBeVisible();
+  // Chaque type des bases se choisit aussi seul dans le sélecteur de type.
+  await page.getByRole('combobox', { name: /type/i }).click();
+  await page.getByRole('option', { name: /^Formes du corps/ }).click();
+  await expect(page).toHaveURL(/t=forme/);
+  await expect(page.getByRole('link', { name: /Creux/ }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: /^Rôles/ })).toHaveCount(0);
 });

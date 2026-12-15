@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.11.8 : 16 décembre 2026
+
+- **Filtre par type des bases** : le sélecteur de type propose aussi, sous « Les bases », les rôles, les formes du corps, les notions partagées et les pratiques, chacun seul.
+
 ## 0.11.7 : 15 décembre 2026
 
 - **Les bases rangées par type** : l’onglet « Les bases » sépare les rôles, les formes du corps, les notions et les pratiques sous un intertitre chacun, puisque chaque type a sa propre série de numéros.

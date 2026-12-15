@@ -25,8 +25,8 @@ import { garder, liste as valeurs, paires, PARTIES_BASE, PARTIES_VOLTIGE } from 
 import { cn, maintenant } from '@/lib/utils';
 import type { Cle } from '@/i18n/fr';
 
-export type Onglet = 'tout' | 'figure' | 'machine' | 'transition' | 'pw' | 'exercice' | 'bases' | 'massage';
-const ONGLETS: { v: Onglet; cle: Cle }[] = [
+export type Onglet = 'tout' | 'figure' | 'machine' | 'transition' | 'pw' | 'exercice' | 'bases' | 'role' | 'forme' | 'notion' | 'pratique' | 'massage';
+const ONGLETS: { v: Onglet; cle: Cle; sous?: boolean }[] = [
   { v: 'tout', cle: 'typeTout' },
   { v: 'figure', cle: 'ongletFigures' },
   { v: 'machine', cle: 'ongletMachines' },
@@ -34,6 +34,11 @@ const ONGLETS: { v: Onglet; cle: Cle }[] = [
   { v: 'pw', cle: 'ongletPopsWhips' },
   { v: 'exercice', cle: 'ongletExercices' },
   { v: 'bases', cle: 'ongletBases' },
+  // Sous-types des bases, en retrait sous « Les bases ».
+  { v: 'role', cle: 'groupe_role', sous: true },
+  { v: 'forme', cle: 'groupe_forme', sous: true },
+  { v: 'notion', cle: 'groupe_notion', sous: true },
+  { v: 'pratique', cle: 'groupe_pratique', sous: true },
   { v: 'massage', cle: 'ongletMassage' },
 ];
 const BASES: TypeEntree[] = ['role', 'forme', 'notion', 'pratique'];
@@ -345,7 +350,7 @@ export default function Bibliotheque() {
             <SelectContent>
               {ONGLETS.map((o) => (
                 <SelectItem key={o.v} value={o.v}>
-                  <span className="flex w-full items-center gap-2">
+                  <span className={cn('flex w-full items-center gap-2', o.sous && 'pl-4')}>
                     {t(o.cle)}
                     <span className="chiffres ml-auto text-xs text-muted-foreground">{nombre(comptes[o.v] ?? 0)}</span>
                   </span>
