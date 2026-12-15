@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.11.6 : 15 décembre 2026
+
+- **Numéro dans chaque fiche** : chaque élément de la bibliothèque (figure, forme, transition, machine, pop, whip, exercice, rôle, notion, pratique, massage) porte un numéro stable dans sa série, affiché sous le titre avec son identifiant (« Figure n° 13 · fig-front-bird ») ; les figures personnelles ont leur propre série (« Figure perso n° 3 »).
+- **Lint réparé** : ESLint ignore les worktrees de `.claude` et connaît la racine du projet.
+
 ## 0.11.5 : 15 décembre 2026
 
 - **Illustration de Side-by-Side Tree refaite** (193) : les bras intérieurs passent dans le dos, comme sur le schéma, au lieu de croiser devant la poitrine.
