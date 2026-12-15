@@ -852,3 +852,9 @@ test('retour d’une fiche : la bibliothèque garde ses filtres et son défileme
   await expect(page).toHaveURL(/bibliotheque\?t=figure&niv=3$/);
   await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(200);
 });
+
+test('les bases : un intertitre par type, chacun sa série de numéros', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/bibliotheque?t=bases');
+  for (const n of [/^Rôles/, /^Formes du corps/, /^Notions partagées/]) await expect(page.getByRole('heading', { level: 2, name: n })).toBeVisible();
+});

@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.11.7 : 15 décembre 2026
+
+- **Les bases rangées par type** : l’onglet « Les bases » sépare les rôles, les formes du corps, les notions et les pratiques sous un intertitre chacun, puisque chaque type a sa propre série de numéros.
+- **Formes du corps redessinées** (1, 2, 3, 7, 10, 12) : les deux bras visibles de profil, le même t-shirt partout ; creux (dos posé au sol) et cambré adoucis, schémas et illustrations.
+
 ## 0.11.6 : 15 décembre 2026
 
 - **Numéro dans chaque fiche** : chaque élément de la bibliothèque (figure, forme, transition, machine, pop, whip, exercice, rôle, notion, pratique, massage) porte un numéro stable dans sa série, affiché sous le titre avec son identifiant (« Figure n° 13 · fig-front-bird ») ; les figures personnelles ont leur propre série (« Figure perso n° 3 »).

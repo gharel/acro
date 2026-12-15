@@ -823,27 +823,27 @@
   },
   "forme-arch": {
     "fichier": "forme-arch.webp",
-    "graine": 91,
+    "graine": 7202,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-15"
   },
   "forme-candlestick": {
     "fichier": "forme-candlestick.webp",
-    "graine": 7,
+    "graine": 7180,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-15"
   },
   "forme-handstand": {
     "fichier": "forme-handstand.webp",
-    "graine": 7,
+    "graine": 7180,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-15"
   },
   "forme-hollow": {
     "fichier": "forme-hollow.webp",
-    "graine": 7,
+    "graine": 7202,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-15"
   },
   "forme-l-shape-l-sit-l-basing": {
     "fichier": "forme-l-shape-l-sit-l-basing.webp",
@@ -865,9 +865,9 @@
   },
   "forme-split": {
     "fichier": "forme-split.webp",
-    "graine": 7,
+    "graine": 7180,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-15"
   },
   "forme-star": {
     "fichier": "forme-star.webp",
@@ -883,9 +883,9 @@
   },
   "forme-straight-layout": {
     "fichier": "forme-straight-layout.webp",
-    "graine": 33,
+    "graine": 7180,
     "style": "editorial",
-    "relue": "2026-12-12"
+    "relue": "2026-12-15"
   },
   "forme-tuck": {
     "fichier": "forme-tuck.webp",

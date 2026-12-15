@@ -112,6 +112,18 @@ export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>,
   return l.sort((a, b) => (q ? (rangs.get(a.id) ?? 9) - (rangs.get(b.id) ?? 9) : 0) || parType(a, b) || cle(a, b));
 }
 
+/** Découpe la liste en groupes consécutifs du même type (onglet « Les bases ») ; sinon un seul groupe sans intertitre. */
+function groupes(parType: boolean, l: EntreeIndexee[]): { type?: TypeEntree; entrees: EntreeIndexee[] }[] {
+  if (!parType) return [{ entrees: l }];
+  const g: { type?: TypeEntree; entrees: EntreeIndexee[] }[] = [];
+  for (const e of l) {
+    const dernier = g[g.length - 1];
+    if (dernier?.type === e.type) dernier.entrees.push(e);
+    else g.push({ type: e.type, entrees: [e] });
+  }
+  return g;
+}
+
 export default function Bibliotheque() {
   const { t, nom, famille, nombre } = useI18n();
   const r = useReglages();
@@ -599,13 +611,23 @@ export default function Bibliotheque() {
           {liste.length === 0 ? (
             <p className="rounded-xl border border-dashed p-8 text-center text-muted-foreground">{t('aucunResultat')}</p>
           ) : (
-            <ul className={r.vue === 'grille' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-2'}>
-              {liste.slice(0, montres).map((e) => (
-                <li key={e.id} className="flex min-w-0 flex-col">
-                  <CarteEntree e={e} vue={r.vue} favori={favoris.has(e.id)} onFavori={() => basculerFavori(e.id)} />
-                </li>
-              ))}
-            </ul>
+            // Onglet « Les bases » : un intertitre par type (rôles, formes du corps, notions, pratiques), chacun ayant sa propre série de numéros.
+            groupes(f.onglet === 'bases', liste.slice(0, montres)).map((g) => (
+              <section key={g.type ?? 'tout'} aria-labelledby={g.type ? `groupe-${g.type}` : undefined} className="mb-6 last:mb-0">
+                {g.type && (
+                  <h2 id={`groupe-${g.type}`} className="mb-3 text-lg font-semibold">
+                    {t(`groupe_${g.type}` as Cle)} <span className="font-normal text-muted-foreground tabular-nums">({liste.filter((x) => x.type === g.type).length})</span>
+                  </h2>
+                )}
+                <ul className={r.vue === 'grille' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'flex flex-col gap-2'}>
+                  {g.entrees.map((e) => (
+                    <li key={e.id} className="flex min-w-0 flex-col">
+                      <CarteEntree e={e} vue={r.vue} favori={favoris.has(e.id)} onFavori={() => basculerFavori(e.id)} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
           )}
           {liste.length > montres && (
             <div ref={finListe} className="mt-4 flex justify-center">
