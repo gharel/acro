@@ -1,8 +1,10 @@
 # Journal des versions
 
-## Non publié
+## 0.11.4 : 15 décembre 2026
 
 - **Retour d’une fiche** : la bibliothèque retrouve ses filtres, les cartes déjà chargées et l’endroit où l’on était, par le bouton Retour, le geste du navigateur ou l’onglet Bibliothèque ; les flèches Précédente et Suivante ne s’empilent plus dans l’historique.
+- **Schémas 198 et 258 repris** : dans Partner Handstand (guided), la base tient les tibias d’une main et la hanche de l’autre ; dans Reverse Shoulderstand with Forearm Hold, les bras de la voltige tombent droits jusqu’aux épaules de la base.
+- **Six illustrations refaites** (182, 188, 69, 189, 198, 258), relues une à une.
 
 ## 0.11.3 : 15 décembre 2026
 
