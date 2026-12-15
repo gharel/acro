@@ -832,3 +832,23 @@ for (const c of COMBINAISONS) {
     for (const chemin of ECRANS) await verifier(page, chemin, c.theme);
   });
 }
+
+test('retour d’une fiche : la bibliothèque garde ses filtres et son défilement', async ({ page }) => {
+  await remplir(page, { langue: 'fr', theme: 'light' });
+  await page.goto('./#/bibliotheque?t=figure&niv=3');
+  const cartes = page.locator('a[href*="fiche/"]');
+  await expect(cartes.first()).toBeVisible();
+  for (let i = 0; i < 4; i++) await page.mouse.wheel(0, 2500);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(3000);
+  const y = await page.evaluate(() => scrollY);
+  const n = await page.evaluate(() => [...document.querySelectorAll('a[href*="fiche/"]')].findIndex((a) => a.getBoundingClientRect().top > 100));
+  await cartes.nth(n).click();
+  await page.getByRole('button', { name: 'Suivante' }).click();
+  await page.getByRole('button', { name: 'Retour', exact: true }).click();
+  await expect(page).toHaveURL(/bibliotheque\?t=figure&niv=3$/);
+  await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(200);
+  await cartes.nth(n).click();
+  await page.getByRole('navigation', { name: 'Navigation principale' }).last().getByRole('link', { name: /^Biblioth/ }).click();
+  await expect(page).toHaveURL(/bibliotheque\?t=figure&niv=3$/);
+  await expect.poll(async () => Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(200);
+});

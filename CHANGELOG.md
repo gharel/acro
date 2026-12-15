@@ -1,5 +1,9 @@
 # Journal des versions
 
+## Non publié
+
+- **Retour d’une fiche** : la bibliothèque retrouve ses filtres, les cartes déjà chargées et l’endroit où l’on était, par le bouton Retour, le geste du navigateur ou l’onglet Bibliothèque ; les flèches Précédente et Suivante ne s’empilent plus dans l’historique.
+
 ## 0.11.3 : 15 décembre 2026
 
 - **Schémas corrigés** : bras et jambes dessinés dans l’ordre de la profondeur (membres du fond plus foncés, cachés par la tête et le tronc), un bras de chaque côté du partenaire ; Handstand on Biceps (base assise, avant-bras cachés), Handstand on Ankles (base assise jambes tendues), Handstand on Triceps (bras croisés) et plusieurs prises de mains repris d’après photos ; un test vérifie la profondeur des membres.

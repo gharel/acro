@@ -1,6 +1,7 @@
 // Coque (spec 001) : barre du haut, barre latérale dès 900 px, onglets en bas sur téléphone.
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, ScrollRestoration, useLocation } from 'react-router';
+import { lienBibliotheque } from '@/lib/memoire-bibliotheque';
 import { BookOpen, ChartNoAxesColumn, Ellipsis, GraduationCap, Languages, Play, Presentation, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useI18n } from '@/i18n';
@@ -160,7 +161,8 @@ export function Coque() {
             {laterale.map((l) => (
               <li key={l.vers}>
                 <NavLink
-                  to={l.vers}
+                  to={l.vers === '/bibliotheque' ? lienBibliotheque(pathname) : l.vers}
+                  state={l.vers === '/bibliotheque' && pathname !== '/bibliotheque' ? { retour: true } : undefined}
                   className={cn('flex h-9 items-center gap-2 rounded-md px-2 text-sm font-medium hover:bg-sidebar-accent', estActif(l, pathname) && 'bg-sidebar-accent')}
                   aria-current={estActif(l, pathname) ? 'page' : undefined}
                 >
@@ -207,7 +209,8 @@ export function Coque() {
             return (
               <li key={l.vers}>
                 <NavLink
-                  to={l.vers}
+                  to={l.vers === '/bibliotheque' ? lienBibliotheque(pathname) : l.vers}
+                  state={l.vers === '/bibliotheque' && pathname !== '/bibliotheque' ? { retour: true } : undefined}
                   aria-current={actif ? 'page' : undefined}
                   className={cn('flex h-16 flex-col items-center justify-center gap-1 text-[11px] leading-tight font-medium text-muted-foreground min-[360px]:text-xs', actif && 'text-foreground')}
                 >

@@ -26,6 +26,7 @@ import { arrondirPose, ecartPoses, poseParDefaut, type Pose } from '@/lib/pose';
 import { useI18n } from '@/i18n';
 import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
 import { animable } from '@/lib/animation';
+import { lienBibliotheque } from '@/lib/memoire-bibliotheque';
 import { db, STATUTS, type Role, type Statut } from '@/db/db';
 import type { Graphe, Passage } from '@/lib/graphe';
 import type { Cle } from '@/i18n/fr';
@@ -297,22 +298,22 @@ export default function Fiche() {
         const dy = ev.changedTouches[0].clientY - d.y;
         if (Math.abs(dx) > 90 && Math.abs(dy) < 50) {
           const cible = dx < 0 ? suiv : prec;
-          if (cible) aller(`/fiche/${cible}`);
+          if (cible) aller(`/fiche/${cible}`, { replace: true });
         }
       }}
     >
       <EnTete
         avant={
           <nav className="flex flex-wrap items-center gap-2" aria-label={t('navBibliotheque')}>
-            <Button variant="ghost" size="sm" onClick={() => (history.length > 1 ? aller(-1) : aller('/bibliotheque'))}>
+            <Button variant="ghost" size="sm" onClick={() => (history.length > 1 ? aller(-1) : aller(lienBibliotheque(''), { state: { retour: true } }))}>
               <ArrowLeft aria-hidden="true" />
               {t('retour')}
             </Button>
             <div className="ml-auto flex gap-1">
-              <Button variant="outline" size="icon-sm" disabled={!prec} onClick={() => prec && aller(`/fiche/${prec}`)} aria-label={t('precedente')}>
+              <Button variant="outline" size="icon-sm" disabled={!prec} onClick={() => prec && aller(`/fiche/${prec}`, { replace: true })} aria-label={t('precedente')}>
                 <ChevronLeft aria-hidden="true" />
               </Button>
-              <Button variant="outline" size="icon-sm" disabled={!suiv} onClick={() => suiv && aller(`/fiche/${suiv}`)} aria-label={t('suivante')}>
+              <Button variant="outline" size="icon-sm" disabled={!suiv} onClick={() => suiv && aller(`/fiche/${suiv}`, { replace: true })} aria-label={t('suivante')}>
                 <ChevronRight aria-hidden="true" />
               </Button>
             </div>

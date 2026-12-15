@@ -1,6 +1,7 @@
 // Bibliothèque (specs 003 et 004) : recherche tolérante, filtres combinables, adresse partageable.
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { Link, useLocation, useNavigationType, useSearchParams } from 'react-router';
+import { ecrireMemoire, lireMemoire } from '@/lib/memoire-bibliotheque';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowDownUp, Ban, Bookmark, Eye, LayoutGrid, List, Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { toast } from 'sonner';
@@ -129,7 +130,16 @@ export default function Bibliotheque() {
     return m;
   }, [progres]);
   const [nomFiltres, setNomFiltres] = useState<string | null>(null);
-  const [montres, setMontres] = useState(PAS);
+  const navigation = useNavigationType();
+  const { state } = useLocation();
+  // Retour d’une fiche (bouton Retour, geste du navigateur ou onglet) : on retrouve les cartes chargées et le défilement.
+  const [aRestaurer] = useState(() => {
+    const m = lireMemoire();
+    const retour = navigation === 'POP' || (state as { retour?: boolean } | null)?.retour;
+    return retour && m && m.params === params.toString() ? m : null;
+  });
+  const [montres, setMontres] = useState(aRestaurer?.montres ?? PAS);
+  const premierRendu = useRef(true);
   // Filtres repliés : les résultats arrivent tout de suite ; les filtres actifs restent visibles en pastilles.
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const finListe = useRef<HTMLDivElement>(null);
@@ -242,7 +252,32 @@ export default function Bibliotheque() {
     toast.success(t('filtresEnregistresOk'));
   };
 
-  useEffect(() => setMontres(PAS), [params]);
+  useEffect(() => {
+    if (premierRendu.current) {
+      premierRendu.current = false;
+      return;
+    }
+    setMontres(PAS);
+  }, [params]);
+  const restaure = useRef(false);
+  useEffect(() => {
+    if (!aRestaurer || restaure.current || !tout) return;
+    restaure.current = true;
+    requestAnimationFrame(() => window.scrollTo(0, aRestaurer.y));
+  }, [aRestaurer, tout]);
+  useEffect(() => {
+    let attente = 0;
+    const garder = () => {
+      cancelAnimationFrame(attente);
+      attente = requestAnimationFrame(() => ecrireMemoire({ params: cleParams, montres, y: window.scrollY }));
+    };
+    garder();
+    addEventListener('scroll', garder, { passive: true });
+    return () => {
+      cancelAnimationFrame(attente);
+      removeEventListener('scroll', garder);
+    };
+  }, [cleParams, montres]);
   useEffect(() => {
     try {
       sessionStorage.setItem('acro:liste', JSON.stringify(liste.map((e) => e.id).slice(0, 3000)));
