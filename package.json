@@ -1,7 +1,7 @@
 {
   "name": "acro",
   "private": true,
-  "version": "0.11.4",
+  "version": "0.11.5",
   "description": "Acro : bibliothèque, pratique et enseignement de l’acroyoga, hors ligne et sans compte.",
   "license": "MIT",
   "type": "module",

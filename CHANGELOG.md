@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.11.5 : 15 décembre 2026
+
+- **Illustration de Side-by-Side Tree refaite** (193) : les bras intérieurs passent dans le dos, comme sur le schéma, au lieu de croiser devant la poitrine.
+
 ## 0.11.4 : 15 décembre 2026
 
 - **Retour d’une fiche** : la bibliothèque retrouve ses filtres, les cartes déjà chargées et l’endroit où l’on était, par le bouton Retour, le geste du navigateur ou l’onglet Bibliothèque ; les flèches Précédente et Suivante ne s’empilent plus dans l’historique.
