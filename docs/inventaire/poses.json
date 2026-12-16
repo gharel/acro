@@ -366,8 +366,8 @@
    {"role":"voltige","hanche":[29.49,64.91],"tronc":-80,"tete":-80,"jambes":[{"a":0,"b":0},{"a":0,"b":0}],"bras":[{"a":100.64,"b":78.53},{"a":100.64,"b":78.53}],"k":1}
  ]},
  "fig-reverse-one-legged-shin2foot": {"sol":104, "personnes": [
-   {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":-92.05,"b":-92.05},{"a":-92.05,"b":-92.05}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","tronc":180,"tete":185,"jambes":[{"a":41,"b":-25},{"a":-15,"b":-15}],"bras":[{"a":66.25,"b":66.25},{"a":66.25,"b":66.25}],"k":-1,"hanche":[48,44.8]}
+   {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"k":1,"pieds":0,"jambes":[{"a":-164,"b":-68,"c":178},{"a":-35,"b":46,"c":-4}],"bras":[{"a":-70.72,"b":-92.74},{"a":-76.27,"b":-76.27}]},
+   {"role":"voltige","hanche":[32.5,64],"tronc":-48,"tete":-40,"k":1,"pieds":"pointe","jambes":[{"a":18,"b":172},{"a":2,"b":-3}],"bras":[{"a":132.99,"b":97.74},{"a":133.01,"b":97.74}]}
  ]},
  "fig-reverse-outside-star": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":4,"b":4},{"a":4,"b":4}],"k":1,"pieds":"flex","tete":180},

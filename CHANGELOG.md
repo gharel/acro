@@ -1,5 +1,12 @@
 # Journal des versions
 
+## 0.12.0 : 16 décembre 2026
+
+- **Flamingo** (273, « flamant rose ») : nouvelle figure, avec sa transition depuis Foot to Shin. Sa fiche dit « Vue en pratique, sans source publique ».
+- **Foot to Shin** (109) : nouveau nom principal de Standing on Shins ; la voltige est debout, mains libres, et les transitions « Foot-2-Shin » y sont reliées.
+- **Schémas corrigés** : mains aux chevilles (35), bras alignés (146), dos sur dos et pieds au sol (180), pieds entiers sur les épaules (181), voltige de face (231), voltige accroupie main dans la main (259), bras le long du corps (260).
+- **15 illustrations refaites ou ajoutées**, relues une à une : le nez ne se confond plus avec un chignon (13, 15, 16, 17, 35, 96, 105, 109, 146, 180, 181, 231, 259, 260, 273).
+
 ## 0.11.10 : 16 décembre 2026
 
 - **Schémas vus depuis la tête de la base** : Straddle Throne, Side Star, Inside Star, Reverse Inside Star, Outside Star, Free Side Star, Couch, Reverse Couch et Double Side Star sont dessinées de face, la base couchée tête vers nous ; on voit quel pied porte et quelles mains se tiennent.
