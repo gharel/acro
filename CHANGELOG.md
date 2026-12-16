@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.12.1 : 16 décembre 2026
+
+- **37 schémas corrigés** : le bras de la voltige le plus proche passe devant, les mains jointes sont alignées et visibles, et les appuis se touchent sans écart ; Thigh Stand Flag (150) est vue de face.
+- **37 illustrations refaites** d’après ces schémas, relues une à une (14, 33, 60, 66, 71, 78, 79, 81, 88, 98, 104, 123, 125, 126, 129, 133, 138, 147, 148, 149, 150, 156, 157, 162, 166, 167, 177, 178, 179, 184, 187, 191, 201, 245, 247, 249, 263).
+
 ## 0.12.0 : 16 décembre 2026
 
 - **Flamingo** (273, « flamant rose ») : nouvelle figure, avec sa transition depuis Foot to Shin. Sa fiche dit « Vue en pratique, sans source publique ».
