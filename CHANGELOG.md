@@ -1,5 +1,9 @@
 # Journal des versions
 
+## 0.11.9 : 16 décembre 2026
+
+- **Rechercher une mise à jour** : un bouton dans Réglages cherche la nouvelle version, dit où il en est, puis l’applique. L’appli cherche aussi d’elle-même au retour au premier plan.
+
 ## 0.11.8 : 16 décembre 2026
 
 - **Filtre par type des bases** : le sélecteur de type propose aussi, sous « Les bases », les rôles, les formes du corps, les notions partagées et les pratiques, chacun seul.

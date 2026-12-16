@@ -1,5 +1,5 @@
 // Réglages (spec 001, spec 025) : langue, thème, rôle, niveau, voix du lecteur, rappel de sauvegarde.
-import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Download, Trash2, Upload } from 'lucide-react';
 import { toast } from 'sonner';
@@ -13,6 +13,7 @@ import { EnTete } from '@/components/EnTete';
 import { useI18n } from '@/i18n';
 import { reglerUn, useReglages, type Reglages as R } from '@/db/reglages';
 import { empreinte } from '@/lib/chiffrement';
+import { abonnerMaj, appliquerMaj, etatMaj, majOccupee, rechercherMaj, type EtatMaj } from '@/lib/maj';
 import { changerTheme, useTheme, type Theme } from '@/lib/theme';
 import { dire } from '@/lib/voix';
 import type { Cle } from '@/i18n/fr';
@@ -143,6 +144,7 @@ export default function Reglages() {
         </Ligne>
         {r.modeEnseignant && <CodeEnseignant defini={!!r.codeEnseignant} attendu={r.codeEnseignant} />}
         <SchemasRetouches />
+        <MiseAJour />
         <div className="px-4 py-4">
           <Button variant="outline" onClick={() => reglerUn('accueilFait', false)}>
             {t('revoirAccueil')}
@@ -150,6 +152,38 @@ export default function Reglages() {
         </div>
       </div>
     </>
+  );
+}
+
+const TEXTES_MAJ: Record<EtatMaj, Cle | null> = {
+  repos: null,
+  recherche: 'majRecherche',
+  telechargement: 'majTelechargement',
+  prete: 'majPrete',
+  'a-jour': 'majAJour',
+  'hors-ligne': 'majHorsLigne',
+  echec: 'majEchec',
+};
+
+/** Version et recherche d’une mise à jour à la demande (spec 042). */
+function MiseAJour() {
+  const { t } = useI18n();
+  const etat = useSyncExternalStore(abonnerMaj, etatMaj);
+  const prete = etat === 'prete';
+  const texte = TEXTES_MAJ[etat];
+  return (
+    <div className="flex flex-col gap-2 px-4 py-4">
+      <h2 className="text-base font-medium">{t('majTitre')}</h2>
+      <p className="text-sm text-muted-foreground">Acro {__VERSION__}</p>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant={prete ? 'default' : 'outline'} aria-disabled={majOccupee(etat)} onClick={() => void (prete ? appliquerMaj() : rechercherMaj())}>
+          {t(prete ? 'mettreAJour' : 'majRechercher')}
+        </Button>
+        <p role="status" className="text-sm text-muted-foreground">
+          {texte && t(texte)}
+        </p>
+      </div>
+    </div>
   );
 }
 
