@@ -572,7 +572,28 @@ test('éditeur : vue de face, tapis ajouté, déplacé au clavier, retiré (spec
 
 test('éditeur : barre du haut, ligne d’état, amplitudes, onglets, sortie confirmée (analyse UX des éditeurs)', async ({ page }, info) => {
   await remplir(page, { langue: 'fr', theme: 'light' });
+  // Un schéma retouché dont les coudes de la voltige dépassent l’amplitude : aucune pose publiée n’en a plus.
+  await page.evaluate(async () => {
+    const bras = { a: 122.48, b: 143.73 };
+    const pose = {
+      sol: 104,
+      personnes: [
+        { role: 'base', hanche: [60, 97.8], tronc: 180, tete: 180, jambes: [{ a: -90, b: -90 }, { a: -90, b: -90 }], bras: [{ a: -51.89, b: -92.82 }, { a: -51.89, b: -92.82 }], k: 1, pieds: 'flex' },
+        { role: 'voltige', hanche: [60, 28.3], tronc: 90, tete: 112, jambes: [{ a: -116, b: -116 }, { a: -64, b: -64 }], bras: [bras, bras], k: 1 },
+      ],
+    };
+    const base = await new Promise<IDBDatabase>((ok, ko) => {
+      const r = indexedDB.open('acro');
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ko(r.error);
+    });
+    const tx = base.transaction('schemasRetouches', 'readwrite');
+    tx.objectStore('schemasRetouches').put({ id: 'fig-star', pose, origine: pose, date: Date.now() });
+    await new Promise((ok) => (tx.oncomplete = ok));
+    base.close();
+  });
   await page.goto('./#/fiche/fig-star');
+  await page.reload();
   if (info.project.name !== '1440') await page.getByRole('radio', { name: 'Schéma' }).click();
   await page.getByRole('button', { name: 'Retoucher le schéma' }).click();
   const retouche = page.locator('#retouche');
@@ -630,7 +651,21 @@ test('éditeur : barre du haut, ligne d’état, amplitudes, onglets, sortie con
   await page.getByRole('dialog').getByRole('button', { name: 'Quitter sans enregistrer' }).click();
   await expect(page.locator('#retouche')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Retoucher le schéma' })).toBeFocused();
-  await expect(page.getByText('Schéma retouché', { exact: true })).toHaveCount(0);
+  // Rien n’a été enregistré : la pose déposée au début est intacte.
+  const coude = await page.evaluate(async () => {
+    const base = await new Promise<IDBDatabase>((ok, ko) => {
+      const r = indexedDB.open('acro');
+      r.onsuccess = () => ok(r.result);
+      r.onerror = () => ko(r.error);
+    });
+    const ligne = await new Promise<{ pose: { personnes: { bras: { b: number }[] }[] } }>((ok) => {
+      const r = base.transaction('schemasRetouches').objectStore('schemasRetouches').get('fig-star');
+      r.onsuccess = () => ok(r.result);
+    });
+    base.close();
+    return ligne.pose.personnes[1].bras[0].b;
+  });
+  expect(coude).toBe(143.73);
 });
 
 test('médias : ajout, boucle A-B à l’image près, image par image, marqueur, suppression', async ({ page }) => {
