@@ -28,6 +28,8 @@ export interface Personne {
   pieds?: Pieds;
   /** Tête tournée (spec 035) : -1 regarde vers le dos, absent ou 1 vers le ventre. */
   regard?: 1 | -1;
+  /** Tronc et cou raccourcis (0,15 à 1), pour un corps couché vu depuis sa tête : le tronc fuit vers le fond. */
+  raccourci?: number;
   /** Courbure du dos en degrés (spec 033) : positive cambrée, négative dos rond, absente ou 0 droit. Le tronc se plie en deux segments égaux. */
   dos?: number;
 }
@@ -95,9 +97,10 @@ export const dirMain = (p: Personne, i: number, coude: Pt, poignet: Pt) => p.bra
 export function placer(p: Personne): Points {
   const hanche = p.hanche;
   const demi = ((p.k ?? 1) * (p.dos ?? 0)) / 2;
-  const taille = at(hanche, p.tronc + demi, L.tronc / 2);
-  const epaules = at(taille, p.tronc - demi, L.tronc / 2);
-  const tete = at(epaules, p.tete, L.cou);
+  const r = p.raccourci ?? 1;
+  const taille = at(hanche, p.tronc + demi, (r * L.tronc) / 2);
+  const epaules = at(taille, p.tronc - demi, (r * L.tronc) / 2);
+  const tete = at(epaules, p.tete, r * L.cou);
   const n = p.tronc + 90;
   const cote = (i: number) => (i ? 1 : -1);
   const hanches = p.jambes.map((_, i) => (p.face ? at(hanche, n, cote(i) * ECART_HANCHES) : hanche));
@@ -330,6 +333,7 @@ export function poseValide(x: unknown): x is Pose {
     if (q.regard !== undefined && q.regard !== 1 && q.regard !== -1) return false;
     if (q.pieds !== undefined && !['flex', 'pointe', 'face'].includes(q.pieds as string) && !fini(q.pieds)) return false;
     if (q.dos !== undefined && (!fini(q.dos) || Math.abs(q.dos) > 120)) return false;
+    if (q.raccourci !== undefined && (!fini(q.raccourci) || q.raccourci < 0.15 || q.raccourci > 1)) return false;
   }
   if (p.couches !== undefined) {
     if (!Array.isArray(p.couches)) return false;

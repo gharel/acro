@@ -59,6 +59,9 @@ export function orientation(pose) {
   const phrases = pose.personnes.map((p, i) => {
     const q = placer(p);
     const qui = n === 1 ? 'the person' : `the ${NOMS[p.role] ?? p.role}${pose.personnes.filter((x) => x.role === p.role).length > 1 ? ` number ${i + 1}` : ''}`;
+    // Base couchée vue depuis sa tête : tronc raccourci, on ne voit que le sommet du crâne.
+    if (p.face && p.regard === -1 && p.raccourci) return `${qui} lies on the back on the floor with the head closest to the viewer, so only the top of the head with hair is visible, no face, and the torso is foreshortened behind it`;
+    if (p.face && p.regard === -1) return `${qui} is seen from behind: the back, and the back of the head with hair only, no face`;
     if (p.face) return `${qui} is seen from the front, face toward the viewer`;
     const dt = ang(q.epaules, q.tete);
     const sens = cote(dt) === 'up' ? 'upright, above the shoulders' : cote(dt) === 'down' ? 'upside down, below the shoulders' : 'horizontal, in line with the shoulders';

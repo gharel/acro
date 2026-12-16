@@ -12,8 +12,9 @@ const base = (): Personne => construire({ role: 'base', hanche: [60, 94], tronc:
 /** Chaque segment d’une personne a sa longueur, à un centième près. */
 function longueursJustes(p: Personne) {
   const q = placer(p);
-  expect(dist(q.hanche, q.taille) + dist(q.taille, q.epaules)).toBeCloseTo(L.tronc, 2);
-  expect(dist(q.epaules, q.tete)).toBeCloseTo(L.cou, 2);
+  const r = p.raccourci ?? 1;
+  expect(dist(q.hanche, q.taille) + dist(q.taille, q.epaules)).toBeCloseTo(L.tronc * r, 2);
+  expect(dist(q.epaules, q.tete)).toBeCloseTo(L.cou * r, 2);
   q.genoux.forEach((g, i) => {
     expect(dist(q.hanches[i], g)).toBeCloseTo(L.cuisse, 2);
     expect(dist(g, q.pieds[i])).toBeCloseTo(L.tibia, 2);
@@ -130,8 +131,8 @@ describe('revue des schémas (spec 031)', () => {
         const [a, pa] = l[i],
           [b, pb] = l[j];
         if (ecartPoses(pa, pb) >= 1.6) continue;
-        // Mêmes articulations : le sens (ventre d’un côté ou de l’autre) doit différer pour au moins une personne.
-        const sens = pa.personnes.some((x, k) => (x.k ?? 1) !== (pb.personnes[k].k ?? 1));
+        // Mêmes articulations : le sens (ventre d’un côté ou de l’autre, de face ou de dos) doit différer pour au moins une personne.
+        const sens = pa.personnes.some((x, k) => (x.k ?? 1) !== (pb.personnes[k].k ?? 1) || (x.regard ?? 1) !== (pb.personnes[k].regard ?? 1));
         if (!sens) proches.push(`${a} / ${b}`);
       }
     expect(proches).toEqual([]);

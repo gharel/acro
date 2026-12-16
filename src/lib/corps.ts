@@ -123,7 +123,8 @@ function habiller(p: Pose['personnes'][number]): Habit {
   const n = k * (p.regard ?? 1);
   const nez = p.face ? [] : [ellipse(at(pts.tete, dirTete + 90 * n + 14 * n, 5.3), 1.9, 1.4, dirTete + 90 * n)];
   // Cheveux à l’opposé du nez ; de face, une calotte sur le sommet.
-  const meche = p.face ? cheveux(pts.tete, 5.9, 5.9, dirTete, dirTete + 90, 75, -75) : cheveux(pts.tete, 6.3, 5.5, dirTete, dirTete + 90 * n, 40, -150);
+  // De face et tournée vers le dos (regard -1) : vue de dos ou du sommet du crâne, la tête n’est que cheveux.
+  const meche = p.face && p.regard === -1 ? cercle(pts.tete, 6) : p.face ? cheveux(pts.tete, 5.9, 5.9, dirTete, dirTete + 90, 75, -75) : cheveux(pts.tete, 6.3, 5.5, dirTete, dirTete + 90 * n, 40, -150);
   return { jambes, corps: formes, bras, tete: [...[cou, tete, ...nez].map(ton('peau')), ton('cheveux')(meche)] };
 }
 

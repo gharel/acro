@@ -91,9 +91,9 @@
   },
   "fig-candlestick": {
     "fichier": "fig-candlestick.webp",
-    "graine": 7102,
+    "graine": 7302,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-cannonball": {
     "fichier": "fig-cannonball.webp",
@@ -103,9 +103,9 @@
   },
   "fig-couch": {
     "fichier": "fig-couch.webp",
-    "graine": 7,
+    "graine": 7303,
     "style": "editorial",
-    "relue": "2026-12-08"
+    "relue": "2026-12-16"
   },
   "fig-double-cat-cow": {
     "fichier": "fig-double-cat-cow.webp",
@@ -130,6 +130,12 @@
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-05"
+  },
+  "fig-double-side-star": {
+    "fichier": "fig-double-side-star.webp",
+    "graine": 7303,
+    "style": "editorial",
+    "relue": "2026-12-16"
   },
   "fig-double-throne": {
     "fichier": "fig-double-throne.webp",
@@ -163,21 +169,21 @@
   },
   "fig-folded-leaf": {
     "fichier": "fig-folded-leaf.webp",
-    "graine": 7102,
+    "graine": 7303,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-foot-to-foot": {
     "fichier": "fig-foot-to-foot.webp",
-    "graine": 7102,
+    "graine": 7301,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-foot-to-hand": {
     "fichier": "fig-foot-to-hand.webp",
-    "graine": 7102,
+    "graine": 7303,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-free-bird": {
     "fichier": "fig-free-bird.webp",
@@ -193,9 +199,9 @@
   },
   "fig-free-penguin-star": {
     "fichier": "fig-free-penguin-star.webp",
-    "graine": 7102,
+    "graine": 7312,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-free-reverse-shoulderstand": {
     "fichier": "fig-free-reverse-shoulderstand.webp",
@@ -209,11 +215,17 @@
     "style": "editorial",
     "relue": "2026-12-14"
   },
+  "fig-free-side-star": {
+    "fichier": "fig-free-side-star.webp",
+    "graine": 7303,
+    "style": "editorial",
+    "relue": "2026-12-16"
+  },
   "fig-free-star": {
     "fichier": "fig-free-star.webp",
-    "graine": 7102,
+    "graine": 7312,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-front-bird": {
     "fichier": "fig-front-bird.webp",
@@ -311,6 +323,12 @@
     "style": "editorial",
     "relue": "2026-12-08"
   },
+  "fig-inside-star": {
+    "fichier": "fig-inside-star.webp",
+    "graine": 7303,
+    "style": "editorial",
+    "relue": "2026-12-16"
+  },
   "fig-jedi-box": {
     "fichier": "fig-jedi-box.webp",
     "graine": 7103,
@@ -377,6 +395,12 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "fig-outside-star": {
+    "fichier": "fig-outside-star.webp",
+    "graine": 7301,
+    "style": "editorial",
+    "relue": "2026-12-16"
+  },
   "fig-partner-boat": {
     "fichier": "fig-partner-boat.webp",
     "graine": 7,
@@ -427,9 +451,9 @@
   },
   "fig-resting-bat": {
     "fichier": "fig-resting-bat.webp",
-    "graine": 7102,
+    "graine": 7303,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-reverse-back-bird": {
     "fichier": "fig-reverse-back-bird.webp",
@@ -451,9 +475,9 @@
   },
   "fig-reverse-bird": {
     "fichier": "fig-reverse-bird.webp",
-    "graine": 7102,
+    "graine": 7301,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-reverse-bird-on-hands": {
     "fichier": "fig-reverse-bird-on-hands.webp",
@@ -490,6 +514,12 @@
     "graine": 7,
     "style": "editorial",
     "relue": "2026-12-05"
+  },
+  "fig-reverse-inside-star": {
+    "fichier": "fig-reverse-inside-star.webp",
+    "graine": 7301,
+    "style": "editorial",
+    "relue": "2026-12-16"
   },
   "fig-reverse-kneeling-in-hands": {
     "fichier": "fig-reverse-kneeling-in-hands.webp",
@@ -541,9 +571,9 @@
   },
   "fig-reverse-star-variation-one-leg-out": {
     "fichier": "fig-reverse-star-variation-one-leg-out.webp",
-    "graine": 7102,
+    "graine": 7313,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-reverse-straddle-throne": {
     "fichier": "fig-reverse-straddle-throne.webp",
@@ -635,6 +665,12 @@
     "style": "editorial",
     "relue": "2026-12-15"
   },
+  "fig-side-star": {
+    "fichier": "fig-side-star.webp",
+    "graine": 7301,
+    "style": "editorial",
+    "relue": "2026-12-16"
+  },
   "fig-standing-back-flying": {
     "fichier": "fig-standing-back-flying.webp",
     "graine": 7112,
@@ -709,9 +745,9 @@
   },
   "fig-star-with-arms-at-90-degrees": {
     "fichier": "fig-star-with-arms-at-90-degrees.webp",
-    "graine": 7102,
+    "graine": 7301,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "fig-star-with-hands-on-calves": {
     "fichier": "fig-star-with-hands-on-calves.webp",
@@ -727,9 +763,9 @@
   },
   "fig-straddle-throne": {
     "fichier": "fig-straddle-throne.webp",
-    "graine": 7,
+    "graine": 7301,
     "style": "editorial",
-    "relue": "2026-12-05"
+    "relue": "2026-12-16"
   },
   "fig-straddle-throne-on-hands": {
     "fichier": "fig-straddle-throne-on-hands.webp",
@@ -817,9 +853,9 @@
   },
   "fig-whale": {
     "fichier": "fig-whale.webp",
-    "graine": 7102,
+    "graine": 7303,
     "style": "editorial",
-    "relue": "2026-12-14"
+    "relue": "2026-12-16"
   },
   "forme-arch": {
     "fichier": "forme-arch.webp",

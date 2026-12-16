@@ -1,5 +1,11 @@
 # Journal des versions
 
+## À paraître
+
+- **Schémas vus depuis la tête de la base** : Straddle Throne, Side Star, Inside Star, Reverse Inside Star, Outside Star, Free Side Star, Couch et Double Side Star sont dessinées de face, la base couchée tête vers nous ; on voit quel pied porte et quelles mains se tiennent.
+- **Schémas corrigés** : bras cachés, épaules et coudes hors amplitude (18, 70, 82, 89, 90, 92, 111, 115).
+- **19 illustrations refaites ou ajoutées**, relues une à une (18, 38, 64, 67, 70, 80, 82, 87, 89, 92, 100, 111, 115, 232, 237, 238, 239, 252, 253).
+
 ## 0.11.9 : 16 décembre 2026
 
 - **Rechercher une mise à jour** : un bouton dans Réglages cherche la nouvelle version, dit où il en est, puis l’applique. L’appli cherche aussi d’elle-même au retour au premier plan.

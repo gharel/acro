@@ -5,7 +5,8 @@ import type { Couche, Membre, Personne, Pose } from './pose.ts';
 
 /** Pour chaque personne du départ, l’indice de la même personne à l’arrivée (même rôle, dans l’ordre), ou null. */
 export function apparier(a: Pose, b: Pose): number[] | null {
-  if (a.personnes.length !== b.personnes.length) return null;
+  // Une vue ne se fond pas dans une autre (profil, face, dessus).
+  if (a.personnes.length !== b.personnes.length || (a.vue ?? 'profil') !== (b.vue ?? 'profil')) return null;
   const pris = new Set<number>();
   const paires: number[] = [];
   for (const p of a.personnes) {
@@ -13,7 +14,7 @@ export function apparier(a: Pose, b: Pose): number[] | null {
     if (j < 0) return null;
     const q = b.personnes[j];
     // Vue de face et vue de profil ne se fondent pas l’une dans l’autre ; les membres doivent se correspondre.
-    if (!!p.face !== !!q.face || p.jambes.length !== q.jambes.length || p.bras.length !== q.bras.length) return null;
+    if (!!p.face !== !!q.face || (p.raccourci ?? 1) !== (q.raccourci ?? 1) || p.jambes.length !== q.jambes.length || p.bras.length !== q.bras.length) return null;
     pris.add(j);
     paires.push(j);
   }
