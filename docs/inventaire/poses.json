@@ -109,6 +109,10 @@
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-48,"b":52},{"a":-48,"b":52}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":0,"tete":180},
    {"role":"voltige","hanche":[34,28.8],"tronc":-90,"tete":-90,"jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":-120,"b":-120},{"a":-60,"b":-60}],"k":-1,"pieds":180}
  ]},
+ "fig-flamingo": {"sol":104, "personnes": [
+   {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-106,"b":0},{"a":-84,"b":-84,"c":184}],"bras":[{"a":14,"b":3},{"a":9,"b":1}]},
+   {"role":"voltige","hanche":[61,35.2],"tronc":-90,"tete":-90,"k":-1,"pieds":"flex","jambes":[{"a":90,"b":90,"c":180},{"a":106,"b":2,"c":20}],"bras":[{"a":78,"b":90},{"a":100,"b":112}]}
+ ]},
  "fig-flyer-handstand-on-feet": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"bras":[{"a":0,"b":0},{"a":0,"b":0}],"k":1,"pieds":"flex","tete":180},
    {"role":"voltige","tronc":90,"tete":70,"jambes":[{"a":-98,"b":-98},{"a":-82,"b":-82}],"bras":[{"a":90,"b":90},{"a":90,"b":90}],"k":1,"hanche":[60,5.8]}
@@ -478,8 +482,8 @@
    {"role":"voltige","hanche":[59,-11.6],"tronc":-90,"jambes":[{"a":90,"b":90},{"a":20,"b":95}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":0,"tete":-90}
  ]},
  "fig-standing-on-shins": {"sol":104, "personnes": [
-   {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-90,"b":0},{"a":-90,"b":0}],"bras":[{"a":-52.32,"b":-83.63},{"a":-52.32,"b":-83.63}]},
-   {"role":"voltige","hanche":[60,38.8],"tronc":162,"tete":150,"k":-1,"pieds":"flex","jambes":[{"a":107.33,"b":59.45},{"a":107.33,"b":59.45}],"bras":[{"a":51.56,"b":89.9},{"a":51.56,"b":89.9}]}
+   {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"k":1,"pieds":"flex","jambes":[{"a":-90,"b":0},{"a":-90,"b":0}],"bras":[{"a":14,"b":3},{"a":9,"b":1}]},
+   {"role":"voltige","hanche":[67,35.2],"tronc":-90,"tete":-90,"k":-1,"pieds":180,"jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":78,"b":90},{"a":100,"b":112}]}
  ]},
  "fig-standing-reverse-foot-to-hand": {"sol":104, "personnes": [
    {"role":"base","hanche":[50,63.4],"tronc":-90,"jambes":[{"a":90,"b":90},{"a":90,"b":90}],"bras":[{"a":17.69,"b":-109.49},{"a":17.69,"b":-109.49}],"k":1,"pieds":0,"tete":-90},

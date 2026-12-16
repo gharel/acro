@@ -49,9 +49,9 @@
   },
   "fig-bird-on-hands": {
     "fichier": "fig-bird-on-hands.webp",
-    "graine": 33,
+    "graine": 7401,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-16"
   },
   "fig-bird-on-one-foot": {
     "fichier": "fig-bird-on-one-foot.webp",
@@ -67,15 +67,15 @@
   },
   "fig-bow-on-feet": {
     "fichier": "fig-bow-on-feet.webp",
-    "graine": 33,
+    "graine": 7401,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-16"
   },
   "fig-bow-on-hands": {
     "fichier": "fig-bow-on-hands.webp",
-    "graine": 33,
+    "graine": 7401,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-16"
   },
   "fig-cake-with-candle": {
     "fichier": "fig-cake-with-candle.webp",
@@ -161,6 +161,12 @@
     "style": "editorial",
     "relue": "2026-12-05"
   },
+  "fig-flamingo": {
+    "fichier": "fig-flamingo.webp",
+    "graine": 7403,
+    "style": "editorial",
+    "relue": "2026-12-16"
+  },
   "fig-flyer-handstand-on-feet": {
     "fichier": "fig-flyer-handstand-on-feet.webp",
     "graine": 7104,
@@ -193,9 +199,9 @@
   },
   "fig-free-penguin-shoulderstand": {
     "fichier": "fig-free-penguin-shoulderstand.webp",
-    "graine": 33,
+    "graine": 7403,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-16"
   },
   "fig-free-penguin-star": {
     "fichier": "fig-free-penguin-star.webp",
@@ -205,9 +211,9 @@
   },
   "fig-free-reverse-shoulderstand": {
     "fichier": "fig-free-reverse-shoulderstand.webp",
-    "graine": 33,
+    "graine": 7403,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-16"
   },
   "fig-free-reverse-star": {
     "fichier": "fig-free-reverse-star.webp",
@@ -229,9 +235,9 @@
   },
   "fig-front-bird": {
     "fichier": "fig-front-bird.webp",
-    "graine": 33,
+    "graine": 7403,
     "style": "editorial",
-    "relue": "2026-12-06"
+    "relue": "2026-12-16"
   },
   "fig-hand-to-hand": {
     "fichier": "fig-hand-to-hand.webp",
@@ -715,9 +721,9 @@
   },
   "fig-standing-on-shins": {
     "fichier": "fig-standing-on-shins.webp",
-    "graine": 7,
+    "graine": 7402,
     "style": "editorial",
-    "relue": "2026-12-08"
+    "relue": "2026-12-16"
   },
   "fig-standing-reverse-foot-to-hand": {
     "fichier": "fig-standing-reverse-foot-to-hand.webp",

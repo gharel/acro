@@ -23,8 +23,8 @@ describe('bibliothèque', () => {
     expect(new Set(tout.map((e) => e.id)).size).toBe(tout.length);
   });
 
-  it('a un nom anglais, une description dans les deux langues et au moins une source par entrée', () => {
-    const fautives = tout.filter((e) => !e.en || !e.description?.fr || !e.description?.en || !e.sources?.length || !e.sources.every((s) => /^https?:\/\//.test(s)));
+  it('a un nom anglais, une description dans les deux langues et au moins une source par entrée, sauf mention « vue en pratique »', () => {
+    const fautives = tout.filter((e) => !e.en || !e.description?.fr || !e.description?.en || (!e.sources?.length && !e.vueEnPratique) || !e.sources.every((s) => /^https?:\/\//.test(s)));
     expect(fautives.map((e) => e.id)).toEqual([]);
   });
 

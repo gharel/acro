@@ -57,6 +57,8 @@ export interface Entree {
   /** « nom » : la source ne donne qu’un titre ou une vidéo ; « decrite » : description reprise des sources. */
   statut: 'nom' | 'decrite';
   sources: string[];
+  /** Vue en pratique, sans source publique : exception décidée par l’auteur, dite sur la fiche. */
+  vueEnPratique?: boolean;
   /** Sources et vidéo que le contrôle des liens a trouvées mortes (spec 024) : affichées « source à remplacer ». */
   sourcesMortes?: string[];
   videoMorte?: boolean;

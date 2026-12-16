@@ -12,7 +12,7 @@ Proposition du 4 décembre 2026, à valider. Elle rassemble tout ce que les sour
 | Figures : base assise ou à genoux | 4 |
 | Figures : base debout | 31 |
 | Figures : à trois et plus | 35 |
-| **Figures, total** | **260** |
+| **Figures, total** | **261** |
 | Washing machines | 1247 |
 | Transitions | 320 |
 | Pops | 59 |

@@ -67,7 +67,7 @@ export function BlocEntree({ e, niveauTitre = 2 }: { e: Entree; niveauTitre?: 2 
         </div>
       )}
       <p className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-sm text-muted-foreground">
-        {t('sources')} :
+        {t('sources')} :{e.vueEnPratique && ` ${t('vueEnPratique')}`}
         {e.sources.slice(0, 3).map((u) => (
           <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline underline-offset-2">
             {new URL(u).hostname.replace(/^www\./, '')}

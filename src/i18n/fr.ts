@@ -210,6 +210,7 @@ export const fr = {
   notes: 'Notes',
   notesAide: 'Enregistrées sur cet appareil seulement.',
   sources: 'Sources',
+  vueEnPratique: 'Vue en pratique, sans source publique.',
   video: 'Vidéo',
   proposerCorrection: 'Proposer une correction',
   commencerIci: 'Commencer un enchaînement ici',

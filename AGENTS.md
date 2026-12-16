@@ -51,7 +51,7 @@ Maquette : `cd maquette && npm test` (tests node des données du prototype).
 
 ### Contenu de la bibliothèque
 
-- **Aucune figure inventée** : une figure n’entre que si une source publique la nomme ; l’adresse va dans `sources`.
+- **Aucune figure inventée** : une figure n’entre que si une source publique la nomme ; l’adresse va dans `sources`. Seule exception, sur demande explicite de l’utilisateur : `vueEnPratique: true`, dit sur la fiche (Flamingo, 273).
 - **Noms** : le nom le plus répandu pour chaque figure. Le français seulement s’il est très utilisé (au moins deux sources francophones, `fr` et `frSource`) ; sinon l’anglais, en français aussi, le nom français relevé en alias. Mots de la pratique (« washing machine », « pop », « whip ») en anglais. Les textes (descriptions, consignes) sont toujours dans les deux langues.
 - **Consignes prudentes** tant qu’une fiche n’est pas relue (`relecture: "à relire"`) ; jamais de conseil médical.
 - **Rôles sans genre** : base, voltige, parade (« à deux » pour les figures au sol).

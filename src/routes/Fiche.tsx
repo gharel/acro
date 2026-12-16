@@ -835,6 +835,7 @@ export default function Fiche() {
 
       {(!e.perso || e.sources.length > 0) && (
         <Section titre={t('sources')}>
+          {e.vueEnPratique && <p className="text-sm text-muted-foreground">{t('vueEnPratique')}</p>}
           <ul className="flex flex-col gap-1.5">
             {e.sources.map((u) => (
               <li key={u} className="flex min-w-0 flex-wrap items-center gap-x-2">

@@ -45,6 +45,7 @@ function normaliser(e) {
     sources: [...new Set((e.sources ?? []).map((u) => (typeof u === 'string' ? u : u.url)).filter(Boolean))],
   };
   if (e.numero) x.numero = e.numero;
+  if (e.vueEnPratique) x.vueEnPratique = true;
   if (e.prise) x.prise = e.prise;
   if (e.niveau) x.niveau = e.niveau;
   if (e.pratique) x.pratique = e.pratique.toLowerCase();

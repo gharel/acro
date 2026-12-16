@@ -205,6 +205,7 @@ export const en: Record<Cle, string> = {
   notes: 'Notes',
   notesAide: 'Saved on this device only.',
   sources: 'Sources',
+  vueEnPratique: 'Seen in practice, no public source.',
   video: 'Video',
   proposerCorrection: 'Suggest a correction',
   commencerIci: 'Start a sequence here',
