@@ -860,6 +860,7 @@ export function EditeurPose({
       <div className="sticky top-14 z-10 flex flex-col gap-1.5 bg-background pb-2 lg:top-20 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:pb-0">
         <svg
           ref={svg}
+          data-sans-balayage
           viewBox={`${vx} ${vy} ${c} ${c}`}
           tabIndex={0}
           role="application"

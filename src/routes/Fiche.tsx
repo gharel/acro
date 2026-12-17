@@ -1,5 +1,5 @@
 // Fiche d’une entrée (spec 005) : noms, schéma, description, sécurité, transitions, ma pratique, sources.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useBlocker, useNavigate, useParams } from 'react-router';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight, CopyPlus, Ellipsis, ExternalLink, FlipHorizontal2, Flag, Heart, Network, Pencil, PenLine, Play, Repeat, RotateCcw, Share2, Sparkles, Trash2, Unlink } from 'lucide-react';
@@ -27,6 +27,7 @@ import { useI18n } from '@/i18n';
 import { chargerEntree, entree as entreeDe, useCharge, useGraphe, useGroupes, usePoses, type CleListe } from '@/data';
 import { animable } from '@/lib/animation';
 import { lienBibliotheque } from '@/lib/memoire-bibliotheque';
+import { allerEnHaut, suivreBalayage } from '@/lib/fiches';
 import { db, STATUTS, type Role, type Statut } from '@/db/db';
 import type { Graphe, Passage } from '@/lib/graphe';
 import type { Cle } from '@/i18n/fr';
@@ -98,6 +99,17 @@ function ListePassages({ titre, passages, cote, graphe }: { titre: string; passa
   );
 }
 
+/** Précédente et suivante dans la dernière liste filtrée et triée de la bibliothèque (sessionStorage). */
+function voisinsDansListe(id: string): [string | null, string | null] {
+  try {
+    const l: string[] = JSON.parse(sessionStorage.getItem('acro:liste') ?? '[]');
+    const i = l.indexOf(id);
+    return i < 0 ? [null, null] : [l[i - 1] ?? null, l[i + 1] ?? null];
+  } catch {
+    return [null, null];
+  }
+}
+
 export default function Fiche() {
   const { id = '' } = useParams();
   const { t, b, bl, nom, autreNom, langue, famille } = useI18n();
@@ -117,7 +129,7 @@ export default function Fiche() {
   const [tousAlias, setTousAlias] = useState(false);
   // Sur téléphone, l’illustration et le schéma partagent la même place : on bascule de l’un à l’autre.
   const [visuel, setVisuel] = useState<'illustration' | 'schema'>('illustration');
-  const toucher = useRef<{ x: number; y: number } | null>(null);
+  const articleRef = useRef<HTMLElement>(null);
   // Retouche du schéma (spec 035) : brouillon de l’éditeur, enregistré sur l’appareil.
   const retouche = useSchemasRetouches()[id];
   const [retoucher, setRetoucher] = useState(false);
@@ -146,12 +158,13 @@ export default function Fiche() {
     return () => removeEventListener('beforeunload', garder);
   }, [retoucher, modifie]);
 
-  useEffect(() => {
+  // Avant l’affichage, pour ne jamais montrer la fiche au milieu ou en bas (défilement par inertie sur iPhone).
+  useLayoutEffect(() => {
     setTexteNote(null);
     setTousAlias(false);
     setRetoucher(false);
     setBrouillon(null);
-    window.scrollTo(0, 0);
+    allerEnHaut();
   }, [id]);
 
   const { memeFamille, tailleFamille } = useMemo(() => {
@@ -171,15 +184,32 @@ export default function Fiche() {
   }, [e, voisins]);
 
   // Précédente et suivante dans la dernière liste filtrée de la bibliothèque.
-  const [prec, suiv] = useMemo(() => {
-    try {
-      const l: string[] = JSON.parse(sessionStorage.getItem('acro:liste') ?? '[]');
-      const i = l.indexOf(id);
-      return i < 0 ? [null, null] : [l[i - 1] ?? null, l[i + 1] ?? null];
-    } catch {
-      return [null, null];
-    }
-  }, [id]);
+  const [prec, suiv] = useMemo(() => voisinsDansListe(id), [id]);
+  // Balayage et flèches du clavier : fiche précédente ou suivante, sauf pendant la retouche (le doigt y déplace les articulations).
+  const pret = e != null && voisins !== null;
+  // État lu au moment du geste (et non à l’abonnement) : deux flèches de suite ne doivent pas viser la même fiche.
+  const courant = useRef({ id, retoucher });
+  useLayoutEffect(() => {
+    courant.current = { id, retoucher };
+  }, [id, retoucher]);
+  useEffect(() => {
+    const el = articleRef.current;
+    if (!el) return;
+    return suivreBalayage(el, {
+      aller: (sens) => {
+        const { id: idCourant, retoucher: enRetouche } = courant.current;
+        if (enRetouche) return false;
+        const [p, s] = voisinsDansListe(idCourant);
+        const cible = sens < 0 ? p : s;
+        if (!cible) return false;
+        courant.current.id = cible; // gestes enchaînés avant l’affichage de la nouvelle fiche
+        aller(`/fiche/${cible}`, { replace: true });
+        return true;
+      },
+      arrivee: 'article[data-fiche]',
+      clavier: true,
+    });
+  }, [pret, aller]);
 
   if (e === null || voisins === null) return <Chargement />;
   if (!e) {
@@ -287,21 +317,7 @@ export default function Fiche() {
   };
 
   return (
-    <article
-      // Glisser d’une fiche à l’autre, sauf pendant la retouche (le doigt y déplace les articulations).
-      onTouchStart={(ev) => (toucher.current = retoucher ? null : { x: ev.touches[0].clientX, y: ev.touches[0].clientY })}
-      onTouchEnd={(ev) => {
-        const d = toucher.current;
-        toucher.current = null;
-        if (!d) return;
-        const dx = ev.changedTouches[0].clientX - d.x;
-        const dy = ev.changedTouches[0].clientY - d.y;
-        if (Math.abs(dx) > 90 && Math.abs(dy) < 50) {
-          const cible = dx < 0 ? suiv : prec;
-          if (cible) aller(`/fiche/${cible}`, { replace: true });
-        }
-      }}
-    >
+    <article ref={articleRef} data-fiche>
       <EnTete
         avant={
           <nav className="flex flex-wrap items-center gap-2" aria-label={t('navBibliotheque')}>
@@ -500,7 +516,7 @@ export default function Fiche() {
       )}
 
       {enRetouche && (
-        <section id="retouche" className="mb-8" aria-labelledby="retouche-titre">
+        <section id="retouche" data-sans-balayage className="mb-8" aria-labelledby="retouche-titre">
           <h2 id="retouche-titre" className="text-lg font-semibold">
             {t('retoucheTitre')}
           </h2>

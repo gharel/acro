@@ -1,5 +1,11 @@
 # Journal des versions
 
+## Non publié
+
+- **Ouverture d’une fiche toujours en haut** : après avoir fait défiler la bibliothèque, la fiche ne s’ouvre plus parfois en bas (le défilement par inertie de l’iPhone la suivait). Le retour à la bibliothèque retrouve toujours sa position.
+- **Balayage d’une fiche à l’autre** repris du code commun des applis à bibliothèque (`src/lib/fiches.ts`) : balayage vers la gauche ou la droite, ou flèches du clavier, selon la liste filtrée et triée (tri par numéro compris) ; sans effet sur les zones de dessin, les champs et les bandes qui défilent, ni pendant la retouche d’un schéma ; la nouvelle fiche arrive en glissant.
+- Les bips du décompte se taisent aussi dans un navigateur piloté (tests).
+
 ## 0.13.0 : 17 décembre 2026
 
 - **Tri par numéro** dans la bibliothèque : les fiches suivent leur numéro (12 avant 120), les figures perso après celles de la bibliothèque.

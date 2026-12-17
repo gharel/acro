@@ -22,6 +22,7 @@ export const taire = () => voixDisponible() && speechSynthesis.cancel();
 let contexte: AudioContext | null = null;
 /** Bip court du décompte (séances solaires). */
 export function bip(frequence = 880, duree = 0.12) {
+  if (navigateurPilote()) return;
   try {
     contexte ??= new AudioContext();
     const o = contexte.createOscillator();

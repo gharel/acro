@@ -22,6 +22,7 @@ src/
   data/            Types et chargement par groupe ; gen/ écrit par scripts/donnees.mjs (figures, mouvements, exercices, bases, graphe, pictos, illustrations)
   lib/             Logique sans interface : graphe, tirage, pose.ts (modèle, cinématique, dos courbé, contacts), corps.ts (rendu SVG), appuis.ts (recherche par appuis), animation.ts, répétition espacée, minuteur, partage
   lib/editeur-schema.ts  Code commun des éditeurs de schémas (historique, toucher, glisser, butées) : copie identique de perso/socle/editeur-schema.ts, ne pas la modifier ici (vérifier avec cmp)
+  lib/fiches.ts  Aides des fiches (allerEnHaut à l’ouverture, suivreBalayage : balayage et flèches d’une fiche à l’autre) : copie identique de perso/socle/fiches.ts, ne pas la modifier ici (vérifier avec cmp)
   db/              Dexie : tables, migrations, export et import (Zod)
   i18n/            fr.ts, en.ts, clés typées
 e2e/               Parcours Playwright et axe-core
