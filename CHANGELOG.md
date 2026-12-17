@@ -1,5 +1,10 @@
 # Journal des versions
 
+## 0.13.0 : 17 décembre 2026
+
+- **Tri par numéro** dans la bibliothèque : les fiches suivent leur numéro (12 avant 120), les figures perso après celles de la bibliothèque.
+- **Cake with Candle** (240) : schéma refait d’après la pose de référence (voltige sur le dos, creux du genou sur le pied de la base, jambe-bougie à la verticale, mains jointes alignées) et illustration refaite.
+
 ## 0.12.1 : 16 décembre 2026
 
 - **37 schémas corrigés** : le bras de la voltige le plus proche passe devant, les mains jointes sont alignées et visibles, et les appuis se touchent sans écart ; Thigh Stand Flag (150) est vue de face.

@@ -73,7 +73,7 @@ export interface Filtres {
   mes?: boolean;
   schema: boolean;
   decrites: boolean;
-  tri: 'nom' | 'niveau' | 'famille';
+  tri: 'nom' | 'niveau' | 'famille' | 'numero';
   /** Parties choisies, séparées par des virgules (spec 034). */
   appuiBase?: string;
   appuiVoltige?: string;
@@ -106,6 +106,7 @@ export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>,
     }
     return true;
   });
+  const serie = (e: EntreeIndexee) => (!e.numero ? 2 : estPerso(e.id) ? 1 : 0);
   const parNom = (a: EntreeIndexee, b: EntreeIndexee) => nom(a).localeCompare(nom(b), 'fr', { sensitivity: 'base' });
   const parType = (a: EntreeIndexee, b: EntreeIndexee) => (f.onglet === 'tout' || f.onglet === 'bases' ? RANG_TYPE[a.type] - RANG_TYPE[b.type] : 0);
   const cle =
@@ -113,7 +114,10 @@ export function filtrer(tout: EntreeIndexee[], f: Filtres, favoris: Set<string>,
       ? (a: EntreeIndexee, b: EntreeIndexee) => (a.niveau?.n ?? 9) - (b.niveau?.n ?? 9) || parNom(a, b)
       : f.tri === 'famille'
         ? (a: EntreeIndexee, b: EntreeIndexee) => (a.famille ?? '~').localeCompare(b.famille ?? '~', 'fr') || parNom(a, b)
-        : parNom;
+        : f.tri === 'numero'
+          ? // Numéros de la bibliothèque d’abord, puis ceux des figures personnelles (série à part), les entrées sans numéro à la fin (spec 043).
+            (a: EntreeIndexee, b: EntreeIndexee) => serie(a) - serie(b) || (a.numero ?? 0) - (b.numero ?? 0) || parNom(a, b)
+          : parNom;
   return l.sort((a, b) => (q ? (rangs.get(a.id) ?? 9) - (rangs.get(b.id) ?? 9) : 0) || parType(a, b) || cle(a, b));
 }
 
@@ -172,7 +176,7 @@ export default function Bibliotheque() {
     mes: params.get('mes') === '1',
     schema: params.get('sch') === '1',
     decrites: params.get('dec') === '1',
-    tri: (['nom', 'niveau', 'famille'].includes(params.get('tri') ?? '') ? params.get('tri') : 'nom') as Filtres['tri'],
+    tri: (['nom', 'niveau', 'famille', 'numero'].includes(params.get('tri') ?? '') ? params.get('tri') : 'nom') as Filtres['tri'],
     appuiBase: params.get('ab') ?? '',
     appuiVoltige: params.get('av') ?? '',
     ecarter: params.get('ax') === '1',
@@ -601,6 +605,7 @@ export default function Bibliotheque() {
                   <SelectItem value="nom">{t('triNom')}</SelectItem>
                   <SelectItem value="niveau">{t('triNiveau')}</SelectItem>
                   <SelectItem value="famille">{t('triFamille')}</SelectItem>
+                  <SelectItem value="numero">{t('triNumero')}</SelectItem>
                 </SelectContent>
               </Select>
               <ToggleGroup type="single" variant="outline" size="sm" value={r.vue} onValueChange={(v) => v && reglerUn('vue', v as 'grille' | 'liste')} aria-label={t('affichage')}>

@@ -51,9 +51,9 @@
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-48,"b":52},{"a":-48,"b":52}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":0,"tete":180},
    {"role":"voltige","hanche":[36,63.8],"tronc":190,"tete":-150,"jambes":[{"a":-40,"b":-170},{"a":-40,"b":-170}],"bras":[{"a":-52.01,"b":2.42},{"a":-52.01,"b":2.42}],"k":-1,"dos":30}
  ]},
- "fig-cake-with-candle": {"sol":104, "personnes": [
-   {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-90,"b":-90},{"a":-48,"b":52}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":"flex","tete":180},
-   {"role":"voltige","hanche":[60,43.8],"tronc":180,"tete":176,"jambes":[{"a":-90,"b":-90},{"a":80,"b":160}],"bras":[{"a":90,"b":90},{"a":90,"b":90}],"k":1}
+ "fig-cake-with-candle": {"sol":104, "couches":["jambe1:0","bras1:0","jambe1:1","bras1:1",0,"tete:0",1,"tete:1","jambe0:1","jambe0:0","bras0:0","bras0:1"], "personnes": [
+   {"role":"base","hanche":[60,97.8],"tronc":180,"tete":180,"jambes":[{"a":-72,"b":-72},{"a":-48,"b":52}],"bras":[{"a":-92.5,"b":-92.5},{"a":-101.54,"b":-101.54}],"k":1,"pieds":"flex"},
+   {"role":"voltige","hanche":[57.2,46.8],"tronc":190,"tete":186,"jambes":[{"a":-80,"b":-80},{"a":40,"b":72}],"bras":[{"a":87.5,"b":87.5},{"a":96.89,"b":96.89}],"k":1}
  ]},
  "fig-camel-on-shoulders": {"sol":104, "personnes": [
    {"role":"base","hanche":[60,97.8],"tronc":180,"jambes":[{"a":-52.11,"b":78.17},{"a":-52.11,"b":78.17}],"bras":[{"a":-90,"b":-90},{"a":-90,"b":-90}],"k":1,"pieds":"flex","tete":180},

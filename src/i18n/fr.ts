@@ -155,6 +155,7 @@ export const fr = {
   triNom: 'Par nom',
   triNiveau: 'Par niveau',
   triFamille: 'Par famille',
+  triNumero: 'Par numéro',
   vueGrille: 'Grille',
   vueListe: 'Liste',
   affichage: 'Affichage',

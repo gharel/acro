@@ -151,6 +151,7 @@ export const en: Record<Cle, string> = {
   triNom: 'By name',
   triNiveau: 'By level',
   triFamille: 'By family',
+  triNumero: 'By number',
   vueGrille: 'Grid',
   vueListe: 'List',
   affichage: 'View',
